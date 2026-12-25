@@ -48,6 +48,56 @@
     text-wrap: pretty;
 }
 
+/* Warnhinweis: Symbol, Rahmen und Überschrift, nicht nur Farbe */
+.visit-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 40px;
+    padding: 20px 24px;
+    border: 2px solid var(--red-hover);
+    background: var(--panel-light);
+    color: var(--white);
+}
+
+.visit-warning-icon {
+    flex: none;
+    color: var(--red-glow);
+}
+
+.visit-warning-title {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.visit-warning p {
+    max-width: 90ch;
+    text-wrap: pretty;
+}
+
+.visit-details {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 clamp(20px, 3vw, 40px);
+    margin: 32px 0 0;
+}
+
+.visit-detail dt {
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.visit-detail dd {
+    margin: 0;
+    color: var(--white);
+    font-size: 16px;
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
 .visit-actions {
     display: flex;
     flex-wrap: wrap;

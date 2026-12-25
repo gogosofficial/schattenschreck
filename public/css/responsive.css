@@ -51,6 +51,25 @@
         gap: 32px clamp(20px, 4vw, 40px);
     }
 
+    /* Besuchs-Infos als kompakte Zeilen: Stichwort links, Info rechts */
+    .visit-details {
+        grid-template-columns: 1fr;
+        border-top: 1px solid var(--border);
+    }
+
+    .visit-detail {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 16px;
+        align-items: baseline;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .visit-detail dt {
+        margin: 0;
+    }
+
     .newsletter-card {
         grid-template-columns: 1fr;
     }
@@ -190,6 +209,21 @@
     .quick-grid {
         grid-template-columns: 1fr;
         gap: 26px;
+    }
+
+    .visit-warning {
+        gap: 12px;
+        margin-top: 32px;
+        padding: 16px;
+    }
+
+    .visit-warning-icon {
+        width: 26px;
+        height: 26px;
+    }
+
+    .visit-warning-title {
+        font-size: 18px;
     }
 
     .gallery-year-buttons {
