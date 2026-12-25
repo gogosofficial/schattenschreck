@@ -389,6 +389,22 @@ html.modal-failed #galleryModal {
     object-fit: cover;
 }
 
+/* Am PC beim Zeigen minimal heller und größer */
+@media (hover: hover) and (pointer: fine) {
+    .shot img {
+        opacity: 0.88;
+        transition:
+            transform 0.6s var(--ease-out),
+            opacity 0.3s ease;
+    }
+
+    .shot:hover img,
+    .shot:focus-visible img {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+}
+
 .shot:focus-visible {
     outline-offset: -3px;
 }

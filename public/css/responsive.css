@@ -491,11 +491,6 @@
     .hero-fog > div {
         animation: none;
     }
-
-    .reveal.reveal-pending {
-        opacity: 1;
-        transform: none;
-    }
 }
 
 @media (prefers-contrast: more) {
