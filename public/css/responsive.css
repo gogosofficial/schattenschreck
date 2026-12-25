@@ -192,14 +192,44 @@
         font-size: 17px;
     }
 
-    .shots {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+    .year-tabs {
+        gap: 28px;
+        margin: 16px 0;
     }
 
-    /* Sechs statt acht Vorschaubilder halten den Abschnitt auf dem Handy kompakt */
-    .shot:nth-child(n + 7) {
+    /* Wischbare Reihe bis zum Bildschirmrand, das nächste Bild schaut hervor */
+    .year-panels {
+        margin: 0 calc(var(--gutter) * -1);
+    }
+
+    .year-panels.is-tabbed {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .shots,
+    .is-tabbed .shots.is-active {
+        display: flex;
+        aspect-ratio: auto;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: var(--gutter);
+        padding: 0 var(--gutter);
+        scrollbar-width: none;
+    }
+
+    .shots::-webkit-scrollbar {
         display: none;
+    }
+
+    .is-tabbed .shots:not(.is-active) {
+        display: none;
+    }
+
+    .shot {
+        flex: 0 0 78vw;
+        aspect-ratio: 3 / 4;
+        scroll-snap-align: start;
     }
 
     .whatsapp-card {
@@ -259,8 +289,7 @@
     }
 
     .visit-actions > *,
-    .join-actions .primary-button,
-    .gallery-more .primary-button {
+    .join-actions .primary-button {
         width: 100%;
     }
 
@@ -285,15 +314,6 @@
 
     .visit-warning-title {
         font-size: 18px;
-    }
-
-    .gallery-year-buttons {
-        width: 100%;
-    }
-
-    .gallery-year-buttons .secondary-button {
-        flex: 1 1 0;
-        padding: 0 6px;
     }
 
     .faq-question {

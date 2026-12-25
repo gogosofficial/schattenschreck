@@ -552,6 +552,11 @@ html.js-enabled:not(.countdown-failed) .countdown {
     padding: var(--section-space) 0 0;
 }
 
+/* Sprungziel: Überschrift landet 40 px unter dem Menü */
+.section[id] {
+    scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 40px - var(--section-space));
+}
+
 .section-title,
 .sub-title,
 .modal-title {

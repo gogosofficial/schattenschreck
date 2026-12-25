@@ -474,69 +474,79 @@
         ========================================================= -->
         <section class="section gallery-section" id="galerie" aria-labelledby="galerieHeading">
             <div class="container">
-                <div class="gallery-head">
-                    <div>
-                        <h2 class="section-title reveal" id="galerieHeading">
-                            Einblicke in die Dunkelheit
-                        </h2>
+                <h2 class="section-title" id="galerieHeading">Einblicke in die Dunkelheit</h2>
 
-                        <p class="section-text reveal">
-                            Vier Jahre Schattenschreck in Bildern. Neu dabei: die Aufnahmen von 2026.
-                            Tippe ein Bild an, um es groß zu sehen.
-                        </p>
-                    </div>
-
-                    <div class="gallery-year-buttons reveal" role="group" aria-label="Galerie eines Jahres öffnen">
-                        <button type="button" class="secondary-button" data-gallery-open data-gallery-year="2026">2026</button>
-                        <button type="button" class="secondary-button" data-gallery-open data-gallery-year="2025">2025</button>
-                        <button type="button" class="secondary-button" data-gallery-open data-gallery-year="2024">2024</button>
-                        <button type="button" class="secondary-button" data-gallery-open data-gallery-year="2023">2023</button>
-                    </div>
+                <div class="year-tabs" id="yearTabs" role="tablist" aria-label="Jahr auswählen">
+                    <button type="button" role="tab" class="year-tab" id="jahr-2026" data-year="2026" aria-controls="bilder-2026" aria-selected="true">2026</button>
+                    <button type="button" role="tab" class="year-tab" id="jahr-2025" data-year="2025" aria-controls="bilder-2025" aria-selected="false" tabindex="-1">2025</button>
+                    <button type="button" role="tab" class="year-tab" id="jahr-2024" data-year="2024" aria-controls="bilder-2024" aria-selected="false" tabindex="-1">2024</button>
+                    <button type="button" role="tab" class="year-tab" id="jahr-2023" data-year="2023" aria-controls="bilder-2023" aria-selected="false" tabindex="-1">2023</button>
                 </div>
 
-                <div class="shots reveal">
-                    <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="0">
-                        <img src="/images/galerie/2026-1.webp" alt="Beleuchtetes Skelett am Zaun, Schattenschreck 2026" width="600" height="800" decoding="async" loading="lazy">
-                        <span class="shot-year" aria-hidden="true">2026</span>
-                    </button>
-                    <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="1">
-                        <img src="/images/galerie/2026-2.webp" alt="Grabkreuz und Laterne im roten Licht, Schattenschreck 2026" width="600" height="800" decoding="async" loading="lazy">
-                        <span class="shot-year" aria-hidden="true">2026</span>
-                    </button>
-                    <button type="button" class="shot" data-gallery-open data-gallery-year="2023" data-gallery-index="2">
-                        <img src="/images/galerie/2023-3.webp" alt="Nebel zieht über Zaun und Holzkreuz, Schattenschreck 2023" width="600" height="800" decoding="async" loading="lazy">
-                        <span class="shot-year" aria-hidden="true">2023</span>
-                    </button>
-                    <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="4">
-                        <img src="/images/galerie/2025-5.webp" alt="Garten mit Absperrband und Kerzen in der Dämmerung, Schattenschreck 2025" width="600" height="800" decoding="async" loading="lazy">
-                        <span class="shot-year" aria-hidden="true">2025</span>
-                    </button>
-                    <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="3">
-                        <img src="/images/galerie/2024-4.webp" alt="Geisterfigur mit Totenschädel am Pavillon, Schattenschreck 2024" width="600" height="800" decoding="async" loading="lazy">
-                        <span class="shot-year" aria-hidden="true">2024</span>
-                    </button>
-                    <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="3">
-                        <img src="/images/galerie/2026-4.webp" alt="Leuchtende Schreckfigur hinter Absperrband, Schattenschreck 2026" width="600" height="800" decoding="async" loading="lazy">
-                        <span class="shot-year" aria-hidden="true">2026</span>
-                    </button>
-                    <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="1">
-                        <img src="/images/galerie/2025-2.webp" alt="Rot beleuchtetes Beet mit Absperrband, Schattenschreck 2025" width="600" height="800" decoding="async" loading="lazy">
-                        <span class="shot-year" aria-hidden="true">2025</span>
-                    </button>
-                    <button type="button" class="shot" data-gallery-open data-gallery-year="2023" data-gallery-index="1">
-                        <img src="/images/galerie/2023-2.webp" alt="Zwei Gestalten im roten Nebel am Haus, Schattenschreck 2023" width="600" height="800" decoding="async" loading="lazy">
-                        <span class="shot-year" aria-hidden="true">2023</span>
-                    </button>
-                </div>
-
-                <div class="gallery-more reveal">
-                    <button
-                        type="button"
-                        class="primary-button"
-                        data-gallery-open
-                    >
-                        Alle 18 Bilder ansehen
-                    </button>
+                <!-- Das erste Bild je Jahr ist am PC das große. Ohne JavaScript stehen alle Jahre untereinander -->
+                <div class="year-panels" id="yearPanels">
+                    <div class="shots" id="bilder-2026" role="tabpanel" aria-labelledby="jahr-2026">
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="0">
+                            <img src="/images/galerie/2026-1.webp" alt="Skelett lehnt nachts am Gartenzaun, der Schädel halb rot, die Rippen von innen beleuchtet" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="1">
+                            <img src="/images/galerie/2026-2.webp" alt="Leuchtende Laterne auf einem Stoffbündel neben einem Holzkreuz, alles in rotem Licht" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="3">
+                            <img src="/images/galerie/2026-4.webp" alt="Zombiefigur mit leuchtendem Oberkörper und zerfetztem Gewand hinter Absperrband" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="4">
+                            <img src="/images/galerie/2026-5.webp" alt="Puppe mit Maske und Kapuze hängt im roten Licht vor einem Tarnnetz" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="2">
+                            <img src="/images/galerie/2026-3.webp" alt="Weißer Geist mit Totenschädel hängt vor einem Tarnnetz und hält sich einen Arm vor die Brust" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                    </div>
+                    <div class="shots" id="bilder-2025" role="tabpanel" aria-labelledby="jahr-2025">
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="1">
+                            <img src="/images/galerie/2025-2.webp" alt="Rose im roten Licht, dahinter Absperrband und eine Puppe im dunklen Garten" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="3">
+                            <img src="/images/galerie/2025-4.webp" alt="Abgesperrter Weg durch den rot und orange beleuchteten Garten in der Dämmerung" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="0">
+                            <img src="/images/galerie/2025-1.webp" alt="Dunkler Garten mit Tarnnetz, Absperrband und kleinen Lichtern am Boden" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="4">
+                            <img src="/images/galerie/2025-5.webp" alt="Rasen mit Absperrband, Holzkreuz und gebeugter Puppe im Schein kleiner Lichter" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="2">
+                            <img src="/images/galerie/2025-3.webp" alt="Vornübergebeugte Puppe mit Axt im Rücken und Kunstblut neben einem Holzkreuz auf dem Rasen" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                    </div>
+                    <div class="shots" id="bilder-2024" role="tabpanel" aria-labelledby="jahr-2024">
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="1">
+                            <img src="/images/galerie/2024-2.webp" alt="Gestalt im schwarzen Kapuzenmantel steht unter gelben Laternen im roten Licht" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="3">
+                            <img src="/images/galerie/2024-4.webp" alt="Geisterfigur mit Totenschädel und zerrissenem weißem Tuch hängt am Pavillon" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="2">
+                            <img src="/images/galerie/2024-3.webp" alt="Maskierte Gestalt mit Kapuze und Klinge in der Hand, in tiefes Rot getaucht" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="0">
+                            <img src="/images/galerie/2024-1.webp" alt="Haus und Pavillon im roten Nebel unter dunkelblauem Abendhimmel" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="4">
+                            <img src="/images/galerie/2024-5.webp" alt="Verschwommene Gestalt mit Kapuze hält sich eine Klinge vors Gesicht, alles in Rot" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                    </div>
+                    <div class="shots" id="bilder-2023" role="tabpanel" aria-labelledby="jahr-2023">
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2023" data-gallery-index="0">
+                            <img src="/images/galerie/2023-1.webp" alt="Skelett steht hinter einem Eisenzaun, dahinter zieht roter Nebel am Haus vorbei" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2023" data-gallery-index="1">
+                            <img src="/images/galerie/2023-2.webp" alt="Zwei dunkle Gestalten im roten Nebel vor dem Haus, davor ein helles Licht am Boden" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-gallery-open data-gallery-year="2023" data-gallery-index="2">
+                            <img src="/images/galerie/2023-3.webp" alt="Dichter weißer Nebel zieht bei Tageslicht über Gartenzaun und Holzkreuze" width="600" height="800" decoding="async" loading="lazy">
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>

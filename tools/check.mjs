@@ -226,8 +226,16 @@ for (const [year, { images }] of Object.entries(GALLERY_SOURCE)) {
 galleryFiles.filter((f) => !expectedImages.has(f))
   .forEach((f) => problem(`public/images/galerie/${f}`, "Bild wird in der Galerie nicht gezeigt (Beschreibung in config.js ergänzen?)."));
 
-const totalText = index.match(/Alle (\d+) Bilder ansehen/);
-expect(totalText && Number(totalText[1]) === total, "public/index.html", `Button „Alle … Bilder ansehen“ muss ${total} nennen.`);
+// Auf der Startseite steht jedes Galerie-Bild genau einmal, mit derselben Beschreibung wie in config.js
+for (const [year, { images }] of Object.entries(GALLERY_SOURCE)) {
+  images.forEach((alt, i) => {
+    const count = index.split(`data-gallery-year="${year}" data-gallery-index="${i}"`).length - 1;
+    expect(count === 1, "public/index.html", `Galerie-Bild ${year}-${i + 1} muss genau einmal vorkommen (gefunden: ${count}).`);
+    expect(new RegExp(`data-gallery-index="${i}">\\s*<img src="/images/galerie/${year}-${i + 1}\\.webp" alt="${alt}"`).test(index),
+      "public/index.html", `Beschreibung von ${year}-${i + 1} passt nicht zu config.js.`);
+  });
+  expect(index.includes(`data-year="${year}"`), "public/index.html", `Jahresauswahl für ${year} fehlt.`);
+}
 const years = Object.keys(GALLERY_SOURCE).map(Number).sort((a, b) => a - b);
 mustContain("public/index.html", index, [`${years[0]} bis ${years.at(-1)}`, `${years[0]} – ${years.at(-1)}`]);
 for (const [, year] of index.matchAll(/data-gallery-year="(\d+)"/g)) {
