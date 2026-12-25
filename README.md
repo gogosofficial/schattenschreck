@@ -18,12 +18,24 @@ schattenschreck/
 │   ├── favicon.svg, favicon.png, apple-touch-icon.png
 │   ├── fonts/                  Oswald und DM Sans als lokale Variable Fonts (woff2)
 │   ├── images/                 Logo, GOGOS-Logo, Vorschaubild fürs Teilen (og.jpg), galerie/
-│   ├── css/
-│   │   ├── main.css            Styles der öffentlichen Startseite
+│   ├── css/                    Einbindung per <link> in genau dieser Reihenfolge (responsive.css immer zuletzt):
+│   │   ├── base.css            Schriften, Design-Tokens, Basis, Buttons & Links
+│   │   ├── layout.css          Header & Navigation, Hero, Flatterband, Abschnitte allgemein
+│   │   ├── sections.css        Besuch, Erlebnis, Galerie, Newsletter, FAQ, Mitmachen, Footer
+│   │   ├── overlays.css        Dialoge, Cookie-Banner, Nach-oben-Button
+│   │   ├── intro.css           Intro, Einblenden beim Scrollen
+│   │   ├── responsive.css      Breakpoints, reduzierte Bewegung, Kontrast
 │   │   └── app.css             Styles für Login und Dashboard (gleiche Farben & Schriften)
 │   └── js/
-│       ├── intro-preflight.js  Läuft im <head> vor dem ersten Paint: entscheidet, ob das Intro gezeigt wird
-│       ├── main.js             Startseite: Intro, Menü, Countdown, Newsletter-Formular, FAQ, Galerie, Modals, Cookie-Banner (GTM)
+│       ├── intro-preflight.js  Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Intro gezeigt wird; gibt die Seite frei, falls main.js nicht lädt
+│       ├── main.js             Einstieg der Startseite: importiert die Module und startet sie einzeln abgesichert
+│       ├── modules/            Native ES-Module
+│       │   ├── config.js       Eventdaten, Galerie, Intro-Feinabstimmung, GTM-ID (HIER ANPASSEN)
+│       │   ├── utils.js        Kleine Hilfsfunktionen ohne Zustand
+│       │   ├── state.js        Gemeinsamer Zustand: reduceMotion, offenes Overlay, inert, Scroll-Sperre
+│       │   ├── overlays.js     Öffnen/Schließen, Escape, Fokusfalle für Menü, Dialoge, Galerie
+│       │   ├── legal.js        Impressum- und Datenschutz-Dialog
+│       │   └── intro.js, navigation.js, gallery.js, countdown.js, newsletter.js, faq.js, reveal.js, consent.js
 │       ├── login.js            Login-Formular: Validierung, Passwort anzeigen, Fehlermeldungen
 │       └── dashboard.js        Dashboard: Abmelden, Aufgaben-Fortschritt, Bereichsnavigation
 ├── functions/                  Cloudflare Pages Functions (serverseitig)
@@ -37,8 +49,11 @@ schattenschreck/
 ├── email-templates/            E-Mail-Vorlagen zum Einfügen in Brevo (werden nicht ausgeliefert)
 │   ├── doi-bestaetigung.html   Double-Opt-In-Bestätigungsmail (Link: {{ doubleoptin }})
 │   └── willkommen.html         Willkommensmail nach der Bestätigung (Anrede: {{ contact.VORNAME }})
-└── tools/
-    └── hash.mjs                Lokales Hilfsskript: erzeugt Passwort-Hashes für die USERS-Variable
+├── tools/
+│   ├── hash.mjs                Lokales Hilfsskript: erzeugt Passwort-Hashes für die USERS-Variable
+│   ├── check.mjs               Prüft Eventdaten, interne Links, Bilder, Module und Galerie-Anzahl
+│   └── brand/                  Erzeugt Logos und Favicons (siehe CLAUDE.md)
+└── .github/workflows/check.yml Führt tools/check.mjs bei jedem Push aus
 ```
 
 Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/images/`. Die Seite lädt beim Aufruf nichts von Dritten nach (so steht es auch in der Datenschutzerklärung, Punkt 5). Nur die E-Mail-Vorlagen verweisen weiter auf das Logo bei imgur, weil E-Mails absolute Bildadressen brauchen.
@@ -46,8 +61,19 @@ Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/
 ### Galerie-Bilder ergänzen
 
 1. Bild als `<Jahr>-<Nr>.webp` (Anzeige) und `<Jahr>-<Nr>.jpg` (Link „Bild in voller Größe öffnen“) nach `public/images/galerie/` legen, Hochformat 3:4.
-2. In `public/js/main.js` oben in `GALLERY_SOURCE` die Anzahl (`count`) des Jahres erhöhen bzw. ein neues Jahr eintragen.
+2. In `public/js/modules/config.js` in `GALLERY_SOURCE` die Anzahl (`count`) des Jahres erhöhen bzw. ein neues Jahr eintragen.
 3. Optional: Vorschaubild im Abschnitt „Galerie“ in `public/index.html` tauschen (`data-gallery-year`, `data-gallery-index` ab 0) und die Zahl im Button „Alle 18 Bilder ansehen“ anpassen.
+4. `node tools/check.mjs` ausführen.
+
+### Eventdaten ändern
+
+Maßgeblich ist `EVENT_CONFIG` in `public/js/modules/config.js`. Dieselben Daten stehen noch in `public/index.html` (Texte, Meta-Tags, JSON-LD), `public/404.html`, `public/schattenschreck-<Jahr>.ics`, `functions/dashboard.js`, `email-templates/willkommen.html` und oben in dieser README. Erst `config.js` ändern, dann `node tools/check.mjs` ausführen: Das Skript listet jede Stelle auf, die noch nicht passt. Es läuft auch bei jedem Push als GitHub Action.
+
+### JavaScript-Module
+
+- Neues Modul: Datei in `public/js/modules/` anlegen, in `main.js` importieren und in `index.html` eine `modulepreload`-Zeile ergänzen (`check.mjs` meldet, wenn sie fehlt).
+- Importe nur in eine Richtung, nie im Kreis: `config`/`utils` → `state` → `overlays` → alles andere.
+- CSS und JS werden mit `must-revalidate` ausgeliefert (`_headers`), damit nach einem Deploy nie alte und neue Module gemischt laufen.
 
 ## Konfiguration in Cloudflare
 
@@ -97,6 +123,7 @@ Das Abhaken von Aufgaben wird nur im Browser gespeichert (localStorage), nicht a
 ## Lokal testen
 
 ```bash
+node tools/check.mjs
 npx wrangler pages dev public
 ```
 

@@ -31,10 +31,32 @@
     <link rel="preload" href="/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/css/main.css">
+    <!-- Reihenfolge ist wichtig: responsive.css immer zuletzt -->
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/sections.css">
+    <link rel="stylesheet" href="/css/overlays.css">
+    <link rel="stylesheet" href="/css/intro.css">
+    <link rel="stylesheet" href="/css/responsive.css">
 
     <!-- Frühe, synchrone Zustandsvorbereitung vor dem ersten Paint (verhindert Aufblitzen & Layoutsprünge) -->
     <script src="/js/intro-preflight.js"></script>
+
+    <!-- Native ES-Module gleichzeitig statt nacheinander laden -->
+    <link rel="modulepreload" href="/js/main.js">
+    <link rel="modulepreload" href="/js/modules/config.js">
+    <link rel="modulepreload" href="/js/modules/utils.js">
+    <link rel="modulepreload" href="/js/modules/state.js">
+    <link rel="modulepreload" href="/js/modules/overlays.js">
+    <link rel="modulepreload" href="/js/modules/legal.js">
+    <link rel="modulepreload" href="/js/modules/intro.js">
+    <link rel="modulepreload" href="/js/modules/consent.js">
+    <link rel="modulepreload" href="/js/modules/navigation.js">
+    <link rel="modulepreload" href="/js/modules/gallery.js">
+    <link rel="modulepreload" href="/js/modules/countdown.js">
+    <link rel="modulepreload" href="/js/modules/newsletter.js">
+    <link rel="modulepreload" href="/js/modules/faq.js">
+    <link rel="modulepreload" href="/js/modules/reveal.js">
 
     <script type="application/ld+json">
     {
@@ -1339,6 +1361,6 @@
     <!-- =========================================================
          JAVASCRIPT
     ========================================================= -->
-    <script src="/js/main.js"></script>
+    <script type="module" src="/js/main.js"></script>
 </body>
 </html>

@@ -1,9 +1,12 @@
+/* Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Intro gezeigt wird.
+   Bewusst kein Modul (Module laufen erst nach dem Parsen) und in ES5-Syntax. */
 (function () {
+    var docEl = document.documentElement;
+
     try {
-        var docEl = document.documentElement;
         docEl.classList.add("js-enabled");
 
-        var SESSION_KEY = "schattenschreck_intro_seen_2027";
+        var SESSION_KEY = "schattenschreck_intro_seen_2027"; // Muss zu INTRO_CONFIG in js/modules/config.js passen
         var FORCE_DEV_INTRO = false;
 
         var reduceMotion = false;
@@ -31,6 +34,14 @@
             docEl.classList.add("intro-pending");
         }
     } catch (_) {
-        document.documentElement.classList.remove("intro-pending");
+        docEl.classList.remove("intro-pending");
     }
+
+    // Notfall-Freigabe: Konnte main.js oder eins seiner Module nicht geladen werden (Netzfehler,
+    // sehr alter Browser), zeigt die Seite nach dem Laden den Zustand ohne JavaScript.
+    window.addEventListener("load", function () {
+        if (window.__schattenschreckInitialized) return;
+        docEl.classList.remove("intro-pending");
+        docEl.classList.remove("js-enabled");
+    });
 })();

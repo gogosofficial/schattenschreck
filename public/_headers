@@ -14,11 +14,12 @@
 /images/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
-# CSS/JS ohne Versions-Hash: kurz cachen, damit Änderungen schnell ankommen
+# CSS/JS ohne Versions-Hash: immer beim Server nachfragen (meist nur ein kurzes „304 Not Modified“).
+# Sonst könnten nach einem Deploy alte und neue Module gemischt geladen werden.
 /css/*
-  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /js/*
-  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
 
 /schattenschreck-2027.ics
   Content-Type: text/calendar; charset=utf-8

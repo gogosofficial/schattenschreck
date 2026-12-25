@@ -2,6 +2,14 @@
 
 Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions/`.
 
+## Aufbau
+- Kein Framework, kein Build-Schritt, keine externen Skripte oder Schriften.
+- JavaScript der Startseite: native ES-Module in `public/js/modules/`, gestartet von `public/js/main.js`. Gemeinsamer Zustand (reduceMotion, offenes Overlay, inert, Scroll-Sperre) nur in `state.js`, Overlay-Logik nur in `overlays.js`. Keine zirkulären Importe. Jedes Modul braucht eine `modulepreload`-Zeile im HTML.
+- `public/js/intro-preflight.js` bleibt ein normales synchrones Skript im `<head>` (ES5).
+- CSS: `base, layout, sections, overlays, intro, responsive` per `<link>` in dieser Reihenfolge, kein `@import`. Breakpoints gehören in `responsive.css`. Login/Dashboard nutzen `app.css`.
+- Eventdaten und Galerie: `public/js/modules/config.js`. **Nach jeder Änderung `node tools/check.mjs` ausführen** (läuft auch als GitHub Action).
+- Das Repo ist öffentlich: keine Secrets, echten E-Mail-Adressen oder Namen vom Team einchecken.
+
 ## Logos & Favicons
 - **Logos liegen immer in `public/images/brand/`** (SVG und PNG, transparent und `-dunkel`). Übersicht: `public/images/brand/README.md`.
 - Standard-Logo auf Seiten: `/images/brand/logo-quer.svg` (`width="2567" height="464"`).
