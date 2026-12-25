@@ -92,53 +92,29 @@
     </a>
 
     <!-- =========================================================
-         PROGRESS-DRIVEN CINEMATIC INTRO
+         INTRO: DAS TOR (js/modules/intro.js)
     ========================================================= -->
-    <div
-        class="intro-screen"
-        id="introScreen"
-        role="region"
-        aria-label="Intro Schattenschreck"
-    >
-        <div class="intro-backdrop" aria-hidden="true"></div>
-
-        <div class="intro-stage">
-            <div class="intro-logo-wrap" id="introLogoWrap">
-                <img
-                    class="intro-logo"
-                    src="/images/brand/logo-quer.svg"
-                    alt="Schattenschreck Horror"
-                    width="2567"
-                    height="464"
-                    decoding="async"
-                    fetchpriority="high"
-                    data-fallback
-                >
-                <p class="img-fallback-text intro-title-fallback">
-                    Schattenschreck
-                </p>
+    <div class="intro-screen" id="introScreen" role="region" aria-label="Intro Schattenschreck">
+        <div class="tor-camera" id="torCamera" aria-hidden="true">
+            <div class="tor-licht"></div>
+            <div class="tor-schatten"></div>
+            <div class="tor-nebel tor-nebel-hinten" id="torNebelHinten"></div>
+            <div class="tor">
+                <div class="tor-pfosten"></div>
+                <div class="tor-links" id="torLinks"></div>
+                <div class="tor-rechts" id="torRechts"></div>
             </div>
-
-            <div class="intro-actions">
-                <div class="intro-status-group">
-                    <div class="intro-progress-track" aria-hidden="true">
-                        <div class="intro-progress-fill"></div>
-                    </div>
-
-                    <p class="intro-hint">
-                        Nach unten scrollen oder wischen ↓
-                    </p>
-                </div>
-
-                <button
-                    type="button"
-                    class="intro-enter-btn"
-                    id="introSkipButton"
-                >
-                    Intro überspringen
-                </button>
-            </div>
+            <div class="tor-nebel tor-nebel-vorne" id="torNebelVorne"></div>
         </div>
+
+        <div class="intro-logo-wrap" id="introLogo">
+            <img class="intro-logo" src="/images/brand/logo-quer.svg" alt="Schattenschreck Horror" width="2567" height="464" decoding="async" fetchpriority="high" data-fallback>
+            <p class="img-fallback-text intro-title-fallback">Schattenschreck</p>
+        </div>
+
+        <div class="intro-hint" id="introHint"><p>Tippen oder wischen</p></div>
+
+        <button type="button" class="primary-button intro-open" id="introOpenButton">Seite öffnen</button>
     </div>
 
     <!-- =========================================================
@@ -248,29 +224,20 @@
     ========================================================= -->
     <main id="top" tabindex="-1">
         <section class="hero" id="mainContent" tabindex="-1">
-            <!-- Drei Aufnahmen aus dem Garten; auf dem Handy bleibt nur die mittlere als Hintergrund -->
             <div class="hero-visual" aria-hidden="true">
-                <div class="hero-photo hero-photo-1"><img src="/images/galerie/2024-2.webp" alt="" width="600" height="800" decoding="async"></div>
-                <div class="hero-photo hero-photo-2"><img src="/images/galerie/2023-1.webp" alt="" width="600" height="800" decoding="async" fetchpriority="high"></div>
-                <div class="hero-photo hero-photo-3"><img src="/images/galerie/2023-2.webp" alt="" width="600" height="800" decoding="async"></div>
-                <div class="hero-fog"></div>
+                <div class="hero-photo"><img src="/images/hero/skelett.webp" alt="" width="800" height="800" decoding="async" fetchpriority="high"></div>
+                <div class="hero-fog"><div></div><div></div></div>
             </div>
 
             <div class="container hero-inner" id="heroInner">
-                <p class="hero-date">
-                    <span><time datetime="2027-10-31">Sonntag, 31. Oktober 2027</time>, Wardersee</span>
-                </p>
+                <p class="hero-kicker">Kostenloses Horror-Event an Halloween</p>
 
                 <h1 class="hero-title">
                     Eine Nacht, die du nicht so schnell vergisst.
                 </h1>
 
-                <p class="hero-description">
-                    Schattenschreck ist kein normaler Halloween-Rundgang. Im Garten
-                    warten dichter Nebel, eine düstere Geschichte und Rätsel im Dunkeln.
-                    Und Live-Erschrecker, die genau dann auftauchen, wenn du
-                    am wenigsten damit rechnest.
-                </p>
+                <p class="hero-date"><time datetime="2027-10-31">Sonntag, 31. Oktober 2027</time></p>
+                <p class="hero-entry">Einlass 18 bis 20 Uhr in Wardersee</p>
 
                 <div class="hero-actions">
                     <a href="#eckdaten" class="primary-button">
@@ -280,12 +247,6 @@
                         Bilder ansehen
                     </a>
                 </div>
-
-                <ul class="hero-facts" aria-label="Wichtige Kurzinfos">
-                    <li>Eintritt frei</li>
-                    <li>Ohne Anmeldung</li>
-                    <li>Mit Rollstuhl machbar</li>
-                </ul>
 
                 <div class="countdown-section" id="countdownSection">
                     <div class="countdown-header" id="countdownHeader">

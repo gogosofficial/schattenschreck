@@ -312,7 +312,6 @@ div[id] {
 .whatsapp-button:active,
 .gallery-nav-button:active,
 .gallery-tab:active,
-.intro-enter-btn:active,
 .back-top:active {
     transform: translate3d(0, 1px, 0) scale(0.985);
     transition-duration: 0.06s;

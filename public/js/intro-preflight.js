@@ -41,6 +41,15 @@
 
         if (!reduceMotion && !hasHash && !hasSeenIntro && !isReloadOrBackForward) {
             docEl.classList.add("intro-pending");
+
+            // Bilder des Tors sofort laden, damit es gleich vollständig dasteht
+            ["licht.webp", "nebel-1.webp", "nebel-2.webp", "torpfosten.svg", "fluegel-links.svg", "fluegel-rechts.svg"].forEach(function (file) {
+                var link = document.createElement("link");
+                link.rel = "preload";
+                link.as = "image";
+                link.href = "/images/tor/" + file;
+                document.head.appendChild(link);
+            });
         }
     } catch (_) {
         docEl.classList.remove("intro-pending");

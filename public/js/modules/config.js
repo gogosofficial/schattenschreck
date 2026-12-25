@@ -71,24 +71,8 @@ export const INTRO_CONFIG = {
     sessionKey: "schattenschreck_intro_seen_2027", // Muss zu SESSION_KEY in js/intro-preflight.js passen
     forceAlwaysShowInDev: false, // Bei Bedarf synchron mit FORCE_DEV_INTRO in js/intro-preflight.js auf true setzen
 
-    // Benötigte virtuelle Scrollstrecke (Mausrad / Trackpad) in normalisierten Pixeln
-    wheelDistancePx: 540,
-    maxSingleWheelStepPx: 115,
-
-    // Benötigte vertikale Wischstrecke auf Touchscreens (ca. 38% der Viewporthöhe, geklemmt auf 210–340px)
-    touchViewportRatio: 0.38,
-    minTouchDistancePx: 210,
-    maxTouchDistancePx: 340,
-
-    // Rückgleiten vs. automatisches Vollenden nach regulärem Finger-Loslassen (touchend)
-    touchCommitThreshold: 0.62,
-
-    // Animationsphasen (0.0 bis 1.0)
-    phaseLeadInEnd: 0.14,
-    phaseCurtainEnd: 0.78,
-
-    // Glättung der Bewegung
-    smoothingFactor: 0.16
+    durationMs: 3400, // Dauer der ganzen Fahrt durchs Tor
+    revealFrom: 0.8 // Ab hier (0 bis 1) geht der rote Nebel in den Hero über
 };
 
 // Muss zum Breakpoint in css/responsive.css passen (Tablet: max-width 1000px)
