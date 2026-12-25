@@ -112,6 +112,13 @@ def main():
     quer = Image.open(OUT / "logo-quer.png")
     save_png(quer.resize((970, round(970 * quer.height / quer.width)), Image.LANCZOS), ROOT / "public/images/logo.png")
 
+    # Kleines Logo für die E-Mail-Vorlagen: doppelte Auflösung (Anzeige 280 × 51), mit dem
+    # Hintergrund der Mails (#090909), damit es auch in hell umgefärbten Mailprogrammen lesbar bleibt
+    klein = quer.resize((560, round(560 * quer.height / quer.width)), Image.LANCZOS)
+    mail = Image.new("RGB", (560, 102), (9, 9, 9))
+    mail.paste(klein, (0, 0), klein)
+    save_png(mail.quantize(64, dither=Image.Dither.NONE), OUT / "logo-mail.png")
+
     # Favicons aus dem S-Signet
     s0 = Image.open(SRC / "signet-s.png").convert("RGB")
     rd, w = layers(s0)

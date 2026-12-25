@@ -7,7 +7,9 @@ Webseite zum Horror-Event **Schattenschreck** (31.10.2027, Wardersee) mit gesch�
 ```
 schattenschreck/
 ├── public/                     Statische Dateien (Build-Ausgabeverzeichnis für Cloudflare Pages)
-│   ├── index.html              Öffentliche Startseite (Intro, Hero mit Countdown, Besuch, Erlebnis, Galerie, Newsletter, FAQ, Mitmachen, Impressum, Datenschutz)
+│   ├── index.html              Öffentliche Startseite (Intro, Hero mit Countdown, Besuch, Erlebnis, Galerie, Newsletter, FAQ, Mitmachen)
+│   ├── impressum.html          /impressum
+│   ├── datenschutz.html        /datenschutz (mit Cookie-Einstellungen)
 │   ├── login.html              Team-Login
 │   ├── newsletter-danke.html   Zielseite nach dem Klick auf den Bestätigungslink („Anmeldung bestätigt“)
 │   ├── 404.html                Fehlerseite für unbekannte Adressen
@@ -21,20 +23,20 @@ schattenschreck/
 │   ├── css/                    Einbindung per <link> in genau dieser Reihenfolge (responsive.css immer zuletzt):
 │   │   ├── base.css            Schriften, Design-Tokens, Basis, Buttons & Links
 │   │   ├── layout.css          Header & Navigation, Hero, Flatterband, Abschnitte allgemein
-│   │   ├── sections.css        Besuch, Erlebnis, Galerie, Newsletter, FAQ, Mitmachen, Footer
-│   │   ├── overlays.css        Dialoge, Cookie-Banner, Nach-oben-Button
+│   │   ├── sections.css        Besuch, Erlebnis, Galerie, Newsletter, FAQ, Mitmachen, Footer, Rechtsseiten
+│   │   ├── overlays.css        Galerie-Dialog, Cookie-Banner, Nach-oben-Button
 │   │   ├── intro.css           Intro, Einblenden beim Scrollen
 │   │   ├── responsive.css      Breakpoints, reduzierte Bewegung, Kontrast
 │   │   └── app.css             Styles für Login und Dashboard (gleiche Farben & Schriften)
 │   └── js/
-│       ├── intro-preflight.js  Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Intro gezeigt wird; gibt die Seite frei, falls main.js nicht lädt
+│       ├── intro-preflight.js  Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Intro gezeigt wird; leitet alte Links (/#impressumModal, /#datenschutzModal) weiter; gibt die Seite frei, falls main.js nicht lädt
 │       ├── main.js             Einstieg der Startseite: importiert die Module und startet sie einzeln abgesichert
+│       ├── legal.js            Einstieg von /impressum und /datenschutz (Cookie-Einstellungen, Header, Nach-oben-Button)
 │       ├── modules/            Native ES-Module
 │       │   ├── config.js       Eventdaten, Galerie, Intro-Feinabstimmung, GTM-ID (HIER ANPASSEN)
 │       │   ├── utils.js        Kleine Hilfsfunktionen ohne Zustand
 │       │   ├── state.js        Gemeinsamer Zustand: reduceMotion, offenes Overlay, inert, Scroll-Sperre
-│       │   ├── overlays.js     Öffnen/Schließen, Escape, Fokusfalle für Menü, Dialoge, Galerie
-│       │   ├── legal.js        Impressum- und Datenschutz-Dialog
+│       │   ├── overlays.js     Öffnen/Schließen, Escape, Fokusfalle für Menü und Galerie
 │       │   └── intro.js, navigation.js, gallery.js, countdown.js, newsletter.js, faq.js, reveal.js, consent.js
 │       ├── login.js            Login-Formular: Validierung, Passwort anzeigen, Fehlermeldungen
 │       └── dashboard.js        Dashboard: Abmelden, Aufgaben-Fortschritt, Bereichsnavigation
@@ -56,7 +58,7 @@ schattenschreck/
 └── .github/workflows/check.yml Führt tools/check.mjs bei jedem Push aus
 ```
 
-Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/images/`. Die Seite lädt beim Aufruf nichts von Dritten nach (so steht es auch in der Datenschutzerklärung, Punkt 5). Nur die E-Mail-Vorlagen verweisen weiter auf das Logo bei imgur, weil E-Mails absolute Bildadressen brauchen.
+Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/images/`. Die Seite lädt beim Aufruf nichts von Dritten nach (so steht es auch in der Datenschutzerklärung, Punkt 5). Die E-Mail-Vorlagen laden ihr Logo mit voller Adresse von der eigenen Domain (`/images/brand/logo-mail.png`).
 
 ### Galerie-Bilder ergänzen
 
@@ -107,7 +109,13 @@ Einmalig in Brevo einrichten:
 4. **Willkommensmail**: `email-templates/willkommen.html` als zweite Vorlage anlegen und über eine Automation verschicken (*Automations → Kontakt wird zu Liste hinzugefügt → E-Mail senden*). Abmeldelink: `{{ unsubscribe }}`.
 5. Empfehlung: in Brevo die eigene Domain authentifizieren (SPF/DKIM), damit die Mails nicht im Spam landen.
 
+Wird eine Vorlage im Repo geändert, muss ihr Inhalt in Brevo neu eingefügt werden, das passiert nicht automatisch.
+
 Hinweis: Wird der Abschnitt in der Datenschutzerklärung (Punkt 8) geändert, etwa weil das Öffnungs-/Klick-Tracking in Brevo abgeschaltet wird, den Text entsprechend anpassen.
+
+## Cookie-Einwilligung
+
+`public/js/modules/consent.js` speichert die Entscheidung mit Zeitstempel in `localStorage` (`schattenschreck_cookie_consent_v2`) und fragt nach 12 Monaten neu (`CONSENT_MONTHS` in `config.js`). Alte v1-Einträge werden beim nächsten Besuch übernommen, die 12 Monate zählen dann ab diesem Tag. Der Google Tag Manager lädt nur nach Zustimmung. Auf `/impressum` und `/datenschutz` erscheint der Banner nicht von selbst. Schlüssel, Dauer und gespeicherte Daten stehen in `public/datenschutz.html` (Punkt 3 und 9): bei Änderungen beides anpassen, auch das Stand-Datum.
 
 ## Dashboard-Inhalte pflegen
 

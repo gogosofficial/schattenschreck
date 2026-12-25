@@ -6,13 +6,6 @@ import { INTRO_CONFIG } from "./config.js";
 import { docEl, heroSection, motionQuery, setBackgroundInert } from "./state.js";
 import { clamp, easeInOutQuad, easeOutCubic, getScrollY, invLerp } from "./utils.js";
 
-let abortActiveIntro = null;
-
-// Läuft das Intro noch, sofort lautlos beenden (z. B. nach Rückkehr aus dem Browser-Cache)
-export function abortIntro() {
-    if (abortActiveIntro) abortActiveIntro();
-}
-
 // Notfall-Freigabe: Seite nutzbar machen, egal in welchem Zustand das Intro hängt
 export function releaseIntro() {
     docEl.classList.remove("intro-pending");
@@ -195,7 +188,10 @@ export function initIntro() {
         }
     }
 
-    abortActiveIntro = () => completeIntro(false, false);
+    // Rückkehr aus dem Browser-Cache bei noch laufendem Intro: sofort lautlos beenden
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) completeIntro(false, false);
+    });
 
     // Falls der Browser nach Script-Start noch eine gespeicherte tiefere Scrollposition wiederherstellt:
     // Intro sofort lautlos freigeben, ohne an den Seitenanfang zu springen.

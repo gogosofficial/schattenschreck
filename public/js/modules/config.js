@@ -55,5 +55,9 @@ export const INTRO_CONFIG = {
 export const MOBILE_NAV_MAX_WIDTH = 1000;
 
 /* ---- Cookie-Einwilligung ---- */
-export const CONSENT_KEY = "schattenschreck_cookie_consent_v1";
+// Gespeichert wird { choice: "granted" | "denied", time: Zeitstempel in ms }.
+// Schlüssel und Dauer stehen auch in datenschutz.html (Punkt 3).
+export const CONSENT_KEY = "schattenschreck_cookie_consent_v2";
+export const CONSENT_KEY_V1 = "schattenschreck_cookie_consent_v1"; // Alt: nur "granted" / "denied" ohne Zeitstempel
+export const CONSENT_MONTHS = 12;
 export const GTM_ID = "GTM-5DK82LGV";

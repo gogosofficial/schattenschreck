@@ -2,7 +2,6 @@
    SCROLL-ZUSTÄNDE, SELEKTIVES REVEAL & BFCACHE-SCHUTZ
 ===================================================== */
 
-import { abortIntro } from "./intro.js";
 import {
     header,
     heroSection,
@@ -172,7 +171,6 @@ export function initScrollAndReveal() {
         });
 
         if (event.persisted) {
-            abortIntro();
             if (!state.openOverlay) {
                 setBackgroundInert(false);
                 setScrollLock(false);

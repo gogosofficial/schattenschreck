@@ -10,7 +10,6 @@ import { initCountdown } from "./modules/countdown.js";
 import { initFaq } from "./modules/faq.js";
 import { initGallery } from "./modules/gallery.js";
 import { initIntro, releaseIntro } from "./modules/intro.js";
-import { initLegalDialogs } from "./modules/legal.js";
 import { initActiveNav, initMobileMenu } from "./modules/navigation.js";
 import { initNewsletter } from "./modules/newsletter.js";
 import { initOverlays } from "./modules/overlays.js";
@@ -29,7 +28,6 @@ try {
     initCookieConsent,
     initOverlays,
     initMobileMenu,
-    initLegalDialogs,
     initGallery,
     initCountdown,
     initNewsletter,

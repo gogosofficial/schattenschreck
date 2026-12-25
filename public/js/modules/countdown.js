@@ -5,6 +5,14 @@
 import { EVENT_CONFIG } from "./config.js";
 import { docEl } from "./state.js";
 
+// Kalendertag in deutscher Zeit als vergleichbarer Text, z. B. "2027-10-31"
+const berlinDay = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Berlin",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+});
+
 export function initCountdown() {
     const sectionEl = document.getElementById("countdownSection");
     const daysEl = document.getElementById("days");
@@ -12,6 +20,9 @@ export function initCountdown() {
     const minutesEl = document.getElementById("minutes");
     const secondsEl = document.getElementById("seconds");
     const statusEl = document.getElementById("countdownStatus");
+    const headerEl = document.getElementById("countdownHeader");
+    const numbersEl = document.getElementById("countdownNumbers");
+    const overEl = document.getElementById("countdownOver");
 
     if (!sectionEl || !daysEl || !hoursEl || !minutesEl || !secondsEl || !statusEl) {
         docEl.classList.add("countdown-failed");
@@ -54,11 +65,25 @@ export function initCountdown() {
         return String(Math.max(0, value)).padStart(2, "0");
     }
 
+    // Ab dem Folgetag: Dank mit Links statt Zahlen
+    function showOver() {
+        [headerEl, numbersEl].forEach((el) => {
+            if (el) el.hidden = true;
+        });
+        if (overEl) overEl.hidden = false;
+    }
+
+    // Liefert false, sobald sich nichts mehr ändern kann
     function updateCountdown() {
         const now = Date.now();
         const difference = startTimeMs - now;
 
         if (difference <= 0) {
+            if (berlinDay.format(now) > berlinDay.format(startTimeMs)) {
+                showOver();
+                return false;
+            }
+
             setTextIfChanged(daysEl, "days", "00");
             setTextIfChanged(hoursEl, "hours", "00");
             setTextIfChanged(minutesEl, "minutes", "00");
@@ -70,7 +95,7 @@ export function initCountdown() {
             }
 
             setStatusMessage("Der Einlass für heute ist beendet.");
-            return false;
+            return true;
         }
 
         // Vor Veranstaltungsbeginn keine weitere Datums-/Uhrzeitzeile anzeigen

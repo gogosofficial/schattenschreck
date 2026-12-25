@@ -48,7 +48,6 @@
     <link rel="modulepreload" href="/js/modules/utils.js">
     <link rel="modulepreload" href="/js/modules/state.js">
     <link rel="modulepreload" href="/js/modules/overlays.js">
-    <link rel="modulepreload" href="/js/modules/legal.js">
     <link rel="modulepreload" href="/js/modules/intro.js">
     <link rel="modulepreload" href="/js/modules/consent.js">
     <link rel="modulepreload" href="/js/modules/navigation.js">
@@ -287,7 +286,7 @@
                 </ul>
 
                 <div class="countdown-section" id="countdownSection">
-                    <div class="countdown-header">
+                    <div class="countdown-header" id="countdownHeader">
                         <div class="countdown-title">
                             Noch so lange bis zum Einlass
                         </div>
@@ -306,7 +305,7 @@
                     </div>
 
                     <!-- Dynamischer Countdown mit JavaScript (Sekundentakt für Screenreader ausgeblendet) -->
-                    <div class="countdown" aria-hidden="true">
+                    <div class="countdown" id="countdownNumbers" aria-hidden="true">
                         <div class="countdown-item">
                             <span class="countdown-number" id="days">--</span>
                             <span class="countdown-label">Tage</span>
@@ -326,6 +325,16 @@
                             <span class="countdown-number" id="seconds">--</span>
                             <span class="countdown-label">Sekunden</span>
                         </div>
+                    </div>
+
+                    <!-- Ab dem Tag nach dem Event (deutsche Zeit) statt der Zahlen -->
+                    <div class="countdown-over" id="countdownOver" hidden>
+                        <p class="countdown-over-title">Danke an alle, die dabei waren!</p>
+                        <p>
+                            Der Nebel hat sich verzogen. Stöber in der <a href="#galerie">Galerie</a>
+                            oder hol dir den <a href="#newsletter">Newsletter</a>, dann erfährst du
+                            zuerst, wie es weitergeht.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -599,7 +608,7 @@
                                 <label for="nlConsent">
                                     Ich möchte Infos zu Schattenschreck per E-Mail erhalten.
                                     Abmeldung jederzeit möglich. Mehr in der
-                                    <a href="#datenschutzModal" data-datenschutz-open>Datenschutzerklärung</a>.
+                                    <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung<span class="sr-only"> (öffnet in neuem Tab)</span></a>.
                                 </label>
                             </div>
                             <p class="nl-field-err nl-consent-err" id="nlConsentErr"></p>
@@ -867,20 +876,10 @@
                 </div>
 
                 <div class="footer-links">
-                    <a
-                        href="#impressumModal"
-                        class="footer-legal-link"
-                        id="impressumButton"
-                    >
-                        Impressum
-                    </a>
-                    <a
-                        href="#datenschutzModal"
-                        class="footer-legal-link"
-                        id="datenschutzButton"
-                    >
-                        Datenschutz
-                    </a>
+                    <!-- Die ids fangen alte Links (/#impressumModal, /#datenschutzModal) ohne JavaScript ab;
+                         mit JavaScript leitet js/intro-preflight.js sofort weiter -->
+                    <a href="/impressum" class="footer-legal-link" id="impressumModal">Impressum</a>
+                    <a href="/datenschutz" class="footer-legal-link" id="datenschutzModal">Datenschutz</a>
                     <button
                         type="button"
                         class="footer-legal-link"
@@ -894,362 +893,7 @@
     </footer>
 
     <!-- =========================================================
-         IMPRESSUM (OHNE JS REGULÄRER ABSCHNITT, MIT JS DIALOG)
-    ========================================================= -->
-    <section
-        class="modal"
-        id="impressumModal"
-        aria-labelledby="impressumTitle"
-    >
-        <div class="modal-content" id="impressumContent">
-            <button
-                class="modal-close"
-                id="modalClose"
-                type="button"
-                aria-label="Impressum schließen"
-            >
-                ×
-            </button>
-
-            <div class="modal-label">
-                Rechtliche Informationen
-            </div>
-
-            <h2 class="modal-title" id="impressumTitle">
-                Impressum
-            </h2>
-
-            <div class="modal-body">
-                <p>
-                    <strong>GOGOS Gruppe © 2027</strong>
-                </p>
-
-                <p>
-                    Schattenschreck ist ein privates Event ohne kommerziellen
-                    Zweck. Die GOGOS Gruppe ist weder ein eingetragener Verein
-                    noch ein Unternehmen.
-                </p>
-
-                <p>
-                    <strong>Inhaber:</strong><br>
-                    Ulf T.
-                </p>
-
-                <p>
-                    <strong>Technischer Leiter:</strong><br>
-                    Paul W.
-                </p>
-
-                <p>
-                    <strong>Führende Leitung:</strong><br>
-                    Ben T.
-                </p>
-
-                <p>
-                    <strong>Oberste Sekretärin:</strong><br>
-                    Ute T.
-                </p>
-
-                <p>
-                    <strong>Anschrift:</strong><br>
-                    Karl-Marx-Straße 23<br>
-                    07381 Pößneck<br>
-                    Deutschland
-                </p>
-
-                <p>
-                    <strong>E-Mail:</strong><br>
-                    <a href="mailto:gogosofficialgroup@gmail.com">gogosofficialgroup@gmail.com</a>
-                </p>
-
-                <p>
-                    Diese Website dient ausschließlich privaten Zwecken. Für
-                    externe Inhalte und verlinkte Seiten haften wir nicht,
-                    soweit das gesetzlich zulässig ist.
-                </p>
-
-                <p>
-                    Texte, Gestaltung und Materialien dieser Website dürfen nur
-                    mit unserer Zustimmung übernommen oder verwendet werden.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================
-         DATENSCHUTZERKLÄRUNG (GLEICHES PRINZIP WIE DAS IMPRESSUM)
-    ========================================================= -->
-    <section
-        class="modal"
-        id="datenschutzModal"
-        aria-labelledby="datenschutzTitle"
-    >
-        <div class="modal-content" id="datenschutzContent">
-            <button
-                class="modal-close"
-                id="datenschutzClose"
-                type="button"
-                aria-label="Datenschutzerklärung schließen"
-            >
-                ×
-            </button>
-
-            <div class="modal-label">
-                Rechtliche Informationen
-            </div>
-
-            <h2 class="modal-title" id="datenschutzTitle">
-                Datenschutz&shy;erklärung
-            </h2>
-
-            <div class="modal-body">
-                <p>
-                    Der Schutz deiner Daten ist uns wichtig. Hier erfährst du,
-                    welche Daten beim Besuch dieser Website verarbeitet werden
-                    und welche Rechte du hast. Analyse-Dienste laden wir nur,
-                    wenn du ausdrücklich zustimmst.
-                </p>
-
-                <h3>1. Verantwortlicher</h3>
-                <p>
-                    Verantwortlich (Art. 4 Nr. 7 DSGVO) ist:
-                </p>
-                <p>
-                    <strong>GOGOS Gruppe</strong><br>
-                    (privates, nicht-kommerzielles Eventprojekt)
-                </p>
-                <p>
-                    <strong>Vertreten durch:</strong><br>
-                    Ulf T. (Inhaber)<br>
-                    Paul W. (Technischer Leiter)<br>
-                    Ben T. (Führende Leitung)<br>
-                    Ute T. (Oberste Sekretärin)
-                </p>
-                <p>
-                    <strong>Anschrift:</strong><br>
-                    Karl-Marx-Straße 23<br>
-                    07381 Pößneck<br>
-                    Deutschland
-                </p>
-                <p>
-                    <strong>E-Mail:</strong><br>
-                    <a href="mailto:gogosofficialgroup@gmail.com">gogosofficialgroup@gmail.com</a>
-                </p>
-
-                <h3>2. Hosting &amp; Bereitstellung der Website</h3>
-                <p>
-                    Diese Website wird über einen Hosting-Dienst ausgeliefert
-                    (Cloudflare Pages bzw. GitHub Pages). Beim Aufruf speichert
-                    der Anbieter technisch notwendige Server-Logfiles: vor allem
-                    IP-Adresse, Browsertyp, Betriebssystem sowie Datum und
-                    Uhrzeit. Ohne diese Daten kann die Seite nicht sicher und
-                    fehlerfrei ausgeliefert werden.
-                </p>
-                <p>
-                    Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
-                    Interesse an einem sicheren und stabilen Betrieb).
-                </p>
-                <p>
-                    Werden dabei Daten in die USA übermittelt, stützt sich das
-                    auf den Angemessenheitsbeschluss der EU-Kommission zum
-                    EU-US Data Privacy Framework bzw. auf
-                    Standardvertragsklauseln.
-                </p>
-
-                <h3>3. Lokale Speicherung (SessionStorage &amp; LocalStorage)</h3>
-                <p>
-                    Diese Website setzt selbst keine Tracking-Cookies. Sie
-                    speichert nur zwei technisch notwendige Einträge in deinem
-                    Browser:
-                </p>
-                <ul>
-                    <li>
-                        <code>schattenschreck_intro_seen_2027</code>
-                        (<code>sessionStorage</code>): merkt sich, ob du das
-                        Intro schon gesehen hast. Endet, wenn du den Tab
-                        schließt.
-                    </li>
-                    <li>
-                        <code>schattenschreck_cookie_consent_v1</code>
-                        (<code>localStorage</code>): merkt sich deine
-                        Cookie-Entscheidung, damit wir nicht bei jedem Besuch
-                        neu fragen. Du kannst ihn jederzeit in deinem Browser
-                        löschen.
-                    </li>
-                </ul>
-                <p>
-                    Diese Einträge verlassen deinen Browser nicht. Weil sie für
-                    den Betrieb der Seite bzw. für deine Entscheidung nötig
-                    sind, brauchen sie keine Einwilligung (§ 25 Abs. 2 TDDDG).
-                    Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
-                </p>
-
-                <h3>4. Google Tag Manager &amp; Webanalyse (nur mit Einwilligung)</h3>
-                <p>
-                    Den Google Tag Manager (Container-ID
-                    <code>GTM-5DK82LGV</code>) laden wir nur, wenn du im Banner
-                    auf „Alle akzeptieren“ klickst. Wir nutzen ihn, um unser
-                    Event zu analysieren und zu verbessern.
-                </p>
-                <p>
-                    Anbieter ist Google Ireland Limited, Gordon House, Barrow
-                    Street, Dublin 4, Irland. Der Mutterkonzern ist Google LLC,
-                    USA. Dabei können Cookies oder ähnliche Technologien
-                    gesetzt werden. Außerdem können Daten an Google gehen, zum
-                    Beispiel deine IP-Adresse, Geräte- und Browserinfos und
-                    wie du die Seite nutzt.
-                </p>
-                <p>
-                    Rechtsgrundlage: deine Einwilligung (§ 25 Abs. 1 TDDDG,
-                    Art. 6 Abs. 1 lit. a DSGVO). Daten können dabei in die USA
-                    übermittelt werden. Google LLC ist nach unserem
-                    Kenntnisstand unter dem EU-US Data Privacy Framework
-                    zertifiziert.
-                </p>
-                <p>
-                    Ohne deine Einwilligung wird der Google Tag Manager nicht
-                    geladen. Mit „Nur Notwendige“ funktioniert die Seite
-                    vollständig.
-                </p>
-                <p>
-                    Du kannst deine Einwilligung jederzeit für die Zukunft
-                    widerrufen. Klick dazu auf „Cookie-Einstellungen“ im Footer
-                    oder auf den Button unten und dann auf „Nur Notwendige“.
-                    Die Seite lädt neu, und bereits gesetzte Google-Cookies
-                    werden entfernt.
-                </p>
-                <p>
-                    <button
-                        type="button"
-                        class="secondary-button cookie-inline-button"
-                        data-cookie-settings
-                    >
-                        Cookie-Einstellungen öffnen
-                    </button>
-                </p>
-
-                <h3>5. Schriftarten &amp; Bilder</h3>
-                <p>
-                    Schriftarten, Logos und die Bilder der Event-Galerie liegen
-                    direkt auf unserem eigenen Webspace und werden zusammen mit
-                    der Seite ausgeliefert. Beim Aufruf der Website laden wir
-                    dafür keine Inhalte von Dritten nach, also zum Beispiel
-                    nicht von Google Fonts oder von Bilderdiensten. Es gelten
-                    die Angaben zum Hosting unter Punkt 2.
-                </p>
-
-                <h3>6. Externe Verlinkungen</h3>
-                <p>
-                    Diese Website verlinkt auf externe Angebote, zum Beispiel
-                    unseren WhatsApp-Kanal (<code>whatsapp.com</code>), das
-                    Bewerbungsformular bei Tally (<code>tally.so</code>) und
-                    die Seite von SiteForge, die diese Website gebaut hat.
-                </p>
-                <p>
-                    Solange du nur unsere Seite besuchst, gehen keine Daten an
-                    WhatsApp oder Tally. Erst wenn du einen dieser Links
-                    anklickst, verlässt du unsere Seite. Ab dann gelten die
-                    Datenschutzregeln des jeweiligen Anbieters, auf die wir
-                    keinen Einfluss haben.
-                </p>
-
-                <h3>7. Kontaktaufnahme per E-Mail</h3>
-                <p>
-                    Wenn du uns per E-Mail an
-                    <a href="mailto:gogosofficialgroup@gmail.com">gogosofficialgroup@gmail.com</a>
-                    schreibst, nutzen wir deine E-Mail-Adresse und deine
-                    Nachricht, um dir zu antworten. Sobald deine Anfrage
-                    erledigt ist, löschen wir die Daten, außer das Gesetz
-                    verlangt, dass wir sie aufbewahren.
-                </p>
-                <p>
-                    Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO, bei Fragen zur
-                    Teilnahme am Event Art. 6 Abs. 1 lit. b DSGVO.
-                </p>
-
-                <h3>8. Newsletter (Brevo)</h3>
-                <p>
-                    Wenn du dich für unseren Newsletter einträgst, nutzen wir
-                    deinen Vornamen und deine E-Mail-Adresse. Mehr brauchen wir
-                    nicht. Damit schicken wir dir Infos zum Schattenschreck,
-                    etwa zum nächsten Event, zu Terminen und Einlasszeiten
-                    sowie exklusive Vorab-Infos.
-                </p>
-                <p>
-                    Für den Versand nutzen wir Brevo. Anbieter ist die
-                    Sendinblue GmbH, Köpenicker Straße 126, 10179 Berlin,
-                    Deutschland. Deine Angaben gehen beim Absenden über unseren
-                    Hosting-Anbieter (Cloudflare) direkt an Brevo und werden
-                    dort gespeichert. Wir legen keine eigene Kopie an. Mit Brevo
-                    besteht ein Vertrag zur Auftragsverarbeitung (Art. 28
-                    DSGVO).
-                </p>
-                <p>
-                    Brevo kann erfassen, ob eine E-Mail zugestellt und geöffnet
-                    wurde und welche Links angeklickt wurden. Diese Auswertung
-                    nutzen wir nur, um den Newsletter zu verbessern.
-                </p>
-                <p>
-                    <strong>Double-Opt-In:</strong> Nach der Anmeldung bekommst
-                    du eine E-Mail mit einem Bestätigungslink. Erst nach dem
-                    Klick darauf bist du eingetragen. So kann sich niemand mit
-                    einer fremden Adresse anmelden. Als Nachweis speichert Brevo,
-                    wann du dich angemeldet und bestätigt hast, und die dabei
-                    verwendete IP-Adresse.
-                </p>
-                <p>
-                    <strong>Rechtsgrundlage:</strong> deine Einwilligung (Art. 6
-                    Abs. 1 lit. a DSGVO). Den Einwilligungsnachweis speichern wir
-                    auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
-                    Interesse, die Einwilligung belegen zu können).
-                </p>
-                <p>
-                    <strong>Speicherdauer:</strong>
-                </p>
-                <ul>
-                    <li>Solange du den Newsletter beziehst, speichern wir deine Daten.</li>
-                    <li>Bestätigst du die Anmeldung nicht, werden die Daten gelöscht.</li>
-                    <li>Nach deiner Abmeldung wird deine Adresse aus dem Verteiler entfernt. Sie kann auf einer Sperrliste bleiben, damit du keine weiteren Mails bekommst.</li>
-                    <li>Der Einwilligungsnachweis kann bis zu drei Jahre aufbewahrt werden, um die frühere Einwilligung belegen zu können.</li>
-                </ul>
-                <p>
-                    <strong>Widerruf:</strong> Du kannst deine Einwilligung
-                    jederzeit für die Zukunft widerrufen: über den Abmeldelink in
-                    jeder Newsletter-E-Mail oder per E-Mail an
-                    <a href="mailto:gogosofficialgroup@gmail.com">gogosofficialgroup@gmail.com</a>.
-                    Was bis dahin verarbeitet wurde, bleibt rechtmäßig.
-                </p>
-
-                <h3>9. Deine Rechte</h3>
-                <p>
-                    Du hast uns gegenüber diese Rechte zu deinen Daten:
-                </p>
-                <ul>
-                    <li>Auskunft (Art. 15 DSGVO)</li>
-                    <li>Berichtigung (Art. 16 DSGVO)</li>
-                    <li>Löschung (Art. 17 DSGVO)</li>
-                    <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
-                    <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
-                    <li>Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
-                </ul>
-                <p>
-                    Außerdem darfst du dich bei einer Datenschutz-Aufsichtsbehörde
-                    beschweren (Art. 77 DSGVO), zum Beispiel beim Thüringer
-                    Landesbeauftragten für den Datenschutz und die
-                    Informationsfreiheit (TLfDI). Für deine Anliegen erreichst
-                    du uns unter
-                    <a href="mailto:gogosofficialgroup@gmail.com">gogosofficialgroup@gmail.com</a>.
-                </p>
-
-                <p>
-                    Stand: November 2026
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================
-         GALERIE-OVERLAY (GLEICHES PRINZIP WIE DAS IMPRESSUM)
+         GALERIE-OVERLAY (NUR MIT JS NUTZBAR)
     ========================================================= -->
     <section
         class="modal"
@@ -1336,13 +980,14 @@
             Wir nutzen technisch notwendige Speicherfunktionen. Nur wenn du
             zustimmst, laden wir zusätzlich den Google Tag Manager, um unser
             Event zu analysieren und zu verbessern. Details findest du in unserer
-            <a href="#datenschutzModal" data-cookie-open="datenschutz">Datenschutzerklärung</a>
+            <a href="/datenschutz">Datenschutzerklärung</a>
             und im
-            <a href="#impressumModal" data-cookie-open="impressum">Impressum</a>.
+            <a href="/impressum">Impressum</a>.
         </p>
         <div class="cookie-banner-actions">
+            <!-- Beide Entscheidungen bewusst gleich gestaltet -->
             <button type="button" class="secondary-button" id="cookieDeny">Nur Notwendige</button>
-            <button type="button" class="primary-button" id="cookieAccept">Alle akzeptieren</button>
+            <button type="button" class="secondary-button" id="cookieAccept">Alle akzeptieren</button>
         </div>
     </div>
 

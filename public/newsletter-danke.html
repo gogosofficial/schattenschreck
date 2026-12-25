@@ -124,8 +124,8 @@ h1 {
   .thanks-button:hover { box-shadow: 0 12px 32px rgba(178, 8, 18, 0.32); }
 }
 
-.thanks-foot { margin: 28px 0 0; color: #85857f; font-size: 13px; }
-.thanks-foot a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--red-hover); text-underline-offset: 3px; }
+.thanks-foot { display: flex; justify-content: center; gap: 4px 24px; margin: 20px 0 0; font-size: 13px; }
+.thanks-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: underline; text-decoration-color: var(--red-hover); text-underline-offset: 3px; }
 .thanks-foot a:hover { color: var(--white); }
 
 /* Sanftes Einblenden */
@@ -161,7 +161,7 @@ h1 {
 
   <div class="reveal reveal-2">
     <a class="thanks-button" href="/">Zurück zur Webseite</a>
-    <p class="thanks-foot"><a href="/#datenschutzModal">Datenschutz</a></p>
+    <p class="thanks-foot"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></p>
   </div>
 </main>
 </body>

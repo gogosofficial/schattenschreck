@@ -203,7 +203,7 @@
     /* Lange deutsche Komposita brechen auf schmalen Displays sauber um */
     .experience-item p,
     .faq-answer-inner p,
-    .modal-body p,
+    .legal-body p,
     .section-text,
     .quick-sub {
         -webkit-hyphens: auto;

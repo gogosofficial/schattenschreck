@@ -56,6 +56,9 @@ p { max-width: 40ch; margin: 22px auto 0; color: #a9a198; text-wrap: pretty; }
   transition: background 0.18s ease;
 }
 .button:hover { background: #e4141f; }
+.foot { display: flex; justify-content: center; gap: 4px 24px; font-size: 14px; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; color: #a9a198; text-underline-offset: 4px; }
+.foot a:hover { color: #fff; }
 </style>
 </head>
 <body>
@@ -64,6 +67,7 @@ p { max-width: 40ch; margin: 22px auto 0; color: #a9a198; text-wrap: pretty; }
   <h1>Hier ist nur Nebel.</h1>
   <p>Diese Seite gibt es nicht oder nicht mehr. Auf der Startseite findest du alles zum Schattenschreck am 31. Oktober 2027.</p>
   <a class="button" href="/">Zur Startseite</a>
+  <p class="foot"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></p>
 </main>
 </body>
 </html>

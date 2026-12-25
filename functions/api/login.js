@@ -5,6 +5,7 @@ export async function onRequestPost({ request, env }) {
   if (request.headers.get("Origin") !== new URL(request.url).origin) return new Response("Forbidden", { status: 403 });
   let b;
   try { b = await request.json(); } catch { return new Response("Bad Request", { status: 400 }); }
+  if (!b || typeof b !== "object" || Array.isArray(b)) return new Response("Bad Request", { status: 400 });
   const email = String(b.email || "").trim().toLowerCase().slice(0, 200);
   const password = String(b.password || "").slice(0, 200);
 

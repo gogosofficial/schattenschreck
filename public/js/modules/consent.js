@@ -2,32 +2,66 @@
    COOKIE-CONSENT & GOOGLE TAG MANAGER (ECHTES OPT-IN)
 ===================================================== */
 
-import { CONSENT_KEY, GTM_ID } from "./config.js";
-import { openLegalDialog } from "./legal.js";
+import { CONSENT_KEY, CONSENT_KEY_V1, CONSENT_MONTHS, GTM_ID } from "./config.js";
 import { closeOverlay } from "./overlays.js";
 import { cookieBanner, docEl, isBackgroundInert, state } from "./state.js";
 import { canReceiveFocus } from "./utils.js";
 
 let gtmLoaded = false;
-let memoryConsent = null; // Fallback, falls localStorage blockiert ist
+let memoryChoice = null; // Fallback, falls localStorage blockiert ist
 let cookieBannerTimer = null;
 let lastCookieTrigger = null;
 
-function readStoredConsent() {
+function parseConsent(raw) {
     try {
-        const value = window.localStorage.getItem(CONSENT_KEY);
-        return value === "granted" || value === "denied" ? value : null;
+        const { choice, time } = JSON.parse(raw);
+        const valid = (choice === "granted" || choice === "denied") && Number.isFinite(time);
+        return valid ? { choice, time } : null;
     } catch (_) {
-        return memoryConsent;
+        return null;
     }
 }
 
-function storeConsent(value) {
-    memoryConsent = value;
+function isExpired(time) {
+    const expires = new Date(time);
+    expires.setMonth(expires.getMonth() + CONSENT_MONTHS);
+    // Zeitstempel in der Zukunft (verstellte Uhr) gelten ebenfalls als ungültig
+    return !(Date.now() < expires.getTime()) || time > Date.now() + 24 * 60 * 60 * 1000;
+}
+
+// Gültige Entscheidung ("granted" / "denied") oder null, wenn (wieder) gefragt werden muss
+function readStoredConsent() {
     try {
-        window.localStorage.setItem(CONSENT_KEY, value);
+        const stored = parseConsent(window.localStorage.getItem(CONSENT_KEY));
+        return stored && !isExpired(stored.time) ? stored.choice : null;
+    } catch (_) {
+        return memoryChoice;
+    }
+}
+
+function storeConsent(choice) {
+    memoryChoice = choice;
+    try {
+        window.localStorage.setItem(CONSENT_KEY, JSON.stringify({ choice, time: Date.now() }));
     } catch (_) {
         /* Speicher blockiert: Entscheidung gilt nur für diesen Seitenaufruf */
+    }
+}
+
+// Beim Laden: alten v1-Wert übernehmen (12 Monate zählen ab jetzt) und Abgelaufenes entfernen
+function prepareStoredConsent() {
+    try {
+        const old = window.localStorage.getItem(CONSENT_KEY_V1);
+        const hasCurrent = window.localStorage.getItem(CONSENT_KEY) !== null;
+        if (!hasCurrent && (old === "granted" || old === "denied")) storeConsent(old);
+        if (old !== null) window.localStorage.removeItem(CONSENT_KEY_V1);
+
+        if (window.localStorage.getItem(CONSENT_KEY) !== null && readStoredConsent() === null) {
+            window.localStorage.removeItem(CONSENT_KEY);
+            deleteAnalyticsCookies();
+        }
+    } catch (_) {
+        /* Speicher blockiert: nichts zu übernehmen */
     }
 }
 
@@ -170,7 +204,9 @@ function openCookieSettings(triggerElement) {
     showCookieBanner(true);
 }
 
-export function initCookieConsent() {
+// askOnLoad: false = Banner nicht von selbst zeigen, nur über „Cookie-Einstellungen“
+export function initCookieConsent({ askOnLoad = true } = {}) {
+    prepareStoredConsent();
     const stored = readStoredConsent();
 
     if (stored === "granted") {
@@ -189,14 +225,6 @@ export function initCookieConsent() {
         denyButton.addEventListener("click", () => applyConsent("denied"));
     }
 
-    // Links im Banner öffnen die Modals über dem Banner, ohne eine Entscheidung auszulösen
-    cookieBanner.querySelectorAll("[data-cookie-open]").forEach((link) => {
-        link.addEventListener("click", (event) => {
-            event.preventDefault();
-            openLegalDialog(link.dataset.cookieOpen, link);
-        });
-    });
-
     const settingsButton = document.getElementById("cookieSettingsButton");
     if (settingsButton) {
         settingsButton.setAttribute("aria-controls", "cookieBanner");
@@ -206,7 +234,7 @@ export function initCookieConsent() {
         btn.addEventListener("click", () => openCookieSettings(settingsButton || btn));
     });
 
-    if (stored === null) {
+    if (askOnLoad && stored === null) {
         showCookieBannerAfterIntro();
     }
 }

@@ -14,7 +14,7 @@ export async function onRequestPost({ request, env }) {
 
   let b;
   try { b = await request.json(); } catch { return reply({ ok: false, error: "bad_request" }, 400); }
-  if (!b || typeof b !== "object") return reply({ ok: false, error: "bad_request" }, 400);
+  if (!b || typeof b !== "object" || Array.isArray(b)) return reply({ ok: false, error: "bad_request" }, 400);
 
   // Honeypot: Menschen sehen dieses Feld nicht. Bots bekommen eine scheinbare Erfolgsmeldung.
   if (String(b.website || "").trim() !== "") return reply({ ok: true });

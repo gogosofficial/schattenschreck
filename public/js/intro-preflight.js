@@ -3,6 +3,15 @@
 (function () {
     var docEl = document.documentElement;
 
+    // Alte Links auf die früheren Dialoge führen zu den eigenen Seiten
+    var LEGAL_PAGES = { "#impressumModal": "/impressum", "#datenschutzModal": "/datenschutz" };
+    function redirectOldLegalLinks() {
+        var target = LEGAL_PAGES[window.location.hash];
+        if (target) window.location.replace(target);
+    }
+    redirectOldLegalLinks();
+    window.addEventListener("hashchange", redirectOldLegalLinks);
+
     try {
         docEl.classList.add("js-enabled");
 

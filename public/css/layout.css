@@ -534,6 +534,23 @@ html.js-enabled:not(.countdown-failed) .countdown {
     font-size: 14px;
 }
 
+/* Tag nach dem Event: Dank statt Zahlen */
+.countdown-over {
+    max-width: 52ch;
+    padding-left: 18px;
+    border-left: 2px solid var(--red-hover);
+    color: var(--text);
+}
+
+.countdown-over-title {
+    margin-bottom: 6px;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.6vw, 32px);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
 /* =========================================================
    6. FLATTERBAND (wie die Absperrung im Garten)
 ========================================================= */

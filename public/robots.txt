@@ -1,7 +1,7 @@
+# /login steht bewusst nicht hier: Suchmaschinen müssen die Seite lesen dürfen, um ihr noindex zu sehen.
 User-agent: *
 Allow: /
 Disallow: /dashboard
-Disallow: /login.html
 Disallow: /api/
 
 Sitemap: https://schattenschreck.pages.dev/sitemap.xml

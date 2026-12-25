@@ -2,8 +2,6 @@
    NEWSLETTER-ANMELDUNG (BREVO DOUBLE-OPT-IN ÜBER /api/newsletter)
 ===================================================== */
 
-import { openLegalDialog } from "./legal.js";
-
 export function initNewsletter() {
     const form = document.getElementById("newsletterForm");
     if (!form) return;
@@ -25,14 +23,6 @@ export function initNewsletter() {
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     const SUBMIT_LABEL = submitText.textContent;
     let busy = false;
-
-    // Link zur Datenschutzerklärung öffnet das Modal (ohne JS: normaler Anker)
-    form.querySelectorAll("[data-datenschutz-open]").forEach((link) => {
-        link.addEventListener("click", (event) => {
-            event.preventDefault();
-            openLegalDialog("datenschutz", link);
-        });
-    });
 
     function setFieldError(input, target, message) {
         target.textContent = message;

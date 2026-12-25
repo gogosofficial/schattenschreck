@@ -114,6 +114,7 @@ ${myZone ? "" : `<p class="card-note">Sobald dein Posten feststeht, erscheint er
 <p class="card-note">Team-Kontakt: <a href="mailto:${esc(TEAM_MAIL)}">${esc(TEAM_MAIL)}</a></p>
 </section>
 </div></main>
+<footer class="site-foot"><div class="container"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></footer>
 <script src="/js/dashboard.js"></script></body></html>`;
 
   return new Response(html, {

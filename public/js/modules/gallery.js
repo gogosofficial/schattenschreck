@@ -5,7 +5,7 @@
 
 import { GALLERY_PATH, GALLERY_SOURCE } from "./config.js";
 import { createDialog, openOverlay } from "./overlays.js";
-import { state } from "./state.js";
+import { docEl, state } from "./state.js";
 
 // { "2026": { label, note, images: [Pfade] }, … }
 const GALLERY_DATA = {};
@@ -88,7 +88,10 @@ export function initGallery() {
     const counterYearEl = document.getElementById("galleryCounterYear");
     const downloadEl = document.getElementById("galleryDownload");
 
-    if (!modal || !closeButton || !imageEl || !stageEl || galleryYears.length === 0) return;
+    if (!modal || !closeButton || !imageEl || !stageEl || galleryYears.length === 0) {
+        docEl.classList.add("modal-failed");
+        return;
+    }
 
     const dialog = createDialog(modal, closeButton);
     let currentYear = galleryYears[0];

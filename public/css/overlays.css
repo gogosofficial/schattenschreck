@@ -5,7 +5,7 @@
 ========================================================= */
 
 /* =========================================================
-   15. DIALOGE (OHNE JS REGULÄRE ABSCHNITTE, MIT JS OVERLAYS)
+   15. DIALOGE (AKTUELL NUR DIE GALERIE)
 ========================================================= */
 
 .modal {
@@ -110,56 +110,6 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
     font-size: clamp(32px, 5vw, 48px);
 }
 
-.modal-body {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.7;
-}
-
-.modal-body p {
-    margin: 0 0 18px;
-    text-wrap: pretty;
-}
-
-.modal-body p:last-child {
-    margin-bottom: 0;
-}
-
-.modal-body strong {
-    color: var(--white);
-}
-
-.modal-body h3 {
-    margin: 32px 0 10px;
-    color: var(--white);
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.35;
-}
-
-.modal-body ul {
-    margin: 0 0 18px;
-    padding-left: 20px;
-}
-
-.modal-body li {
-    margin-bottom: 8px;
-}
-
-.modal-body code {
-    padding: 1px 6px;
-    background: rgba(243, 237, 226, 0.08);
-    color: var(--white);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14px;
-    word-break: break-all;
-}
-
-.modal-body .cookie-inline-button {
-    min-height: 46px;
-    margin-top: 4px;
-}
-
 /* =========================================================
    16. COOKIE-BANNER & NACH-OBEN-BUTTON
 ========================================================= */
@@ -209,7 +159,6 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
 }
 
 /* Beide Entscheidungen gleich groß und gleich gut erreichbar */
-.cookie-banner-actions .primary-button,
 .cookie-banner-actions .secondary-button {
     flex: 1 1 0;
     min-height: 46px;
