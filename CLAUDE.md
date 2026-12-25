@@ -6,6 +6,9 @@ Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions
 - Kein Framework, kein Build-Schritt, keine externen Skripte oder Schriften.
 - JavaScript der Startseite: native ES-Module in `public/js/modules/`, gestartet von `public/js/main.js`. Gemeinsamer Zustand (reduceMotion, offenes Overlay, inert, Scroll-Sperre) nur in `state.js`, Overlay-Logik nur in `overlays.js`. Keine zirkulären Importe. Jedes Modul braucht eine `modulepreload`-Zeile im HTML.
 - Impressum und Datenschutz sind eigene Seiten (`impressum.html`, `datenschutz.html`, Einstieg `public/js/legal.js`). Footer und Cookie-Banner stehen in allen drei Seiten: Änderungen überall nachziehen. Der Datenschutztext muss zum Code passen (Cookies, localStorage-Schlüssel, Dauer); keine rechtlichen Aussagen erfinden.
+- Startseite: Tor-Intro (`intro.js`, SVGs aus `node tools/tor/tor.mjs`), Hero, dann Besuch, Erlebnis, Galerie, FAQ, Newsletter/WhatsApp, Mitmachen. Abstände nur 8/16/24/40/64/96 px, pro Bereich höchstens ein roter Button (`.primary-button`), jede Info nur einmal.
+- Bilder in `images/hero`, `images/mitmachen` und `images/hintergrund` erzeugt `python3 tools/bilder.py` aus den Galeriefotos. Nicht von Hand bearbeiten, keine Stock- oder KI-Bilder.
+- Animationen nur über Deckkraft und `transform` (Flatterband: Canvas in `tape.js`), kein Flackern. Fließtext, Infos und Warnhinweis werden nie ausgeblendet. Bei `prefers-reduced-motion` bewegt sich nichts, ohne JavaScript ist alles lesbar.
 - `public/js/intro-preflight.js` bleibt ein normales synchrones Skript im `<head>` (ES5).
 - CSS: `base, layout, sections, overlays, intro, responsive` per `<link>` in dieser Reihenfolge, kein `@import`. Breakpoints gehören in `responsive.css`. Login/Dashboard nutzen `app.css`.
 - Content-Security-Policy in `public/_headers`: keine Inline-Styles, Inline-Skripte oder `on…`-Attribute im HTML. Logos mit Ersatztext bekommen `data-fallback`.

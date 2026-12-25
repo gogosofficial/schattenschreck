@@ -76,6 +76,24 @@
         margin-top: 16px;
     }
 
+    .experience-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 40px;
+    }
+
+    .experience-stage {
+        height: auto;
+        aspect-ratio: 3 / 4;
+    }
+
+    .experience-item h3 {
+        font-size: 36px;
+    }
+
+    .experience-item p {
+        font-size: 18px;
+    }
+
     .connect-mail,
     .connect-whatsapp {
         grid-column: 1 / -1;
@@ -435,6 +453,17 @@
     }
 }
 
+@media (max-width: 380px) {
+    .visit-fact dd {
+        font-size: 21px;
+    }
+
+    .visit-row {
+        grid-template-columns: 24px 76px minmax(0, 1fr);
+        gap: 12px;
+    }
+}
+
 /* Kleine, flache Handys: Countdown bleibt komplett im Bild */
 @media (max-width: 520px) and (max-height: 700px) {
     .hero {
@@ -496,7 +525,6 @@
 @media (prefers-contrast: more) {
     :root {
         --muted: #cbc4ba;
-        --muted-subtle: #bdb6ac;
         --border: rgba(243, 237, 226, 0.34);
         --border-light: rgba(243, 237, 226, 0.24);
     }
