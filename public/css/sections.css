@@ -583,78 +583,77 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 /* =========================================================
-   11. NEWSLETTER
+   11. NICHTS VERPASSEN (NEWSLETTER UND WHATSAPP)
 ========================================================= */
 
-.newsletter-section {
-    padding: var(--section-space) 0 0;
+.connect::before {
+    background-image: url("/images/hintergrund/dranbleiben.webp");
 }
 
-.newsletter-card {
-    position: relative;
+.connect-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
     align-items: start;
-    gap: clamp(28px, 5vw, 72px);
-    padding: clamp(28px, 5vw, 64px);
-    background:
-        radial-gradient(ellipse 60% 90% at 0% 100%, var(--ember), transparent 70%),
-        var(--panel);
-    border-top: 2px solid var(--red);
 }
 
-.newsletter-title {
-    font-size: clamp(36px, 4.6vw, 60px);
+.connect .section-title {
+    grid-column: 1 / -1;
+    margin-bottom: 40px;
 }
 
-.newsletter-text {
+.connect-mail {
+    grid-column: 1 / span 7;
+}
+
+.connect-whatsapp {
+    grid-column: 9 / span 4;
+}
+
+.connect-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 500;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.connect-text {
     max-width: 52ch;
-    margin-top: 18px;
-    color: var(--muted);
+    margin: 8px 0 24px;
+    color: var(--white);
     text-wrap: pretty;
 }
 
-.newsletter-perks {
-    display: grid;
-    gap: 10px;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.newsletter-perks li {
-    position: relative;
-    padding-left: 22px;
-    color: var(--text);
-    line-height: 1.5;
-}
-
-.newsletter-perks li::before {
-    content: "";
-    position: absolute;
-    left: 1px;
-    top: 0.55em;
-    width: 7px;
-    height: 7px;
-    background: var(--red-hover);
-    transform: rotate(45deg);
+/* Grün nur als kleines Zeichen */
+.whatsapp-icon {
+    flex: none;
+    color: var(--whatsapp);
 }
 
 .newsletter-form-wrap {
-    padding: clamp(20px, 3vw, 32px);
-    border: 1px solid var(--border);
-    background: var(--bg);
+    position: relative;
+}
+
+.nl-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
 }
 
 .nl-field {
-    margin: 0 0 18px;
+    margin: 0 0 16px;
 }
 
 .nl-field label {
     display: block;
-    margin-bottom: 6px;
-    color: var(--text);
-    font-size: 15px;
+    margin-bottom: 8px;
+    color: var(--white);
+    font-size: 16px;
     font-weight: 600;
 }
 
@@ -728,8 +727,8 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 .nl-consent label {
-    color: var(--muted);
-    font-size: 15px;
+    color: var(--white);
+    font-size: 16px;
     line-height: 1.55;
     cursor: pointer;
     text-wrap: pretty;
@@ -757,8 +756,7 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 .newsletter-submit {
     gap: 10px;
-    width: 100%;
-    margin-top: 22px;
+    margin-top: 24px;
 }
 
 .newsletter-submit:disabled {
@@ -782,14 +780,12 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 .nl-note {
     margin: 12px 0 0;
-    color: var(--muted-subtle);
-    font-size: 14px;
-    text-align: center;
+    color: var(--muted);
+    font-size: 16px;
 }
 
 .newsletter-success {
-    padding: 8px 0 4px;
-    text-align: center;
+    max-width: 460px;
 }
 
 .newsletter-success:focus {
@@ -819,8 +815,7 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 .newsletter-success-lead {
     max-width: 340px;
-    margin: 0 auto;
-    color: var(--text);
+    color: var(--white);
     text-wrap: balance;
 }
 
@@ -967,46 +962,8 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 /* =========================================================
-   13. WHATSAPP & MITMACHEN
+   13. MITMACHEN
 ========================================================= */
-
-.whatsapp-section {
-    padding: var(--section-space) 0 0;
-}
-
-.whatsapp-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 32px 48px;
-    padding: clamp(28px, 5vw, 56px);
-    background: var(--panel);
-    border-top: 2px solid var(--whatsapp);
-}
-
-.whatsapp-title {
-    font-size: clamp(32px, 4.2vw, 52px);
-}
-
-.whatsapp-text {
-    max-width: 56ch;
-    margin-top: 14px;
-    color: var(--muted);
-    text-wrap: pretty;
-}
-
-.whatsapp-button {
-    border-color: var(--whatsapp);
-    background: rgba(37, 211, 102, 0.1);
-    color: #ffffff;
-    white-space: nowrap;
-}
-
-.whatsapp-button:hover,
-.whatsapp-button:focus-visible {
-    background: rgba(37, 211, 102, 0.22);
-    border-color: var(--whatsapp-text);
-}
 
 .join {
     padding-bottom: var(--section-space);

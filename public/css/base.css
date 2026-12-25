@@ -64,7 +64,6 @@
     --error: #ff8a8a;
 
     --whatsapp: #25d366;
-    --whatsapp-text: #4be383;
 
     --border: rgba(243, 237, 226, 0.14);
     --border-light: rgba(243, 237, 226, 0.08);
@@ -260,8 +259,7 @@ div[id] {
 ========================================================= */
 
 .primary-button,
-.secondary-button,
-.whatsapp-button {
+.secondary-button {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -311,7 +309,6 @@ div[id] {
 
 .primary-button:active,
 .secondary-button:active,
-.whatsapp-button:active,
 .gallery-nav-button:active,
 .gallery-tab:active,
 .back-top:active {

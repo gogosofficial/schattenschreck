@@ -76,8 +76,13 @@
         margin-top: 16px;
     }
 
-    .newsletter-card {
-        grid-template-columns: 1fr;
+    .connect-mail,
+    .connect-whatsapp {
+        grid-column: 1 / -1;
+    }
+
+    .connect-whatsapp {
+        margin-top: 64px;
     }
 }
 
@@ -240,12 +245,8 @@
         scroll-snap-align: start;
     }
 
-    .whatsapp-card {
-        grid-template-columns: 1fr;
-    }
-
-    .whatsapp-button {
-        width: 100%;
+    .connect .section-title {
+        margin-bottom: 24px;
     }
 
     .join-photo {
@@ -273,6 +274,10 @@
 ========================================================= */
 
 @media (max-width: 520px) {
+    .nl-fields {
+        grid-template-columns: 1fr;
+    }
+
     .visit-actions,
     .join-actions {
         flex-direction: column;
@@ -297,7 +302,9 @@
     }
 
     .visit-actions > *,
-    .join-actions .primary-button {
+    .join-actions .primary-button,
+    .newsletter-submit,
+    .connect-whatsapp .secondary-button {
         width: 100%;
     }
 
@@ -498,8 +505,7 @@
     .primary-button,
     .secondary-button,
     .hero-badge,
-    .nl-field input,
-    .newsletter-form-wrap {
+    .nl-field input {
         border: 1px solid ButtonText;
     }
 

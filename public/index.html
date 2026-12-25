@@ -619,28 +619,18 @@
         </section>
 
         <!-- =========================================================
-             NEWSLETTER (DIREKT NACH DER GALERIE: HÖCHSTES INTERESSE,
-             BEVOR ES IN DIE SACHLICHEN FAQ GEHT)
+             NICHTS VERPASSEN (NEWSLETTER UND WHATSAPP)
         ========================================================= -->
-        <section class="newsletter-section" id="newsletter" aria-labelledby="newsletterHeading">
-            <div class="container">
-                <div class="newsletter-card reveal">
-                    <div class="newsletter-copy">
-                        <h2 class="newsletter-title" id="newsletterHeading">
-                            Erfahre es als Erste:r
-                        </h2>
+        <section class="section connect" id="newsletter" aria-labelledby="newsletterHeading">
+            <div class="container connect-layout">
+                <h2 class="section-title" id="newsletterHeading">Nichts verpassen</h2>
 
-                        <p class="newsletter-text">
-                            Trag dich ein und bekomm alle Infos, bevor sie irgendwo anders
-                            stehen. Wir schreiben nur, wenn es wirklich etwas Neues gibt.
-                        </p>
-
-                        <ul class="newsletter-perks">
-                            <li>Exklusive Vorab-Infos zur neuen Story</li>
-                            <li>Termine &amp; Einlasszeiten vor allen anderen</li>
-                            <li>Erinnerung kurz bevor der Nebel aufzieht</li>
-                        </ul>
-                    </div>
+                <div class="connect-mail">
+                    <h3 class="connect-title">Erfahre es als Erste:r</h3>
+                    <p class="connect-text">
+                        Alle Infos per E-Mail, bevor sie irgendwo anders stehen.
+                        Wir schreiben nur, wenn es wirklich etwas Neues gibt.
+                    </p>
 
                     <div class="newsletter-form-wrap">
                         <form
@@ -650,6 +640,7 @@
                             method="post"
                             novalidate
                         >
+                            <div class="nl-fields">
                             <div class="nl-field">
                                 <label for="nlName">Vorname</label>
                                 <input
@@ -679,6 +670,8 @@
                                     aria-describedby="nlEmailErr"
                                 >
                                 <p class="nl-field-err" id="nlEmailErr"></p>
+                            </div>
+
                             </div>
 
                             <!-- Honeypot gegen Bots: für Menschen unsichtbar und nicht fokussierbar -->
@@ -742,34 +735,20 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- =========================================================
-             WHATSAPP KANAL (NACH DEN FAQ: ABSCHLUSS VOR DEM FOOTER)
-        ========================================================= -->
-        <section class="whatsapp-section" aria-labelledby="whatsappHeading">
-            <div class="container">
-                <div class="whatsapp-card reveal">
-                    <div>
-                        <h2 class="whatsapp-title" id="whatsappHeading">
-                            Nichts verpassen
-                        </h2>
-
-                        <p class="whatsapp-text">
-                            Wann starten die Vorbereitungen? Was passiert hinter den Kulissen?
-                            Gibt es kurzfristige Infos zum Einlass? Das erfährst du direkt in
-                            unserem offiziellen WhatsApp-Kanal. Ohne Spam.
-                        </p>
-                    </div>
-
-                    <a
-                        class="whatsapp-button"
-                        href="https://whatsapp.com/channel/0029Vag7yzzATRSkigXng513"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        WhatsApp-Kanal öffnen
+                <div class="connect-whatsapp">
+                    <h3 class="connect-title">
+                        <svg class="whatsapp-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+                            <path d="M3.5 20.5l1.3-4.600A8.5 8.5 0 1 1 8.100 19.2L3.5 20.5Z"/>
+                            <path d="M9 8.2c-.8.7-.9 1.900-.2 3.200a8 8 0 0 0 3.800 3.800c1.300.7 2.5.6 3.200-.2l.2-1-2-1.200-1 .8a5.5 5.5 0 0 1-2.600-2.600l.8-1L10 8l-1 .2Z"/>
+                        </svg>
+                        WhatsApp-Kanal
+                    </h3>
+                    <p class="connect-text">
+                        Blicke hinter die Kulissen und kurzfristige Infos zum Einlass, ohne Spam.
+                    </p>
+                    <a class="secondary-button" href="https://whatsapp.com/channel/0029Vag7yzzATRSkigXng513" target="_blank" rel="noopener noreferrer">
+                        Kanal öffnen<span class="sr-only"> (öffnet WhatsApp in neuem Tab)</span>
                     </a>
                 </div>
             </div>
