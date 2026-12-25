@@ -120,3 +120,5 @@ def backdrop(name, source, sigma, crop=(0, 800)):
 
 
 backdrop("besuch", "2024-1", 12, (120, 760))
+backdrop("fragen", "2025-4", 12, (180, 800))
+backdrop("dranbleiben", "2024-4", 14, (0, 640))

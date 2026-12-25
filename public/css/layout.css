@@ -589,7 +589,9 @@ html.js-enabled:not(.countdown-failed) .countdown {
 }
 
 /* Verwischtes Foto als Licht hinter einem Bereich, oben und unten weich ins Schwarz */
-.visit::before {
+.visit::before,
+.faq::before,
+.connect::before {
     content: "";
     position: absolute;
     inset: 0;

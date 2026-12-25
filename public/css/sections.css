@@ -861,14 +861,31 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
    12. FAQ (NATIVE DETAILS + ANIMATION PER JS)
 ========================================================= */
 
+.faq::before {
+    background-image: url("/images/hintergrund/fragen.webp");
+}
+
+.faq-layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: start;
+}
+
+.faq .section-title {
+    grid-column: 1 / span 5;
+}
+
 .faq-list {
-    max-width: 900px;
-    margin-top: clamp(28px, 4vw, 48px);
-    border-top: 1px solid var(--border);
+    grid-column: 6 / span 7;
 }
 
 .faq-item {
     border-bottom: 1px solid var(--border);
+}
+
+.faq-item:last-child {
+    border-bottom: 0;
 }
 
 .faq-question {
@@ -909,10 +926,6 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     width: 32px;
     height: 32px;
     justify-self: end;
-    border: 1px solid var(--border-strong);
-    transition:
-        border-color var(--dur-fast) ease,
-        background-color var(--dur-fast) ease;
 }
 
 .faq-plus::before,
@@ -921,9 +934,9 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 12px;
+    width: 18px;
     height: 2px;
-    background: var(--white);
+    background: var(--red-glow);
     transform: translate(-50%, -50%);
 }
 
@@ -932,22 +945,13 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     transition: transform var(--dur) var(--ease-out);
 }
 
-.faq-item[open] .faq-plus {
-    border-color: var(--red);
-    background-color: var(--red);
-}
-
 .faq-item[open] .faq-plus::after {
     transform: translate(-50%, -50%) rotate(0deg);
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .faq-question:hover .faq-plus {
-        border-color: var(--red-hover);
-    }
-
     .faq-question:hover .faq-question-text {
-        color: #ffffff;
+        color: var(--red-glow);
     }
 }
 
@@ -956,9 +960,9 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 .faq-answer-inner p {
-    max-width: 62ch;
-    padding: 0 40px 26px 0;
-    color: var(--muted);
+    max-width: 60ch;
+    padding: 0 40px 24px 0;
+    color: var(--white);
     text-wrap: pretty;
 }
 

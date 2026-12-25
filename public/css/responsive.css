@@ -68,6 +68,14 @@
         margin-top: 40px;
     }
 
+    .faq-layout {
+        display: block;
+    }
+
+    .faq-list {
+        margin-top: 16px;
+    }
+
     .newsletter-card {
         grid-template-columns: 1fr;
     }
