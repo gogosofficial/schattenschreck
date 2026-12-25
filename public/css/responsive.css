@@ -84,6 +84,34 @@
     .connect-whatsapp {
         margin-top: 64px;
     }
+
+    /* Foto oben, Text darunter */
+    .join {
+        display: block;
+        min-height: 0;
+        margin-top: 24px;
+        padding-bottom: 64px;
+    }
+
+    .join-photo {
+        position: relative;
+        left: 50%;
+        width: min(100%, 440px);
+        height: auto;
+        margin-bottom: -88px;
+    }
+
+    .join::after {
+        background: linear-gradient(to bottom, var(--bg), rgba(6, 5, 5, 0) 15%);
+    }
+
+    .join .section-text {
+        margin-top: 16px;
+    }
+
+    .join-actions {
+        margin-top: 24px;
+    }
 }
 
 /* =========================================================
@@ -150,10 +178,6 @@
 
     .visit-steps li::before {
         font-size: 64px;
-    }
-
-    .join-layout {
-        grid-template-columns: 1fr;
     }
 
     .experience-layout {
@@ -247,20 +271,6 @@
 
     .connect .section-title {
         margin-bottom: 24px;
-    }
-
-    .join-photo {
-        width: min(260px, 70%);
-        justify-self: center;
-    }
-
-    .footer-main {
-        grid-template-columns: 1fr;
-        gap: 24px;
-    }
-
-    .footer-contact {
-        text-align: left;
     }
 
     .footer-bottom {

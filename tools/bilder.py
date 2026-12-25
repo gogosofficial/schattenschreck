@@ -75,7 +75,7 @@ def haze(photo, canvas, offset, center, radius, dark_right=None, step=5):
         light = light * (1 - dark_right[2] * smooth(dark_right[0], dark_right[1], px))
     edge = np.minimum(np.minimum(x, cw - 1 - x) / (cw * 0.12), np.minimum(y, ch - 1 - y) / (ch * 0.12))
     light = light * smooth(0, 1, edge)
-    return BLACK + (out - BLACK) * light
+    return out * light  # Schwarz = 0: das CSS legt es mit mix-blend-mode: lighten über den Seitenhintergrund
 
 
 # ---------- Hero ----------
@@ -122,3 +122,16 @@ def backdrop(name, source, sigma, crop=(0, 800)):
 backdrop("besuch", "2024-1", 12, (120, 760))
 backdrop("fragen", "2025-4", 12, (180, 800))
 backdrop("dranbleiben", "2024-4", 14, (0, 640))
+
+
+# ---------- Mitmachen ----------
+photo = load("2024-5") * np.array([0.74, 1, 1])
+y, x = grid(800, 600)
+dx = np.maximum(np.maximum(0, (230 - x) / 230), np.maximum(0, (x - 380) / 220))
+dy = np.maximum(np.maximum(0, (190 - y) / 190), np.maximum(0, (y - 520) / 280))
+d = np.hypot(dx, dy)
+d = d + (noise(800, 600, 5) * 0.3 + noise(800, 600, 11) * 0.12) * smooth(0, 0.4, d)
+photo_dark = BLACK + (photo - BLACK) * (1 - 0.45 * smooth(0.35, 1, d))
+alpha = (1 - smooth(0.15, 0.95, d)) * smooth(0, 50, x) * (1 - smooth(550, 599, x)) * smooth(0, 40, y) * (1 - smooth(740, 799, y))
+save("mitmachen/gestalt.webp", np.concatenate([photo_dark, alpha * 255], axis=2), 88)
+save("mitmachen/dunst.webp", haze(photo, (2400, 1600), (900, 400), (300, 390), (680, 600)), 80)

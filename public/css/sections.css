@@ -965,30 +965,71 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
    13. MITMACHEN
 ========================================================= */
 
+/* Aufbau wie im Hero, nur kleiner: Foto rechts, es löst sich in seiner eigenen Unschärfe auf */
 .join {
-    padding-bottom: var(--section-space);
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 760px;
+    margin-top: 64px;
+    background: var(--bg);
+    overflow: hidden;
+    isolation: isolate;
 }
 
-.join-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-    align-items: center;
-    gap: clamp(32px, 6vw, 96px);
+.join-photo {
+    position: absolute;
+    top: 0;
+    left: calc(50vw + min(50vw, 780px) / 2);
+    z-index: -1;
+    height: 100%;
+    aspect-ratio: 3 / 4;
+    transform: translateX(-50%);
+    mix-blend-mode: lighten;
+}
+
+.join-photo::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -150%;
+    width: 400%;
+    height: 200%;
+    background: url("/images/mitmachen/dunst.webp") 0 0 / 100% 100%;
+}
+
+.join-photo img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Oben und unten weich ins Schwarz */
+.join::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, var(--bg), rgba(6, 5, 5, 0) 22%, rgba(6, 5, 5, 0) 78%, var(--bg));
+}
+
+.join .section-title {
+    max-width: 7em;
+    font-size: clamp(42px, 6.2vw, 92px);
+    line-height: 1;
+}
+
+.join .section-text {
+    max-width: 40ch;
+    margin-top: 24px;
 }
 
 .join-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 28px;
+    gap: 16px 24px;
     margin-top: 32px;
-}
-
-.join-photo {
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    transform: rotate(2deg);
-    box-shadow: 0 30px 80px rgba(194, 13, 24, 0.22);
 }
 
 /* =========================================================
@@ -996,44 +1037,33 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 ========================================================= */
 
 footer {
-    border-top: 1px solid var(--border);
+    padding: 40px 0 calc(24px + env(safe-area-inset-bottom, 0px));
     background: #030303;
-    padding: 56px 0 calc(32px + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 40px;
-    align-items: start;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px 40px;
 }
 
-.footer-brand {
-    min-width: 0;
-}
-
-.footer-logo-frame {
-    width: 145px;
-    margin-bottom: 18px;
-}
-
-.footer-logo {
-    width: 100%;
-    height: auto;
-}
-
-.footer-logo-frame .img-fallback-text {
-    font-size: 18px;
+.footer-name {
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: uppercase;
 }
 
 .footer-description {
-    max-width: 44ch;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.footer-contact {
-    text-align: right;
+    max-width: 64ch;
+    margin-top: 8px;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.5;
 }
 
 .footer-contact-label {
@@ -1045,6 +1075,7 @@ footer {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    font-size: 16px;
     font-weight: 600;
     overflow-wrap: anywhere;
 }
@@ -1055,11 +1086,11 @@ footer {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px 24px;
-    margin-top: 40px;
-    padding-top: 20px;
+    margin-top: 24px;
+    padding-top: 16px;
     border-top: 1px solid var(--border-light);
     color: var(--muted);
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .footer-credit-heart {
@@ -1072,7 +1103,7 @@ footer {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 4px 24px;
+    gap: 0 24px;
 }
 
 .footer-legal-link {
@@ -1080,7 +1111,7 @@ footer {
     align-items: center;
     min-height: 44px;
     color: var(--text);
-    font-size: 14px;
+    font-size: 15px;
     cursor: pointer;
 }
 
