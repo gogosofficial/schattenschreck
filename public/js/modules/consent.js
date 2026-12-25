@@ -82,6 +82,8 @@ function loadGoogleTagManager() {
     })(window, document, "script", "dataLayer", GTM_ID);
 }
 
+// Löscht _ga, _ga_* usw. und schaltet laufendes Google Analytics ab. Sonst schickt es beim Neuladen
+// noch einen Messaufruf. Die Mess-ID steckt im Cookie-Namen: _ga_ABC → G-ABC.
 function deleteAnalyticsCookies() {
     const host = window.location.hostname;
     const parts = host.split(".");
@@ -93,6 +95,7 @@ function deleteAnalyticsCookies() {
     document.cookie.split(";").forEach((cookie) => {
         const name = cookie.split("=")[0].trim();
         if (!/^(_ga|_gid|_gat)/.test(name)) return;
+        if (name.startsWith("_ga_")) window["ga-disable-G-" + name.slice(4)] = true;
         domains.forEach((domain) => {
             document.cookie =
                 name +
@@ -211,6 +214,8 @@ export function initCookieConsent({ askOnLoad = true } = {}) {
 
     if (stored === "granted") {
         loadGoogleTagManager();
+    } else {
+        deleteAnalyticsCookies(); // falls beim Widerruf doch etwas übrig blieb
     }
 
     if (!cookieBanner) return;

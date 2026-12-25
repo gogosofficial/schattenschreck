@@ -95,12 +95,12 @@ if (!existsSync(join(ROOT, icsPath))) {
 // Intro-Schlüssel steht doppelt (Modul und synchrones Skript im <head>)
 mustContain("public/js/intro-preflight.js", read("public/js/intro-preflight.js"), [`"${INTRO_CONFIG.sessionKey}"`]);
 
-// Kein anderes ausgeschriebenes Datum und keine andere Einlasszeit stehen gelassen?
+// Kein anderes ausgeschriebenes Datum und keine andere Einlasszeit stehen gelassen? („Stand: …“ im Datenschutz ist ausgenommen)
 const visibleFiles = [...htmlFiles, "functions/dashboard.js", ...listFiles("email-templates")];
 const MONTHS = "Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember";
 for (const file of visibleFiles) {
   const text = read(file).replace(/&nbsp;/g, " ");
-  for (const [found] of text.matchAll(new RegExp(`\\d{1,2}\\. (?:${MONTHS}) \\d{4}`, "g"))) {
+  for (const [found] of text.matchAll(new RegExp(`(?<!Stand: |\\d)\\d{1,2}\\. (?:${MONTHS}) \\d{4}`, "g"))) {
     expect(found === E.long, file, `Datum „${found}“ statt „${E.long}“.`);
   }
   for (const [found] of text.matchAll(/\b\d{2}\.\d{2}\.\d{4}\b/g)) {

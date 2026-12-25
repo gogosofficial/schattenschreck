@@ -123,7 +123,7 @@ Hinweis: Wird der Abschnitt in der Datenschutzerklärung (Punkt 8) geändert, et
 
 ## Cookie-Einwilligung
 
-`public/js/modules/consent.js` speichert die Entscheidung mit Zeitstempel in `localStorage` (`schattenschreck_cookie_consent_v2`) und fragt nach 12 Monaten neu (`CONSENT_MONTHS` in `config.js`). Alte v1-Einträge werden beim nächsten Besuch übernommen, die 12 Monate zählen dann ab diesem Tag. Der Google Tag Manager lädt nur nach Zustimmung. Auf `/impressum` und `/datenschutz` erscheint der Banner nicht von selbst. Schlüssel, Dauer und gespeicherte Daten stehen in `public/datenschutz.html` (Punkt 3 und 9): bei Änderungen beides anpassen, auch das Stand-Datum.
+`public/js/modules/consent.js` speichert die Entscheidung mit Zeitstempel in `localStorage` (`schattenschreck_cookie_consent_v2`) und fragt nach 12 Monaten neu (`CONSENT_MONTHS` in `config.js`). Alte v1-Einträge werden beim nächsten Besuch übernommen, die 12 Monate zählen dann ab diesem Tag. Der Google Tag Manager lädt nur nach Zustimmung. Google Analytics 4 (`G-ETWRR52YNY`) läuft als Tag **im Tag Manager**: kein eigenes gtag-Skript in den Code einbauen, sonst wird doppelt gezählt. Beim Widerruf werden `_ga` und `_ga_*` gelöscht und Google Analytics abgeschaltet. Auf `/impressum` und `/datenschutz` erscheint der Banner nicht von selbst. Schlüssel, Dauer und gespeicherte Daten stehen in `public/datenschutz.html` (Punkt 3, 4 und 9): bei Änderungen beides anpassen, auch das Stand-Datum.
 
 ## Schutz gegen zu viele Versuche (optional, D1)
 
@@ -156,7 +156,7 @@ Lokal: `npx wrangler pages dev public --d1 RATE_DB` (die Tabelle muss in der lok
 
 ## Content-Security-Policy
 
-`public/_headers` erlaubt auf den statischen Seiten nur eigene Dateien und die Google-Adressen für den Tag Manager. Deshalb gibt es im HTML keine `<style>`-Blöcke, `style`-Attribute, Inline-Skripte oder `onerror`/`onclick` (`check.mjs` meldet sie). Tags in GTM, die andere Dienste laden oder eigenes HTML/JavaScript enthalten, werden blockiert, bis die Adressen in `_headers` stehen. Das Dashboard setzt seine eigene, strengere Policy in `functions/dashboard.js`.
+`public/_headers` erlaubt auf den statischen Seiten nur eigene Dateien und die Google-Adressen für Tag Manager und Google Analytics 4. Werbefunktionen (Google-Signale, `doubleclick.net`) sind bewusst nicht freigegeben. Deshalb gibt es im HTML keine `<style>`-Blöcke, `style`-Attribute, Inline-Skripte oder `onerror`/`onclick` (`check.mjs` meldet sie). Tags in GTM, die andere Dienste laden oder eigenes HTML/JavaScript enthalten, werden blockiert, bis die Adressen in `_headers` stehen. Das Dashboard setzt seine eigene, strengere Policy in `functions/dashboard.js`.
 
 ## Dashboard-Inhalte pflegen
 

@@ -1,14 +1,14 @@
 # Cache- und Sicherheits-Header für Cloudflare Pages (gilt nur für statische Dateien, nicht für Functions)
 
 # Content-Security-Policy: erlaubt nur eigene Dateien, keine Inline-Skripte, -Styles oder onclick/onerror-Attribute.
-# Die Google-Adressen braucht der Tag Manager; geladen wird er trotzdem nur nach Einwilligung (js/modules/consent.js).
+# Die Google-Adressen brauchen Tag Manager und Google Analytics 4 (laut Google-Doku, ohne Werbefunktionen); geladen wird beides trotzdem nur nach Einwilligung (js/modules/consent.js).
 # JSON-LD ist kein ausführbares Skript und bleibt erlaubt. Neue Dienste (z. B. in GTM) müssen hier ergänzt werden.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' https://*.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://*.googletagmanager.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' https://*.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.google.com; frame-src https://*.googletagmanager.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'
 
 # Schriften ändern sich nie: ein Jahr im Browser-Cache
 /fonts/*
