@@ -53,6 +53,7 @@
     <link rel="modulepreload" href="/js/modules/navigation.js">
     <link rel="modulepreload" href="/js/modules/gallery.js">
     <link rel="modulepreload" href="/js/modules/countdown.js">
+    <link rel="modulepreload" href="/js/modules/share.js">
     <link rel="modulepreload" href="/js/modules/newsletter.js">
     <link rel="modulepreload" href="/js/modules/faq.js">
     <link rel="modulepreload" href="/js/modules/reveal.js">
@@ -390,9 +391,19 @@
                     <a class="secondary-button" href="/schattenschreck-2027.ics" download>
                         Termin im Kalender speichern
                     </a>
+                    <button
+                        type="button"
+                        class="secondary-button share-button"
+                        id="shareButton"
+                        data-share-title="Schattenschreck 2027"
+                        data-share-text="Kommst du mit zum Schattenschreck? Sonntag, 31.10.2027, Einlass 18 bis 20 Uhr in Wardersee. Eintritt frei."
+                    >
+                        Freunden schicken
+                    </button>
                     <a class="text-link" href="#newsletter">
                         Per E-Mail erinnern lassen
                     </a>
+                    <p class="share-status" id="shareStatus" role="status"></p>
                 </div>
             </div>
         </section>

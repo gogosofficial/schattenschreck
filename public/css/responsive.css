@@ -168,6 +168,15 @@
         justify-content: center;
     }
 
+    /* Rückmeldung von „Freunden schicken“ direkt unter den Button, der Link danach */
+    .share-status {
+        text-align: center;
+    }
+
+    .visit-actions .text-link {
+        order: 1;
+    }
+
     .hero-facts {
         gap: 6px 18px;
         font-size: 14px;

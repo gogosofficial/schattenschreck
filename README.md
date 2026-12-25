@@ -37,6 +37,7 @@ schattenschreck/
 │       │   ├── utils.js        Kleine Hilfsfunktionen ohne Zustand
 │       │   ├── state.js        Gemeinsamer Zustand: reduceMotion, offenes Overlay, inert, Scroll-Sperre
 │       │   ├── overlays.js     Öffnen/Schließen, Escape, Fokusfalle für Menü und Galerie
+│       │   ├── share.js        „Freunden schicken“: Teilen-Menü oder Link kopieren (Text steht am Button in index.html)
 │       │   └── intro.js, navigation.js, gallery.js, countdown.js, newsletter.js, faq.js, reveal.js, consent.js
 │       ├── login.js            Login-Formular: Validierung, Passwort anzeigen, Fehlermeldungen
 │       └── dashboard.js        Dashboard: Abmelden, Aufgaben-Fortschritt, Bereichsnavigation
@@ -63,7 +64,7 @@ Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/
 ### Galerie-Bilder ergänzen
 
 1. Bild als `<Jahr>-<Nr>.webp` (Anzeige) und `<Jahr>-<Nr>.jpg` (Link „Bild in voller Größe öffnen“) nach `public/images/galerie/` legen, Hochformat 3:4.
-2. In `public/js/modules/config.js` in `GALLERY_SOURCE` die Anzahl (`count`) des Jahres erhöhen bzw. ein neues Jahr eintragen.
+2. In `public/js/modules/config.js` in `GALLERY_SOURCE` beim Jahr unter `images` eine kurze Bildbeschreibung anhängen bzw. ein neues Jahr eintragen. Die Zahl der Beschreibungen ist die Zahl der Bilder; sie werden als alt-Text vorgelesen.
 3. Optional: Vorschaubild im Abschnitt „Galerie“ in `public/index.html` tauschen (`data-gallery-year`, `data-gallery-index` ab 0) und die Zahl im Button „Alle 18 Bilder ansehen“ anpassen.
 4. `node tools/check.mjs` ausführen.
 

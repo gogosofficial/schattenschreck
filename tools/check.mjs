@@ -203,18 +203,21 @@ publicFiles.filter((f) => f.startsWith("public/js/modules/"))
 const galleryFiles = publicFiles.filter((f) => f.startsWith("public/images/galerie/")).map((f) => posix.basename(f));
 const expectedImages = new Set();
 let total = 0;
-for (const [year, { count }] of Object.entries(GALLERY_SOURCE)) {
+for (const [year, { images }] of Object.entries(GALLERY_SOURCE)) {
+  const count = images.length;
+  images.forEach((alt, i) => expect(typeof alt === "string" && alt.trim().length >= 10 && !/^Bild \d/.test(alt), CONFIG,
+    `Galerie ${year}: Bild ${i + 1} braucht eine richtige Beschreibung.`));
   total += count;
   for (let i = 1; i <= count; i++) {
     for (const ext of ["webp", "jpg"]) {
       const name = `${year}-${i}.${ext}`;
       expectedImages.add(name);
-      expect(galleryFiles.includes(name), CONFIG, `Galerie ${year}: count ist ${count}, aber ${name} fehlt.`);
+      expect(galleryFiles.includes(name), CONFIG, `Galerie ${year}: ${count} Beschreibungen, aber ${name} fehlt.`);
     }
   }
 }
 galleryFiles.filter((f) => !expectedImages.has(f))
-  .forEach((f) => problem(`public/images/galerie/${f}`, "Bild wird in der Galerie nicht gezeigt (count in config.js erhöhen?)."));
+  .forEach((f) => problem(`public/images/galerie/${f}`, "Bild wird in der Galerie nicht gezeigt (Beschreibung in config.js ergänzen?)."));
 
 const totalText = index.match(/Alle (\d+) Bilder ansehen/);
 expect(totalText && Number(totalText[1]) === total, "public/index.html", `Button „Alle … Bilder ansehen“ muss ${total} nennen.`);

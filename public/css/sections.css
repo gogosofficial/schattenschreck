@@ -56,6 +56,18 @@
     margin-top: 40px;
 }
 
+/* Teilen braucht JavaScript */
+html:not(.js-enabled) .share-button {
+    display: none;
+}
+
+.share-status {
+    flex-basis: 100%;
+    color: var(--white);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
 /* =========================================================
    9. ERLEBNIS
 ========================================================= */

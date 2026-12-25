@@ -7,14 +7,14 @@ import { GALLERY_PATH, GALLERY_SOURCE } from "./config.js";
 import { createDialog, openOverlay } from "./overlays.js";
 import { docEl, state } from "./state.js";
 
-// { "2026": { label, note, images: [Pfade] }, … }
+// { "2026": { label, note, images: [{ url, alt }] }, … }
 const GALLERY_DATA = {};
 Object.keys(GALLERY_SOURCE).forEach((year) => {
-    const { label, note, count } = GALLERY_SOURCE[year];
+    const { label, note, images } = GALLERY_SOURCE[year];
     GALLERY_DATA[year] = {
         label,
         note,
-        images: Array.from({ length: count }, (_, i) => `${GALLERY_PATH}${year}-${i + 1}.webp`)
+        images: images.map((alt, i) => ({ url: `${GALLERY_PATH}${year}-${i + 1}.webp`, alt }))
     };
 });
 
@@ -48,7 +48,7 @@ function preloadGalleryYear(year) {
     if (yearPreloadStarted[year] || !canPreload()) return;
     yearPreloadStarted[year] = true;
 
-    const urls = GALLERY_DATA[year].images.slice();
+    const urls = GALLERY_DATA[year].images.map((image) => image.url);
     let i = 0;
 
     function loadNext() {
@@ -63,7 +63,7 @@ function preloadGalleryYear(year) {
 // alles weitere erst beim Öffnen der Galerie bzw. Jahreswechsel.
 function scheduleInitialPreload() {
     const start = () => {
-        if (canPreload()) preloadImage(GALLERY_DATA[galleryYears[0]].images[0]);
+        if (canPreload()) preloadImage(GALLERY_DATA[galleryYears[0]].images[0].url);
     };
     if (typeof window.requestIdleCallback === "function") {
         window.requestIdleCallback(start, { timeout: 4000 });
@@ -153,9 +153,9 @@ export function initGallery() {
         const { images } = GALLERY_DATA[currentYear];
         const total = images.length;
         currentIndex = ((index % total) + total) % total;
-        const url = images[currentIndex];
+        const { url, alt } = images[currentIndex];
 
-        imageEl.alt = `Schattenschreck ${currentYear} – Bild ${currentIndex + 1} von ${total}`;
+        imageEl.alt = alt;
         loadImage(url);
 
         if (counterNumEl) counterNumEl.textContent = `${currentIndex + 1} / ${total}`;
@@ -163,7 +163,7 @@ export function initGallery() {
         if (downloadEl) downloadEl.setAttribute("href", url.replace(/\.webp$/, ".jpg"));
 
         // Nächstes Bild leise vorladen, damit das Durchschalten ohne Wartezeit klappt
-        if (total > 1) preloadImage(images[(currentIndex + 1) % total]);
+        if (total > 1) preloadImage(images[(currentIndex + 1) % total].url);
     }
 
     function selectYear(year, index) {

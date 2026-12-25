@@ -14,6 +14,7 @@ import { initActiveNav, initMobileMenu } from "./modules/navigation.js";
 import { initNewsletter } from "./modules/newsletter.js";
 import { initOverlays } from "./modules/overlays.js";
 import { initScrollAndReveal } from "./modules/reveal.js";
+import { initShare } from "./modules/share.js";
 
 window.__schattenschreckInitialized = true;
 
@@ -30,6 +31,7 @@ try {
     initMobileMenu,
     initGallery,
     initCountdown,
+    initShare,
     initNewsletter,
     initFaq,
     initScrollAndReveal,
