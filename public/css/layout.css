@@ -283,17 +283,24 @@
     z-index: -1;
 }
 
-/* Rotes Licht hinter dem Foto: dasselbe weichgezeichnete Bild wie hinter dem Tor, damit der Übergang fließt */
+/* Rotes Licht über die ganze Breite: dasselbe Bild wie hinter dem Tor, damit der Übergang fließt */
 .hero-visual::before {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-        linear-gradient(to right, var(--bg) 8%, rgba(6, 5, 5, 0.82) 45%, rgba(6, 5, 5, 0.62)),
-        url("/images/tor/licht.webp") 50% 60% / cover;
+    background: url("/images/tor/licht.webp") 50% 60% / cover;
+    opacity: 0.2;
 }
 
-/* Quadrat aus tools/tor/skelett.py: Ränder laufen durchsichtig aus. Das Foto darin ist höchstens 660 px breit */
+.hero-visual::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 24%;
+    background: linear-gradient(to bottom, rgba(6, 5, 5, 0), var(--bg));
+}
+
+/* Quadrat aus tools/bilder.py: Ränder laufen durchsichtig aus. Das Foto darin ist höchstens 660 px breit */
 .hero-photo {
     --size: min(100vh, 880px);
     --size: min(100svh, 880px);
@@ -305,7 +312,20 @@
     height: var(--size);
 }
 
+/* Dieselbe Aufnahme, stark verwischt und dreimal so breit: darin löst sich das scharfe Foto auf */
+.hero-photo::before {
+    content: "";
+    position: absolute;
+    top: -62.5%;
+    left: -125%;
+    width: 300%;
+    height: 200%;
+    background: url("/images/hero/dunst.webp") 0 0 / 100% 100%;
+    mix-blend-mode: lighten;
+}
+
 .hero-photo img {
+    position: relative;
     width: 100%;
     height: 100%;
 }

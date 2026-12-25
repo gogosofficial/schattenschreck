@@ -152,6 +152,20 @@ body.intro-active .intro-screen {
     animation: hintIn 0.8s ease 1s both;
 }
 
+.hint-mouse {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hint-touch {
+        display: none;
+    }
+
+    .hint-mouse {
+        display: inline;
+    }
+}
+
 @keyframes hintIn {
     from { opacity: 0; }
 }

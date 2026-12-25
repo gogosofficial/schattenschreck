@@ -33,12 +33,6 @@
         left: calc(60vw - var(--size) * 0.664);
     }
 
-    .hero-visual::before {
-        background:
-            linear-gradient(to bottom, rgba(6, 5, 5, 0.75), rgba(6, 5, 5, 0.45) 30%, var(--bg) 72%),
-            url("/images/tor/licht.webp") 50% 60% / cover;
-    }
-
     /* Dunkelt das Foto ab, wo der Text beginnt. Hängt am Text, damit es bei jeder Bildschirmhöhe passt */
     .hero-inner::before {
         content: "";
@@ -357,6 +351,35 @@
     .hero-actions,
     .countdown-section {
         margin-top: 18px;
+    }
+}
+
+/* Kleine, flache Handys: Countdown bleibt komplett im Bild */
+@media (max-width: 520px) and (max-height: 700px) {
+    .hero {
+        min-height: 100svh;
+        padding-bottom: 24px;
+    }
+
+    .hero-kicker {
+        margin-bottom: 8px;
+    }
+
+    .hero-title {
+        font-size: 40px;
+    }
+
+    .hero-date {
+        margin-top: 8px;
+    }
+
+    .hero-actions,
+    .countdown-section {
+        margin-top: 16px;
+    }
+
+    .countdown-header {
+        margin-bottom: 4px;
     }
 }
 
