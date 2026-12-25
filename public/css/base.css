@@ -76,7 +76,8 @@
     --max-width: 1240px;
     --gutter: 32px;
     --header-height: 72px;
-    --section-space: clamp(72px, 10vw, 136px);
+    --section-space: 112px;
+    --panel-red: #120b0b;
     --scroll-offset: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 20px);
     --modal-padding-compensation: 0px;
 
@@ -218,6 +219,7 @@ section[tabindex="-1"]:focus-visible {
 
 /* Schräges Flatterband und gedrehtes Foto dürfen keinen seitlichen Scrollbalken erzeugen */
 main {
+    isolation: isolate;
     overflow-x: clip;
 }
 

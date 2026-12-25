@@ -544,20 +544,21 @@ html.js-enabled:not(.countdown-failed) .countdown {
 
 /* =========================================================
    7. ABSCHNITTE ALLGEMEIN
+   Abstände auf der Seite: 8, 16, 24, 40, 64, 96 px. Raster am PC: 12 Spalten, 24 px Abstand.
 ========================================================= */
 
 .section {
+    position: relative;
     padding: var(--section-space) 0 0;
 }
 
 .section-title,
-.newsletter-title,
-.whatsapp-title,
+.sub-title,
 .modal-title {
     color: var(--white);
     font-family: var(--font-display);
     font-weight: 600;
-    line-height: 1.02;
+    line-height: 1.06;
     letter-spacing: -0.01em;
     text-transform: uppercase;
     text-wrap: balance;
@@ -565,13 +566,32 @@ html.js-enabled:not(.countdown-failed) .countdown {
 
 .section-title {
     max-width: 14em;
-    font-size: clamp(38px, 5.4vw, 72px);
+    font-size: clamp(40px, 5.6vw, 76px);
+}
+
+.sub-title {
+    font-size: clamp(24px, 2.2vw, 28px);
+    font-weight: 500;
+    letter-spacing: 0;
 }
 
 .section-text {
-    max-width: 58ch;
-    margin-top: 20px;
-    color: var(--muted);
+    max-width: 52ch;
+    margin-top: 16px;
+    color: var(--white);
     font-size: 18px;
     text-wrap: pretty;
+}
+
+/* Verwischtes Foto als Licht hinter einem Bereich, oben und unten weich ins Schwarz */
+.visit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.2;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
 }

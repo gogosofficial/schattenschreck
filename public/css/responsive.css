@@ -59,28 +59,13 @@
         height: 100%;
     }
 
-    .quick-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 32px clamp(20px, 4vw, 40px);
+    /* Reihenfolge im HTML: Eckdaten, Warnhinweis, Gut zu wissen, Ablauf, Buttons */
+    .visit-grid {
+        display: block;
     }
 
-    /* Besuchs-Infos als kompakte Zeilen: Stichwort links, Info rechts */
-    .visit-details {
-        grid-template-columns: 1fr;
-        border-top: 1px solid var(--border);
-    }
-
-    .visit-detail {
-        display: grid;
-        grid-template-columns: 72px minmax(0, 1fr);
-        gap: 16px;
-        align-items: baseline;
-        padding: 10px 0;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .visit-detail dt {
-        margin: 0;
+    .visit-info {
+        margin-top: 40px;
     }
 
     .newsletter-card {
@@ -96,6 +81,7 @@
     :root {
         --gutter: 18px;
         --header-height: 64px;
+        --section-space: 64px;
     }
 
     body {
@@ -127,6 +113,30 @@
 
     .section-text {
         font-size: 17px;
+    }
+
+    .visit-facts {
+        gap: 24px 16px;
+        margin-top: 24px;
+    }
+
+    .visit-info {
+        margin: 40px calc(var(--gutter) * -1) 0;
+        padding: 32px var(--gutter) 16px;
+    }
+
+    .visit-steps {
+        margin-top: 40px;
+    }
+
+    .visit-steps ol {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 16px;
+    }
+
+    .visit-steps li::before {
+        font-size: 64px;
     }
 
     .experience-layout,
@@ -209,13 +219,12 @@
         margin-top: 18px;
     }
 
-    .visit-actions .secondary-button,
+    .visit-actions > *,
     .join-actions .primary-button,
     .gallery-more .primary-button {
         width: 100%;
     }
 
-    .visit-actions .text-link,
     .join-actions .text-link {
         justify-content: center;
     }
@@ -225,18 +234,8 @@
         text-align: center;
     }
 
-    .visit-actions .text-link {
-        order: 1;
-    }
-
-    .quick-grid {
-        grid-template-columns: 1fr;
-        gap: 26px;
-    }
-
     .visit-warning {
         gap: 12px;
-        margin-top: 32px;
         padding: 16px;
     }
 
@@ -270,8 +269,7 @@
     .experience-item p,
     .faq-answer-inner p,
     .legal-body p,
-    .section-text,
-    .quick-sub {
+    .section-text {
         -webkit-hyphens: auto;
         hyphens: auto;
     }

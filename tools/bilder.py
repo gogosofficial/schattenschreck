@@ -107,3 +107,16 @@ alpha = 1 - smooth(0.1, 0.92, d)
 alpha = alpha * smooth(0, 60, x) * (1 - smooth(730, 799, x)) * smooth(0, 50, y) * (1 - smooth(735, 799, y))
 save("hero/skelett.webp", np.concatenate([base, alpha * 255], axis=2), 86)
 save("hero/dunst.webp", haze(photo, (2400, 1600), (1000, 500), (280, 430), (900, 740), (560, 860, 0.72)), 80)
+
+
+# ---------- Hintergründe ----------
+def backdrop(name, source, sigma, crop=(0, 800)):
+    """Stark verwischt. Dunkel wird es erst im CSS über die Deckkraft, sonst entstehen sichtbare Farbstufen."""
+    a = load(source)[crop[0]:crop[1]]
+    a = np.asarray(Image.fromarray(a.astype("uint8")).resize((480, 320), Image.LANCZOS), dtype=float)
+    pad = int(sigma * 3)
+    a = blur(np.pad(a, ((pad, pad), (pad, pad), (0, 0)), mode="edge"), sigma)[pad:-pad, pad:-pad]
+    save(f"hintergrund/{name}.webp", a, 82)
+
+
+backdrop("besuch", "2024-1", 12, (120, 760))
