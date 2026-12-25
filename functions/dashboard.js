@@ -16,13 +16,8 @@ const ZONES = [
   { id: "schuppen", name: "Schuppen", x: 150, y: 240, w: 200, h: 90 },
 ];
 
-// Pro Erschrecker (E-Mail kleingeschrieben): Posten, Zeit, Aufgaben
-const ASSIGN = {
-  "beispiel@mail.de": {
-    zone: "huette", post: "Gartenhütte", slot: "18:00–22:00 Uhr",
-    tasks: ["Kostüm und Maske testen", "Posten 17:00 Uhr beziehen", "Funk/Handy-Check mit Team"],
-  },
-};
+// Posten, Schicht und Aufgaben pro Person stehen in der Cloudflare-Variable TEAM_ASSIGN (JSON, siehe README),
+// weil dieses Repo öffentlich ist. Ohne Eintrag gilt für alle:
 const DEFAULT = { zone: "", post: "Wird noch zugeteilt", slot: "folgt", tasks: ["Posten beim Team erfragen"] };
 
 const RULES = [
@@ -40,6 +35,29 @@ const TEAM_MAIL = "gogosofficialgroup@gmail.com";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+const isText = (v) => typeof v === "string" && v.trim() !== "";
+
+// Einsatz einer Person aus TEAM_ASSIGN. Fehlt oder stimmt etwas nicht, greift DEFAULT.
+function getAssignment(env, email) {
+  if (!env.TEAM_ASSIGN) return DEFAULT;
+  let all;
+  try { all = JSON.parse(env.TEAM_ASSIGN); } catch { all = null; }
+  if (!all || typeof all !== "object" || Array.isArray(all)) {
+    console.error("Dashboard: TEAM_ASSIGN ist kein gültiges JSON-Objekt, es gilt DEFAULT.");
+    return DEFAULT;
+  }
+  const key = Object.keys(all).find((k) => k.trim().toLowerCase() === email);
+  const a = key && all[key];
+  if (!a || typeof a !== "object") return DEFAULT;
+  const tasks = Array.isArray(a.tasks) ? a.tasks.filter(isText) : [];
+  return {
+    zone: ZONES.some((z) => z.id === a.zone) ? a.zone : DEFAULT.zone,
+    post: isText(a.post) ? a.post : DEFAULT.post,
+    slot: isText(a.slot) ? a.slot : DEFAULT.slot,
+    tasks: tasks.length ? tasks : DEFAULT.tasks,
+  };
+}
+
 function eventStatus(now = Date.now()) {
   const start = Date.parse(EVENT_START), end = Date.parse(EVENT_END);
   if (now >= end) return { text: "Event vorbei", tone: "muted" };
@@ -56,7 +74,7 @@ export async function onRequestGet({ request, env }) {
   const email = await readSession(env, request);
   if (!email) return new Response(null, { status: 302, headers: { Location: "/login.html", "Cache-Control": "no-store" } });
 
-  const a = ASSIGN[email] || DEFAULT;
+  const a = getAssignment(env, email);
   const myZone = ZONES.find((z) => z.id === a.zone);
   const status = eventStatus();
 

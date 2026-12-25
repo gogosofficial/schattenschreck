@@ -48,6 +48,7 @@
     <link rel="modulepreload" href="/js/modules/utils.js">
     <link rel="modulepreload" href="/js/modules/state.js">
     <link rel="modulepreload" href="/js/modules/overlays.js">
+    <link rel="modulepreload" href="/js/modules/images.js">
     <link rel="modulepreload" href="/js/modules/intro.js">
     <link rel="modulepreload" href="/js/modules/consent.js">
     <link rel="modulepreload" href="/js/modules/navigation.js">
@@ -111,7 +112,7 @@
                     height="464"
                     decoding="async"
                     fetchpriority="high"
-                    onerror="this.classList.add('img-broken')"
+                    data-fallback
                 >
                 <p class="img-fallback-text intro-title-fallback">
                     Schattenschreck
@@ -157,7 +158,7 @@
                     width="2567"
                     height="464"
                     decoding="async"
-                    onerror="this.classList.add('img-broken')"
+                    data-fallback
                 >
                 <span class="img-fallback-text">Schattenschreck</span>
             </a>
@@ -853,7 +854,7 @@
                             height="104"
                             loading="lazy"
                             decoding="async"
-                            onerror="this.classList.add('img-broken')"
+                            data-fallback
                         />
                         <span class="img-fallback-text">GOGOS Gruppe</span>
                     </div>

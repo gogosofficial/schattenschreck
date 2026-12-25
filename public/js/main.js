@@ -9,6 +9,7 @@ import { initCookieConsent } from "./modules/consent.js";
 import { initCountdown } from "./modules/countdown.js";
 import { initFaq } from "./modules/faq.js";
 import { initGallery } from "./modules/gallery.js";
+import { initImageFallbacks } from "./modules/images.js";
 import { initIntro, releaseIntro } from "./modules/intro.js";
 import { initActiveNav, initMobileMenu } from "./modules/navigation.js";
 import { initNewsletter } from "./modules/newsletter.js";
@@ -26,6 +27,7 @@ try {
 }
 
 [
+    initImageFallbacks,
     initCookieConsent,
     initOverlays,
     initMobileMenu,

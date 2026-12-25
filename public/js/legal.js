@@ -4,9 +4,11 @@
 ===================================================== */
 
 import { initCookieConsent } from "./modules/consent.js";
+import { initImageFallbacks } from "./modules/images.js";
 import { initScrollAndReveal } from "./modules/reveal.js";
 
 [
+    initImageFallbacks,
     // Der Banner soll den Rechtstext nicht verdecken: Er öffnet sich hier nur über die Buttons
     () => initCookieConsent({ askOnLoad: false }),
     initScrollAndReveal

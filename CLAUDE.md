@@ -8,6 +8,8 @@ Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions
 - Impressum und Datenschutz sind eigene Seiten (`impressum.html`, `datenschutz.html`, Einstieg `public/js/legal.js`). Footer und Cookie-Banner stehen in allen drei Seiten: Änderungen überall nachziehen. Der Datenschutztext muss zum Code passen (Cookies, localStorage-Schlüssel, Dauer); keine rechtlichen Aussagen erfinden.
 - `public/js/intro-preflight.js` bleibt ein normales synchrones Skript im `<head>` (ES5).
 - CSS: `base, layout, sections, overlays, intro, responsive` per `<link>` in dieser Reihenfolge, kein `@import`. Breakpoints gehören in `responsive.css`. Login/Dashboard nutzen `app.css`.
+- Content-Security-Policy in `public/_headers`: keine Inline-Styles, Inline-Skripte oder `on…`-Attribute im HTML. Logos mit Ersatztext bekommen `data-fallback`.
+- Team-Zuteilung steht nur in der Cloudflare-Variable `TEAM_ASSIGN`, nie im Code. PBKDF2 bleibt bei 100000 Iterationen (Limit von Cloudflare Workers).
 - Eventdaten und Galerie: `public/js/modules/config.js`. **Nach jeder Änderung `node tools/check.mjs` ausführen** (läuft auch als GitHub Action).
 - Das Repo ist öffentlich: keine Secrets, echten E-Mail-Adressen oder Namen vom Team einchecken.
 

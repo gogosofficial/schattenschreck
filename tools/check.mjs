@@ -157,6 +157,13 @@ for (const [file, base] of pages) {
       checkUrl(file, url, base || "/");
     }
   }
+  // Content-Security-Policy (_headers) blockiert Inline-Code auf den statischen Seiten
+  if (htmlFiles.includes(file)) {
+    expect(!/<style\b/i.test(html), file, "<style> wird von der CSP blockiert, bitte in public/css/ auslagern.");
+    expect(!/<[^>]+\sstyle="/i.test(html), file, "style-Attribut wird von der CSP blockiert.");
+    expect(!/<[^>]+\son[a-z]+=/i.test(html), file, "on…-Attribut wird von der CSP blockiert, bitte Event-Listener nutzen.");
+    expect(!/<script(?![^>]*(?:\ssrc=|application\/ld\+json))[^>]*>/i.test(html), file, "Inline-Skript wird von der CSP blockiert.");
+  }
   const ids = Array.from(html.matchAll(/\sid="([^"$]+)"/g), (m) => m[1]);
   for (const id of new Set(ids.filter((v, i) => ids.indexOf(v) !== i))) problem(file, `id="${id}" kommt mehrfach vor.`);
 }

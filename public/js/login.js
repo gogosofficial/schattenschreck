@@ -27,6 +27,12 @@
     btnText.textContent = busy ? "Wird geprüft …" : "Einloggen";
   }
 
+  // Wartezeit aus dem Retry-After-Header (Sekunden) als Text
+  function waitText(seconds) {
+    const minutes = Math.ceil(Number(seconds) / 60) || 15;
+    return minutes === 1 ? "eine Minute" : minutes + " Minuten";
+  }
+
   function validate() {
     const e = email.value.trim();
     const p = password.value;
@@ -87,6 +93,8 @@
         err.textContent = "E-Mail oder Passwort ist falsch. Prüfe deine Eingabe und versuche es erneut.";
         password.select();
         password.focus();
+      } else if (r.status === 429) {
+        err.textContent = "Zu viele Versuche. Warte " + waitText(r.headers.get("Retry-After")) + " und versuche es dann erneut.";
       } else if (r.status === 403) {
         err.textContent = "Anmeldung blockiert. Öffne den Login direkt über diese Webseite und versuche es erneut.";
       } else {

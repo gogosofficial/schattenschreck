@@ -27,16 +27,19 @@ schattenschreck/
 │   │   ├── overlays.css        Galerie-Dialog, Cookie-Banner, Nach-oben-Button
 │   │   ├── intro.css           Intro, Einblenden beim Scrollen
 │   │   ├── responsive.css      Breakpoints, reduzierte Bewegung, Kontrast
-│   │   └── app.css             Styles für Login und Dashboard (gleiche Farben & Schriften)
+│   │   ├── app.css             Styles für Login und Dashboard (gleiche Farben & Schriften)
+│   │   └── 404.css, danke.css  Styles der Fehler- und der Newsletter-Danke-Seite
 │   └── js/
 │       ├── intro-preflight.js  Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Intro gezeigt wird; leitet alte Links (/#impressumModal, /#datenschutzModal) weiter; gibt die Seite frei, falls main.js nicht lädt
 │       ├── main.js             Einstieg der Startseite: importiert die Module und startet sie einzeln abgesichert
 │       ├── legal.js            Einstieg von /impressum und /datenschutz (Cookie-Einstellungen, Header, Nach-oben-Button)
+│       ├── danke.js            Einstieg von /newsletter-danke
 │       ├── modules/            Native ES-Module
 │       │   ├── config.js       Eventdaten, Galerie, Intro-Feinabstimmung, GTM-ID (HIER ANPASSEN)
 │       │   ├── utils.js        Kleine Hilfsfunktionen ohne Zustand
 │       │   ├── state.js        Gemeinsamer Zustand: reduceMotion, offenes Overlay, inert, Scroll-Sperre
 │       │   ├── overlays.js     Öffnen/Schließen, Escape, Fokusfalle für Menü und Galerie
+│       │   ├── images.js       Ersatztext, wenn ein Logo nicht lädt (<img data-fallback>)
 │       │   ├── share.js        „Freunden schicken“: Teilen-Menü oder Link kopieren (Text steht am Button in index.html)
 │       │   └── intro.js, navigation.js, gallery.js, countdown.js, newsletter.js, faq.js, reveal.js, consent.js
 │       ├── login.js            Login-Formular: Validierung, Passwort anzeigen, Fehlermeldungen
@@ -48,13 +51,15 @@ schattenschreck/
 │       ├── logout.js           POST /api/logout: löscht das Sitzungs-Cookie
 │       └── newsletter.js       POST /api/newsletter: prüft die Eingaben, startet Brevo-Double-Opt-In
 ├── lib/
-│   └── auth.js                 Gemeinsame Auth-Logik: PBKDF2-Passwortprüfung, signierte Sitzungen (HMAC)
+│   ├── auth.js                 Gemeinsame Auth-Logik: PBKDF2-Passwortprüfung (100000 Iterationen, Limit von Cloudflare Workers), signierte Sitzungen (HMAC)
+│   └── ratelimit.js            Begrenzung gegen zu viele Versuche (optionales D1-Binding RATE_DB)
 ├── email-templates/            E-Mail-Vorlagen zum Einfügen in Brevo (werden nicht ausgeliefert)
 │   ├── doi-bestaetigung.html   Double-Opt-In-Bestätigungsmail (Link: {{ doubleoptin }})
 │   └── willkommen.html         Willkommensmail nach der Bestätigung (Anrede: {{ contact.VORNAME }})
 ├── tools/
 │   ├── hash.mjs                Lokales Hilfsskript: erzeugt Passwort-Hashes für die USERS-Variable
 │   ├── check.mjs               Prüft Eventdaten, interne Links, Bilder, Module und Galerie-Anzahl
+│   ├── ratelimit.sql           Tabelle für RATE_DB
 │   └── brand/                  Erzeugt Logos und Favicons (siehe CLAUDE.md)
 └── .github/workflows/check.yml Führt tools/check.mjs bei jedem Push aus
 ```
@@ -87,6 +92,8 @@ Maßgeblich ist `EVENT_CONFIG` in `public/js/modules/config.js`. Dieselben Daten
 | `BREVO_API_KEY`  | API-Schlüssel aus Brevo (*SMTP & API → API-Schlüssel*). Als **verschlüsselte** Variable (Secret) anlegen. |
 | `BREVO_LIST_ID`  | Nummer der Brevo-Liste, in die bestätigte Kontakte kommen (nur die Zahl, z. B. `3`). |
 | `BREVO_DOI_TEMPLATE_ID` | Nummer der Double-Opt-In-Vorlage in Brevo (nur die Zahl). |
+| `TEAM_ASSIGN`    | Optional: Posten, Schicht und Aufgaben pro Person als JSON (siehe „Dashboard-Inhalte pflegen“). |
+| `RATE_DB`        | Optional: D1-Datenbank-**Binding** (keine Variable) gegen zu viele Versuche (siehe unten). |
 
 Alle Variablen unter *Cloudflare Dashboard → Workers & Pages → schattenschreck → Einstellungen → Variablen und Geheimnisse* für **Production** (und bei Bedarf Preview) eintragen und danach neu deployen. Schlüssel und IDs stehen nie im Code.
 
@@ -118,14 +125,66 @@ Hinweis: Wird der Abschnitt in der Datenschutzerklärung (Punkt 8) geändert, et
 
 `public/js/modules/consent.js` speichert die Entscheidung mit Zeitstempel in `localStorage` (`schattenschreck_cookie_consent_v2`) und fragt nach 12 Monaten neu (`CONSENT_MONTHS` in `config.js`). Alte v1-Einträge werden beim nächsten Besuch übernommen, die 12 Monate zählen dann ab diesem Tag. Der Google Tag Manager lädt nur nach Zustimmung. Auf `/impressum` und `/datenschutz` erscheint der Banner nicht von selbst. Schlüssel, Dauer und gespeicherte Daten stehen in `public/datenschutz.html` (Punkt 3 und 9): bei Änderungen beides anpassen, auch das Stand-Datum.
 
+## Schutz gegen zu viele Versuche (optional, D1)
+
+`lib/ratelimit.js` begrenzt Login und Newsletter, sobald das D1-Binding `RATE_DB` existiert. Ohne Binding oder bei einem Datenbankfehler läuft alles ohne Begrenzung weiter.
+
+| Bereich | pro IP | pro E-Mail-Adresse |
+|---|---|---|
+| Login (nur Fehlversuche) | 15 in 15 Minuten | 60 in 15 Minuten |
+| Newsletter | 10 pro Stunde | 3 in 24 Stunden |
+
+Danach antwortet die API mit `429`, bis das Zeitfenster abgelaufen ist. IP und E-Mail werden nur als HMAC (Schlüssel: `SESSION_SECRET`) gespeichert, abgelaufene Einträge bei der nächsten Anfrage gelöscht. Werden Zeiten geändert, auch Punkt 10 in `public/datenschutz.html` anpassen.
+
+Einrichten im Cloudflare Dashboard:
+
+1. D1-Datenbank anlegen, z. B. `schattenschreck-limits`.
+2. In der Konsole der Datenbank den Inhalt von `tools/ratelimit.sql` ausführen:
+
+   ```sql
+   CREATE TABLE IF NOT EXISTS rate_limits (
+     id TEXT PRIMARY KEY,
+     n INTEGER NOT NULL,
+     expires INTEGER NOT NULL
+   );
+   CREATE INDEX IF NOT EXISTS rate_limits_expires ON rate_limits (expires);
+   ```
+3. *Workers & Pages → schattenschreck → Settings → Bindings → Add → D1 database*: Name `RATE_DB`, Datenbank auswählen.
+4. Neu deployen.
+
+Lokal: `npx wrangler pages dev public --d1 RATE_DB` (die Tabelle muss in der lokalen Datenbank ebenfalls angelegt werden).
+
+## Content-Security-Policy
+
+`public/_headers` erlaubt auf den statischen Seiten nur eigene Dateien und die Google-Adressen für den Tag Manager. Deshalb gibt es im HTML keine `<style>`-Blöcke, `style`-Attribute, Inline-Skripte oder `onerror`/`onclick` (`check.mjs` meldet sie). Tags in GTM, die andere Dienste laden oder eigenes HTML/JavaScript enthalten, werden blockiert, bis die Adressen in `_headers` stehen. Das Dashboard setzt seine eigene, strengere Policy in `functions/dashboard.js`.
+
 ## Dashboard-Inhalte pflegen
 
 Alle Inhalte stehen oben in `functions/dashboard.js` im Block **HIER ANPASSEN**:
 
 - `EVENT`, `EVENT_START`, `EVENT_END`: Eventtext und Zeiten für die Statusanzeige „Noch X Tage“
 - `ZONES`: Bereiche der Gartenkarte
-- `ASSIGN`: Posten, Schicht und Aufgaben pro E-Mail-Adresse (kleingeschrieben)
+- `DEFAULT`: gilt für alle ohne eigenen Eintrag in `TEAM_ASSIGN`
 - `RULES`, `NOTRUF`, `TEAM_MAIL`: Regeln und Notfallkontakte
+
+### Posten zuteilen (`TEAM_ASSIGN`)
+
+Wer wo steht, gehört nicht in dieses öffentliche Repo, sondern in die Cloudflare-Variable `TEAM_ASSIGN` (als Secret anlegen, danach neu deployen):
+
+```json
+{
+  "beispiel@mail.de": {
+    "zone": "huette",
+    "post": "Gartenhütte",
+    "slot": "18:00–22:00 Uhr",
+    "tasks": ["Kostüm und Maske testen", "Posten 17:00 Uhr beziehen", "Funk/Handy-Check mit Team"]
+  }
+}
+```
+
+- Schlüssel ist die E-Mail-Adresse aus `USERS`, mehrere Personen mit Komma trennen.
+- `zone` ist eine `id` aus `ZONES` in `functions/dashboard.js` (`eingang`, `weg`, `huette`, `wiese`, `hecke`, `schuppen`).
+- Fehlt die Variable, eine Person oder ein Feld, gilt dafür `DEFAULT` („Wird noch zugeteilt“). Ist das JSON kaputt, gilt `DEFAULT` für alle, und in den Function-Logs steht ein Hinweis.
 
 Das Abhaken von Aufgaben wird nur im Browser gespeichert (localStorage), nicht auf dem Server.
 

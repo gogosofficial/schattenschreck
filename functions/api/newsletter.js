@@ -2,6 +2,11 @@
 // Alle Zugangsdaten und IDs kommen ausschließlich aus Umgebungsvariablen:
 //   BREVO_API_KEY, BREVO_LIST_ID, BREVO_DOI_TEMPLATE_ID
 
+import { limitAttempts, tooMany } from "../../lib/ratelimit.js";
+
+// Anmeldungen pro IP und Stunde bzw. Bestätigungsmails pro E-Mail-Adresse und Tag
+const LIMITS = { ip: { max: 10, seconds: 3600 }, email: { max: 3, seconds: 86400 } };
+
 const BREVO_DOI_URL = "https://api.brevo.com/v3/contacts/doubleOptinConfirmation";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const NO_STORE = { "Cache-Control": "no-store" };
@@ -35,6 +40,9 @@ export async function onRequestPost({ request, env }) {
     return reply({ ok: false, error: "config" }, 500);
   }
 
+  const limit = await limitAttempts({ request, env }, "newsletter", email, LIMITS);
+  if (limit.blocked) return tooMany(limit.retryAfter);
+
   let res;
   try {
     res = await fetch(BREVO_DOI_URL, {
@@ -50,12 +58,14 @@ export async function onRequestPost({ request, env }) {
     });
   } catch (err) {
     console.error("Newsletter: Brevo nicht erreichbar", err);
+    await limit.refund();
     return reply({ ok: false, error: "upstream" }, 502);
   }
 
   // 201 = Bestätigungsmail verschickt, 204 = Kontakt existierte bereits (wird aktualisiert)
   if (res.ok) return reply({ ok: true });
 
+  await limit.refund(); // Es ging keine Mail raus
   const detail = await res.text().catch(() => "");
   console.error("Newsletter: Brevo-Fehler", res.status, detail.slice(0, 500));
   if (res.status === 400 && /email/i.test(detail)) return reply({ ok: false, error: "invalid_email" }, 400);

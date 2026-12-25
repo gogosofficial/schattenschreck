@@ -161,6 +161,9 @@ export function initNewsletter() {
             } else if (code === "consent") {
                 setFieldError(consentInput, consentErr, ERROR_TEXT.consent);
                 consentInput.focus();
+            } else if (response.status === 429) {
+                formErr.textContent =
+                    "Das waren zu viele Anmeldungen hintereinander. Schau in dein Postfach (auch Spam) oder versuche es später noch einmal.";
             } else if (response.status === 403) {
                 formErr.textContent = "Anmeldung blockiert. Lade die Seite neu und versuche es erneut.";
             } else {
