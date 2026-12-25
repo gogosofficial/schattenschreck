@@ -52,6 +52,7 @@
     <link rel="modulepreload" href="/js/modules/intro.js">
     <link rel="modulepreload" href="/js/modules/consent.js">
     <link rel="modulepreload" href="/js/modules/navigation.js">
+    <link rel="modulepreload" href="/js/modules/experience.js">
     <link rel="modulepreload" href="/js/modules/gallery.js">
     <link rel="modulepreload" href="/js/modules/countdown.js">
     <link rel="modulepreload" href="/js/modules/share.js">
@@ -433,55 +434,36 @@
         ========================================================= -->
         <section class="section experience" id="erlebnis" aria-labelledby="erlebnisHeading">
             <div class="container experience-layout">
-                <div class="experience-intro">
-                    <h2 class="section-title reveal" id="erlebnisHeading">
-                        Mehr als nur Erschrecken
-                    </h2>
+                <h2 class="section-title" id="erlebnisHeading">Mehr als nur Erschrecken</h2>
 
-                    <p class="section-text reveal">
-                        Bei Schattenschreck schaust du nicht nur zu.
-                        Du bist mittendrin.
-                    </p>
-
-                    <figure class="experience-photo reveal">
-                        <img src="/images/galerie/2024-1.webp" alt="Rot beleuchteter Pavillon im Nebel bei Schattenschreck 2024" width="600" height="800" decoding="async" loading="lazy">
-                    </figure>
+                <!-- PC: ein großes Foto, das stehen bleibt (js/modules/experience.js). Handy: ein Foto je Punkt -->
+                <div class="experience-stage" id="experienceStage">
+                    <img src="/images/galerie/2024-2.webp" alt="Gestalt im schwarzen Kapuzenmantel unter gelben Laternen im roten Licht" width="600" height="800" decoding="async" loading="lazy" class="is-active">
+                    <img src="/images/galerie/2023-2.webp" alt="Zwei dunkle Gestalten im roten Nebel vor dem Haus" width="600" height="800" decoding="async" loading="lazy">
+                    <img src="/images/galerie/2025-3.webp" alt="Vornübergebeugte Puppe mit Axt im Rücken neben einem Holzkreuz auf dem Rasen" width="600" height="800" decoding="async" loading="lazy">
+                    <img src="/images/galerie/2026-2.webp" alt="Leuchtende Laterne neben einem Holzkreuz, alles in rotem Licht" width="600" height="800" decoding="async" loading="lazy">
                 </div>
 
-                <ul class="experience-list">
-                    <li class="experience-item reveal">
-                        <h3>Atmosphäre</h3>
-                        <p>
-                            Dichter Nebel, flackerndes Licht, eigene Sounds und aufwendig gestaltete Ecken. Ab dem ersten Schritt bist du in einer anderen Welt.
-                        </p>
-                    </li>
-
-                    <li class="experience-item reveal">
+                <ul class="experience-list" id="experienceList">
+                    <li class="experience-item">
+                        <figure class="experience-photo"><img src="/images/galerie/2024-2.webp" alt="Gestalt im schwarzen Kapuzenmantel unter gelben Laternen im roten Licht" width="600" height="800" decoding="async" loading="lazy"></figure>
                         <h3>Live-Erschrecker</h3>
-                        <p>
-                            Keine Plastikfiguren, sondern echte Menschen. Unser Team lauert im Dunkeln, reagiert direkt auf eure Gruppe und treibt den Puls nach oben.
-                        </p>
+                        <p>Keine Plastikfiguren, sondern echte Menschen. Unser Team lauert im Dunkeln und reagiert direkt auf eure Gruppe.</p>
                     </li>
-
-                    <li class="experience-item reveal">
+                    <li class="experience-item">
+                        <figure class="experience-photo"><img src="/images/galerie/2023-2.webp" alt="Zwei dunkle Gestalten im roten Nebel vor dem Haus" width="600" height="800" decoding="async" loading="lazy"></figure>
+                        <h3>Atmosphäre</h3>
+                        <p>Dichter Nebel, flackerndes Licht und eigene Sounds. Ab dem ersten Schritt bist du in einer anderen Welt.</p>
+                    </li>
+                    <li class="experience-item">
+                        <figure class="experience-photo"><img src="/images/galerie/2025-3.webp" alt="Vornübergebeugte Puppe mit Axt im Rücken neben einem Holzkreuz auf dem Rasen" width="600" height="800" decoding="async" loading="lazy"></figure>
                         <h3>Geschichte</h3>
-                        <p>
-                            Nicht nur einzelne Schreckmomente: Alle Szenen hängen zusammen und erzählen eine eigene, düstere Geschichte.
-                        </p>
+                        <p>Nicht nur einzelne Schreckmomente: Alle Szenen hängen zusammen und erzählen eine eigene, düstere Geschichte.</p>
                     </li>
-
-                    <li class="experience-item reveal">
+                    <li class="experience-item">
+                        <figure class="experience-photo"><img src="/images/galerie/2026-2.webp" alt="Leuchtende Laterne neben einem Holzkreuz, alles in rotem Licht" width="600" height="800" decoding="async" loading="lazy"></figure>
                         <h3>Rätsel</h3>
-                        <p>
-                            Unterwegs löst du selbst Rätsel. Nur so kommst du im Dunkeln weiter.
-                        </p>
-                    </li>
-
-                    <li class="experience-item reveal">
-                        <h3>Für alle</h3>
-                        <p>
-                            Kostenlos und mit Rollstuhl machbar. Schnapp dir deine Leute und holt euch gemeinsam eine Portion Gänsehaut ab.
-                        </p>
+                        <p>Unterwegs löst du selbst Rätsel. Nur so kommst du im Dunkeln weiter.</p>
                     </li>
                 </ul>
             </div>

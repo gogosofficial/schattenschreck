@@ -207,58 +207,92 @@ html:not(.js-enabled) .share-button {
    9. ERLEBNIS
 ========================================================= */
 
+/* Rotes Licht rechts, damit die Punkte nicht in reinem Schwarz stehen */
+.experience::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse 55% 42% at 88% 52%, rgba(130, 10, 18, 0.3), rgba(130, 10, 18, 0) 100%);
+}
+
 .experience-layout {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(36px, 7vw, 104px);
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    column-gap: clamp(40px, 7.5vw, 112px);
     align-items: start;
 }
 
-.experience-intro {
-    position: sticky;
-    top: calc(var(--header-height) + 32px);
+.experience .section-title {
+    grid-column: 1 / -1;
+    margin-bottom: 40px;
 }
 
-.experience-photo {
-    max-width: 400px;
-    margin-top: 36px;
-    aspect-ratio: 4 / 5;
+.experience-stage {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    height: min(calc(100vh - var(--header-height) - 48px), 746px);
+    background: var(--bg-2);
     overflow: hidden;
 }
 
-.experience-photo img,
-.join-photo img {
+.experience-stage img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+}
+
+.experience-stage img.is-active {
+    opacity: 1;
 }
 
 .experience-list {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--border);
 }
 
 .experience-item {
-    padding: clamp(24px, 3vw, 36px) 0;
-    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(56vh, 460px);
 }
 
 .experience-item h3 {
     color: var(--white);
     font-family: var(--font-display);
-    font-size: clamp(26px, 2.8vw, 36px);
-    font-weight: 500;
-    line-height: 1.1;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 600;
+    line-height: 1.08;
     text-transform: uppercase;
+    transition: color 0.4s ease;
 }
 
 .experience-item p {
-    max-width: 52ch;
-    margin-top: 10px;
-    color: var(--muted);
+    max-width: 34ch;
+    margin-top: 16px;
+    color: var(--white);
+    font-size: 20px;
+    line-height: 1.55;
     text-wrap: pretty;
+    transition: color 0.4s ease;
+}
+
+.experience-photo {
+    display: none;
+}
+
+/* Gedimmt, aber lesbar */
+@media (min-width: 761px) {
+    .is-tracking .experience-item:not(.is-active) h3,
+    .is-tracking .experience-item:not(.is-active) p {
+        color: #857c74;
+    }
 }
 
 /* =========================================================

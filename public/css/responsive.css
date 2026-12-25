@@ -139,18 +139,57 @@
         font-size: 64px;
     }
 
-    .experience-layout,
     .join-layout {
         grid-template-columns: 1fr;
     }
 
-    .experience-intro {
-        position: static;
+    .experience-layout {
+        display: block;
+    }
+
+    .experience .section-title {
+        margin-bottom: 24px;
+    }
+
+    .experience-stage {
+        display: none;
+    }
+
+    .experience-item {
+        display: block;
+        min-height: 0;
+    }
+
+    .experience-item + .experience-item {
+        margin-top: 40px;
     }
 
     .experience-photo {
-        max-width: none;
+        display: block;
+        margin: 0 calc(var(--gutter) * -1) 16px;
         aspect-ratio: 4 / 3;
+        overflow: hidden;
+    }
+
+    .experience-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 62%;
+    }
+
+    .experience-item:nth-child(4) img {
+        object-position: 50% 82%;
+    }
+
+    .experience-item h3 {
+        font-size: 32px;
+    }
+
+    .experience-item p {
+        max-width: none;
+        margin-top: 8px;
+        font-size: 17px;
     }
 
     .shots {
@@ -266,7 +305,6 @@
     }
 
     /* Lange deutsche Komposita brechen auf schmalen Displays sauber um */
-    .experience-item p,
     .faq-answer-inner p,
     .legal-body p,
     .section-text {
