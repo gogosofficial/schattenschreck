@@ -257,12 +257,12 @@
         margin: 0 calc(var(--gutter) * -1);
     }
 
-    .year-panels.is-tabbed {
+    .js-enabled .year-panels {
         grid-template-columns: minmax(0, 1fr);
     }
 
     .shots,
-    .is-tabbed .shots.is-active {
+    .js-enabled .shots.is-active {
         display: flex;
         aspect-ratio: auto;
         overflow-x: auto;
@@ -277,7 +277,7 @@
         display: none;
     }
 
-    .is-tabbed .shots:not(.is-active) {
+    .js-enabled .shots:not(.is-active) {
         display: none;
     }
 

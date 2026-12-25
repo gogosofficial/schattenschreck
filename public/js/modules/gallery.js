@@ -78,14 +78,10 @@ const FADE_MS = 450; // Muss zur Transition von .shots in sections.css passen
 
 function initYearTabs() {
     const tabs = Array.from(document.querySelectorAll("#yearTabs .year-tab"));
-    const wrapper = document.getElementById("yearPanels");
-    if (tabs.length === 0 || !wrapper) return;
+    if (tabs.length === 0) return;
 
     const panelOf = (tab) => document.getElementById(tab.getAttribute("aria-controls"));
     let current = tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
-
-    wrapper.classList.add("is-tabbed");
-    panelOf(current).classList.add("is-active", "is-shown");
 
     async function select(tab) {
         if (tab === current) return;

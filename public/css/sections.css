@@ -409,11 +409,11 @@ html.modal-failed #galleryModal {
     outline-offset: -3px;
 }
 
-.year-panels.is-tabbed {
+.js-enabled .year-panels {
     display: grid;
 }
 
-.is-tabbed .shots {
+.js-enabled .shots {
     display: none;
     grid-area: 1 / 1;
     margin: 0;
@@ -421,11 +421,11 @@ html.modal-failed #galleryModal {
     transition: opacity 0.45s ease;
 }
 
-.is-tabbed .shots.is-active {
+.js-enabled .shots.is-active {
     display: grid;
 }
 
-.is-tabbed .shots.is-shown {
+.js-enabled .shots.is-shown {
     z-index: 1;
     opacity: 1;
 }
