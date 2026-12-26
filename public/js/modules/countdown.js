@@ -3,7 +3,7 @@
 ===================================================== */
 
 import { EVENT_CONFIG } from "./config.js";
-import { docEl } from "./state.js";
+import { docEl, state } from "./state.js";
 
 // Kalendertag in deutscher Zeit als vergleichbarer Text, z. B. "2027-10-31"
 const berlinDay = new Intl.DateTimeFormat("en-CA", {
@@ -51,6 +51,42 @@ export function initCountdown() {
         }
     }
 
+    // Ziffern, die sich ändern, gleiten nach oben weg, die neuen von unten nach
+    function setNumber(el, key, nextVal) {
+        const prevVal = prevValues[key];
+        if (prevVal === nextVal) return;
+        prevValues[key] = nextVal;
+
+        const canAnimate =
+            prevVal.length === nextVal.length &&
+            !state.reduceMotion &&
+            document.visibilityState === "visible" &&
+            typeof el.animate === "function";
+        if (!canAnimate) {
+            el.textContent = nextVal;
+            return;
+        }
+
+        el.textContent = "";
+        [...nextVal].forEach((digit, i) => {
+            const cell = document.createElement("span");
+            cell.className = "digit";
+            const current = document.createElement("span");
+            current.textContent = digit;
+            cell.append(current);
+            el.append(cell);
+            if (digit === prevVal[i]) return;
+
+            const old = document.createElement("span");
+            old.className = "digit-old";
+            old.textContent = prevVal[i];
+            cell.append(old);
+            const timing = { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" };
+            current.animate([{ transform: "translateY(70%)", opacity: 0 }, { transform: "none", opacity: 1 }], timing);
+            old.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-70%)", opacity: 0 }], timing).onfinish = () => old.remove();
+        });
+    }
+
     function setStatusMessage(message) {
         if (!message) {
             statusEl.hidden = true;
@@ -84,10 +120,10 @@ export function initCountdown() {
                 return false;
             }
 
-            setTextIfChanged(daysEl, "days", "00");
-            setTextIfChanged(hoursEl, "hours", "00");
-            setTextIfChanged(minutesEl, "minutes", "00");
-            setTextIfChanged(secondsEl, "seconds", "00");
+            setNumber(daysEl, "days", "00");
+            setNumber(hoursEl, "hours", "00");
+            setNumber(minutesEl, "minutes", "00");
+            setNumber(secondsEl, "seconds", "00");
 
             if (!Number.isNaN(lastEntryMs) && now < lastEntryMs) {
                 setStatusMessage("Es geht los – der Einlass ist geöffnet!");
@@ -107,10 +143,10 @@ export function initCountdown() {
         const m = Math.floor((totalSeconds % 3600) / 60);
         const s = totalSeconds % 60;
 
-        setTextIfChanged(daysEl, "days", formatNumber(d));
-        setTextIfChanged(hoursEl, "hours", formatNumber(h));
-        setTextIfChanged(minutesEl, "minutes", formatNumber(m));
-        setTextIfChanged(secondsEl, "seconds", formatNumber(s));
+        setNumber(daysEl, "days", formatNumber(d));
+        setNumber(hoursEl, "hours", formatNumber(h));
+        setNumber(minutesEl, "minutes", formatNumber(m));
+        setNumber(secondsEl, "seconds", formatNumber(s));
 
         return true;
     }

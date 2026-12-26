@@ -8,101 +8,83 @@
    8. DEIN BESUCH
 ========================================================= */
 
-.quick-grid {
+.visit::before {
+    background-image: url("/images/hintergrund/besuch.webp");
+}
+
+.visit-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0 clamp(20px, 3vw, 40px);
-    margin: clamp(32px, 5vw, 56px) 0 0;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+    column-gap: 24px;
 }
 
-.quick-item {
-    min-width: 0;
-    padding-top: 20px;
-    border-top: 2px solid var(--red);
+.visit-title,
+.visit-facts,
+.visit-actions {
+    grid-column: 1 / span 7;
 }
 
-.quick-label {
-    margin: 0 0 6px;
+.visit-title { grid-row: 1; }
+.visit-facts { grid-row: 2; }
+.visit-actions { grid-row: 3; }
+.visit-info { grid-column: 8 / span 5; grid-row: 1 / span 3; }
+.visit-warning { grid-column: 1 / -1; grid-row: 4; }
+.visit-steps { grid-column: 1 / -1; grid-row: 5; }
+
+.visit-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 24px;
+    margin: 40px 0 0;
+}
+
+.visit-fact dt {
     color: var(--muted);
-    font-size: 15px;
+    font-size: 16px;
+    line-height: 1.4;
 }
 
-.quick-value {
-    margin: 0;
+.visit-fact dd {
+    margin: 4px 0 0;
     color: var(--white);
     font-family: var(--font-display);
-    font-size: clamp(24px, 2.5vw, 32px);
+    font-size: clamp(24px, 2.5vw, 34px);
     font-weight: 500;
-    line-height: 1.15;
-    overflow-wrap: break-word;
+    line-height: 1.2;
 }
 
-.quick-sub {
+.visit-sub {
     display: block;
-    margin-top: 10px;
-    color: var(--muted);
+    margin-top: 4px;
+    color: var(--white);
     font-family: var(--font-sans);
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.5;
-    text-wrap: pretty;
-}
-
-/* Warnhinweis: Symbol, Rahmen und Überschrift, nicht nur Farbe */
-.visit-warning {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    margin-top: 40px;
-    padding: 20px 24px;
-    border: 2px solid var(--red-hover);
-    background: var(--panel-light);
-    color: var(--white);
-}
-
-.visit-warning-icon {
-    flex: none;
-    color: var(--red-glow);
-}
-
-.visit-warning-title {
-    margin: 0 0 6px;
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.35;
-}
-
-.visit-warning p {
-    max-width: 90ch;
-    text-wrap: pretty;
-}
-
-.visit-details {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0 clamp(20px, 3vw, 40px);
-    margin: 32px 0 0;
-}
-
-.visit-detail dt {
-    margin-bottom: 4px;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.visit-detail dd {
-    margin: 0;
-    color: var(--white);
     font-size: 16px;
+    font-weight: 400;
     line-height: 1.45;
-    text-wrap: pretty;
+}
+
+.visit-link {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    margin-top: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--red-hover);
+    text-underline-offset: 4px;
+}
+
+.visit-link:hover {
+    text-decoration-color: var(--white);
 }
 
 .visit-actions {
     display: flex;
     flex-wrap: wrap;
+    align-content: flex-start;
     align-items: center;
-    gap: 12px 28px;
+    gap: 16px;
     margin-top: 40px;
 }
 
@@ -114,154 +96,341 @@ html:not(.js-enabled) .share-button {
 .share-status {
     flex-basis: 100%;
     color: var(--white);
-    font-size: 15px;
+    font-size: 16px;
     overflow-wrap: anywhere;
+}
+
+.share-status:empty {
+    display: none;
+}
+
+.visit-info {
+    padding: 32px 32px 16px;
+    background: var(--panel-red);
+}
+
+.visit-info dl {
+    margin: 8px 0 0;
+}
+
+.visit-row {
+    display: grid;
+    grid-template-columns: 24px 84px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    min-height: 56px;
+    padding: 8px 0;
+    color: var(--white);
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.visit-row + .visit-row {
+    border-top: 1px solid var(--border-light);
+}
+
+.visit-row svg {
+    color: var(--red-glow);
+}
+
+.visit-row dt {
+    font-weight: 700;
+}
+
+.visit-row dd {
+    margin: 0;
+}
+
+/* Warnhinweis: Symbol, Rahmen und Überschrift, nicht nur Farbe */
+.visit-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 40px;
+    padding: 24px;
+    border: 2px solid var(--red-hover);
+    background: #1a0b0b;
+    color: var(--white);
+}
+
+.visit-warning-icon {
+    flex: none;
+    color: var(--red-glow);
+}
+
+.visit-warning-title {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.visit-warning p {
+    max-width: 100ch;
+    text-wrap: pretty;
+}
+
+.visit-steps {
+    margin-top: 64px;
+}
+
+.visit-steps ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.visit-steps li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    color: var(--white);
+    font-size: 18px;
+    line-height: 1.45;
+    text-wrap: pretty;
+    counter-increment: step;
+}
+
+.visit-steps li::before {
+    content: counter(step);
+    min-width: 0.6em;
+    color: var(--red-glow);
+    font-family: var(--font-display);
+    font-size: 80px;
+    font-weight: 600;
+    line-height: 1;
 }
 
 /* =========================================================
    9. ERLEBNIS
 ========================================================= */
 
+/* Rotes Licht rechts, damit die Punkte nicht in reinem Schwarz stehen */
+.experience::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse 55% 42% at 88% 52%, rgba(130, 10, 18, 0.3), rgba(130, 10, 18, 0) 100%);
+}
+
 .experience-layout {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(36px, 7vw, 104px);
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    column-gap: clamp(40px, 7.5vw, 112px);
     align-items: start;
 }
 
-.experience-intro {
-    position: sticky;
-    top: calc(var(--header-height) + 32px);
+.experience .section-title {
+    grid-column: 1 / -1;
+    margin-bottom: 40px;
 }
 
-.experience-photo {
-    max-width: 400px;
-    margin-top: 36px;
-    aspect-ratio: 4 / 5;
+.experience-stage {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    height: min(calc(100vh - var(--header-height) - 48px), 746px);
+    background: var(--bg-2);
     overflow: hidden;
 }
 
-.experience-photo img,
-.join-photo img {
+.experience-stage img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+}
+
+.experience-stage img.is-active {
+    opacity: 1;
 }
 
 .experience-list {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--border);
 }
 
 .experience-item {
-    padding: clamp(24px, 3vw, 36px) 0;
-    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(56vh, 460px);
 }
 
 .experience-item h3 {
     color: var(--white);
     font-family: var(--font-display);
-    font-size: clamp(26px, 2.8vw, 36px);
-    font-weight: 500;
-    line-height: 1.1;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 600;
+    line-height: 1.08;
     text-transform: uppercase;
+    transition: color 0.4s ease;
 }
 
 .experience-item p {
-    max-width: 52ch;
-    margin-top: 10px;
-    color: var(--muted);
+    max-width: 34ch;
+    margin-top: 16px;
+    color: var(--white);
+    font-size: 20px;
+    line-height: 1.55;
     text-wrap: pretty;
+    transition: color 0.4s ease;
+}
+
+.experience-photo {
+    display: none;
+}
+
+/* Gedimmt, aber lesbar */
+@media (min-width: 761px) {
+    .is-tracking .experience-item:not(.is-active) h3,
+    .is-tracking .experience-item:not(.is-active) p {
+        color: #857c74;
+    }
 }
 
 /* =========================================================
    10. GALERIE (BILDRASTER + OVERLAY)
 ========================================================= */
 
-/* Ohne JavaScript lässt sich das Overlay nicht öffnen: Bilder bleiben sichtbar, Buttons entfallen */
-html:not(.js-enabled) .gallery-year-buttons,
-html:not(.js-enabled) .gallery-more,
+/* Ohne JavaScript lässt sich das Overlay nicht öffnen: alle Jahre stehen untereinander, die Auswahl entfällt */
+html:not(.js-enabled) .year-tabs,
 html:not(.js-enabled) #galleryModal,
 html.modal-failed #galleryModal {
     display: none;
 }
 
-.gallery-head {
+.year-tabs {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 24px 40px;
+    gap: 32px;
+    margin: 24px 0;
 }
 
-.gallery-year-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+.year-tab {
+    position: relative;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
 }
 
-.gallery-year-buttons .secondary-button {
-    min-height: 44px;
-    padding: 0 18px;
+.year-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 3px;
+    background: var(--red-hover);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s var(--ease-out);
 }
 
+.year-tab:hover,
+.year-tab[aria-selected="true"] {
+    color: var(--white);
+}
+
+.year-tab[aria-selected="true"]::after {
+    transform: scaleX(1);
+}
+
+/* Großes Bild links über zwei Reihen, vier kleine rechts. Alle Jahre haben dieselbe Gesamthöhe */
 .shots {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: clamp(28px, 4vw, 48px);
+    grid-template-columns: minmax(0, 615fr) minmax(0, 304fr) minmax(0, 304fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    aspect-ratio: 1239 / 820;
+}
+
+.shots + .shots {
+    margin-top: 8px;
 }
 
 .shot {
     position: relative;
     display: block;
+    min-width: 0;
+    min-height: 0;
     padding: 0;
     border: 0;
     background: var(--panel);
-    aspect-ratio: 3 / 4;
     overflow: hidden;
     cursor: zoom-in;
+}
+
+.shot:first-child {
+    grid-row: 1 / -1;
+}
+
+/* Nur drei Bilder (2023): die zwei kleinen füllen die rechte Hälfte */
+.shot:first-child:nth-last-child(3) ~ .shot {
+    grid-column: 2 / -1;
 }
 
 .shot img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition:
-        transform 0.6s var(--ease-out),
-        filter 0.3s ease;
 }
 
-.shot-year {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    padding: 6px 12px;
-    background: rgba(6, 5, 5, 0.82);
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
+/* Am PC beim Zeigen minimal heller und größer */
+@media (hover: hover) and (pointer: fine) {
+    .shot img {
+        opacity: 0.88;
+        transition:
+            transform 0.6s var(--ease-out),
+            opacity 0.3s ease;
+    }
+
+    .shot:hover img,
+    .shot:focus-visible img {
+        opacity: 1;
+        transform: scale(1.03);
+    }
 }
 
 .shot:focus-visible {
     outline-offset: -3px;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .shot:hover img {
-        transform: scale(1.05);
-        filter: brightness(1.12);
-    }
+.js-enabled .year-panels {
+    display: grid;
 }
 
-.gallery-more {
-    display: flex;
-    justify-content: center;
-    margin-top: 32px;
+.js-enabled .shots {
+    display: none;
+    grid-area: 1 / 1;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+.js-enabled .shots.is-active {
+    display: grid;
+}
+
+.js-enabled .shots.is-shown {
+    z-index: 1;
+    opacity: 1;
 }
 
 /* ---- Overlay (nutzt die .modal-Basis aus Abschnitt 15) ---- */
@@ -433,78 +602,77 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 /* =========================================================
-   11. NEWSLETTER
+   11. NICHTS VERPASSEN (NEWSLETTER UND WHATSAPP)
 ========================================================= */
 
-.newsletter-section {
-    padding: var(--section-space) 0 0;
+.connect::before {
+    background-image: url("/images/hintergrund/dranbleiben.webp");
 }
 
-.newsletter-card {
-    position: relative;
+.connect-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
     align-items: start;
-    gap: clamp(28px, 5vw, 72px);
-    padding: clamp(28px, 5vw, 64px);
-    background:
-        radial-gradient(ellipse 60% 90% at 0% 100%, var(--ember), transparent 70%),
-        var(--panel);
-    border-top: 2px solid var(--red);
 }
 
-.newsletter-title {
-    font-size: clamp(36px, 4.6vw, 60px);
+.connect .section-title {
+    grid-column: 1 / -1;
+    margin-bottom: 40px;
 }
 
-.newsletter-text {
+.connect-mail {
+    grid-column: 1 / span 7;
+}
+
+.connect-whatsapp {
+    grid-column: 9 / span 4;
+}
+
+.connect-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 500;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.connect-text {
     max-width: 52ch;
-    margin-top: 18px;
-    color: var(--muted);
+    margin: 8px 0 24px;
+    color: var(--white);
     text-wrap: pretty;
 }
 
-.newsletter-perks {
-    display: grid;
-    gap: 10px;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.newsletter-perks li {
-    position: relative;
-    padding-left: 22px;
-    color: var(--text);
-    line-height: 1.5;
-}
-
-.newsletter-perks li::before {
-    content: "";
-    position: absolute;
-    left: 1px;
-    top: 0.55em;
-    width: 7px;
-    height: 7px;
-    background: var(--red-hover);
-    transform: rotate(45deg);
+/* Grün nur als kleines Zeichen */
+.whatsapp-icon {
+    flex: none;
+    color: var(--whatsapp);
 }
 
 .newsletter-form-wrap {
-    padding: clamp(20px, 3vw, 32px);
-    border: 1px solid var(--border);
-    background: var(--bg);
+    position: relative;
+}
+
+.nl-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
 }
 
 .nl-field {
-    margin: 0 0 18px;
+    margin: 0 0 16px;
 }
 
 .nl-field label {
     display: block;
-    margin-bottom: 6px;
-    color: var(--text);
-    font-size: 15px;
+    margin-bottom: 8px;
+    color: var(--white);
+    font-size: 16px;
     font-weight: 600;
 }
 
@@ -578,8 +746,8 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 .nl-consent label {
-    color: var(--muted);
-    font-size: 15px;
+    color: var(--white);
+    font-size: 16px;
     line-height: 1.55;
     cursor: pointer;
     text-wrap: pretty;
@@ -607,8 +775,7 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 .newsletter-submit {
     gap: 10px;
-    width: 100%;
-    margin-top: 22px;
+    margin-top: 24px;
 }
 
 .newsletter-submit:disabled {
@@ -632,14 +799,12 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 .nl-note {
     margin: 12px 0 0;
-    color: var(--muted-subtle);
-    font-size: 14px;
-    text-align: center;
+    color: var(--muted);
+    font-size: 16px;
 }
 
 .newsletter-success {
-    padding: 8px 0 4px;
-    text-align: center;
+    max-width: 460px;
 }
 
 .newsletter-success:focus {
@@ -669,8 +834,7 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 .newsletter-success-lead {
     max-width: 340px;
-    margin: 0 auto;
-    color: var(--text);
+    color: var(--white);
     text-wrap: balance;
 }
 
@@ -711,14 +875,31 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
    12. FAQ (NATIVE DETAILS + ANIMATION PER JS)
 ========================================================= */
 
+.faq::before {
+    background-image: url("/images/hintergrund/fragen.webp");
+}
+
+.faq-layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: start;
+}
+
+.faq .section-title {
+    grid-column: 1 / span 5;
+}
+
 .faq-list {
-    max-width: 900px;
-    margin-top: clamp(28px, 4vw, 48px);
-    border-top: 1px solid var(--border);
+    grid-column: 6 / span 7;
 }
 
 .faq-item {
     border-bottom: 1px solid var(--border);
+}
+
+.faq-item:last-child {
+    border-bottom: 0;
 }
 
 .faq-question {
@@ -759,10 +940,6 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     width: 32px;
     height: 32px;
     justify-self: end;
-    border: 1px solid var(--border-strong);
-    transition:
-        border-color var(--dur-fast) ease,
-        background-color var(--dur-fast) ease;
 }
 
 .faq-plus::before,
@@ -771,9 +948,9 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 12px;
+    width: 18px;
     height: 2px;
-    background: var(--white);
+    background: var(--red-glow);
     transform: translate(-50%, -50%);
 }
 
@@ -782,22 +959,13 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     transition: transform var(--dur) var(--ease-out);
 }
 
-.faq-item[open] .faq-plus {
-    border-color: var(--red);
-    background-color: var(--red);
-}
-
 .faq-item[open] .faq-plus::after {
     transform: translate(-50%, -50%) rotate(0deg);
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .faq-question:hover .faq-plus {
-        border-color: var(--red-hover);
-    }
-
     .faq-question:hover .faq-question-text {
-        color: #ffffff;
+        color: var(--red-glow);
     }
 }
 
@@ -806,78 +974,81 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 .faq-answer-inner p {
-    max-width: 62ch;
-    padding: 0 40px 26px 0;
-    color: var(--muted);
+    max-width: 60ch;
+    padding: 0 40px 24px 0;
+    color: var(--white);
     text-wrap: pretty;
 }
 
 /* =========================================================
-   13. WHATSAPP & MITMACHEN
+   13. MITMACHEN
 ========================================================= */
 
-.whatsapp-section {
-    padding: var(--section-space) 0 0;
-}
-
-.whatsapp-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 32px 48px;
-    padding: clamp(28px, 5vw, 56px);
-    background: var(--panel);
-    border-top: 2px solid var(--whatsapp);
-}
-
-.whatsapp-title {
-    font-size: clamp(32px, 4.2vw, 52px);
-}
-
-.whatsapp-text {
-    max-width: 56ch;
-    margin-top: 14px;
-    color: var(--muted);
-    text-wrap: pretty;
-}
-
-.whatsapp-button {
-    border-color: var(--whatsapp);
-    background: rgba(37, 211, 102, 0.1);
-    color: #ffffff;
-    white-space: nowrap;
-}
-
-.whatsapp-button:hover,
-.whatsapp-button:focus-visible {
-    background: rgba(37, 211, 102, 0.22);
-    border-color: var(--whatsapp-text);
-}
-
+/* Aufbau wie im Hero, nur kleiner: Foto rechts, es löst sich in seiner eigenen Unschärfe auf */
 .join {
-    padding-bottom: var(--section-space);
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 760px;
+    margin-top: 64px;
+    background: var(--bg);
+    overflow: hidden;
+    isolation: isolate;
 }
 
-.join-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-    align-items: center;
-    gap: clamp(32px, 6vw, 96px);
+.join-photo {
+    position: absolute;
+    top: 0;
+    left: calc(50vw + min(50vw, 780px) / 2);
+    z-index: -1;
+    height: 100%;
+    aspect-ratio: 3 / 4;
+    transform: translateX(-50%);
+    mix-blend-mode: lighten;
+}
+
+.join-photo::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -150%;
+    width: 400%;
+    height: 200%;
+    background: url("/images/mitmachen/dunst.webp") 0 0 / 100% 100%;
+}
+
+.join-photo img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Oben und unten weich ins Schwarz */
+.join::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, var(--bg), rgba(6, 5, 5, 0) 22%, rgba(6, 5, 5, 0) 78%, var(--bg));
+}
+
+.join .section-title {
+    max-width: 7em;
+    font-size: clamp(42px, 6.2vw, 92px);
+    line-height: 1;
+}
+
+.join .section-text {
+    max-width: 40ch;
+    margin-top: 24px;
 }
 
 .join-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 28px;
+    gap: 16px 24px;
     margin-top: 32px;
-}
-
-.join-photo {
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    transform: rotate(2deg);
-    box-shadow: 0 30px 80px rgba(194, 13, 24, 0.22);
 }
 
 /* =========================================================
@@ -885,25 +1056,21 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 ========================================================= */
 
 footer {
-    border-top: 1px solid var(--border);
+    padding: 40px 0 calc(24px + env(safe-area-inset-bottom, 0px));
     background: #030303;
-    padding: 56px 0 calc(32px + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 40px;
-    align-items: start;
-}
-
-.footer-brand {
-    min-width: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px 40px;
 }
 
 .footer-logo-frame {
     width: 145px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 .footer-logo {
@@ -916,13 +1083,11 @@ footer {
 }
 
 .footer-description {
-    max-width: 44ch;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.footer-contact {
-    text-align: right;
+    max-width: 64ch;
+    margin-top: 8px;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.5;
 }
 
 .footer-contact-label {
@@ -934,6 +1099,7 @@ footer {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    font-size: 16px;
     font-weight: 600;
     overflow-wrap: anywhere;
 }
@@ -944,11 +1110,11 @@ footer {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px 24px;
-    margin-top: 40px;
-    padding-top: 20px;
+    margin-top: 24px;
+    padding-top: 16px;
     border-top: 1px solid var(--border-light);
     color: var(--muted);
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .footer-credit-heart {
@@ -961,7 +1127,7 @@ footer {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 4px 24px;
+    gap: 0 24px;
 }
 
 .footer-legal-link {
@@ -969,7 +1135,7 @@ footer {
     align-items: center;
     min-height: 44px;
     color: var(--text);
-    font-size: 14px;
+    font-size: 15px;
     cursor: pointer;
 }
 

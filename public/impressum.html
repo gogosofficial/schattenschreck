@@ -24,6 +24,9 @@
     <link rel="stylesheet" href="/css/overlays.css">
     <link rel="stylesheet" href="/css/responsive.css">
 
+    <!-- Merker für die Startseite: von hier zurück ohne Tor -->
+    <script src="/js/unterseite.js"></script>
+
     <link rel="modulepreload" href="/js/legal.js">
     <link rel="modulepreload" href="/js/modules/config.js">
     <link rel="modulepreload" href="/js/modules/utils.js">
@@ -124,17 +127,8 @@
             <div class="footer-main">
                 <div class="footer-brand">
                     <div class="footer-logo-frame">
-                        <img
-                            class="footer-logo"
-                            src="/images/gogos.webp"
-                            alt="GOGOS Gruppe"
-                            width="290"
-                            height="104"
-                            loading="lazy"
-                            decoding="async"
-                            data-fallback
-                        />
-                        <span class="img-fallback-text">GOGOS Gruppe</span>
+                        <img class="footer-logo" src="/images/gogos.webp" alt="GOGOS Gruppe" width="290" height="104" loading="lazy" decoding="async" data-fallback>
+                        <p class="img-fallback-text">GOGOS Gruppe</p>
                     </div>
 
                     <p class="footer-description">
@@ -162,7 +156,7 @@
                 </div>
 
                 <div class="footer-credit">
-                    Mit <span class="footer-credit-heart" aria-hidden="true">♥</span> gebaut von <a href="https://siteforge-hosting.pages.dev/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">SiteForge</a>
+                    Mit <span class="footer-credit-heart" aria-hidden="true">♥</span> gebaut von <a href="https://siteforge-hosting.pages.dev/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">SiteForge<span class="sr-only"> (öffnet in neuem Tab)</span></a>
                 </div>
 
                 <div class="footer-links">

@@ -54,17 +54,14 @@
     --white: #f3ede2;
     --text: #dcd5ca;
     --muted: #a9a198;
-    --muted-subtle: #948c84;
 
     --red: #c20d18;
     --red-hover: #e4141f;
     --red-glow: #ff3b3b;
     --red-border: rgba(228, 20, 31, 0.55);
-    --ember: rgba(170, 8, 18, 0.16);
     --error: #ff8a8a;
 
     --whatsapp: #25d366;
-    --whatsapp-text: #4be383;
 
     --border: rgba(243, 237, 226, 0.14);
     --border-light: rgba(243, 237, 226, 0.08);
@@ -76,7 +73,8 @@
     --max-width: 1240px;
     --gutter: 32px;
     --header-height: 72px;
-    --section-space: clamp(72px, 10vw, 136px);
+    --section-space: 112px;
+    --panel-red: #120b0b;
     --scroll-offset: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 20px);
     --modal-padding-compensation: 0px;
 
@@ -105,6 +103,10 @@ html {
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+}
+
+html.is-loading {
+    scroll-behavior: auto;
 }
 
 body {
@@ -218,6 +220,7 @@ section[tabindex="-1"]:focus-visible {
 
 /* Schräges Flatterband und gedrehtes Foto dürfen keinen seitlichen Scrollbalken erzeugen */
 main {
+    isolation: isolate;
     overflow-x: clip;
 }
 
@@ -258,8 +261,7 @@ div[id] {
 ========================================================= */
 
 .primary-button,
-.secondary-button,
-.whatsapp-button {
+.secondary-button {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -309,10 +311,8 @@ div[id] {
 
 .primary-button:active,
 .secondary-button:active,
-.whatsapp-button:active,
 .gallery-nav-button:active,
 .gallery-tab:active,
-.intro-enter-btn:active,
 .back-top:active {
     transform: translate3d(0, 1px, 0) scale(0.985);
     transition-duration: 0.06s;

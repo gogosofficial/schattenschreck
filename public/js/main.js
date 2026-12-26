@@ -7,6 +7,7 @@
 
 import { initCookieConsent } from "./modules/consent.js";
 import { initCountdown } from "./modules/countdown.js";
+import { initExperience } from "./modules/experience.js";
 import { initFaq } from "./modules/faq.js";
 import { initGallery } from "./modules/gallery.js";
 import { initImageFallbacks } from "./modules/images.js";
@@ -16,6 +17,7 @@ import { initNewsletter } from "./modules/newsletter.js";
 import { initOverlays } from "./modules/overlays.js";
 import { initScrollAndReveal } from "./modules/reveal.js";
 import { initShare } from "./modules/share.js";
+import { initTape } from "./modules/tape.js";
 
 window.__schattenschreckInitialized = true;
 
@@ -31,8 +33,10 @@ try {
     initCookieConsent,
     initOverlays,
     initMobileMenu,
+    initExperience,
     initGallery,
     initCountdown,
+    initTape,
     initShare,
     initNewsletter,
     initFaq,
