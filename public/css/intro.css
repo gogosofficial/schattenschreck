@@ -156,7 +156,6 @@ body.intro-active .intro-screen {
 
 .intro-title-fallback {
     margin: 0;
-    font-size: clamp(28px, 6vw, 44px);
     text-align: center;
 }
 
@@ -165,10 +164,9 @@ body.intro-active .intro-screen {
     top: calc(var(--stable-h) * 0.08 + min(420px, 74vw) * 0.181 + 20px);
     left: 0;
     right: 0;
-    color: #c9c1b6;
-    font-size: 16px;
-    line-height: 1.4;
     text-align: center;
+    font: var(--type-small);
+    color: var(--muted);
 }
 
 .hint-mouse {

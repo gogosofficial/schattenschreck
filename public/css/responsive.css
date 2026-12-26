@@ -80,14 +80,6 @@
         aspect-ratio: 3 / 4;
     }
 
-    .experience-item h3 {
-        font-size: 36px;
-    }
-
-    .experience-item p {
-        font-size: 18px;
-    }
-
     /* Foto oben, Text darunter */
     .join {
         display: block;
@@ -139,7 +131,6 @@
 
     .year-tab.gallery-tab {
         min-width: 44px;
-        font-size: 21px;
     }
 
     .gallery-view {
@@ -161,7 +152,6 @@
     .gallery-counter {
         padding: 8px 0;
         text-align: center;
-        line-height: 1.4;
     }
 
     .gallery-download {
@@ -188,56 +178,16 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 }
 
 /* =========================================================
-   MOBIL (MAX 760PX)
+   SCHMALER ALS 900PX: „DEIN BESUCH“ UND „NICHTS VERPASSEN“ UNTEREINANDER
+   (dieselbe Grenze wie bei den Schriftgrößen in base.css)
 ========================================================= */
 
-@media (max-width: 760px) {
-    :root {
-        --gutter: 18px;
-        --header-height: 64px;
-        --section-space: 64px;
-    }
-
-    body {
-        font-size: 16px;
-    }
-
-    .logo-link {
-        width: 150px;
-    }
-
-    .hero-kicker {
-        margin-bottom: 10px;
-        font-size: 16px;
-    }
-
-    .hero-title {
-        max-width: 7em;
-        font-size: clamp(42px, min(12.4vw, var(--stable-h) * 0.064), 68px);
-    }
-
-    .hero-date {
-        margin-top: 14px;
-        font-size: 19px;
-    }
-
-    .hero-entry {
-        font-size: 16px;
-    }
-
-    .section-text {
-        font-size: 17px;
-    }
-
+@media (max-width: 899px) {
     /* Eckdaten in zwei Spalten, Zeilen untereinander */
     .visit-facts {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 24px 20px;
         margin: 28px 0;
-    }
-
-    .visit-facts dd {
-        font-size: 23px;
     }
 
     .visit-rows {
@@ -255,6 +205,45 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 
     .visit-warning {
         padding-left: 18px;
+    }
+
+    .connect-cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 28px;
+    }
+
+    .connect-card {
+        padding: 26px 20px 24px;
+    }
+}
+
+/* =========================================================
+   MOBIL (MAX 760PX)
+========================================================= */
+
+@media (max-width: 760px) {
+    :root {
+        --gutter: 18px;
+        --header-height: 64px;
+        --section-space: 64px;
+    }
+
+    .logo-link {
+        width: 150px;
+    }
+
+    .hero-kicker {
+        margin-bottom: 10px;
+    }
+
+    .hero-title {
+        max-width: 7em;
+        font-size: clamp(42px, min(12.4vw, var(--stable-h) * 0.064), 68px);
+    }
+
+    .hero-date {
+        margin-top: 14px;
     }
 
     .experience-layout {
@@ -301,13 +290,11 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 
     .experience-item h3 {
         position: relative;
-        font-size: 32px;
     }
 
     .experience-item p {
         max-width: none;
         margin-top: 8px;
-        font-size: 17px;
     }
 
     .year-tabs {
@@ -348,14 +335,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
         flex: 0 0 min(72vw, 360px);
         aspect-ratio: 3 / 4;
         scroll-snap-align: start;
-    }
-
-    .legal-body {
-        font-size: 16px;
-    }
-
-    .legal-body h2 {
-        font-size: 19px;
     }
 
     .legal-toc {
@@ -432,7 +411,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     .hero-actions > a {
         flex: 1 1 0;
         padding: 0 8px;
-        letter-spacing: 0.05em;
         white-space: nowrap;
     }
 
@@ -466,11 +444,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
         padding: 10px 12px 12px;
     }
 
-    .cookie-banner-text {
-        font-size: 14px;
-        line-height: 1.4;
-    }
-
     .cookie-banner-actions {
         margin-top: 8px;
     }
@@ -478,8 +451,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     .cookie-banner-actions .secondary-button {
         min-height: 44px;
         padding: 0 4px;
-        font-size: 14px;
-        letter-spacing: 0.04em;
         white-space: nowrap;
     }
 
@@ -517,11 +488,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     .footer-links {
         gap: 0 12px;
     }
-
-    .footer-legal-link {
-        font-size: 14px;
-    }
-
 }
 
 /* Kleine, flache Handys: Countdown bleibt komplett im Bild */
@@ -554,7 +520,7 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 }
 
 /* 320 px: Zeile über dem Titel bleibt einzeilig und damit unter dem Schädel */
-@media (max-width: 350px) {
+@media (max-width: 359px) {
     .visit-actions {
         flex-direction: column;
         align-items: stretch;
@@ -570,8 +536,12 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     }
 
     .hero-kicker {
-        font-size: 14px;
+        font-size: 15px;
         white-space: nowrap;
+    }
+
+    :where(html.is-h700) .hero-title {
+        font-size: 36px;
     }
 }
 
@@ -609,7 +579,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 
     :where(html.is-quer) .hero-kicker {
         margin-bottom: 6px;
-        font-size: 16px;
     }
 
     :where(html.is-quer) .hero-title {
@@ -619,11 +588,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 
     :where(html.is-quer) .hero-date {
         margin-top: 10px;
-        font-size: 18px;
-    }
-
-    :where(html.is-quer) .hero-entry {
-        font-size: 16px;
     }
 
     :where(html.is-quer) .hero-actions {
@@ -631,7 +595,7 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     }
 }
 
-/* Große Bildschirme: Schrift und Skelett wachsen mit. Bei 1900 px beginnen sie mit den Werten aus layout.css */
+/* Große Bildschirme: Titel und Skelett wachsen mit. Bei 1900 px beginnen sie mit den Werten aus layout.css */
 @media (min-width: 1900px) {
     .hero-photo {
         --size: min(var(--stable-h), 46.3vw, 1400px);
@@ -641,30 +605,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 
     .hero-title {
         font-size: min(5.9vw, var(--stable-h) * 0.12, 180px);
-    }
-
-    .hero-kicker,
-    .hero-entry {
-        font-size: clamp(18px, 0.95vw, 28px);
-    }
-
-    .hero-date {
-        font-size: clamp(22px, 1.16vw, 34px);
-    }
-
-    .hero-actions > a {
-        min-height: clamp(52px, 2.7vw, 76px);
-        padding: 0 clamp(28px, 1.5vw, 44px);
-        font-size: clamp(17px, 0.88vw, 25px);
-    }
-
-    .countdown-title,
-    .countdown-label {
-        font-size: clamp(15px, 0.8vw, 23px);
-    }
-
-    .countdown-number {
-        font-size: clamp(42px, 2.2vw, 64px);
     }
 }
 
@@ -705,7 +645,7 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 
     .primary-button,
     .secondary-button,
-    .hero-badge,
+    .gallery-badge,
     .nl-field input {
         border: 1px solid ButtonText;
     }

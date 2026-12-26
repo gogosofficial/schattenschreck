@@ -54,10 +54,6 @@
     height: auto;
 }
 
-.logo-link .img-fallback-text {
-    font-size: 18px;
-}
-
 .desktop-nav {
     display: flex;
     align-items: center;
@@ -69,13 +65,11 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--text);
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     transition: color 0.2s ease;
+    font: var(--type-button);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
 }
 
 .desktop-nav a::after {
@@ -91,12 +85,6 @@
     transition: transform 0.25s var(--ease-out);
 }
 
-.desktop-nav a:hover,
-.desktop-nav a:focus-visible,
-.desktop-nav a[aria-current="true"] {
-    color: #ffffff;
-}
-
 .desktop-nav a:hover::after,
 .desktop-nav a:focus-visible::after,
 .desktop-nav a[aria-current="true"]::after {
@@ -108,7 +96,6 @@
     padding: 0 18px;
     border: 1px solid var(--red-border);
     background: rgba(194, 13, 24, 0.16);
-    color: #ffffff;
     transition:
         background 0.2s ease,
         border-color 0.2s ease;
@@ -129,14 +116,12 @@
 .header-place {
     display: none;
     margin-left: auto;
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     opacity: 0;
     transition: opacity 0.25s ease;
+    font: var(--type-button);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
 }
 
 .header-place.is-visible {
@@ -252,20 +237,18 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
-    padding: 12px 0;
+    padding: 18px 0;
     border-bottom: 1px solid var(--border-light);
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(26px, 7.5vw, 34px);
-    font-weight: 500;
-    line-height: 1.15;
-    text-transform: uppercase;
     transition: color 0.2s ease;
+    font: var(--type-button);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
 }
 
 .mobile-menu-panel a:hover,
 .mobile-menu-panel a:focus-visible {
-    color: var(--red-glow);
+    background: rgba(243, 237, 226, 0.06);
 }
 
 /* Aktueller Bereich: roter Strich davor, dazu aria-current für Screenreader */
@@ -275,24 +258,19 @@
 }
 
 .mobile-menu-panel .mobile-nav-sub {
-    font-family: var(--font-sans);
-    font-size: 14px;
-    font-weight: 400;
-    text-transform: none;
     text-align: right;
+    font: var(--type-small);
     color: var(--muted);
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .mobile-menu-event {
     margin-top: 24px;
-    color: var(--white);
-    font-size: 17px;
-    line-height: 1.5;
 }
 
 .mobile-menu-event strong {
     display: block;
-    font-size: 19px;
 }
 
 /* =========================================================
@@ -414,35 +392,21 @@ body.intro-active .hero-fog > div {
 
 .hero-kicker {
     margin-bottom: 14px;
-    color: var(--text);
-    font-size: 18px;
-    line-height: 1.4;
 }
 
 .hero-title {
     max-width: 6.4em;
+    text-wrap: balance;
+    font: var(--type-hero);
     color: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(46px, min(7.2vw, var(--stable-h) * 0.12), 112px);
-    font-weight: 600;
-    line-height: 1;
     letter-spacing: -0.012em;
     text-transform: uppercase;
-    text-wrap: balance;
 }
 
 .hero-date {
     margin-top: clamp(18px, var(--stable-h) * 0.028, 30px);
+    font: var(--type-heading);
     color: var(--white);
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.35;
-}
-
-.hero-entry {
-    color: var(--text);
-    font-size: 18px;
-    line-height: 1.5;
 }
 
 .hero-actions {
@@ -454,15 +418,14 @@ body.intro-active .hero-fog > div {
 }
 
 /* Auch im Galerie-Overlay genutzt (Hinweis „Neue Bilder“) */
-.hero-badge {
+.gallery-badge {
     display: inline-flex;
     align-items: center;
     padding: 6px 12px;
     border: 1px solid var(--red-border);
-    background: rgba(194, 13, 24, 0.16);
-    color: var(--white);
-    font-size: 14px;
-    font-weight: 600;
+    background: rgba(20, 8, 9, 0.88);
+    font: var(--type-small);
+    color: var(--muted);
 }
 
 /* Countdown */
@@ -479,14 +442,13 @@ body.intro-active .hero-fog > div {
 }
 
 .countdown-title {
+    font: var(--type-small);
     color: var(--muted);
-    font-size: 15px;
 }
 
 .countdown-status {
+    font: var(--type-strong);
     color: var(--white);
-    font-size: 15px;
-    font-weight: 700;
 }
 
 .countdown-fallback {
@@ -494,8 +456,8 @@ body.intro-active .hero-fog > div {
     padding: 16px 18px;
     border: 1px solid var(--border);
     background: rgba(6, 5, 5, 0.6);
+    font: var(--type-small);
     color: var(--muted);
-    font-size: 15px;
 }
 
 .countdown {
@@ -518,12 +480,9 @@ html.js-enabled:not(.countdown-failed) .countdown {
 
 .countdown-number {
     display: block;
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(28px, 2.6vw, 38px);
-    font-weight: 500;
-    line-height: 1;
     font-variant-numeric: tabular-nums;
+    font: var(--type-count);
+    color: var(--white);
 }
 
 .digit {
@@ -540,16 +499,11 @@ html.js-enabled:not(.countdown-failed) .countdown {
     inset: 0;
 }
 
-.countdown-item:first-child .countdown-number {
-    color: var(--red-glow);
-}
-
 .countdown-label {
     display: block;
     margin-top: 4px;
+    font: var(--type-small);
     color: var(--muted);
-    font-size: 14px;
-    line-height: 1.4;
 }
 
 /* Tag nach dem Event: Dank statt Zahlen */
@@ -557,16 +511,12 @@ html.js-enabled:not(.countdown-failed) .countdown {
     max-width: 52ch;
     padding-left: 18px;
     border-left: 2px solid var(--red-hover);
-    color: var(--text);
 }
 
 .countdown-over-title {
     margin-bottom: 6px;
+    font: var(--type-heading);
     color: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(24px, 2.6vw, 32px);
-    font-weight: 500;
-    line-height: 1.15;
 }
 
 /* =========================================================
@@ -609,7 +559,7 @@ html.js-enabled:not(.countdown-failed) .countdown {
 
 /* =========================================================
    7. ABSCHNITTE ALLGEMEIN
-   Abstände auf der Seite: 8, 16, 24, 40, 64, 96 px. Raster am PC: 12 Spalten, 24 px Abstand.
+   Abstände auf der Seite: 8, 16, 24, 40, 64, 104 px. Raster am PC: 12 Spalten, 24 px Abstand.
 ========================================================= */
 
 .section {
@@ -622,32 +572,20 @@ html.js-enabled:not(.countdown-failed) .countdown {
     scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 40px - var(--section-space));
 }
 
-.section-title,
-.sub-title {
-    color: var(--white);
-    font-family: var(--font-display);
-    font-weight: 600;
-    line-height: 1.06;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
-    text-wrap: balance;
-}
-
 .section-title {
     max-width: 14em;
-    font-size: clamp(40px, 5.6vw, 76px);
+    font: var(--type-section);
+    text-transform: uppercase;
+    color: var(--white);
 }
 
 .sub-title {
-    font-size: clamp(24px, 2.2vw, 28px);
-    font-weight: 500;
-    letter-spacing: 0;
+    font: var(--type-heading);
+    color: var(--white);
 }
 
 .section-text {
     max-width: 52ch;
     margin-top: 16px;
-    color: var(--white);
-    font-size: 18px;
     text-wrap: pretty;
 }

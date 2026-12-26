@@ -64,10 +64,11 @@ schattenschreck/
 │   ├── hash.mjs                Lokales Hilfsskript: erzeugt Passwort-Hashes für die USERS-Variable
 │   ├── check.mjs               Prüft Eventdaten, interne Links, Bilder, Module, Galerie-Bilder und dass nichts von außen geladen wird
 │   ├── hoehentest.mjs          Höhentest im Browser: Beim Ein- und Ausklappen der Adressleiste darf nichts springen
+│   ├── schrifttest.mjs         Schrifttest im Browser: zählt Schriftkombinationen auf allen Besucherseiten (höchstens 10)
 │   ├── bilder.py               Baut Hero-, Hintergrund- und „Mitmachen“-Bilder aus den Galeriefotos
 │   ├── ratelimit.sql           Tabelle für RATE_DB
 │   └── brand/                  Erzeugt Logos und Favicons (siehe CLAUDE.md)
-└── .github/workflows/check.yml Führt check.mjs und hoehentest.mjs bei jedem Push aus
+└── .github/workflows/check.yml Führt check.mjs, hoehentest.mjs und schrifttest.mjs bei jedem Push aus
 ```
 
 Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/images/`. Die Seite lädt beim Aufruf nichts von Dritten nach (so steht es auch in der Datenschutzerklärung, Punkt 5). Die E-Mail-Vorlagen laden ihr Logo mit voller Adresse von der eigenen Domain (`/images/brand/logo-mail.png`) und nutzen nur System-Schriften.
@@ -78,6 +79,22 @@ Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/
 2. In `public/js/modules/config.js` in `GALLERY_SOURCE` beim Jahr unter `images` eine kurze Bildbeschreibung anhängen bzw. ein neues Jahr eintragen. Die Zahl der Beschreibungen ist die Zahl der Bilder; sie werden als alt-Text vorgelesen.
 3. Dasselbe Bild in `public/index.html` im Abschnitt „Galerie“ beim passenden Jahr (`#bilder-<Jahr>`) als `.shot` ergänzen, mit derselben Beschreibung (`data-gallery-year`, `data-gallery-index` ab 0). Neues Jahr: auch einen Knopf `#jahr-<Jahr>` anlegen.
 4. `node tools/check.mjs` ausführen. Das Skript meldet Bilder, die auf der Seite fehlen oder anders beschrieben sind.
+
+### Schriftsystem
+
+Alle Besucherseiten (Startseite, Impressum, Datenschutz, 404, Danke-Seite) benutzen nur die Rollen aus `base.css`:
+
+| Variable | Wofür | Aussehen |
+| --- | --- | --- |
+| `--type-hero` | Titel ganz oben | Oswald 600, Großbuchstaben |
+| `--type-section` | Bereichsüberschrift | Oswald 600, Großbuchstaben, 40 px Handy, 64 px ab 900 px |
+| `--type-heading` | Zwischenüberschrift, wichtige Werte | Oswald 500, 23 px Handy, 26 px ab 900 px |
+| `--type-text`, `--type-strong` | Text, Betonung und Feldnamen | DM Sans 400 und 600, 17 px |
+| `--type-small` | Beschriftungen und Hinweise | DM Sans 400, 15 px |
+| `--type-button` | Button und Menü | Oswald 500, Großbuchstaben, 16 px |
+| `--type-count` | Countdown-Zahlen | Oswald 500, 28 px |
+
+Textfarben: `--white` (hell), `--text` (normal), `--muted` (gedämpft) und `--error` (Warnung und Fehler). Ausnahmen gibt es nur für sehr kleine Handys und Querformat (`responsive.css`). `node tools/schrifttest.mjs` zählt alle Kombinationen und meldet mehr als 10. Das Skript braucht Playwright: `npm install --no-save playwright && npx playwright install chromium`.
 
 ### Dein Besuch und Navigation
 

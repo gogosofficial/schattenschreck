@@ -87,13 +87,11 @@ html.js-enabled:not(.modal-failed) .modal .modal-close {
     height: 46px;
     border: 1px solid var(--border-strong);
     background: var(--bg);
-    color: var(--white);
-    font-size: 26px;
-    line-height: 1;
     cursor: pointer;
     transition:
         border-color 0.2s ease,
         background 0.2s ease;
+    color: var(--white);
 }
 
 html.js-enabled:not(.modal-failed) .modal .modal-close:hover,
@@ -132,9 +130,8 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
 }
 
 .cookie-banner-text {
-    color: var(--text);
-    font-size: 15px;
-    line-height: 1.45;
+    font: var(--type-small);
+    color: var(--muted);
 }
 
 .cookie-banner-actions {
@@ -148,7 +145,6 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
     flex: 1 1 0;
     min-height: 46px;
     padding: 0 12px;
-    font-size: 15px;
 }
 
 .back-top {
@@ -163,12 +159,11 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
     height: 48px;
     border: 1px solid var(--border-strong);
     background: var(--panel);
-    color: var(--white);
-    font-size: 20px;
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
     transform: translateY(8px);
+    color: var(--white);
 }
 
 .back-top.transitions-ready {

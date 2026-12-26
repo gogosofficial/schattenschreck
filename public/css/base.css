@@ -53,7 +53,7 @@
 
     --white: #f3ede2;
     --text: #dcd5ca;
-    --muted: #a9a198;
+    --muted: #b9b0a5;
 
     --red: #c20d18;
     --red-hover: #e4141f;
@@ -64,15 +64,30 @@
     --border: rgba(243, 237, 226, 0.16);
     --border-light: rgba(243, 237, 226, 0.08);
     --border-strong: rgba(243, 237, 226, 0.34);
-    --border-field: rgba(243, 237, 226, 0.6);
+    --border-field: rgba(243, 237, 226, 0.42);
 
     --font-sans: "DM Sans", "DM Sans Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     --font-display: "Oswald", "Oswald Fallback", "Arial Narrow", sans-serif;
 
+    /* SCHRIFTSYSTEM: Alle Besucherseiten benutzen nur diese Rollen (geprüft mit tools/schrifttest.mjs).
+       Bereich = große Überschrift, Zwischen = Zwischenüberschrift und wichtige Werte.
+       Textfarben: --white (hell), --text (normal), --muted (gedämpft), --error (Warnung und Fehler) */
+    --size-hero: clamp(46px, min(7.2vw, var(--stable-h) * 0.12), 112px);
+    --size-section: 40px;
+    --size-heading: 23px;
+    --type-hero: 600 var(--size-hero) / 1 var(--font-display);
+    --type-section: 600 var(--size-section) / 1.08 var(--font-display);
+    --type-heading: 500 var(--size-heading) / 1.25 var(--font-display);
+    --type-text: 400 17px / 1.6 var(--font-sans);
+    --type-strong: 600 17px / 1.6 var(--font-sans);
+    --type-small: 400 15px / 1.5 var(--font-sans);
+    --type-button: 500 16px / 1.2 var(--font-display);
+    --type-count: 500 28px / 1 var(--font-display);
+
     --max-width: 1240px;
     --gutter: 32px;
     --header-height: 72px;
-    --section-space: 96px;
+    --section-space: 104px;
     --panel-red: #130d0d;
     --scroll-offset: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 20px);
     --modal-padding-compensation: 0px;
@@ -80,6 +95,20 @@
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --dur-fast: 0.18s;
     --dur: 0.28s;
+}
+
+/* Gehört zum Schriftsystem, darum hier und nicht in responsive.css */
+@media (min-width: 900px) {
+    :root {
+        --size-section: 64px;
+        --size-heading: 26px;
+    }
+}
+
+@media (max-width: 359px) {
+    :root {
+        --size-section: 36px;
+    }
 }
 
 /* =========================================================
@@ -126,14 +155,12 @@ body {
     padding-right: var(--modal-padding-compensation);
     min-width: 320px;
     background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.65;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
+    font: var(--type-text);
+    color: var(--text);
 }
 
 body.overlay-locked,
@@ -144,7 +171,7 @@ body.intro-active {
 
 ::selection {
     background: var(--red);
-    color: #ffffff;
+    color: var(--white);
 }
 
 img {
@@ -174,9 +201,15 @@ summary,
 h1,
 h2,
 h3,
+h4,
 p,
 figure {
     margin: 0;
+}
+
+strong {
+    font: var(--type-strong);
+    color: var(--white);
 }
 
 :focus-visible {
@@ -216,11 +249,11 @@ section[tabindex="-1"]:focus-visible {
     z-index: 7000;
     padding: 12px 18px;
     background: var(--red);
-    color: #ffffff;
-    font-weight: 600;
     border: 1px solid #ffffff;
     transform: translateY(-200%);
     transition: transform 0.2s ease;
+    font: var(--type-strong);
+    color: var(--white);
 }
 
 .skip-link:focus {
@@ -250,10 +283,7 @@ div[id] {
 /* Bild-Fallbacks: Text statt kaputtem Bild */
 .img-fallback-text {
     display: none;
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: var(--type-heading);
     color: var(--white);
 }
 
@@ -280,13 +310,7 @@ div[id] {
     min-height: 52px;
     padding: 0 28px;
     border: 1px solid transparent;
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    line-height: 1.2;
     text-align: center;
-    text-transform: uppercase;
     cursor: pointer;
     transition:
         background var(--dur-fast) ease,
@@ -294,12 +318,15 @@ div[id] {
         color var(--dur-fast) ease,
         box-shadow var(--dur) var(--ease-out),
         transform var(--dur) var(--ease-out);
+    font: var(--type-button);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
 }
 
 .primary-button {
     border-color: var(--red);
     background: var(--red);
-    color: #ffffff;
 }
 
 .primary-button:hover,
@@ -311,7 +338,6 @@ div[id] {
 .secondary-button {
     border-color: var(--border-strong);
     background: rgba(6, 5, 5, 0.45);
-    color: var(--white);
 }
 
 .secondary-button:hover,
@@ -344,13 +370,13 @@ div[id] {
 .legal-body a,
 .nl-consent a,
 .nl-error a,
+.nl-retry,
 .footer-email,
 .footer-credit-link,
 .footer-legal-link,
 .cookie-banner-text a {
-    color: var(--white);
     text-decoration: underline;
-    text-decoration-color: rgba(243, 237, 226, 0.4);
+    text-decoration-color: var(--red-glow);
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
     transition:
@@ -365,10 +391,10 @@ div[id] {
 .legal-body a:hover,
 .nl-consent a:hover,
 .nl-error a:hover,
+.nl-retry:hover,
 .footer-email:hover,
 .footer-credit-link:hover,
 .footer-legal-link:hover,
 .cookie-banner-text a:hover {
-    color: #ffffff;
-    text-decoration-color: var(--red-glow);
+    color: var(--white);
 }

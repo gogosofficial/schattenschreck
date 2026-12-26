@@ -1,24 +1,6 @@
-/* Schattenschreck – Danke-Seite nach der Newsletter-Bestätigung */
+/* Schattenschreck – Danke-Seite nach der Newsletter-Bestätigung. Schriften, Farben und Button kommen aus base.css */
 
-/* Lokal gehostete Variable Fonts (SIL Open Font License) */
-@font-face { font-family: "Oswald"; src: url("/fonts/oswald.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }
-:root {
-  --bg: #060505;
-  --white: #f3ede2;
-  --text: #dcd5ca;
-  --muted: #a9a198;
-  --red: #c20d18;
-  --red-hover: #e4141f;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: "Oswald", "Arial Narrow", sans-serif;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
-  margin: 0;
-  min-width: 320px;
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
@@ -27,83 +9,22 @@ body {
   background:
     radial-gradient(ellipse at 50% 100%, rgba(170, 8, 18, 0.22), transparent 60%),
     var(--bg);
-  color: var(--text);
-  font: 16px/1.6 var(--font-sans);
-  -webkit-font-smoothing: antialiased;
   text-align: center;
 }
-::selection { background: var(--red); color: #fff; }
-:focus-visible { outline: 2px solid var(--red-hover); outline-offset: 4px; }
 
-.thanks { width: 100%; max-width: 520px; }
-
-.thanks-logo {
-  display: block;
-  width: min(300px, 76vw);
-  height: auto;
-  margin: 0 auto;
-}
-.thanks-logo-fallback {
-  display: none;
-  margin: 0;
-  color: var(--white);
-  font: 600 clamp(32px, 9vw, 48px)/1 var(--font-display);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.img-broken { display: none; }
+.thanks { width: 100%; max-width: 560px; }
+.thanks-logo { width: min(300px, 76vw); margin: 0 auto; }
+.thanks-logo-fallback { display: none; font: var(--type-section); color: var(--white); text-transform: uppercase; }
 .img-broken + .thanks-logo-fallback { display: block; }
+.thanks-label { margin: 48px 0 8px; }
 
-.thanks-label {
-  margin: 48px 0 8px;
-  color: var(--white);
-  font-size: 17px;
-}
-.thanks-label span { color: var(--red-hover); }
+h1 { font: var(--type-section); color: var(--white); text-transform: uppercase; text-wrap: balance; }
 
-h1 {
-  margin: 0;
-  color: var(--white);
-  font: 600 clamp(44px, 12vw, 80px)/0.98 var(--font-display);
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
+.thanks-text { max-width: 40ch; margin: 20px auto 0; text-wrap: pretty; }
+.thanks .primary-button { margin-top: 34px; }
 
-.thanks-text {
-  max-width: 420px;
-  margin: 20px auto 0;
-  color: var(--text);
-  font-size: 17px;
-  line-height: 1.65;
-  text-wrap: pretty;
-}
-.thanks-text strong { color: var(--white); font-weight: 600; }
-
-.thanks-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  margin: 34px auto 0;
-  padding: 0 28px;
-  border: 1px solid var(--red);
-  background: var(--red);
-  color: #fff;
-  font: 500 16px var(--font-display);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.28s var(--ease-out), transform 0.28s var(--ease-out);
-}
-.thanks-button:hover { background: var(--red-hover); border-color: var(--red-hover); }
-.thanks-button:active { transform: translateY(1px) scale(0.985); transition-duration: 0.06s; }
-@media (hover: hover) and (pointer: fine) {
-  .thanks-button:hover { box-shadow: 0 12px 32px rgba(178, 8, 18, 0.32); }
-}
-
-.thanks-foot { display: flex; justify-content: center; gap: 4px 24px; margin: 20px 0 0; font-size: 15px; }
-.thanks-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.thanks-foot { display: flex; justify-content: center; gap: 4px 24px; margin-top: 20px; font: var(--type-small); color: var(--muted); }
+.thanks-foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 .thanks-foot a:hover { color: var(--white); }
 
 /* Sanftes Einblenden */
@@ -115,5 +36,5 @@ h1 {
 }
 
 @media (forced-colors: active) {
-  .thanks-button { border: 1px solid ButtonText; }
+  .primary-button { border: 1px solid ButtonText; }
 }

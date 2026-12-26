@@ -32,18 +32,14 @@
 }
 
 .visit-facts dt {
+    font: var(--type-small);
     color: var(--muted);
-    font-size: 15px;
-    line-height: 1.5;
 }
 
 .visit-facts dd {
     margin: 0;
+    font: var(--type-heading);
     color: var(--white);
-    font-family: var(--font-display);
-    font-size: 26px;
-    font-weight: 500;
-    line-height: 1.25;
 }
 
 .visit-actions {
@@ -60,9 +56,9 @@ html:not(.js-enabled) .share-button {
 
 .share-status {
     flex-basis: 100%;
-    color: var(--white);
-    font-size: 16px;
     overflow-wrap: anywhere;
+    font: var(--type-small);
+    color: var(--muted);
 }
 
 .share-status:empty {
@@ -160,27 +156,18 @@ html:not(.js-enabled) .share-button {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: min(var(--stable-h) * 0.42, 340px);
+    min-height: min(var(--stable-h) * 0.36, 290px);
 }
 
 .experience-item h3 {
+    font: var(--type-heading);
     color: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(36px, 4vw, 56px);
-    font-weight: 600;
-    line-height: 1.08;
-    text-transform: uppercase;
-    transition: color 0.4s ease;
 }
 
 .experience-item p {
     max-width: 34ch;
     margin-top: 16px;
-    color: var(--white);
-    font-size: 20px;
-    line-height: 1.55;
     text-wrap: pretty;
-    transition: color 0.4s ease;
 }
 
 .experience-photo {
@@ -189,9 +176,12 @@ html:not(.js-enabled) .share-button {
 
 /* Gedimmt, aber lesbar */
 @media (min-width: 761px) {
-    .is-tracking .experience-item:not(.is-active) h3,
-    .is-tracking .experience-item:not(.is-active) p {
-        color: var(--muted);
+    .experience-item > * {
+        transition: opacity 0.4s ease;
+    }
+
+    .is-tracking .experience-item:not(.is-active) > * {
+        opacity: 0.6;
     }
 }
 
@@ -222,13 +212,9 @@ html:not(.js-enabled) .year-panels {
     padding: 0;
     border: 0;
     background: none;
-    color: var(--muted);
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 500;
-    line-height: 1;
     cursor: pointer;
-    transition: color 0.2s ease;
+    font: var(--type-heading);
+    color: var(--white);
 }
 
 .year-tab::after {
@@ -242,11 +228,6 @@ html:not(.js-enabled) .year-panels {
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.3s var(--ease-out);
-}
-
-.year-tab:hover,
-.year-tab[aria-selected="true"] {
-    color: var(--white);
 }
 
 .year-tab[aria-selected="true"]::after {
@@ -381,25 +362,22 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     padding: 0 16px;
     border: 1px solid var(--border-strong);
     background: transparent;
-    color: var(--text);
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     white-space: nowrap;
     cursor: pointer;
     transition:
         border-color 0.2s ease,
         background 0.2s ease,
         color 0.2s ease;
+    font: var(--type-button);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
 }
 
 .gallery-nav-button:hover,
 .gallery-nav-button:focus-visible {
     border-color: var(--red);
     background: rgba(243, 237, 226, 0.07);
-    color: #ffffff;
 }
 
 /* Rahmen genau so groß wie das Bild: --ratio (Breite durch Höhe) setzt gallery.js.
@@ -425,11 +403,11 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     justify-content: center;
     padding: 20px;
     text-align: center;
-    font-size: 15px;
-    color: var(--muted);
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.2s ease;
+    font: var(--type-small);
+    color: var(--muted);
 }
 
 .gallery-stage.stage-busy::before {
@@ -462,21 +440,19 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     inset: 0;
     padding: 20px;
     text-align: center;
-    font-size: 15px;
+    font: var(--type-small);
     color: var(--muted);
 }
 
 .gallery-counter {
     grid-area: info;
-    color: var(--muted);
-    font-size: 15px;
     white-space: nowrap;
+    font: var(--type-small);
+    color: var(--muted);
 }
 
 .gallery-counter-num {
     margin-right: 8px;
-    color: var(--white);
-    font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
 
@@ -486,17 +462,17 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     justify-self: end;
     align-items: center;
     min-height: 44px;
-    color: var(--muted);
-    font-size: 15px;
     text-decoration: underline;
     text-decoration-color: rgba(243, 237, 226, 0.3);
     text-underline-offset: 4px;
     transition: color 0.2s ease;
+    font: var(--type-small);
+    color: var(--muted);
 }
 
 .gallery-download:hover,
 .gallery-download:focus-visible {
-    color: #ffffff;
+    color: var(--white);
 }
 
 /* =========================================================
@@ -540,9 +516,8 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 .nl-field label {
     display: block;
     margin-bottom: 8px;
+    font: var(--type-strong);
     color: var(--white);
-    font-size: 17px;
-    font-weight: 600;
 }
 
 .nl-field input {
@@ -553,14 +528,13 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     border: 1px solid var(--border-field);
     border-radius: 0;
     background: var(--bg);
-    color: var(--white);
-    font-family: var(--font-sans);
-    font-size: 17px; /* ≥ 16px verhindert Auto-Zoom auf iOS */
     -webkit-appearance: none;
     appearance: none;
     transition:
         border-color var(--dur-fast) ease,
         box-shadow var(--dur-fast) ease;
+    font: var(--type-text);
+    color: var(--text);
 }
 
 .nl-field input:hover {
@@ -586,9 +560,8 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 .nl-field-err {
     margin: 8px 0 0;
+    font: var(--type-small);
     color: var(--error);
-    font-size: 15px;
-    line-height: 1.5;
 }
 
 .nl-field-err:empty {
@@ -608,7 +581,6 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     display: grid;
     grid-template-columns: 24px 1fr;
     gap: 12px;
-    margin: 4px 0 0;
 }
 
 .nl-consent input {
@@ -617,7 +589,7 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     width: 24px;
     height: 24px;
     margin: 2px 0 0;
-    border: 1px solid var(--border-field);
+    border: 1px solid rgba(243, 237, 226, 0.6);
     border-radius: 0;
     background: var(--bg);
     -webkit-appearance: none;
@@ -651,8 +623,8 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 .nl-error {
     margin: 20px 0 0;
+    font: var(--type-small);
     color: var(--error);
-    font-size: 15px;
 }
 
 .nl-error:empty {
@@ -681,7 +653,7 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     height: 14px;
     border-radius: 50%;
     border: 2px solid rgba(255, 255, 255, 0.35);
-    border-top-color: #ffffff;
+    border-top-color: var(--white);
     animation: nl-spin 0.8s linear infinite;
 }
 
@@ -698,9 +670,8 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 .nl-note {
+    font: var(--type-small);
     color: var(--muted);
-    font-size: 15px;
-    line-height: 1.5;
 }
 
 .newsletter-success:focus {
@@ -713,8 +684,6 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 .newsletter-success strong {
-    color: var(--white);
-    font-weight: 600;
     overflow-wrap: anywhere;
 }
 
@@ -724,16 +693,8 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     padding: 8px 0;
     border: 0;
     background: none;
-    color: var(--white);
-    font-size: 16px;
-    text-decoration: underline;
-    text-decoration-color: var(--red-hover);
-    text-underline-offset: 3px;
+    text-align: left;
     cursor: pointer;
-}
-
-.nl-retry:hover {
-    color: #ffffff;
 }
 
 /* =========================================================
@@ -790,8 +751,6 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 .join .section-title {
     max-width: 7em;
-    font-size: clamp(42px, 6.2vw, 92px);
-    line-height: 1;
 }
 
 .join .section-text {
@@ -834,29 +793,22 @@ footer {
     height: auto;
 }
 
-.footer-logo-frame .img-fallback-text {
-    font-size: 18px;
-}
-
 .footer-description {
     max-width: 64ch;
     margin-top: 8px;
-    color: var(--text);
-    font-size: 16px;
-    line-height: 1.5;
+    font: var(--type-small);
+    color: var(--muted);
 }
 
 .footer-contact-label {
+    font: var(--type-small);
     color: var(--muted);
-    font-size: 15px;
 }
 
 .footer-email {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 16px;
-    font-weight: 600;
     overflow-wrap: anywhere;
 }
 
@@ -869,14 +821,13 @@ footer {
     margin-top: 24px;
     padding-top: 16px;
     border-top: 1px solid var(--border-light);
+    font: var(--type-small);
     color: var(--muted);
-    font-size: 15px;
 }
 
 .footer-credit-heart {
     display: inline-block;
     margin: 0 2px;
-    color: var(--red-hover);
 }
 
 .footer-links {
@@ -890,9 +841,9 @@ footer {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--text);
-    font-size: 15px;
     cursor: pointer;
+    font: var(--type-small);
+    color: var(--muted);
 }
 
 button.footer-legal-link {
@@ -901,7 +852,6 @@ button.footer-legal-link {
     padding: 0;
     border: 0;
     background: none;
-    font-family: inherit;
 }
 
 /* =========================================================
@@ -911,7 +861,6 @@ button.footer-legal-link {
 .header-back {
     min-height: 44px;
     padding: 0 clamp(10px, 3vw, 18px);
-    font-size: clamp(13px, 3.8vw, 15px);
     white-space: nowrap;
 }
 
@@ -925,19 +874,9 @@ button.footer-legal-link {
 
 .legal-title {
     margin: 0 0 32px;
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(38px, 5.4vw, 72px);
-    font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: -0.01em;
+    font: var(--type-section);
     text-transform: uppercase;
-}
-
-.legal-body {
-    color: var(--text);
-    font-size: 17px;
-    line-height: 1.7;
+    color: var(--white);
 }
 
 .legal-body p {
@@ -949,18 +888,12 @@ button.footer-legal-link {
     margin-bottom: 0;
 }
 
-.legal-body strong {
-    color: var(--white);
-}
-
 .legal-body h2 {
     margin: 40px 0 8px;
-    color: var(--white);
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.3;
     text-wrap: balance;
     scroll-margin-top: var(--scroll-offset);
+    font: var(--type-heading);
+    color: var(--white);
 }
 
 .legal-body ul {
@@ -975,10 +908,8 @@ button.footer-legal-link {
 .legal-body code {
     padding: 1px 6px;
     background: rgba(243, 237, 226, 0.08);
-    color: var(--white);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14px;
     overflow-wrap: anywhere;
+    font: inherit;
 }
 
 /* Inhaltsverzeichnis mit Sprungmarken */
@@ -989,12 +920,8 @@ button.footer-legal-link {
 }
 
 .legal-toc-title {
+    font: var(--type-heading);
     color: var(--white);
-    font-family: var(--font-display);
-    font-size: 21px;
-    font-weight: 500;
-    line-height: 1.3;
-    text-transform: uppercase;
 }
 
 .legal-body .legal-toc-title {
