@@ -267,12 +267,16 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 
     .visit-steps ol {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 8px;
         margin-top: 16px;
     }
 
+    .visit-row {
+        min-height: 48px;
+    }
+
     .visit-steps li::before {
-        font-size: 64px;
+        font-size: 48px;
     }
 
     .experience-layout {
@@ -405,10 +409,26 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
         grid-template-columns: 1fr;
     }
 
-    .visit-actions,
     .join-actions {
         flex-direction: column;
         align-items: stretch;
+    }
+
+    /* Zwei Buttons nebeneinander wie im Hero */
+    .visit-actions {
+        gap: 8px;
+    }
+
+    .visit-actions > a,
+    .visit-actions > button {
+        flex: 1 1 0;
+        padding: 0 4px;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+    }
+
+    html:not(.js-enabled) .visit-actions > a {
+        flex-basis: 100%;
     }
 
     .hero-actions {
@@ -428,7 +448,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
         margin-top: 18px;
     }
 
-    .visit-actions > *,
     .join-actions .primary-button,
     .newsletter-submit,
     .connect-whatsapp .secondary-button {

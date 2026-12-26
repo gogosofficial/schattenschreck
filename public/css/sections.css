@@ -69,7 +69,7 @@
     align-items: center;
     width: fit-content;
     min-height: 44px;
-    margin-top: 0;
+    margin: -6px 0; /* 44 px zum Antippen, Text auf einer Höhe mit den Nachbarn */
     text-decoration: underline;
     text-decoration-color: var(--red-hover);
     text-underline-offset: 4px;
@@ -171,7 +171,7 @@ html:not(.js-enabled) .share-button {
 }
 
 .visit-steps {
-    margin-top: 64px;
+    margin-top: 40px;
 }
 
 .visit-steps ol {
@@ -201,7 +201,7 @@ html:not(.js-enabled) .share-button {
     min-width: 0.6em;
     color: var(--red-glow);
     font-family: var(--font-display);
-    font-size: 80px;
+    font-size: 64px;
     font-weight: 600;
     line-height: 1;
 }
