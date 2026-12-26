@@ -326,7 +326,6 @@ div[id] {
 }
 
 /* Textlinks: unterstrichen, Linie wird beim Hover rot und kräftiger */
-.text-link,
 .faq-answer-inner a,
 .countdown-fallback a,
 .countdown-over a,
@@ -347,7 +346,6 @@ div[id] {
         text-decoration-color var(--dur-fast) ease;
 }
 
-.text-link:hover,
 .faq-answer-inner a:hover,
 .countdown-fallback a:hover,
 .countdown-over a:hover,
@@ -360,11 +358,4 @@ div[id] {
 .cookie-banner-text a:hover {
     color: #ffffff;
     text-decoration-color: var(--red-glow);
-}
-
-.text-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-weight: 600;
 }

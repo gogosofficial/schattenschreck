@@ -340,10 +340,6 @@
         width: 100%;
     }
 
-    .join-actions .text-link {
-        justify-content: center;
-    }
-
     /* Rückmeldung von „Freunden schicken“ direkt unter den Button, der Link danach */
     .share-status {
         text-align: center;
