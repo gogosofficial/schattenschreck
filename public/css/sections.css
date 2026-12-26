@@ -141,6 +141,14 @@ html:not(.js-enabled) .share-button {
     margin: 0;
 }
 
+/* 45 px zum Antippen, ohne die Zeile höher zu machen */
+.visit-row .text-link {
+    display: inline-block;
+    margin: -12px 0;
+    padding: 12px 0;
+    white-space: nowrap;
+}
+
 /* Warnhinweis: Symbol, Rahmen und Überschrift, nicht nur Farbe */
 .visit-warning {
     display: flex;
@@ -1273,7 +1281,7 @@ button.footer-legal-link {
 
 .legal-toc a {
     display: inline-block;
-    padding: 8px 0;
+    padding: 10px 0;
     line-height: 1.5;
 }
 
