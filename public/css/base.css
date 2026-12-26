@@ -105,6 +105,10 @@ html {
     text-size-adjust: 100%;
 }
 
+html.is-loading {
+    scroll-behavior: auto;
+}
+
 body {
     margin: 0;
     padding: 0;

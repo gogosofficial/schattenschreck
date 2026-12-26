@@ -98,7 +98,7 @@ export function initIntro() {
     }
 
     function frame(now) {
-        const delta = lastTime ? Math.min(Math.max(now - lastTime, 0), 100) : 0;
+        const delta = lastTime ? Math.min(Math.max(now - lastTime, 0), 500) : 0;
         lastTime = now;
         total += delta / 1000;
         if (started) driven += delta;
@@ -106,6 +106,8 @@ export function initIntro() {
             finish();
             return;
         }
+        // Manche Browser stellen beim Aktualisieren trotzdem die alte Scrollposition wieder her
+        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
         watchFrameRate(delta);
         draw(driven / INTRO_CONFIG.durationMs, total);
         rafId = window.requestAnimationFrame(frame);

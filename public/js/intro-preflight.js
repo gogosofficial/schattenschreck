@@ -39,6 +39,12 @@
     try {
         docEl.classList.add("js-enabled");
 
+        // Beim Laden sofort an der richtigen Stelle stehen (Anker, Zurück-Taste) statt dorthin zu gleiten
+        docEl.classList.add("is-loading");
+        window.addEventListener("load", function () {
+            window.setTimeout(function () { docEl.classList.remove("is-loading"); }, 300);
+        });
+
         var fromSubpage = takeSubpageMarker();
         // Zurück aus dem Browser-Cache: Die Seite steht noch, wie sie war. Nur der Merker muss weg
         window.addEventListener("pageshow", function (event) {
