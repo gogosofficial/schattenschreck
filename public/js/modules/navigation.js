@@ -91,6 +91,8 @@ export function initActiveNav() {
     if (entries.length === 0) return;
 
     const visible = new Set();
+    const place = document.getElementById("headerPlace");
+    const mobileLinks = Array.from(document.querySelectorAll('.mobile-menu-panel a[href^="#"]'));
 
     function update() {
         // Der oberste sichtbare Abschnitt gilt als aktiv
@@ -99,6 +101,18 @@ export function initActiveNav() {
             if (entry === active) entry.link.setAttribute("aria-current", "true");
             else entry.link.removeAttribute("aria-current");
         });
+
+        // Handymenü: gleicher Bereich, ganz oben „Startseite“
+        const current = active ? active.link.getAttribute("href") : "#top";
+        mobileLinks.forEach((link) => {
+            if (link.getAttribute("href") === current) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
+        });
+        if (place) {
+            // Beim Ausblenden bleibt der Text stehen, damit er nicht vor dem Verblassen verschwindet
+            if (active) place.textContent = active.link.textContent;
+            place.classList.toggle("is-visible", Boolean(active));
+        }
     }
 
     const observer = new IntersectionObserver(

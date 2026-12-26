@@ -125,10 +125,29 @@
     border-color: var(--red);
 }
 
+/* Am Handy steht neben dem Menü-Knopf, wo man gerade ist */
+.header-place {
+    display: none;
+    margin-left: auto;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.header-place.is-visible {
+    opacity: 1;
+}
+
 .menu-button {
     display: none;
     align-items: center;
     justify-content: center;
+    flex: none;
     width: 46px;
     height: 46px;
     padding: 0;
@@ -237,7 +256,7 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
-    padding: 16px 0;
+    padding: 12px 0;
     border-bottom: 1px solid var(--border-light);
     color: var(--white);
     font-family: var(--font-display);
@@ -251,6 +270,12 @@
 .mobile-menu-panel a:hover,
 .mobile-menu-panel a:focus-visible {
     color: var(--red-glow);
+}
+
+/* Aktueller Bereich: roter Strich davor, dazu aria-current für Screenreader */
+.mobile-menu-panel a[aria-current="true"] > span:first-child {
+    padding-left: 12px;
+    box-shadow: inset 4px 0 0 var(--red-hover);
 }
 
 .mobile-menu-panel .mobile-nav-sub {

@@ -20,6 +20,14 @@
         display: inline-flex;
     }
 
+    .header-place {
+        display: block;
+    }
+
+    .header-inner {
+        gap: 12px;
+    }
+
     /* Foto oben, Text unten. Der Schädel steht etwas rechts der Mitte und bleibt frei */
     .hero {
         align-items: flex-end;
@@ -586,6 +594,10 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 
 /* 320 px: Zeile über dem Titel bleibt einzeilig und damit unter dem Schädel */
 @media (max-width: 350px) {
+    .header-place {
+        display: none;
+    }
+
     .hero-kicker {
         font-size: 14px;
         white-space: nowrap;
