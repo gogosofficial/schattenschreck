@@ -629,6 +629,11 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 
 /* 320 px: Zeile über dem Titel bleibt einzeilig und damit unter dem Schädel */
 @media (max-width: 350px) {
+    /* Zweizeilig: normaler Abstand zu „Wardersee“ */
+    .visit-link {
+        margin: 4px 0 0;
+    }
+
     .header-place {
         display: none;
     }

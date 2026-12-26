@@ -317,6 +317,10 @@ html.modal-failed #galleryModal {
     display: none;
 }
 
+html:not(.js-enabled) .year-panels {
+    margin-top: 24px;
+}
+
 .year-tabs {
     display: flex;
     gap: 32px;
