@@ -158,7 +158,7 @@
 
     .hero-title {
         max-width: 7em;
-        font-size: clamp(42px, 12.4vw, 68px);
+        font-size: clamp(42px, min(12.4vw, 6.4vh), 68px);
     }
 
     .hero-date {

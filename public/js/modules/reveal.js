@@ -101,7 +101,8 @@ function initEntrances() {
                 if (entry.isIntersecting) show(entry.target);
             });
         },
-        { rootMargin: "0px 0px -12% 0px" }
+        // Nach oben fast unbegrenzt: Was beim schnellen Springen übersprungen wurde, erscheint trotzdem
+        { rootMargin: "100000px 0px -12% 0px" }
     );
 
     function show(el) {
