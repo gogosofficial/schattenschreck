@@ -19,9 +19,10 @@ OUT = ROOT / "public/images/brand"
 PUB = ROOT / "public"
 
 BG = (12, 10, 11)       # #0c0a0b  Hintergrund
-RED = (150, 18, 28)     # #96121c  Schrift/Signet
+RED = (150, 18, 28)     # #96121c  Schrift/Signet in den Original-PNGs
+SITE_RED = (200, 20, 31)  # #c8141f  dasselbe Rot wie überall auf der Seite (--red in base.css)
 WHITE = (230, 230, 230)  # #e6e6e6  "HORROR"
-HEX = {"bg": "#0c0a0b", "red": "#96121c", "white": "#e6e6e6"}
+HEX = {"bg": "#0c0a0b", "red": "#c8141f", "white": "#e6e6e6"}
 
 LOGOS = ["logo-quer", "logo-quadrat", "signet-s", "signet-s-horror"]
 PAD = 0.04  # Rand um den Inhalt bei freigestellten Varianten (Anteil der Höhe)
@@ -36,6 +37,16 @@ def layers(img):
     return rd, w
 
 
+def load(name):
+    """Original laden und nur das Rot austauschen, die Form bleibt genau gleich."""
+    src = Image.open(SRC / f"{name}.png").convert("RGB")
+    rd, w = layers(src)
+    out = np.empty((*rd.shape, 3))
+    for i in range(3):
+        out[..., i] = BG[i] + rd * (SITE_RED[i] - BG[i]) + w * (WHITE[i] - BG[i])
+    return Image.fromarray(out.clip(0, 255).round().astype(np.uint8)), rd, w
+
+
 def bbox(mask, pad):
     ys, xs = np.where(mask > 0.5)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
@@ -48,7 +59,7 @@ def transparent_png(rd, w):
     h, wd = rd.shape
     out = np.zeros((h, wd, 4), dtype=np.uint8)
     is_white = w > rd
-    for i, c in enumerate(RED):
+    for i, c in enumerate(SITE_RED):
         out[..., i] = c
     for i, c in enumerate(WHITE):
         out[..., i][is_white] = c
@@ -96,8 +107,7 @@ def save_png(img, path):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name in LOGOS:
-        src = Image.open(SRC / f"{name}.png").convert("RGB")
-        rd, w = layers(src)
+        src, rd, w = load(name)
         full = (0, 0, src.width, src.height)
         box = bbox(np.maximum(rd, w), PAD)
         title = "Schattenschreck Horror" if "horror" in name or "logo" in name else "Schattenschreck"
@@ -107,6 +117,10 @@ def main():
         (OUT / f"{name}.svg").write_text(svg(rd, w, box, title))
         (OUT / f"{name}-dunkel.svg").write_text(svg(rd, w, full, title, background=True))
         print(name, "ok", box)
+
+    # Kopfzeile: gestapelter Schriftzug ohne „HORROR“, das wäre dort zu klein zum Lesen
+    _, rd, w = load("logo-quadrat")
+    (OUT / "logo-kopf.svg").write_text(svg(rd, w * 0, bbox(rd, 0), "Schattenschreck"))
 
     # Altes /images/logo.png (wird evtl. extern verlinkt) aus dem neuen Logo erzeugen
     quer = Image.open(OUT / "logo-quer.png")
@@ -120,8 +134,7 @@ def main():
     save_png(mail.quantize(64, dither=Image.Dither.NONE), OUT / "logo-mail.png")
 
     # Favicons aus dem S-Signet
-    s0 = Image.open(SRC / "signet-s.png").convert("RGB")
-    rd, w = layers(s0)
+    s0, rd, w = load("signet-s")
     m = s0.width  # Rand in Hintergrundfarbe, damit große Ausschnitte nicht schwarz werden
     s = Image.new("RGB", (s0.width + 2 * m, s0.height + 2 * m), BG)
     s.paste(s0, (m, m))
