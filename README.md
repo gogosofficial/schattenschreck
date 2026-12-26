@@ -63,10 +63,11 @@ schattenschreck/
 ├── tools/
 │   ├── hash.mjs                Lokales Hilfsskript: erzeugt Passwort-Hashes für die USERS-Variable
 │   ├── check.mjs               Prüft Eventdaten, interne Links, Bilder, Module, Galerie-Bilder und dass nichts von außen geladen wird
+│   ├── hoehentest.mjs          Höhentest im Browser: Beim Ein- und Ausklappen der Adressleiste darf nichts springen
 │   ├── bilder.py               Baut Hero-, Hintergrund- und „Mitmachen“-Bilder aus den Galeriefotos
 │   ├── ratelimit.sql           Tabelle für RATE_DB
 │   └── brand/                  Erzeugt Logos und Favicons (siehe CLAUDE.md)
-└── .github/workflows/check.yml Führt tools/check.mjs bei jedem Push aus
+└── .github/workflows/check.yml Führt check.mjs und hoehentest.mjs bei jedem Push aus
 ```
 
 Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/images/`. Die Seite lädt beim Aufruf nichts von Dritten nach (so steht es auch in der Datenschutzerklärung, Punkt 5). Die E-Mail-Vorlagen laden ihr Logo mit voller Adresse von der eigenen Domain (`/images/brand/logo-mail.png`) und nutzen nur System-Schriften.
@@ -94,6 +95,17 @@ Maßgeblich ist `EVENT_CONFIG` in `public/js/modules/config.js`. Dieselben Daten
 | `prefers-reduced-motion` | nein |
 
 Unterseiten setzen dafür mit `js/unterseite.js` den Merker `schattenschreck_von_unterseite` in `sessionStorage`, `js/intro-preflight.js` liest und löscht ihn. Jede neue Unterseite braucht das Skript im `<head>` (`check.mjs` meldet, wenn es fehlt). Dauer und Mindest-Bildrate stehen in `INTRO_CONFIG` in `config.js`: Unter 40 Bildern pro Sekunde fällt zuerst der vordere, dann der hintere Nebel weg.
+
+### Feste Fensterhöhe
+
+Am Handy klappt die Adressleiste beim Scrollen ein und aus. In Chrome auf dem iPhone ändern sich dabei `vh`, `svh` und `dvh`, der Hero würde springen. `js/intro-preflight.js` misst die Höhe darum einmal vor dem ersten Bild und setzt auf `<html>` die Variable `--stable-h` und die Klassen `is-h800`, `is-h700`, `is-h560` und `is-quer`. Neu gemessen wird nur bei neuer Breite (Drehen), am PC mit Maus auch bei neuer Höhe. Ohne JavaScript gilt `100svh`.
+
+Im CSS der Startseite also nie `vh`, `svh`, `dvh` oder `max-height` im `@media` verwenden (`check.mjs` meldet es). Den Test im Browser startet man so:
+
+```bash
+npm install --no-save playwright && npx playwright install chromium
+node tools/hoehentest.mjs
+```
 
 ### JavaScript-Module
 

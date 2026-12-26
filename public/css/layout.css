@@ -282,8 +282,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: var(--stable-h);
     padding: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 20px) 0 44px;
     overflow: hidden;
     isolation: isolate;
@@ -314,8 +313,7 @@
 
 /* Quadrat aus tools/bilder.py: Ränder laufen durchsichtig aus. Das Foto darin ist höchstens 660 px breit */
 .hero-photo {
-    --size: min(100vh, 880px);
-    --size: min(100svh, 880px);
+    --size: min(var(--stable-h), 880px);
 
     position: absolute;
     right: max(-20px, calc(50vw - 760px));
@@ -404,7 +402,7 @@ body.intro-active .hero-fog > div {
     max-width: 6.4em;
     color: var(--white);
     font-family: var(--font-display);
-    font-size: clamp(46px, min(7.2vw, 12vh), 112px);
+    font-size: clamp(46px, min(7.2vw, var(--stable-h) * 0.12), 112px);
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.012em;
@@ -413,7 +411,7 @@ body.intro-active .hero-fog > div {
 }
 
 .hero-date {
-    margin-top: clamp(18px, 2.8vh, 30px);
+    margin-top: clamp(18px, var(--stable-h) * 0.028, 30px);
     color: var(--white);
     font-size: 22px;
     font-weight: 700;
@@ -431,7 +429,7 @@ body.intro-active .hero-fog > div {
     flex-wrap: wrap;
     align-items: center;
     gap: 14px;
-    margin-top: clamp(20px, 3.2vh, 32px);
+    margin-top: clamp(20px, var(--stable-h) * 0.032, 32px);
 }
 
 /* Auch im Galerie-Overlay genutzt (Hinweis „Neue Bilder“) */
@@ -448,7 +446,7 @@ body.intro-active .hero-fog > div {
 
 /* Countdown */
 .countdown-section {
-    margin-top: clamp(22px, 4vh, 44px);
+    margin-top: clamp(22px, var(--stable-h) * 0.04, 44px);
 }
 
 .countdown-header {

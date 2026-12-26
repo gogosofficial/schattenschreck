@@ -93,6 +93,18 @@
     box-sizing: border-box;
 }
 
+/* Fensterhöhe, die beim Ein- und Ausklappen der Adressleiste gleich bleibt. js/intro-preflight.js misst sie
+   vor dem ersten Bild und überschreibt den Wert hier. Er gilt nur ohne JavaScript. */
+html {
+    --stable-h: 100vh;
+}
+
+@supports (height: 100svh) {
+    html {
+        --stable-h: 100svh;
+    }
+}
+
 html {
     margin: 0;
     padding: 0;

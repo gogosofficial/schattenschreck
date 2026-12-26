@@ -3,7 +3,8 @@
 //   1. Datum und Zeiten des Events überall zusammenpassen (Quelle: public/js/modules/config.js),
 //   2. interne Links, Anker, Bilder, Skripte und Styles existieren,
 //   3. keine Seite ein Bild, eine Schrift, CSS oder ein Skript von außen lädt (Ausnahme: Google Tag Manager nach Einwilligung),
-//   4. die Galerie-Anzahl zu den Bilddateien und Texten passt.
+//   4. im CSS der Startseite keine Fensterhöhe steht, die am Handy mit der Adressleiste springt (siehe tools/hoehentest.mjs),
+//   5. die Galerie-Anzahl zu den Bilddateien und Texten passt.
 // Läuft bei jedem Push als GitHub Action (.github/workflows/check.yml).
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, posix, relative } from "node:path";
@@ -251,7 +252,16 @@ for (const file of listFiles("email-templates")) {
   for (const [, url] of read(file).matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g)) expect(url.startsWith(ORIGIN + "/"), file, `Bild „${url}“ liegt nicht auf ${ORIGIN}.`);
 }
 
-/* ---------- 4. Galerie ---------- */
+/* ---------- 4. Feste Fensterhöhe ---------- */
+for (const name of ["base", "layout", "sections", "overlays", "intro", "responsive"]) {
+  const file = `public/css/${name}.css`;
+  const css = read(file).replace(/\/\*[\s\S]*?\*\//g, "").replace(/--stable-h: 100s?vh;|@supports \(height: 100svh\)/g, "");
+  for (const [found] of css.matchAll(/[\d.]+[sdl]?v(?:h|min|max|b)\b|@media[^{]*(?:height|aspect-ratio)\s*:[^{]*/g)) {
+    problem(file, `„${found.trim()}“ springt am Handy, wenn die Adressleiste ein- oder ausklappt. Stattdessen --stable-h oder die Klassen is-h800 bis is-quer nehmen (js/intro-preflight.js).`);
+  }
+}
+
+/* ---------- 5. Galerie ---------- */
 const galleryFiles = publicFiles.filter((f) => f.startsWith("public/images/galerie/")).map((f) => posix.basename(f));
 const expectedImages = new Set();
 let total = 0;

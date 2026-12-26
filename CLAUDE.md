@@ -12,6 +12,7 @@ Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions
 - `public/js/intro-preflight.js` und `public/js/unterseite.js` bleiben normale synchrone Skripte im `<head>` (ES5). Das erste entscheidet, ob das Tor kommt, das zweite setzt auf jeder Unterseite (auch Dashboard) den Merker `schattenschreck_von_unterseite`, damit es bei der Rückkehr nicht noch einmal kommt. Regeln: README, „Wann das Tor kommt“.
 - Alle Bilder, Schriften, Icons, CSS und Skripte liegen im Repo. Von außen lädt nur der Google Tag Manager nach Einwilligung (`check.mjs` prüft das).
 - CSS: `base, layout, sections, overlays, intro, responsive` per `<link>` in dieser Reihenfolge, kein `@import`. Breakpoints gehören in `responsive.css`. Login/Dashboard nutzen `app.css`.
+- Höhen auf der Startseite nur über `--stable-h` und die Klassen `is-h800` bis `is-quer` (`intro-preflight.js`), nie `vh`/`svh`/`dvh` oder `max-height` im `@media`: sonst springt der Hero am Handy mit der Adressleiste. Nach Änderungen an Hero, Tor oder Galerie `node tools/hoehentest.mjs` ausführen (Playwright, läuft auch als GitHub Action).
 - Content-Security-Policy in `public/_headers`: keine Inline-Styles, Inline-Skripte oder `on…`-Attribute im HTML. Logos mit Ersatztext bekommen `data-fallback`.
 - Team-Zuteilung steht nur in der Cloudflare-Variable `TEAM_ASSIGN`, nie im Code. PBKDF2 bleibt bei 100000 Iterationen (Limit von Cloudflare Workers).
 - Eventdaten und Galerie: `public/js/modules/config.js`. **Nach jeder Änderung `node tools/check.mjs` ausführen** (läuft auch als GitHub Action).

@@ -85,6 +85,7 @@ export function initTape() {
     resize();
     draw();
     window.addEventListener("resize", () => {
+        if (tape.offsetWidth === width) return; // Nur die Adressleiste: Das Band bleibt, wie es ist
         resize();
         draw();
     }, { passive: true });

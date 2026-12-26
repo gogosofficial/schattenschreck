@@ -17,7 +17,7 @@
     overflow: hidden;
     background: var(--bg);
     perspective: 1200px;
-    perspective-origin: 50% 66%;
+    perspective-origin: 50% calc(var(--stable-h) * 0.66);
     cursor: pointer;
     touch-action: none;
     user-select: none;
@@ -30,9 +30,11 @@ body.intro-active .intro-screen {
     display: block;
 }
 
+/* Höhe fest: Das Tor steht still, auch wenn die Adressleiste ein- oder ausklappt */
 .tor-camera {
     position: absolute;
-    inset: 0;
+    inset: 0 0 auto;
+    height: var(--stable-h);
     transform-style: preserve-3d;
     transform-origin: 50% 66%;
     will-change: transform;
@@ -71,7 +73,7 @@ body.intro-active .intro-screen {
     position: absolute;
     left: 50%;
     bottom: -1%;
-    height: min(80vh, 128vw);
+    height: min(var(--stable-h) * 0.8, 128vw);
     aspect-ratio: 1000 / 900;
     transform: translateX(-50%);
     transform-style: preserve-3d;
@@ -130,7 +132,8 @@ body.intro-active .intro-screen {
 /* Dunkelt die Ränder ab und steht still, während die Kamera fährt */
 .tor-schatten {
     position: absolute;
-    inset: 0;
+    inset: 0 0 auto;
+    height: var(--stable-h);
     background:
         radial-gradient(ellipse 75% 70% at 50% 60%, transparent 45%, rgba(6, 5, 5, 0.75) 100%),
         linear-gradient(rgba(6, 5, 5, 0.75), transparent 34%, transparent 80%, rgba(6, 5, 5, 0.85));
@@ -139,7 +142,7 @@ body.intro-active .intro-screen {
 
 .intro-logo-wrap {
     position: absolute;
-    top: 8%;
+    top: calc(var(--stable-h) * 0.08);
     left: 50%;
     width: min(420px, 74vw);
     transform: translateX(-50%);
@@ -159,7 +162,7 @@ body.intro-active .intro-screen {
 
 .intro-hint {
     position: absolute;
-    top: calc(8% + min(420px, 74vw) * 0.181 + 20px);
+    top: calc(var(--stable-h) * 0.08 + min(420px, 74vw) * 0.181 + 20px);
     left: 0;
     right: 0;
     color: #c9c1b6;
