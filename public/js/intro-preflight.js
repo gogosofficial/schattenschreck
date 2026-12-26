@@ -77,6 +77,7 @@
                 var link = document.createElement("link");
                 link.rel = "preload";
                 link.as = "image";
+                if (name.indexOf("nebel") !== 0) link.fetchPriority = "high"; // Bei langsamem Netz zuerst das Tor, dann der Nebel
                 link.href = "/images/tor/" + name + ".webp";
                 document.head.appendChild(link);
             });
