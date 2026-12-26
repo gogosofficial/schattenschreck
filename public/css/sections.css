@@ -294,7 +294,7 @@ html:not(.js-enabled) .share-button {
 @media (min-width: 761px) {
     .is-tracking .experience-item:not(.is-active) h3,
     .is-tracking .experience-item:not(.is-active) p {
-        color: #857c74;
+        color: var(--muted);
     }
 }
 
@@ -704,13 +704,19 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 .nl-field input[aria-invalid="true"],
 .nl-consent input[aria-invalid="true"] {
     border-color: var(--error);
-    outline: 1px solid var(--error);
+    box-shadow: 0 0 0 1px var(--error);
+}
+
+/* Fehlerfeld mit Cursor darin: ein Rahmen, nicht zwei */
+.nl-field input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(255, 138, 138, 0.35);
 }
 
 .nl-field-err {
-    margin: 6px 0 0;
+    margin: 8px 0 0;
     color: var(--error);
-    font-size: 14px;
+    font-size: 16px;
+    line-height: 1.45;
 }
 
 .nl-field-err:empty {
@@ -755,9 +761,9 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 .nl-error {
-    margin: 18px 0 0;
+    margin: 16px 0 0;
     color: var(--error);
-    font-size: 15px;
+    font-size: 16px;
 }
 
 .nl-error:empty {
@@ -795,8 +801,8 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 .nl-note {
-    margin: 12px 0 0;
-    color: var(--muted);
+    margin: 16px 0 0;
+    color: var(--text);
     font-size: 16px;
 }
 
@@ -852,12 +858,13 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 .nl-retry {
-    margin: 16px 0 0;
-    padding: 8px 4px;
+    min-height: 44px;
+    margin: 8px 0 0;
+    padding: 8px 0;
     border: 0;
     background: none;
-    color: var(--muted);
-    font-size: 15px;
+    color: var(--white);
+    font-size: 16px;
     text-decoration: underline;
     text-decoration-color: var(--red-hover);
     text-underline-offset: 3px;
