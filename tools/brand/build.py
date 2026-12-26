@@ -20,9 +20,9 @@ PUB = ROOT / "public"
 
 BG = (12, 10, 11)       # #0c0a0b  Hintergrund
 RED = (150, 18, 28)     # #96121c  Schrift/Signet in den Original-PNGs
-SITE_RED = (200, 20, 31)  # #c8141f  dasselbe Rot wie überall auf der Seite (--red in base.css)
+SITE_RED = (181, 16, 27)  # #b5101b  dasselbe Rot wie überall auf der Seite (--red in base.css)
 WHITE = (230, 230, 230)  # #e6e6e6  "HORROR"
-HEX = {"bg": "#0c0a0b", "red": "#c8141f", "white": "#e6e6e6"}
+HEX = {"bg": "#0c0a0b", "red": "#b5101b", "white": "#e6e6e6"}
 
 LOGOS = ["logo-quer", "logo-quadrat", "signet-s", "signet-s-horror"]
 PAD = 0.04  # Rand um den Inhalt bei freigestellten Varianten (Anteil der Höhe)
@@ -117,10 +117,6 @@ def main():
         (OUT / f"{name}.svg").write_text(svg(rd, w, box, title))
         (OUT / f"{name}-dunkel.svg").write_text(svg(rd, w, full, title, background=True))
         print(name, "ok", box)
-
-    # Kopfzeile: gestapelter Schriftzug ohne „HORROR“, das wäre dort zu klein zum Lesen
-    _, rd, w = load("logo-quadrat")
-    (OUT / "logo-kopf.svg").write_text(svg(rd, w * 0, bbox(rd, 0), "Schattenschreck"))
 
     # Altes /images/logo.png (wird evtl. extern verlinkt) aus dem neuen Logo erzeugen
     quer = Image.open(OUT / "logo-quer.png")

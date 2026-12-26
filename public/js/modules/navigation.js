@@ -101,7 +101,7 @@ export function initActiveNav() {
             else entry.link.removeAttribute("aria-current");
         });
 
-        // Handymenü: gleicher Bereich, ganz oben „Startseite“
+        // Handymenü: gleicher Bereich, ganz oben ist keiner markiert
         const current = active ? active.link.getAttribute("href") : "#top";
         mobileLinks.forEach((link) => {
             if (link.getAttribute("href") === current) link.setAttribute("aria-current", "true");

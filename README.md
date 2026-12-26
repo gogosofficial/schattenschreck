@@ -24,16 +24,16 @@ schattenschreck/
 │   │   ├── base.css            Schriften, Design-Tokens, Basis, Buttons & Links
 │   │   ├── layout.css          Kopfzeile & Navigation, Startbereich, Abschnitte allgemein
 │   │   ├── sections.css        Besuch, Erlebnis, Galerie, Newsletter, Mitmachen, Footer, Rechtsseiten
-│   │   ├── overlays.css        Galerie-Dialog, Cookie-Banner, Nach-oben-Button
+│   │   ├── overlays.css        Galerie-Dialog, Cookie-Banner
 │   │   ├── intro.css           Intro, Auftritt der Fotos beim Scrollen
-│   │   ├── responsive.css      Breakpoints, reduzierte Bewegung, Kontrast
+│   │   ├── responsive.css      Was Tablet und PC anders machen, Querformat, reduzierte Bewegung, Kontrast
 │   │   ├── app.css             Styles für Login und Dashboard (gleiche Farben & Schriften)
 │   │   └── 404.css, danke.css  Styles der Fehler- und der Newsletter-Danke-Seite
 │   └── js/
 │       ├── intro-preflight.js  Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Intro läuft (siehe „Wann das Intro kommt“); leitet alte Links (/#impressumModal, /#datenschutzModal) weiter; gibt die Seite frei, falls main.js nicht lädt
 │       ├── unterseite.js       Merker im <head> aller Unterseiten: von dort zurück zur Startseite kommt kein Intro
 │       ├── main.js             Einstieg der Startseite: importiert die Module und startet sie einzeln abgesichert
-│       ├── legal.js            Einstieg von /impressum und /datenschutz (Cookie-Einstellungen, Header, Nach-oben-Button)
+│       ├── legal.js            Einstieg von /impressum und /datenschutz (Cookie-Einstellungen, Kopfzeile)
 │       ├── danke.js            Einstieg von /newsletter-danke
 │       ├── modules/            Native ES-Module
 │       │   ├── config.js       Eventdaten, Galerie, Intro-Feinabstimmung, GTM-ID (HIER ANPASSEN)
@@ -42,8 +42,8 @@ schattenschreck/
 │       │   ├── overlays.js     Öffnen/Schließen, Escape, Fokusfalle für Menü und Galerie
 │       │   ├── images.js       Ersatztext, wenn ein Logo nicht lädt (<img data-fallback>)
 │       │   ├── share.js        „Freunden schicken“: Teilen-Menü oder Link kopieren (Text steht am Button in index.html)
-│       │   ├── experience.js   „Mehr als nur erschrecken“: Foto wechselt mit dem Punkt, der gerade gelesen wird
-│       │   ├── reveal.js       Kopfzeile, Nach-oben-Knopf, Fotos kommen aus der Dunkelheit
+│       │   ├── tape.js         Flatterband: weht leicht und beim schnellen Scrollen stärker
+│       │   ├── reveal.js       Kopfzeile, Fotos kommen aus der Dunkelheit
 │       │   ├── intro.js        Ablauf des Intros: wo das Licht steht, Überspringen, langsame Geräte
 │       │   ├── fog.js          Zeichnet Licht, Nebel und Fotos des Intros (WebGL)
 │       │   └── navigation.js, gallery.js, countdown.js, newsletter.js, consent.js
@@ -78,7 +78,7 @@ Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/
 
 1. Bild als `<Jahr>-<Nr>.webp` (Anzeige) und `<Jahr>-<Nr>.jpg` (Link „Bild in voller Größe öffnen“) nach `public/images/galerie/` legen, Hochformat 3:4.
 2. In `public/js/modules/config.js` in `GALLERY_SOURCE` beim Jahr unter `images` eine kurze Bildbeschreibung anhängen bzw. ein neues Jahr eintragen. Die Zahl der Beschreibungen ist die Zahl der Bilder; sie werden als alt-Text vorgelesen.
-3. Dasselbe Bild in `public/index.html` im Abschnitt „Galerie“ beim passenden Jahr (`#bilder-<Jahr>`) als `.shot` ergänzen, mit derselben Beschreibung (`data-gallery-year`, `data-gallery-index` ab 0). Neues Jahr: auch einen Knopf `#jahr-<Jahr>` anlegen.
+3. Dasselbe Bild in `public/index.html` im Abschnitt „Galerie“ in `#shots` hinter den anderen Bildern des Jahres als `.shot` ergänzen, mit derselben Beschreibung (`data-gallery-year`, `data-gallery-index` ab 0). Neues Jahr: Das erste Bild bekommt `id="bilder-<Jahr>"` und das Schild `.shot-year`, dazu kommt ein Knopf mit `data-year` in `#yearTabs`.
 4. `node tools/check.mjs` ausführen. Das Skript meldet Bilder, die auf der Seite fehlen oder anders beschrieben sind.
 
 ### Schriftsystem
@@ -87,22 +87,21 @@ Alle Besucherseiten (Startseite, Impressum, Datenschutz, 404, Danke-Seite) benut
 
 | Variable | Wofür | Aussehen |
 | --- | --- | --- |
-| `--type-section` | Bereichsüberschrift | Oswald 600, Großbuchstaben, 38 px Handy, 60 px ab 900 px |
-| `--type-large` | Die vier Punkte bei „Mehr als nur Erschrecken“ | Oswald 500, 32 px Handy, 44 px ab 900 px |
-| `--type-heading` | Zwischenüberschrift, wichtige Werte, Handymenü | Oswald 500, 23 px Handy, 26 px ab 900 px |
+| `--type-poster` | Das Größte im Bereich: Satz im Startbereich, die vier Zeilen bei „Dein Besuch“, Handymenü | Oswald 700, Großbuchstaben, 57 px bei 390 px Breite, 104 px bei 1440 px |
+| `--type-section` | Bereichsüberschrift | Oswald 700, Großbuchstaben, 46 px bei 390 px Breite, 84 px bei 1440 px |
+| `--type-heading` | Zwischenüberschrift, Datum, Jahre | Oswald 600, Großbuchstaben, 22 px Handy, 28 px ab 900 px |
 | `--type-text`, `--type-strong` | Text, Betonung und Feldnamen | DM Sans 400 und 600, 17 px |
-| `--type-small` | Beschriftungen und Hinweise | DM Sans 400, 15 px |
-| `--type-button` | Button und Menü | Oswald 500, 18 px |
-| `--type-number` | Die 31 im Datum | Oswald 600, 88 px |
+| `--type-small` | Zusätze und Hinweise | DM Sans 400, 15 px |
+| `--type-button` | Knöpfe und Menü am PC | Oswald 600, Großbuchstaben, 17 px |
 
-Textfarben: `--white` (hell), `--text` (normal) und `--muted` (gedämpft). Es gibt genau ein Rot, `--red` (`#c8141f`), auch im Logo (`tools/brand/build.py`). Es steht in Flächen, Linien und Symbolen, nie als Textfarbe: Dafür wäre es auf Schwarz zu dunkel. `node tools/schrifttest.mjs` zählt alle Kombinationen und meldet mehr als 10. Das Skript braucht Playwright: `npm install --no-save playwright && npx playwright install chromium`.
+Textfarben: `--white` (hell), `--text` (normal) und `--muted` (gedämpft). Es gibt genau ein Rot, `--red` (`#b5101b`), auch im Logo (`tools/brand/build.py`). Es steht in Flächen, Linien und Symbolen, nie als Textfarbe: Dafür wäre es auf Schwarz zu dunkel. `node tools/schrifttest.mjs` zählt alle Kombinationen und meldet mehr als 10. Das Skript braucht Playwright: `npm install --no-save playwright && npx playwright install chromium`.
 
 ### Dein Besuch und Navigation
 
-- „Dein Besuch“: oben eine Karte mit Datum, Einlass, Ort und Eintritt, darunter gleich gebaute Felder (`.visit-info`): Symbol, Überschrift, ein Satz. Die Überschrift ist immer schon die Antwort („Fotos ohne Blitz“). Eine neue Info kommt als weiteres `<li>` dazu. Der Warnhinweis bleibt das erste Feld.
+- „Dein Besuch“ ist wie ein Event-Plakat gebaut: vier große Zeilen (`.poster`: Datum, Einlass, Ort, Eintritt), dann der Warnhinweis mit Absperrband, dann das Kleingedruckte (`.visit-notes`). Dort ist die Überschrift schon die Antwort („Fotos ohne Blitz“), ein Satz kommt nur dazu, wenn er etwas Neues sagt. Eine neue Info ist ein weiteres `<li>`. Der Bereich soll am Handy etwa 1000 px hoch bleiben.
 - Alte Links auf `/#faq` und `/#frage-alter` landen in „Dein Besuch“.
 - Navigation: Besuch, Erlebnis, Galerie, Newsletter. „Mitmachen“ steht bewusst nur ganz unten auf der Seite.
-- Das Logo in der Kopfzeile erscheint auf der Startseite erst, wenn das große Logo weggescrollt ist.
+- Es gibt nur ein Logo auf der Seite, das in der Kopfzeile. Oben im Startbereich ist es größer, beim Scrollen wird es kleiner und die Kopfzeile voll deckend.
 - Datenschutz: Jede Überschrift hat eine Sprungmarke (`#punkt-1` und so weiter). Neue Punkte auch ins Inhaltsverzeichnis oben eintragen.
 
 ### Eventdaten ändern

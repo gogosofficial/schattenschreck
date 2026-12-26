@@ -25,8 +25,9 @@
         border-color 0.25s ease;
 }
 
+/* Beim Scrollen ganz deckend: Kein Text scheint durch */
 .header.scrolled {
-    background: rgba(7, 6, 6, 0.94);
+    background: var(--bg);
     border-bottom-color: var(--border);
 }
 
@@ -35,36 +36,33 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 32px;
+    gap: 24px;
 }
 
 .logo-link {
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
+    min-height: 44px;
 }
 
 .header-logo {
-    width: auto;
-    height: 46px;
+    width: 188px;
+    height: auto;
 }
 
-/* Startseite: Das große Logo steht schon im Bild, das kleine kommt erst danach (js/modules/reveal.js) */
-.js-enabled .header-home .logo-link {
-    visibility: hidden;
-    opacity: 0;
-    transition:
-        opacity 0.25s ease,
-        visibility 0.25s ease;
+/* Startseite ganz oben: Hier ist es das einzige Logo, darum größer */
+.header-home .header-logo {
+    transform-origin: 0 50%;
+    transition: transform 0.35s var(--ease-out);
 }
 
-.js-enabled .header-home.has-logo .logo-link {
-    visibility: visible;
-    opacity: 1;
+.header-home:not(.scrolled) .header-logo {
+    transform: scale(1.3);
 }
 
 .desktop-nav {
-    display: flex;
+    display: none;
     align-items: center;
     gap: 36px;
 }
@@ -75,6 +73,8 @@
     align-items: center;
     min-height: 44px;
     font: var(--type-button);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     color: var(--white);
 }
 
@@ -98,7 +98,7 @@
 }
 
 .menu-button {
-    display: none;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: none;
@@ -114,8 +114,8 @@
 
 .menu-icon {
     position: relative;
-    width: 26px;
-    height: 12px;
+    width: 30px;
+    height: 13px;
 }
 
 .menu-icon span {
@@ -123,7 +123,7 @@
     left: 0;
     top: 0;
     width: 100%;
-    height: 2px;
+    height: 3px;
     background: currentColor;
     transition: transform 0.25s var(--ease-out);
 }
@@ -140,72 +140,136 @@
     transform: translateY(-5px) rotate(-45deg);
 }
 
-/* Mobiles Menü: vollflächig unter der Kopfzeile */
+/* Handymenü: bildfüllend, das Skelett am Zaun im roten Nebel, unten die Eckdaten */
 .mobile-menu {
     position: fixed;
     inset: 0;
     z-index: 999;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(var(--header-height) + env(safe-area-inset-top, 0px)) 0 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--bg);
     visibility: hidden;
+    opacity: 0;
     pointer-events: none;
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
 }
 
 .mobile-menu.open {
     visibility: visible;
+    opacity: 1;
     pointer-events: auto;
+    transition: opacity 0.25s ease; /* sofort sichtbar, damit der erste Punkt den Fokus bekommt */
 }
 
 .mobile-menu-background {
     position: absolute;
     inset: 0;
-    background: var(--bg);
-    opacity: 0;
-    transition: opacity 0.2s ease;
+    overflow: hidden;
 }
 
-.mobile-menu.open .mobile-menu-background {
-    opacity: 1;
+.mobile-menu-background img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(100%, 600px);
+    height: min(100%, 800px);
+    object-fit: cover;
+    object-position: 85% 50%;
+    transform: scale(1.12);
+    transform-origin: 80% 40%;
+    transition: transform 1.2s var(--ease-out);
+}
+
+.mobile-menu.open .mobile-menu-background img {
+    transform: none;
+}
+
+/* Links dunkel für die Punkte, unten dunkel für die Eckdaten */
+.mobile-menu-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, var(--bg) 90px, rgba(7, 6, 6, 0) 46%),
+        linear-gradient(to bottom, rgba(7, 6, 6, 0.9), rgba(7, 6, 6, 0) 34%),
+        linear-gradient(to right, rgba(7, 6, 6, 0.8), rgba(7, 6, 6, 0) 80%);
 }
 
 .mobile-menu-panel {
-    position: absolute;
-    top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
-    left: 0;
-    right: 0;
-    bottom: 0;
-    overflow-y: auto;
-    padding: 8px var(--gutter) calc(32px + env(safe-area-inset-bottom, 0px));
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.mobile-menu.open .mobile-menu-panel {
-    opacity: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    padding: 16px var(--gutter);
 }
 
 .mobile-menu-panel a {
-    display: flex;
-    align-items: center;
-    min-height: 68px;
-    border-bottom: 1px solid var(--border);
-    font: var(--type-heading);
+    padding: 10px 0;
+    font: var(--type-poster);
+    text-transform: uppercase;
     color: var(--white);
 }
 
+.mobile-menu-panel a[aria-current="true"] {
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 6px;
+    text-underline-offset: 8px;
+}
+
+.mobile-menu-foot {
+    position: relative;
+    margin: 0 var(--gutter);
+    padding: 16px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+    border-top: 4px solid var(--red);
+    color: var(--white);
+}
+
+/* Die Punkte kommen beim Öffnen kurz nacheinander herein */
+.mobile-menu-panel a,
+.mobile-menu-foot {
+    opacity: 0;
+    transform: translateX(-28px);
+    transition:
+        opacity 0.35s ease,
+        transform 0.5s var(--ease-out);
+}
+
+.mobile-menu.open .mobile-menu-panel a,
+.mobile-menu.open .mobile-menu-foot {
+    opacity: 1;
+    transform: none;
+}
+
+.mobile-menu.open .mobile-menu-panel a:nth-child(1) { transition-delay: 0.06s; }
+.mobile-menu.open .mobile-menu-panel a:nth-child(2) { transition-delay: 0.12s; }
+.mobile-menu.open .mobile-menu-panel a:nth-child(3) { transition-delay: 0.18s; }
+.mobile-menu.open .mobile-menu-panel a:nth-child(4) { transition-delay: 0.24s; }
+.mobile-menu.open .mobile-menu-foot { transition-delay: 0.32s; }
+
 /* =========================================================
    5. STARTBEREICH
-   Ein Bild, das Logo, eine Zeile, ein Knopf. Das Intro endet genau auf diesem Bild:
+   Ein Bild, ein Satz, die Eckdaten, ein Knopf. Das Intro endet genau auf diesem Bild:
    js/modules/intro.js misst .hero-photo aus.
 ========================================================= */
 
+/* 30 px bleiben frei, damit das Flatterband noch auf den ersten Bildschirm passt */
 .hero {
-    --photo-height: clamp(560px, var(--stable-h), 900px);
+    --photo-height: clamp(440px, var(--stable-h) * 0.82, 800px);
     --photo-width: calc(var(--photo-height) * 2.25);
 
     position: relative;
     display: flex;
-    align-items: center;
-    min-height: max(var(--stable-h), 560px);
-    padding: calc(var(--header-height) + env(safe-area-inset-top, 0px)) 0 40px;
+    align-items: flex-end;
+    min-height: max(var(--stable-h) - 30px, 500px);
+    padding: calc(var(--header-height) + env(safe-area-inset-top, 0px)) 0 36px;
     overflow: hidden;
     isolation: isolate;
 }
@@ -216,20 +280,20 @@
     z-index: -1;
 }
 
-/* Leichter Schatten hinter dem Menü, unter Logo und Text */
+/* Leichter Schatten hinter Logo und Menü */
 .hero-visual::after {
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 110px;
-    background: linear-gradient(rgba(7, 6, 6, 0.6), rgba(7, 6, 6, 0));
+    height: 130px;
+    background: linear-gradient(rgba(7, 6, 6, 0.85), rgba(7, 6, 6, 0));
 }
 
 /* Die Gestalt steht im Bild bei 46 % der Breite. Alle Bildränder laufen in die Hintergrundfarbe aus */
 .hero-photo {
     position: absolute;
     top: 0;
-    left: calc(64vw - var(--photo-width) * 0.46);
+    left: calc(50vw - var(--photo-width) * 0.455);
     width: var(--photo-width);
     height: var(--photo-height);
     max-width: none;
@@ -243,15 +307,15 @@
     right: 0;
     height: var(--photo-height);
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent 25%, #000 60%);
-    mask-image: linear-gradient(to right, transparent 25%, #000 60%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
 }
 
 .hero-fog > div {
     position: absolute;
-    left: -30%;
+    left: -60%;
     bottom: -6%;
-    width: 160%;
+    width: 220%;
     height: 70%;
     background: url("/images/hero/nebel-vorne.webp") 0 0 / 100% 100%;
     opacity: 0.4;
@@ -284,27 +348,79 @@ body.intro-active .hero-fog > div {
     position: relative;
 }
 
-.hero-logo {
-    width: clamp(340px, 34vw, 560px);
+/* Dunkelt das Bild ab, wo der Text beginnt. Hängt am Text, damit es bei jeder Bildschirmhöhe passt */
+.hero-inner::before {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: calc(var(--gutter) * -1);
+    bottom: -36px;
+    left: calc(var(--gutter) * -1);
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(7, 6, 6, 0), rgba(7, 6, 6, 0.5) 180px, var(--bg) 340px);
 }
 
-.hero-logo img {
+.hero-title {
+    font: var(--type-poster);
+    text-transform: uppercase;
+    color: var(--white);
+}
+
+.hero-title span {
+    display: block;
+}
+
+.hero-facts {
+    margin-top: 16px;
+}
+
+.hero-place,
+.hero-free {
+    color: var(--white);
+}
+
+.hero-free {
+    font: var(--type-strong);
+}
+
+.hero-facts .primary-button {
     width: 100%;
-}
-
-.hero-date {
-    margin-top: 40px;
-}
-
-.hero-text {
-    max-width: 24em;
-    margin: 4px 0 28px;
-    text-wrap: balance;
+    margin-top: 16px;
 }
 
 /* =========================================================
-   6. ABSCHNITTE ALLGEMEIN
-   Abstände auf der Seite: 8, 16, 24, 40, 80, 120 px
+   6. FLATTERBAND
+========================================================= */
+
+.tape {
+    position: relative;
+    z-index: 2;
+    height: 22px;
+    margin: -11px -2vw;
+    background: repeating-linear-gradient(-45deg, #e9e2d6 0 26px, var(--red) 26px 52px);
+    transform: rotate(-0.8deg);
+}
+
+/* Mit JavaScript (js/modules/tape.js): dasselbe Band als feine Welle auf einem Canvas */
+.tape canvas {
+    display: none;
+    position: absolute;
+    top: -14px;
+    left: 0;
+    width: 100%;
+    height: 50px;
+}
+
+.tape.is-waving {
+    background: none;
+}
+
+.tape.is-waving canvas {
+    display: block;
+}
+
+/* =========================================================
+   7. ABSCHNITTE ALLGEMEIN
 ========================================================= */
 
 .section {
@@ -312,14 +428,12 @@ body.intro-active .hero-fog > div {
     padding: var(--section-space) 0 0;
 }
 
-/* Sprungziel: Überschrift landet 40 px unter der Kopfzeile */
-.section[id],
-.visit-old-link[id] {
-    scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 40px - var(--section-space));
+/* Sprungziel: Überschrift landet 32 px unter der Kopfzeile */
+.section[id] {
+    scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 32px - var(--section-space));
 }
 
 .section-title {
-    max-width: 14em;
     margin-bottom: var(--title-space);
     text-wrap: balance;
     font: var(--type-section);
@@ -329,17 +443,6 @@ body.intro-active .hero-fog > div {
 
 .sub-title {
     font: var(--type-heading);
+    text-transform: uppercase;
     color: var(--white);
-}
-
-/* Liniensymbole, alle gleich groß und in der Akzentfarbe */
-.icon {
-    display: block;
-    width: 28px;
-    height: 28px;
-    fill: none;
-    stroke: var(--red);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
 }

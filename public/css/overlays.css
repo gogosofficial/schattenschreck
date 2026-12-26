@@ -1,6 +1,6 @@
 /* =========================================================
    Schattenschreck – öffentliche Startseite
-   Dialoge, Cookie-Banner & Nach-oben-Button
+   Dialoge und Cookie-Banner
    Reihenfolge: base, layout, sections, overlays, intro, responsive
 ========================================================= */
 
@@ -19,7 +19,7 @@
     margin: 0 auto;
     padding: clamp(26px, 5vw, 48px);
     border: 1px solid var(--border);
-    background: var(--panel);
+    background: var(--bg);
 }
 
 .modal-close {
@@ -86,7 +86,6 @@ html.js-enabled:not(.modal-failed) .modal .modal-close {
     width: 46px;
     height: 46px;
     border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
     background: var(--bg);
     cursor: pointer;
     transition:
@@ -102,7 +101,7 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
 }
 
 /* =========================================================
-   16. COOKIE-BANNER & NACH-OBEN-BUTTON
+   16. COOKIE-BANNER
 ========================================================= */
 
 /* Unten rechts, damit Text und Knopf im Startbereich links frei bleiben. Am Handy über die ganze Breite (responsive.css) */
@@ -114,8 +113,7 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
     width: 380px;
     padding: 16px;
     border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    background: var(--panel);
+    background: var(--bg);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
     opacity: 0;
     transform: translateY(16px);
@@ -145,45 +143,4 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
     flex: 1 1 0;
     min-height: 46px;
     padding: 0 12px;
-}
-
-.back-top {
-    position: fixed;
-    right: 20px;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-    z-index: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    background: var(--panel);
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(8px);
-    color: var(--white);
-}
-
-.back-top.transitions-ready {
-    transition:
-        opacity 0.2s ease,
-        visibility 0.2s ease,
-        transform 0.2s ease,
-        background 0.2s ease,
-        border-color 0.2s ease;
-}
-
-.back-top.visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.back-top:hover,
-.back-top:focus-visible {
-    background: var(--red);
-    border-color: var(--red);
 }

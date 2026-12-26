@@ -1,254 +1,295 @@
 /* =========================================================
    Schattenschreck – öffentliche Startseite
-   Inhalte: Besuch, Erlebnis, Galerie, Newsletter & WhatsApp, Mitmachen, Footer, Rechtsseiten
+   Inhalte: Besuch, Erlebnis, Galerie, Newsletter, Mitmachen, Footer, Rechtsseiten
+   Hier steht das Aussehen am Handy, alles für größere Bildschirme in responsive.css
    Reihenfolge: base, layout, sections, overlays, intro, responsive
 ========================================================= */
 
 /* =========================================================
    8. DEIN BESUCH
+   Gebaut wie ein Plakat: vier riesige Zeilen über dem Foto, darunter Warnung und Hinweise
 ========================================================= */
 
-.visit-old-link {
+.visit {
+    position: relative;
+    scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) - 16px);
+}
+
+/* Rotes Licht und Nebel ziehen sich hinter den Hinweisen bis zur nächsten Überschrift */
+.visit::after,
+.connect::after {
+    content: "";
     position: absolute;
-    top: 0;
+    right: 0;
+    bottom: -150px;
+    left: 0;
+    z-index: -1;
+    height: 560px;
+    background:
+        url("/images/hero/nebel-hinten.webp") 50% 100% / max(100%, 900px) 100% no-repeat,
+        radial-gradient(ellipse 90% 50% at 78% 55%, rgba(181, 16, 27, 0.42), rgba(181, 16, 27, 0));
+    pointer-events: none;
 }
 
-/* Datum links, daneben Einlass, Ort und Eintritt, darunter die eine Aktion */
-.visit-card {
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    grid-template-rows: 1fr auto;
-    border-radius: var(--radius);
-    background: var(--panel);
-    overflow: hidden;
-}
-
-.visit-date {
-    grid-row: 1 / 3;
-    padding: 32px;
-    background: var(--red);
-    color: var(--white);
-}
-
-.visit-number {
-    display: block;
-    margin-left: -3px;
-    font: var(--type-number);
-}
-
-.visit-day {
-    margin-bottom: 4px;
-}
-
-.visit-countdown {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(243, 237, 226, 0.35);
-    font: var(--type-strong);
-}
-
-.visit-countdown:empty {
+/* Ohne JavaScript: Knöpfe, die nichts tun können, weglassen */
+html:not(.js-enabled) :is(.share-button, .gallery-controls) {
     display: none;
 }
 
-.visit-facts {
+.visit-old-link {
+    scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) - 16px);
+}
+
+.visit-top {
+    position: relative;
+    padding: 32px 0 20px;
+    isolation: isolate;
+}
+
+.visit-photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: -2;
+    width: min(100%, 600px);
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% 100%;
+}
+
+/* Das Foto liegt gedämpft hinter der Schrift und läuft unten ins Schwarze */
+.visit-top::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(20, 5, 7, 0.72), rgba(20, 5, 7, 0.5) 50%, rgba(14, 5, 6, 0.62) 80%, var(--bg));
+}
+
+.visit-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    color: var(--white);
+}
+
+.poster {
+    margin: 10px 0 0;
+}
+
+/* Unter der großen Antwort: die Frage, daneben der Zusatz */
+.poster > div {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    grid-template-columns: 68px 1fr;
+    padding: 0 0 10px;
+}
+
+.poster dt,
+.poster dd {
     margin: 0;
-    padding: 36px 36px 24px;
+    color: var(--white);
 }
 
-.visit-facts dt {
-    font: var(--type-small);
-    color: var(--muted);
+.poster dt,
+.poster dd:not(.poster-line) {
+    padding-top: 3px;
 }
 
-.visit-facts dd {
-    margin: 0;
-    text-wrap: pretty;
+.poster dt {
+    grid-row: 2;
+    font: var(--type-strong);
 }
 
-.visit-facts a,
-.visit-info a {
+.poster .poster-line {
+    grid-column: 1 / -1;
+    font: var(--type-poster);
+    text-transform: uppercase;
     white-space: nowrap;
-}
-
-.visit-facts dd + dd {
-    margin-top: 8px;
 }
 
 .visit-actions {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 8px 28px;
-    padding: 0 36px 32px;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin-top: 8px;
 }
 
-/* Teilen braucht JavaScript */
-html:not(.js-enabled) .share-button {
-    display: none;
+.visit-actions .primary-button {
+    padding: 0 18px;
 }
 
 .share-status {
     flex-basis: 100%;
-    overflow-wrap: anywhere;
     font: var(--type-small);
-    color: var(--muted);
+    color: var(--white);
 }
 
-.share-status:empty {
-    display: none;
+.share-status:not(:empty) {
+    margin-top: 8px;
 }
 
-/* Gleich gebaute Felder in einer Fläche, nur durch feine Linien getrennt */
-.visit-info {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    margin: 16px 0 0;
+/* Warnung: links ein Stück Absperrband. Dieselben Streifen wie beim Flatterband */
+.warning {
+    position: relative;
+    padding: 2px 0 2px 34px;
+}
+
+.warning::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 16px;
+    background: repeating-linear-gradient(-45deg, #e9e2d6 0 11px, var(--red) 11px 22px);
+}
+
+.warning p {
+    margin-top: 6px;
+    text-wrap: pretty;
+    color: var(--white);
+}
+
+/* Hinweise wie das Kleingedruckte auf einem Plakat: starke Aussage, Zusatz nur wenn nötig */
+.visit-notes {
+    columns: 2;
+    column-gap: 20px;
+    margin: 24px 0 0;
     padding: 0;
     list-style: none;
-    border-radius: var(--radius);
-    background: var(--line);
-    overflow: hidden;
 }
 
-.visit-info > li {
-    padding: 28px 32px 32px;
-    background: var(--panel);
-    scroll-margin-top: var(--scroll-offset);
+.visit-notes li {
+    scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 20px);
+    break-inside: avoid;
+    padding-bottom: 14px;
 }
 
-.visit-info .icon {
-    margin-bottom: 16px;
+.visit-notes a {
+    white-space: nowrap;
 }
 
-.visit-info p {
-    margin-top: 4px;
-    text-wrap: pretty;
-}
-
-/* Warnhinweis: dasselbe Feld über die ganze Breite, dunkelrot hinterlegt */
-.visit-info > .visit-warning {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 28px 1fr;
-    column-gap: 24px;
-    background: #2b090c;
-}
-
-.visit-warning .icon {
-    grid-row: 1 / 3;
-    margin: 2px 0 0;
-    stroke: var(--white);
-}
-
-.visit-warning p {
-    max-width: 70ch;
+.visit-notes p {
+    margin-top: 2px;
+    font: var(--type-small);
+    color: var(--text);
 }
 
 /* =========================================================
-   9. ERLEBNIS
+   9. DAS ERLEBNIS
+   Vier Fotos dicht an dicht bis zum Bildschirmrand
 ========================================================= */
 
-.experience-layout {
+.scenes {
     display: grid;
-    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
-    column-gap: clamp(40px, 7.5vw, 112px);
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.experience .section-title {
-    grid-column: 1 / -1;
-}
-
-.experience-stage {
-    position: sticky;
-    top: calc(var(--header-height) + 24px);
-    height: min(var(--stable-h) - var(--header-height) - 48px, 746px);
-    border-radius: var(--radius);
-    background: var(--panel);
+.scene {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 300px;
     overflow: hidden;
 }
 
-.experience-stage img {
+.scene-lead {
+    grid-column: 1 / -1;
+    min-height: 400px;
+}
+
+.scene-wide {
+    grid-column: 1 / -1;
+    min-height: 240px;
+}
+
+.scene img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0;
-    transition: opacity 0.7s ease;
 }
 
-.experience-stage img.is-active {
-    opacity: 1;
+/* Schmale Bilder etwas nach oben gerückt, damit das Motiv über dem Text steht */
+.scene:not(.scene-lead, .scene-wide) img {
+    top: -14%;
+    height: 114%;
 }
 
-.experience-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+.scene-wide img {
+    object-position: 50% 72%;
 }
 
-.experience-item {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: min(var(--stable-h) * 0.36, 290px);
+.scene-text {
+    position: relative;
+    width: 100%;
+    padding: 72px 14px 16px;
+    background: linear-gradient(to bottom, rgba(7, 6, 6, 0), rgba(7, 6, 6, 0.74) 80px, rgba(7, 6, 6, 0.92));
 }
 
-.experience-title {
-    font: var(--type-large);
+.scene-lead .scene-text,
+.scene-wide .scene-text {
+    padding-right: var(--gutter);
+    padding-left: var(--gutter);
+}
+
+/* Die Gestalt steht über der Überschrift */
+.scene-lead img {
+    object-position: 50% 100%;
+}
+
+.scene-lead .scene-text {
+    padding-top: 56px;
+    background: linear-gradient(to bottom, rgba(7, 6, 6, 0), rgba(7, 6, 6, 0.7) 60%, var(--bg));
+}
+
+/* Linke Kachel: Text in einer Flucht mit allem anderen */
+.scene:nth-child(2) .scene-text {
+    padding-left: var(--gutter);
+}
+
+.scene-lead .sub-title {
+    font: var(--type-section);
+}
+
+.scene p {
+    max-width: 26em;
+    margin-top: 6px;
+    text-wrap: pretty;
     color: var(--white);
 }
 
-.experience-item p {
-    max-width: 34ch;
-    margin-top: 8px;
-    text-wrap: pretty;
-}
-
-.experience-photo {
-    display: none;
-}
-
-/* Gedimmt, aber lesbar */
-@media (min-width: 761px) {
-    .experience-item > * {
-        transition: opacity 0.4s ease;
-    }
-
-    .is-tracking .experience-item:not(.is-active) > * {
-        opacity: 0.6;
-    }
-}
-
 /* =========================================================
-   10. GALERIE (BILDRASTER + OVERLAY)
+   10. GALERIE
+   Eine Bilderwand aus zwei Reihen mit allen Jahren, seitlich wischbar
 ========================================================= */
 
-/* Ohne JavaScript lässt sich das Overlay nicht öffnen: alle Jahre stehen untereinander, die Auswahl entfällt */
-html:not(.js-enabled) .year-tabs,
-html:not(.js-enabled) #galleryModal,
-html.modal-failed #galleryModal {
-    display: none;
+.gallery-head .section-title {
+    margin-bottom: 8px;
 }
 
-html:not(.js-enabled) .year-panels {
-    margin-top: 24px;
+.gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .year-tabs {
     display: flex;
-    gap: 32px;
-    margin: -16px 0 24px;
+    gap: 28px;
+    margin: 0 0 12px;
 }
 
 .year-tab {
+    text-transform: uppercase;
     position: relative;
+    min-width: 44px;
     min-height: 48px;
     padding: 0;
     border: 0;
@@ -261,100 +302,111 @@ html:not(.js-enabled) .year-panels {
 .year-tab::after {
     content: "";
     position: absolute;
-    left: 0;
     right: 0;
     bottom: 4px;
-    height: 3px;
+    left: 0;
+    height: 4px;
     background: var(--red);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.3s var(--ease-out);
+    transition: transform 0.25s var(--ease-out);
 }
 
+.year-tab[aria-pressed="true"]::after,
 .year-tab[aria-selected="true"]::after {
     transform: scaleX(1);
 }
 
-/* Großes Bild links über zwei Reihen, vier kleine rechts. Alle Jahre haben dieselbe Gesamthöhe */
-.shots {
-    display: grid;
-    grid-template-columns: minmax(0, 615fr) minmax(0, 304fr) minmax(0, 304fr);
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    aspect-ratio: 1239 / 820;
+.shots-arrows {
+    display: none;
 }
 
-.shots + .shots {
-    margin-top: 8px;
+.arrow-button {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    cursor: pointer;
+    transition: background var(--dur-fast) ease;
+    color: var(--white);
+}
+
+.arrow-button svg {
+    width: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+}
+
+.arrow-button:hover:not(:disabled) {
+    background: rgba(243, 237, 226, 0.12);
+}
+
+.arrow-button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.shots {
+    --tile: clamp(132px, 38vw, 230px);
+
+    position: relative;
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: var(--tile);
+    gap: 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+}
+
+.shots::-webkit-scrollbar {
+    display: none;
 }
 
 .shot {
     position: relative;
-    display: block;
-    min-width: 0;
-    min-height: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--radius);
-    background: var(--panel);
+    aspect-ratio: 3 / 4;
     overflow: hidden;
+    background: #120c0c;
     cursor: zoom-in;
-}
-
-.shot:first-child {
-    grid-row: 1 / -1;
-}
-
-/* Nur drei Bilder (2023): die zwei kleinen füllen die rechte Hälfte */
-.shot:first-child:nth-last-child(3) ~ .shot {
-    grid-column: 2 / -1;
+    scroll-snap-align: start;
 }
 
 .shot img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
 }
 
-/* Am PC beim Zeigen minimal heller und größer */
 @media (hover: hover) and (pointer: fine) {
-    .shot img {
-        opacity: 0.88;
-        transition:
-            transform 0.6s var(--ease-out),
-            opacity 0.3s ease;
-    }
-
-    .shot:hover img,
-    .shot:focus-visible img {
-        opacity: 1;
-        transform: scale(1.03);
+    .shot:hover img {
+        transform: scale(1.05);
     }
 }
 
 .shot:focus-visible {
-    outline-offset: -3px;
+    outline-offset: -4px;
 }
 
-.js-enabled .year-panels {
-    display: grid;
-}
-
-.js-enabled .shots {
-    display: none;
-    grid-area: 1 / 1;
-    margin: 0;
-    opacity: 0;
-    transition: opacity 0.45s ease;
-}
-
-.js-enabled .shots.is-active {
-    display: grid;
-}
-
-.js-enabled .shots.is-shown {
-    z-index: 1;
-    opacity: 1;
+.shot-year {
+    text-transform: uppercase;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 6px 10px;
+    background: var(--bg);
+    font: var(--type-button);
+    letter-spacing: 0.05em;
+    color: var(--white);
 }
 
 /* ---- Overlay (nutzt die .modal-Basis aus Abschnitt 15) ---- */
@@ -372,7 +424,6 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 .gallery-badge {
     display: inline-flex;
     padding: 6px 12px;
-    border-radius: var(--radius);
     background: rgba(7, 6, 6, 0.85);
     font: var(--type-small);
     color: var(--muted);
@@ -412,9 +463,10 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     min-height: 48px;
     padding: 0 16px;
     border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
     background: transparent;
     white-space: nowrap;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     cursor: pointer;
     transition:
         border-color 0.2s ease,
@@ -526,46 +578,65 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 /* =========================================================
-   11. AUF DEM LAUFENDEN (NEWSLETTER UND WHATSAPP)
+   11. NEWSLETTER UND WHATSAPP
 ========================================================= */
 
-/* Zwei Flächen: PC nebeneinander, Handy untereinander (responsive.css) */
-.connect-cards {
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-    gap: 24px;
-}
-
-.connect-card {
-    padding: 36px;
-    border-radius: var(--radius);
+/* Eine Fläche von der roten Linie oben bis zum Ende des Formulars */
+.newsletter {
+    position: relative;
+    border-top: 4px solid var(--red);
     background: var(--panel);
-    scroll-margin-top: var(--scroll-offset);
+    isolation: isolate;
 }
 
-/* WhatsApp-Zeichen oben, Text und Knopf unten: So endet die Fläche auf einer Linie mit dem Newsletter */
-.connect-whatsapp {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+.newsletter-photo {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: 50% 62%;
 }
 
-.whatsapp-logo {
-    margin-bottom: auto;
+.connect::after {
+    bottom: -64px;
+    height: 300px;
+}
+
+.newsletter-head {
+    padding: 128px var(--gutter) 20px;
+    background: linear-gradient(to bottom, rgba(26, 7, 9, 0.1), rgba(26, 7, 9, 0.82) 65%, var(--panel) 230px);
     color: var(--white);
 }
 
-.connect-whatsapp .sub-title {
-    margin-top: 24px;
+.newsletter-head .section-title {
+    margin-bottom: 6px;
 }
 
-.connect-whatsapp .connect-text {
-    margin-bottom: 24px;
+.newsletter-body {
+    padding: 0 var(--gutter) 28px;
 }
 
-.connect-text {
-    margin: 6px 0 20px;
-    text-wrap: pretty;
+/* WhatsApp: eine Zeile ohne Fläche, das Grün steckt nur im Logo */
+.whatsapp {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 32px 0 0;
+}
+
+.whatsapp-logo {
+    color: #25d366;
+}
+
+.whatsapp p {
+    margin-top: 2px;
+}
+
+.whatsapp .secondary-button {
+    grid-column: 1 / -1;
 }
 
 .newsletter-form-wrap {
@@ -574,17 +645,16 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 .nl-fields {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 18px;
 }
 
 .nl-field {
-    margin: 0 0 18px;
+    margin: 0 0 14px;
 }
 
 .nl-field label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     font: var(--type-strong);
     color: var(--white);
 }
@@ -595,7 +665,6 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     height: 52px;
     padding: 0 14px;
     border: 1px solid var(--border-field);
-    border-radius: var(--radius);
     background: var(--bg);
     -webkit-appearance: none;
     appearance: none;
@@ -624,7 +693,7 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 /* Fehlerfeld mit Cursor darin: ein Rahmen, nicht zwei */
 .nl-field input[aria-invalid="true"]:focus {
-    box-shadow: 0 0 0 3px rgba(200, 20, 31, 0.6);
+    box-shadow: 0 0 0 3px rgba(181, 16, 27, 0.6);
 }
 
 /* Fehler: heller Text mit rotem Balken, der Rahmen des Feldes wird rot */
@@ -662,7 +731,6 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     height: 24px;
     margin: 2px 0 0;
     border: 1px solid rgba(243, 237, 226, 0.6);
-    border-radius: 3px;
     background: var(--bg);
     -webkit-appearance: none;
     appearance: none;
@@ -706,12 +774,13 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 .nl-error:not(:empty) {
     padding: 10px 12px;
     border-left: 3px solid var(--red);
-    background: rgba(200, 20, 31, 0.16);
+    background: rgba(181, 16, 27, 0.3);
 }
 
 .newsletter-submit {
     gap: 10px;
-    margin-top: 20px;
+    width: 100%;
+    margin-top: 18px;
 }
 
 .newsletter-submit:disabled {
@@ -733,12 +802,10 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     to { transform: rotate(360deg); }
 }
 
-/* Hinweis und Erfolgsmeldung: unten in derselben Fläche, durch eine Linie getrennt */
+/* Hinweis und Erfolgsmeldung: unten in derselben Fläche */
 .nl-note,
 .newsletter-success {
-    margin: 22px 0 0;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
+    margin: 14px 0 0;
 }
 
 .nl-note {
@@ -773,27 +840,52 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
    13. MITMACHEN
 ========================================================= */
 
-/* Eine ruhige Zeile ganz unten, das reicht */
 .join {
-    margin-top: var(--section-space);
-    padding: 40px 0;
-    border-top: 1px solid var(--border);
+    position: relative;
+    margin-top: 64px;
+    overflow: hidden;
+    isolation: isolate;
     scroll-margin-top: var(--header-height);
 }
 
-.join-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
+.join-photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: -2;
+    width: min(100%, 600px);
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 22%;
+    filter: brightness(0.8);
 }
 
-.join .secondary-button {
-    flex: none;
+.join-inner {
+    position: relative;
+    padding: 150px 0 52px;
+}
+
+.join::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(7, 6, 6, 0), rgba(7, 6, 6, 0.62) 55%, rgba(7, 6, 6, 0.86));
+}
+
+.join .section-title {
+    margin-bottom: 8px;
 }
 
 .join p {
-    margin-top: 4px;
+    max-width: 24em;
+    color: var(--white);
+}
+
+.join .secondary-button {
+    width: 100%;
+    margin-top: 18px;
+    border-color: var(--white);
 }
 
 /* =========================================================
@@ -801,8 +893,7 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 ========================================================= */
 
 footer {
-    padding: 40px 0 calc(24px + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid var(--border);
+    padding: 48px 0 calc(20px + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-main {
@@ -923,6 +1014,7 @@ button.footer-legal-link {
     text-wrap: balance;
     scroll-margin-top: var(--scroll-offset);
     font: var(--type-heading);
+    text-transform: uppercase;
     color: var(--white);
 }
 
@@ -946,12 +1038,12 @@ button.footer-legal-link {
 .legal-toc {
     margin: 24px 0 40px;
     padding: 16px 24px;
-    border-radius: var(--radius);
     background: var(--panel);
 }
 
 .legal-toc-title {
     font: var(--type-heading);
+    text-transform: uppercase;
     color: var(--white);
 }
 

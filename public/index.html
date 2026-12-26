@@ -53,7 +53,7 @@
     <link rel="modulepreload" href="/js/modules/fog.js">
     <link rel="modulepreload" href="/js/modules/consent.js">
     <link rel="modulepreload" href="/js/modules/navigation.js">
-    <link rel="modulepreload" href="/js/modules/experience.js">
+    <link rel="modulepreload" href="/js/modules/tape.js">
     <link rel="modulepreload" href="/js/modules/gallery.js">
     <link rel="modulepreload" href="/js/modules/countdown.js">
     <link rel="modulepreload" href="/js/modules/share.js">
@@ -101,17 +101,17 @@
     </div>
 
     <!-- =========================================================
-         KOPFZEILE (auf der Startseite erscheint das Logo erst nach dem Startbereich)
+         KOPFZEILE (oben auf der Startseite ist das Logo größer, beim Scrollen wird es kleiner)
     ========================================================= -->
     <header class="header header-home" id="header">
         <div class="container header-inner">
             <a href="#top" class="logo-link" aria-label="Schattenschreck, zurück zum Seitenanfang">
                 <img
                     class="header-logo"
-                    src="/images/brand/logo-kopf.svg"
-                    alt="Schattenschreck"
-                    width="1584"
-                    height="694"
+                    src="/images/brand/logo-quer.svg"
+                    alt="Schattenschreck Horror"
+                    width="2567"
+                    height="464"
                     decoding="async"
                     data-fallback
                 >
@@ -142,27 +142,24 @@
     </header>
 
     <!-- =========================================================
-         MOBILE MENU
+         HANDYMENÜ (bildfüllend, mit Foto und den Eckdaten unten)
     ========================================================= -->
-    <div
-        class="mobile-menu"
-        id="mobileMenu"
-        aria-hidden="true"
-    >
-        <div
-            class="mobile-menu-background"
-            id="mobileMenuBackground"
-        ></div>
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mobile-menu-background" id="mobileMenuBackground">
+            <img src="/images/galerie/2023-1.webp" alt="" width="600" height="800" decoding="async" loading="lazy" fetchpriority="low">
+        </div>
 
-        <nav
-            class="mobile-menu-panel"
-            aria-label="Mobile Navigation"
-        >
+        <nav class="mobile-menu-panel" aria-label="Mobile Navigation">
             <a href="#eckdaten">Besuch</a>
             <a href="#erlebnis">Erlebnis</a>
             <a href="#galerie">Galerie</a>
             <a href="#newsletter">Newsletter</a>
         </nav>
+
+        <div class="mobile-menu-foot">
+            <p class="sub-title">Sonntag, 31. Oktober 2027</p>
+            <p>Wardersee, Einlass 18 bis 20 Uhr</p>
+        </div>
     </div>
 
     <!-- =========================================================
@@ -176,49 +173,56 @@
             </div>
 
             <div class="container hero-inner">
-                <h1 class="hero-logo">
-                    <img src="/images/brand/logo-quadrat.svg" alt="Schattenschreck Horror" width="1656" height="966" decoding="async" fetchpriority="high" data-fallback>
-                    <span class="img-fallback-text">Schattenschreck</span>
-                </h1>
-                <p class="sub-title hero-date"><time datetime="2027-10-31">Sonntag, 31. Oktober 2027</time></p>
-                <p class="hero-text">Horror-Event an Halloween in Wardersee. Der Eintritt ist kostenlos.</p>
-                <a href="#eckdaten" class="primary-button">Besuch planen</a>
+                <h1 class="hero-title"><span>Eine Nacht,</span> <span>die du nicht</span> <span>so schnell</span> <span>vergisst.</span></h1>
+                <div class="hero-facts">
+                    <p class="sub-title hero-date"><time datetime="2027-10-31">Sonntag, 31. Oktober 2027</time></p>
+                    <p class="hero-place">Einlass 18 bis 20 Uhr in Wardersee</p>
+                    <p class="hero-free">Eintritt frei</p>
+                    <a href="#eckdaten" class="primary-button">Besuch planen</a>
+                </div>
             </div>
         </section>
+
+        <!-- Das Absperrband aus dem Garten. js/modules/tape.js lässt es leicht wehen -->
+        <div class="tape" aria-hidden="true"></div>
 
         <!-- =========================================================
              DEIN BESUCH
         ========================================================= -->
-        <section class="section visit" id="eckdaten" aria-labelledby="eckdatenHeading">
+        <section class="visit" id="eckdaten" aria-labelledby="eckdatenHeading">
             <!-- Alte Links zu den früheren „Häufigen Fragen“ (/#faq) landen hier -->
             <div class="visit-old-link" id="faq"></div>
 
-            <div class="container">
-                <h2 class="section-title" id="eckdatenHeading">Dein Besuch</h2>
+            <div class="visit-top">
+                <img class="visit-photo" src="/images/galerie/2024-1.webp" alt="" width="600" height="800" decoding="async" loading="lazy">
 
-                <!-- Wann, wo, wie viel: die drei Fragen, die jeder zuerst hat -->
-                <div class="visit-card">
-                    <div class="visit-date">
-                        <p class="visit-day"><time datetime="2027-10-31"><span class="visit-number">31.</span> <span class="sub-title">Oktober 2027</span></time></p>
-                        <p>Sonntag, Halloween</p>
-                        <p class="visit-countdown" id="countdown"></p>
+                <div class="container">
+                    <div class="visit-title">
+                        <h2 class="sub-title" id="eckdatenHeading">Dein Besuch</h2>
+                        <p id="countdown"></p>
                     </div>
 
-                    <dl class="visit-facts">
+                    <!-- Wie auf einem Plakat: Die Antwort steht groß da, die Frage klein darunter -->
+                    <dl class="poster">
                         <div>
-                            <dt>Einlass</dt>
-                            <dd class="sub-title"><time datetime="18:00">18</time> bis <time datetime="20:00">20 Uhr</time></dd>
-                            <dd>Der letzte Einlass ist um 20 Uhr.</dd>
+                            <dt>Wann</dt>
+                            <dd class="poster-line"><time datetime="2027-10-31">31. Oktober</time></dd>
+                            <dd>Sonntag, Halloween 2027</dd>
                         </div>
                         <div>
-                            <dt>Ort</dt>
-                            <dd class="sub-title">Wardersee</dd>
-                            <dd>Geparkt wird an der Straße. Die genaue Adresse bekommst du auf Anfrage <a href="mailto:gogosofficialgroup@gmail.com?subject=Adresse%20Schattenschreck">per E-Mail</a>.</dd>
+                            <dt>Einlass</dt>
+                            <dd class="poster-line"><time datetime="18:00">18</time> bis <time datetime="20:00">20 Uhr</time></dd>
+                            <dd>Der letzte Einlass ist um 20 Uhr</dd>
+                        </div>
+                        <div>
+                            <dt>Wo</dt>
+                            <dd class="poster-line">Wardersee</dd>
+                            <dd>Parken an der Straße</dd>
                         </div>
                         <div>
                             <dt>Eintritt</dt>
-                            <dd class="sub-title">Kostenlos</dd>
-                            <dd>Du brauchst kein Ticket und keine Anmeldung.</dd>
+                            <dd class="poster-line">Kostenlos</dd>
+                            <dd>Ohne Ticket, ohne Anmeldung</dd>
                         </div>
                     </dl>
 
@@ -234,44 +238,35 @@
                         <p class="share-status" id="shareStatus" role="status"></p>
                     </div>
                 </div>
+            </div>
 
-                <!-- Die Überschrift ist immer schon die Antwort. Der Warnhinweis steht zuerst und wird nie versteckt -->
-                <ul class="visit-info">
-                    <li class="visit-warning">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 2.5 20h19zM12 10v4.5M12 17.2v.3"/></svg>
-                        <h3 class="sub-title">Nebel und Flackerlicht</h3>
-                        <p>Bei uns gibt es dichten Nebel und Flacker-/Blitzlicht. Reagierst du darauf empfindlich, zum Beispiel bei Epilepsie oder Asthma, komm bitte nicht ohne ärztlichen Rat.</p>
-                    </li>
+            <div class="container visit-more">
+                <!-- Der Warnhinweis steht zuerst und wird nie versteckt -->
+                <div class="warning">
+                    <h3 class="sub-title">Achtung: Nebel und Blitzlicht</h3>
+                    <p>Bei uns gibt es dichten Nebel und Flacker-/Blitzlicht. Reagierst du darauf empfindlich, zum Beispiel bei Epilepsie oder Asthma, komm bitte nicht ohne ärztlichen Rat.</p>
+                </div>
+
+                <ul class="visit-notes">
                     <li>
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2"/></svg>
                         <h3 class="sub-title">5 bis 10 Minuten</h3>
-                        <p>So lange dauert ungefähr eine Runde.</p>
-                    </li>
-                    <li id="frage-alter">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M17 12.5a2.5 2.5 0 1 0 0-5M18 15a5 5 0 0 1 3.5 5"/></svg>
-                        <h3 class="sub-title">Kein festes Mindestalter</h3>
-                        <p>Wichtig ist, dass du reif genug bist und verstehst, worauf du dich einlässt.</p>
+                        <p>ungefähr pro Runde</p>
                     </li>
                     <li>
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 4.6h.01M10 8v6h5.5l2.5 5.5h2M10 11h4.5M7.5 11.2a5 5 0 1 0 6.8 6.6"/></svg>
-                        <h3 class="sub-title">Mit Rollstuhl machbar</h3>
-                        <p>Hast du dazu eine Frage, <a href="mailto:gogosofficialgroup@gmail.com?subject=Mit%20Rollstuhl%20zum%20Schattenschreck">schreib uns</a>.</p>
-                    </li>
-                    <li>
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 16a4 4 0 1 1 .8-7.9A5 5 0 0 1 17.4 10 3 3 0 0 1 17 16zM8.5 19l-1 2M12.5 19l-1 2M16.5 19l-1 2"/></svg>
-                        <h3 class="sub-title">Auch bei schlechtem Wetter</h3>
+                        <h3 class="sub-title">Bei jedem Wetter</h3>
                         <p>Kurzfristige Infos stehen im <a href="#whatsapp">WhatsApp-Kanal</a>.</p>
                     </li>
                     <li>
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h4l1.5-3h5L16 8h4v11H4zM12 10.2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
-                        <h3 class="sub-title">Fotos ohne Blitz</h3>
-                        <p>Fotografieren ist erlaubt, der Blitz bleibt aus.</p>
+                        <h3 class="sub-title">Genaue Adresse</h3>
+                        <p>auf Anfrage <a href="mailto:gogosofficialgroup@gmail.com?subject=Adresse%20Schattenschreck">per E-Mail</a></p>
                     </li>
-                    <li>
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 8.6a1.6 2.2 0 1 0 0-4.4 1.6 2.2 0 0 0 0 4.4zM16 8.6a1.6 2.2 0 1 0 0-4.4 1.6 2.2 0 0 0 0 4.4zM4.4 14a1.5 2 0 1 0 0-4 1.5 2 0 0 0 0 4zM19.6 14a1.5 2 0 1 0 0-4 1.5 2 0 0 0 0 4zM12 11c-2.6 0-5 3.2-5 5.8 0 1.7 1.1 2.7 2.6 2.7.9 0 1.5-.4 2.4-.4s1.5.4 2.4.4c1.5 0 2.6-1 2.6-2.7 0-2.6-2.4-5.8-5-5.8z"/></svg>
-                        <h3 class="sub-title">Hunde bleiben zuhause</h3>
-                        <p>Lass deinen Hund an diesem Abend bitte daheim.</p>
+                    <li id="frage-alter">
+                        <h3 class="sub-title">Kein festes Mindestalter</h3>
+                        <p>Du musst aber reif genug sein und verstehen, worauf du dich einlässt.</p>
                     </li>
+                    <li><h3 class="sub-title">Mit Rollstuhl machbar</h3></li>
+                    <li><h3 class="sub-title">Fotos ohne Blitz</h3></li>
+                    <li><h3 class="sub-title">Hunde bleiben zuhause</h3></li>
                 </ul>
             </div>
         </section>
@@ -279,130 +274,125 @@
         <!-- =========================================================
              DAS ERLEBNIS
         ========================================================= -->
-        <section class="section experience" id="erlebnis" aria-labelledby="erlebnisHeading">
-            <div class="container experience-layout">
+        <section class="section" id="erlebnis" aria-labelledby="erlebnisHeading">
+            <div class="container">
                 <h2 class="section-title" id="erlebnisHeading">Mehr als nur Erschrecken</h2>
-
-                <!-- PC: ein großes Foto, das stehen bleibt (js/modules/experience.js). Handy: ein Foto je Punkt -->
-                <div class="experience-stage" id="experienceStage">
-                    <img src="/images/galerie/2024-2.webp" alt="Gestalt im schwarzen Kapuzenmantel unter gelben Laternen im roten Licht" width="600" height="800" decoding="async" loading="lazy" class="is-active">
-                    <img src="/images/galerie/2023-2.webp" alt="Zwei dunkle Gestalten im roten Nebel vor dem Haus" width="600" height="800" decoding="async" loading="lazy">
-                    <img src="/images/galerie/2025-4.webp" alt="Abgesperrter Weg durch den rot und orange beleuchteten Garten in der Dämmerung" width="600" height="800" decoding="async" loading="lazy">
-                    <img src="/images/galerie/2026-2.webp" alt="Leuchtende Laterne neben einem Holzkreuz, alles in rotem Licht" width="600" height="800" decoding="async" loading="lazy">
-                </div>
-
-                <ul class="experience-list" id="experienceList">
-                    <li class="experience-item">
-                        <figure class="experience-photo"><img src="/images/galerie/2024-2.webp" alt="Gestalt im schwarzen Kapuzenmantel unter gelben Laternen im roten Licht" width="600" height="800" decoding="async" loading="lazy"></figure>
-                        <div class="experience-text">
-                            <h3 class="experience-title">Live-Erschrecker</h3>
-                            <p>Im Dunkeln warten echte Menschen auf dich. Unser Team reagiert direkt auf deine Gruppe.</p>
-                        </div>
-                    </li>
-                    <li class="experience-item">
-                        <figure class="experience-photo"><img src="/images/galerie/2023-2.webp" alt="Zwei dunkle Gestalten im roten Nebel vor dem Haus" width="600" height="800" decoding="async" loading="lazy"></figure>
-                        <div class="experience-text">
-                            <h3 class="experience-title">Atmosphäre</h3>
-                            <p>Dichter Nebel zieht durch den Garten und Licht flackert. Dazu hörst du unsere eigenen Sounds.</p>
-                        </div>
-                    </li>
-                    <li class="experience-item">
-                        <figure class="experience-photo"><img src="/images/galerie/2025-4.webp" alt="Abgesperrter Weg durch den rot und orange beleuchteten Garten in der Dämmerung" width="600" height="800" decoding="async" loading="lazy"></figure>
-                        <div class="experience-text">
-                            <h3 class="experience-title">Geschichte</h3>
-                            <p>Alle Szenen hängen zusammen und erzählen eine eigene, düstere Geschichte.</p>
-                        </div>
-                    </li>
-                    <li class="experience-item">
-                        <figure class="experience-photo"><img src="/images/galerie/2026-2.webp" alt="Leuchtende Laterne neben einem Holzkreuz, alles in rotem Licht" width="600" height="800" decoding="async" loading="lazy"></figure>
-                        <div class="experience-text">
-                            <h3 class="experience-title">Rätsel</h3>
-                            <p>Unterwegs löst du selbst Rätsel. Nur so kommst du im Dunkeln weiter.</p>
-                        </div>
-                    </li>
-                </ul>
             </div>
+
+            <!-- Fotos bis zum Bildschirmrand, dicht aneinander -->
+            <ul class="scenes">
+                <li class="scene scene-lead">
+                    <img src="/images/galerie/2024-2.webp" alt="Gestalt im schwarzen Kapuzenmantel unter gelben Laternen im roten Licht" width="600" height="800" decoding="async" loading="lazy">
+                    <div class="scene-text">
+                        <h3 class="sub-title">Live-Erschrecker</h3>
+                        <p>Im Dunkeln warten echte Menschen. Sie reagieren direkt auf deine Gruppe.</p>
+                    </div>
+                </li>
+                <li class="scene">
+                    <img src="/images/galerie/2023-2.webp" alt="Zwei dunkle Gestalten im roten Nebel vor dem Haus" width="600" height="800" decoding="async" loading="lazy">
+                    <div class="scene-text">
+                        <h3 class="sub-title">Atmosphäre</h3>
+                        <p>Nebel, flackerndes Licht und eigene Sounds.</p>
+                    </div>
+                </li>
+                <li class="scene">
+                    <img src="/images/galerie/2025-4.webp" alt="Abgesperrter Weg durch den rot und orange beleuchteten Garten in der Dämmerung" width="600" height="800" decoding="async" loading="lazy">
+                    <div class="scene-text">
+                        <h3 class="sub-title">Geschichte</h3>
+                        <p>Alle Szenen erzählen zusammen eine düstere Geschichte.</p>
+                    </div>
+                </li>
+                <li class="scene scene-wide">
+                    <img src="/images/galerie/2026-2.webp" alt="Leuchtende Laterne neben einem Holzkreuz, alles in rotem Licht" width="600" height="800" decoding="async" loading="lazy">
+                    <div class="scene-text">
+                        <h3 class="sub-title">Rätsel</h3>
+                        <p>Unterwegs löst du selbst Rätsel. Nur so kommst du im Dunkeln weiter.</p>
+                    </div>
+                </li>
+            </ul>
         </section>
 
         <!-- =========================================================
-             GALERIE (BILDER ÖFFNEN DAS GALERIE-OVERLAY)
+             GALERIE (Bilderwand zum Wischen, ein Bild öffnet die große Ansicht)
         ========================================================= -->
-        <section class="section gallery-section" id="galerie" aria-labelledby="galerieHeading">
-            <div class="container">
+        <section class="section" id="galerie" aria-labelledby="galerieHeading">
+            <div class="container gallery-head">
                 <h2 class="section-title" id="galerieHeading">Einblicke in die Dunkelheit</h2>
 
-                <div class="year-tabs" id="yearTabs" role="tablist" aria-label="Jahr auswählen">
-                    <button type="button" role="tab" class="year-tab" id="jahr-2026" data-year="2026" aria-controls="bilder-2026" aria-selected="true">2026</button>
-                    <button type="button" role="tab" class="year-tab" id="jahr-2025" data-year="2025" aria-controls="bilder-2025" aria-selected="false" tabindex="-1">2025</button>
-                    <button type="button" role="tab" class="year-tab" id="jahr-2024" data-year="2024" aria-controls="bilder-2024" aria-selected="false" tabindex="-1">2024</button>
-                    <button type="button" role="tab" class="year-tab" id="jahr-2023" data-year="2023" aria-controls="bilder-2023" aria-selected="false" tabindex="-1">2023</button>
+                <div class="gallery-controls">
+                    <div class="year-tabs" id="yearTabs" role="group" aria-label="Zu einem Jahr springen">
+                    <button type="button" class="year-tab" data-year="2026" aria-pressed="true">2026</button>
+                    <button type="button" class="year-tab" data-year="2025" aria-pressed="false">2025</button>
+                    <button type="button" class="year-tab" data-year="2024" aria-pressed="false">2024</button>
+                    <button type="button" class="year-tab" data-year="2023" aria-pressed="false">2023</button>
+                    </div>
+                    <div class="shots-arrows">
+                        <button type="button" class="arrow-button" id="shotsPrev" aria-label="Bilder zurück"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+                        <button type="button" class="arrow-button" id="shotsNext" aria-label="Bilder weiter"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+                    </div>
                 </div>
+            </div>
 
-                <!-- Das erste Bild je Jahr ist am PC das große. Ohne JavaScript stehen alle Jahre untereinander -->
-                <div class="year-panels" id="yearPanels">
-                    <div class="shots is-active is-shown" id="bilder-2026" role="tabpanel" aria-labelledby="jahr-2026">
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="0">
-                            <img src="/images/galerie/2026-1.webp" alt="Skelett lehnt nachts am Gartenzaun, der Schädel halb rot, die Rippen von innen beleuchtet" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="1">
-                            <img src="/images/galerie/2026-2.webp" alt="Leuchtende Laterne auf einem Stoffbündel neben einem Holzkreuz, alles in rotem Licht" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="3">
-                            <img src="/images/galerie/2026-4.webp" alt="Zombiefigur mit leuchtendem Oberkörper und zerfetztem Gewand hinter Absperrband" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="4">
-                            <img src="/images/galerie/2026-5.webp" alt="Puppe mit Maske und Kapuze hängt im roten Licht vor einem Tarnnetz" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="2">
-                            <img src="/images/galerie/2026-3.webp" alt="Weißer Geist mit Totenschädel hängt vor einem Tarnnetz und hält sich einen Arm vor die Brust" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                    </div>
-                    <div class="shots" id="bilder-2025" role="tabpanel" aria-labelledby="jahr-2025">
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="1">
-                            <img src="/images/galerie/2025-2.webp" alt="Rose im roten Licht, dahinter Absperrband und eine Puppe im dunklen Garten" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="3">
-                            <img src="/images/galerie/2025-4.webp" alt="Abgesperrter Weg durch den rot und orange beleuchteten Garten in der Dämmerung" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="0">
-                            <img src="/images/galerie/2025-1.webp" alt="Dunkler Garten mit Tarnnetz, Absperrband und kleinen Lichtern am Boden" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="4">
-                            <img src="/images/galerie/2025-5.webp" alt="Rasen mit Absperrband, Holzkreuz und gebeugter Puppe im Schein kleiner Lichter" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="2">
-                            <img src="/images/galerie/2025-3.webp" alt="Vornübergebeugte Puppe mit Axt im Rücken und Kunstblut neben einem Holzkreuz auf dem Rasen" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                    </div>
-                    <div class="shots" id="bilder-2024" role="tabpanel" aria-labelledby="jahr-2024">
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="1">
-                            <img src="/images/galerie/2024-2.webp" alt="Gestalt im schwarzen Kapuzenmantel steht unter gelben Laternen im roten Licht" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="3">
-                            <img src="/images/galerie/2024-4.webp" alt="Geisterfigur mit Totenschädel und zerrissenem weißem Tuch hängt am Pavillon" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="2">
-                            <img src="/images/galerie/2024-3.webp" alt="Maskierte Gestalt mit Kapuze und Klinge in der Hand, in tiefes Rot getaucht" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="0">
-                            <img src="/images/galerie/2024-1.webp" alt="Haus und Pavillon im roten Nebel unter dunkelblauem Abendhimmel" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="4">
-                            <img src="/images/galerie/2024-5.webp" alt="Verschwommene Gestalt mit Kapuze hält sich eine Klinge vors Gesicht, alles in Rot" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                    </div>
-                    <div class="shots" id="bilder-2023" role="tabpanel" aria-labelledby="jahr-2023">
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2023" data-gallery-index="0">
-                            <img src="/images/galerie/2023-1.webp" alt="Skelett steht hinter einem Eisenzaun, dahinter zieht roter Nebel am Haus vorbei" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2023" data-gallery-index="1">
-                            <img src="/images/galerie/2023-2.webp" alt="Zwei dunkle Gestalten im roten Nebel vor dem Haus, davor ein helles Licht am Boden" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                        <button type="button" class="shot" data-gallery-open data-gallery-year="2023" data-gallery-index="2">
-                            <img src="/images/galerie/2023-3.webp" alt="Dichter weißer Nebel zieht bei Tageslicht über Gartenzaun und Holzkreuze" width="600" height="800" decoding="async" loading="lazy">
-                        </button>
-                    </div>
-                </div>
+            <!-- Zwei Reihen, alle Jahre hintereinander. Das erste Bild je Jahr trägt die Jahreszahl -->
+            <div class="shots" id="shots">
+                <button type="button" class="shot" id="bilder-2026" data-gallery-open data-gallery-year="2026" data-gallery-index="0">
+                    <img src="/images/galerie/2026-1.webp" alt="Skelett lehnt nachts am Gartenzaun, der Schädel halb rot, die Rippen von innen beleuchtet" width="600" height="800" decoding="async" loading="lazy">
+                    <span class="shot-year">2026</span>
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="1">
+                    <img src="/images/galerie/2026-2.webp" alt="Leuchtende Laterne auf einem Stoffbündel neben einem Holzkreuz, alles in rotem Licht" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="3">
+                    <img src="/images/galerie/2026-4.webp" alt="Zombiefigur mit leuchtendem Oberkörper und zerfetztem Gewand hinter Absperrband" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="4">
+                    <img src="/images/galerie/2026-5.webp" alt="Puppe mit Maske und Kapuze hängt im roten Licht vor einem Tarnnetz" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2026" data-gallery-index="2">
+                    <img src="/images/galerie/2026-3.webp" alt="Weißer Geist mit Totenschädel hängt vor einem Tarnnetz und hält sich einen Arm vor die Brust" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" id="bilder-2025" data-gallery-open data-gallery-year="2025" data-gallery-index="1">
+                    <img src="/images/galerie/2025-2.webp" alt="Rose im roten Licht, dahinter Absperrband und eine Puppe im dunklen Garten" width="600" height="800" decoding="async" loading="lazy">
+                    <span class="shot-year">2025</span>
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="3">
+                    <img src="/images/galerie/2025-4.webp" alt="Abgesperrter Weg durch den rot und orange beleuchteten Garten in der Dämmerung" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="0">
+                    <img src="/images/galerie/2025-1.webp" alt="Dunkler Garten mit Tarnnetz, Absperrband und kleinen Lichtern am Boden" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="4">
+                    <img src="/images/galerie/2025-5.webp" alt="Rasen mit Absperrband, Holzkreuz und gebeugter Puppe im Schein kleiner Lichter" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2025" data-gallery-index="2">
+                    <img src="/images/galerie/2025-3.webp" alt="Vornübergebeugte Puppe mit Axt im Rücken und Kunstblut neben einem Holzkreuz auf dem Rasen" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" id="bilder-2024" data-gallery-open data-gallery-year="2024" data-gallery-index="1">
+                    <img src="/images/galerie/2024-2.webp" alt="Gestalt im schwarzen Kapuzenmantel steht unter gelben Laternen im roten Licht" width="600" height="800" decoding="async" loading="lazy">
+                    <span class="shot-year">2024</span>
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="3">
+                    <img src="/images/galerie/2024-4.webp" alt="Geisterfigur mit Totenschädel und zerrissenem weißem Tuch hängt am Pavillon" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="2">
+                    <img src="/images/galerie/2024-3.webp" alt="Maskierte Gestalt mit Kapuze und Klinge in der Hand, in tiefes Rot getaucht" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="0">
+                    <img src="/images/galerie/2024-1.webp" alt="Haus und Pavillon im roten Nebel unter dunkelblauem Abendhimmel" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2024" data-gallery-index="4">
+                    <img src="/images/galerie/2024-5.webp" alt="Verschwommene Gestalt mit Kapuze hält sich eine Klinge vors Gesicht, alles in Rot" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" id="bilder-2023" data-gallery-open data-gallery-year="2023" data-gallery-index="0">
+                    <img src="/images/galerie/2023-1.webp" alt="Skelett steht hinter einem Eisenzaun, dahinter zieht roter Nebel am Haus vorbei" width="600" height="800" decoding="async" loading="lazy">
+                    <span class="shot-year">2023</span>
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2023" data-gallery-index="1">
+                    <img src="/images/galerie/2023-2.webp" alt="Zwei dunkle Gestalten im roten Nebel vor dem Haus, davor ein helles Licht am Boden" width="600" height="800" decoding="async" loading="lazy">
+                </button>
+                <button type="button" class="shot" data-gallery-open data-gallery-year="2023" data-gallery-index="2">
+                    <img src="/images/galerie/2023-3.webp" alt="Dichter weißer Nebel zieht bei Tageslicht über Gartenzaun und Holzkreuze" width="600" height="800" decoding="async" loading="lazy">
+                </button>
             </div>
         </section>
 
@@ -410,14 +400,14 @@
              AUF DEM LAUFENDEN (NEWSLETTER UND WHATSAPP)
         ========================================================= -->
         <section class="section connect" id="newsletter" aria-labelledby="newsletterHeading">
-            <div class="container">
-                <h2 class="section-title" id="newsletterHeading">Bleib auf dem Laufenden</h2>
-
-                <!-- Zwei getrennte Flächen. Alles zum Newsletter, auch Fehler und Erfolg, bleibt in der ersten -->
-                <div class="connect-cards">
-                    <div class="connect-card">
-                        <h3 class="sub-title">Newsletter per E-Mail</h3>
-                        <p class="connect-text">Wir schreiben nur, wenn es etwas Neues gibt.</p>
+            <!-- Alles zum Newsletter, auch Fehler und Erfolg, bleibt in dieser einen Fläche -->
+            <div class="newsletter">
+                <img class="newsletter-photo" src="/images/galerie/2026-4.webp" alt="" width="600" height="800" decoding="async" loading="lazy">
+                <div class="newsletter-head">
+                    <h2 class="section-title" id="newsletterHeading">Newsletter</h2>
+                    <p>Wir schreiben nur, wenn es etwas Neues gibt.</p>
+                </div>
+                <div class="newsletter-body">
 
                         <div class="newsletter-form-wrap">
                             <form
@@ -503,7 +493,7 @@
                             </form>
 
                             <div class="newsletter-success" id="nlSuccess" role="status" tabindex="-1" hidden>
-                                <h4 class="sub-title">Schau jetzt in dein Postfach</h4>
+                                <h3 class="sub-title">Schau jetzt in dein Postfach</h3>
                                 <p>
                                     Wir haben eine E-Mail an <strong id="nlSuccessEmail"></strong> geschickt.
                                     Klick auf den Link darin. Erst dann bist du angemeldet.
@@ -515,16 +505,17 @@
                             </div>
                         </div>
                     </div>
+            </div>
 
-                    <div class="connect-card connect-whatsapp" id="whatsapp">
-                        <svg class="whatsapp-logo" viewBox="0 0 24 24" width="48" height="48" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                        <h3 class="sub-title">WhatsApp-Kanal</h3>
-                        <p class="connect-text">Blicke hinter die Kulissen und kurzfristige Infos zum Einlass.</p>
-                        <a class="secondary-button" href="https://whatsapp.com/channel/0029Vag7yzzATRSkigXng513" target="_blank" rel="noopener noreferrer">
-                            Kanal öffnen<span class="sr-only"> (öffnet WhatsApp in neuem Tab)</span>
-                        </a>
-                    </div>
+            <div class="container whatsapp" id="whatsapp">
+                <svg class="whatsapp-logo" viewBox="0 0 24 24" width="56" height="56" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                <div>
+                    <h3 class="sub-title">WhatsApp-Kanal</h3>
+                    <p>Blicke hinter die Kulissen und kurzfristige Infos zum Einlass.</p>
                 </div>
+                <a class="secondary-button" href="https://whatsapp.com/channel/0029Vag7yzzATRSkigXng513" target="_blank" rel="noopener noreferrer">
+                    Kanal öffnen<span class="sr-only"> (öffnet WhatsApp in neuem Tab)</span>
+                </a>
             </div>
         </section>
 
@@ -532,17 +523,16 @@
              MITMACHEN (LIVE-ERSCHRECKER)
         ========================================================= -->
         <section class="join" id="mitmachen" aria-labelledby="mitmachenHeading">
+            <img class="join-photo" src="/images/galerie/2024-3.webp" alt="" width="600" height="800" decoding="async" loading="lazy">
             <div class="container join-inner">
-                <div>
-                    <h2 class="sub-title" id="mitmachenHeading">Willst du selbst erschrecken?</h2>
-                    <p>Bewirb dich als Live-Erschrecker für den nächsten Schattenschreck.</p>
-                </div>
+                <h2 class="section-title" id="mitmachenHeading">Selbst erschrecken?</h2>
+                <p>Bewirb dich als Live-Erschrecker für den nächsten Schattenschreck.</p>
                 <a class="secondary-button" href="https://tally.so/r/VL2y6M" target="_blank" rel="noopener noreferrer">
                     Jetzt bewerben<span class="sr-only"> (öffnet tally.so in neuem Tab)</span>
                 </a>
             </div>
         </section>
-
+        <div class="tape" aria-hidden="true"></div>
     </main>
 
     <!-- =========================================================

@@ -69,14 +69,14 @@ async function resizeAndCompare(page, name, width, height, selectors) {
   }
 }
 
-const HERO = [".hero", ".hero-photo", ".hero-logo", ".hero-date", ".hero-text", ".hero-inner .primary-button", ".header", "#eckdaten", "#erlebnis", "#galerie", "footer"];
+const HERO = [".hero", ".hero-photo", ".hero-title", ".hero-date", ".hero-free", ".hero-inner .primary-button", ".header", "#eckdaten", "#erlebnis", "#galerie", "footer"];
 const TURNED = HERO.slice(0, 6);
 const GALLERY = ["#galleryContent", "#galleryStage", "#galleryNext", "#galleryDownload"];
 
 async function phone([width, height]) {
   const name = `${width} x ${height}`;
   const page = await open(width, height);
-  const seen = await page.evaluate(() => [".hero-date", ".hero-text", ".hero-inner .primary-button"].filter((s) => document.querySelector(s).getBoundingClientRect().bottom > innerHeight));
+  const seen = await page.evaluate(() => [".hero-title", ".hero-date", ".hero-free", ".hero-inner .primary-button"].filter((s) => document.querySelector(s).getBoundingClientRect().bottom > innerHeight));
   if (seen.length) problems.push(`${name}: nach dem Laden nicht im Bild: ${seen.join(", ")}`);
 
   rows.push(`${name.padEnd(10)} Startbereich ${(await measure(page, [".hero"]))[".hero"].split(" ").at(-1)} px hoch`);

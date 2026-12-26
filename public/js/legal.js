@@ -1,6 +1,6 @@
 /* =====================================================
    EINSTIEG FÜR /impressum UND /datenschutz
-   Cookie-Einstellungen, Header-Zustand und Nach-oben-Button
+   Cookie-Einstellungen und Kopfzeile
 ===================================================== */
 
 import { initCookieConsent } from "./modules/consent.js";

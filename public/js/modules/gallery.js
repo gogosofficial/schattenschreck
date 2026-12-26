@@ -1,5 +1,5 @@
 /* =====================================================
-   GALERIE (JAHRESAUSWAHL AUF DER SEITE, OVERLAY, SWIPE, PRELOAD)
+   GALERIE (BILDERWAND AUF DER SEITE, OVERLAY, SWIPE, PRELOAD)
    Bilder und Jahre des Overlays stehen in config.js, die Bilder auf der Seite in index.html.
 ===================================================== */
 
@@ -72,73 +72,69 @@ function scheduleInitialPreload() {
     }
 }
 
-/* ---- Jahresauswahl auf der Seite ---- */
+/* ---- Bilderwand auf der Seite: Jahre springen an ihre Stelle, Pfeile blättern weiter ---- */
 
-const FADE_MS = 450; // Muss zur Transition von .shots in sections.css passen
-
-function initYearTabs() {
+function initWall() {
+    const wall = document.getElementById("shots");
     const tabs = Array.from(document.querySelectorAll("#yearTabs .year-tab"));
-    if (tabs.length === 0) return;
+    const prev = document.getElementById("shotsPrev");
+    const next = document.getElementById("shotsNext");
+    if (!wall || tabs.length === 0) return;
 
-    const panelOf = (tab) => document.getElementById(tab.getAttribute("aria-controls"));
-    let current = tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
+    const starts = tabs.map((tab) => document.getElementById(`bilder-${tab.dataset.year}`));
+    const behavior = () => (state.reduceMotion ? "auto" : "smooth");
+    let chosen = null; // Gewähltes Jahr, bis jemand selbst wischt (die letzten Jahre stehen am PC zusammen im Bild)
+    let ticking = false;
 
-    async function select(tab) {
-        if (tab === current) return;
-        const oldPanel = panelOf(current);
-        const newPanel = panelOf(tab);
-        current = tab;
-        tabs.forEach((other) => {
-            other.setAttribute("aria-selected", other === tab ? "true" : "false");
-            other.tabIndex = other === tab ? 0 : -1;
-        });
+    function mark(active) {
+        tabs.forEach((tab) => tab.setAttribute("aria-pressed", tab === active ? "true" : "false"));
+    }
 
-        // Erst überblenden, wenn die sichtbaren Bilder da sind, höchstens aber kurz warten
-        newPanel.classList.add("is-active");
-        newPanel.scrollLeft = 0;
-        const images = Array.from(newPanel.querySelectorAll("img"));
-        images.forEach((img) => {
-            img.loading = "eager";
-        });
-        await Promise.race([
-            Promise.allSettled(images.slice(0, 2).map((img) => img.decode())),
-            new Promise((resolve) => window.setTimeout(resolve, 600))
-        ]);
-        if (current !== tab) {
-            // In der Zwischenzeit wurde schon weitergetippt
-            if (panelOf(current) !== newPanel) newPanel.classList.remove("is-active");
-            return;
-        }
-
-        document.querySelectorAll("#yearPanels .shots").forEach((panel) => {
-            panel.classList.toggle("is-shown", panel === newPanel);
-        });
-        window.setTimeout(() => {
-            if (panelOf(current) !== oldPanel) oldPanel.classList.remove("is-active");
-        }, FADE_MS);
+    function update() {
+        ticking = false;
+        const end = wall.scrollWidth - wall.clientWidth;
+        const left = wall.scrollLeft;
+        if (prev) prev.disabled = left < 2;
+        if (next) next.disabled = left > end - 2;
+        const passed = starts.filter((el) => el.offsetLeft <= left + el.offsetWidth * 0.6).length;
+        mark(chosen || tabs[left > end - 2 && end > 0 ? tabs.length - 1 : Math.max(0, passed - 1)]);
     }
 
     tabs.forEach((tab, index) => {
-        tab.addEventListener("click", () => select(tab));
-        tab.addEventListener("keydown", (event) => {
-            const target = {
-                ArrowRight: tabs[(index + 1) % tabs.length],
-                ArrowLeft: tabs[(index - 1 + tabs.length) % tabs.length],
-                Home: tabs[0],
-                End: tabs[tabs.length - 1]
-            }[event.key];
-            if (!target) return;
-            event.preventDefault();
-            target.focus();
-            select(target);
+        tab.addEventListener("click", () => {
+            chosen = tab;
+            wall.scrollTo({ left: starts[index].offsetLeft, behavior: behavior() });
+            mark(tab);
         });
     });
+
+    [[prev, -1], [next, 1]].forEach(([button, direction]) => {
+        if (!button) return;
+        button.addEventListener("click", () => {
+            chosen = null;
+            wall.scrollBy({ left: direction * wall.clientWidth * 0.7, behavior: behavior() });
+        });
+    });
+
+    ["pointerdown", "wheel", "keydown"].forEach((type) => {
+        wall.addEventListener(type, () => {
+            chosen = null;
+        }, { passive: true });
+    });
+
+    wall.addEventListener("scroll", () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(update);
+    }, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
 }
 
 /* ---- Overlay ---- */
 
 export function initGallery() {
-    initYearTabs();
+    initWall();
 
     const modal = document.getElementById("galleryModal");
     const closeButton = document.getElementById("galleryClose");

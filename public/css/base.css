@@ -47,18 +47,17 @@
 :root {
     /* Nacht, Knochen, Nebel, Bengalo-Rot: aus den Fotos des Gartens abgeleitet */
     --bg: #070606;
-    --panel: #131010;
+    --panel: #1a0709; /* fast schwarzes Rot für das Newsletter-Feld */
 
     --white: #f3ede2;
     --text: #dcd5ca;
     --muted: #b9b0a5;
 
-    /* Ein Rot für alles: Logo, Knöpfe, Linien, Symbole, Warnung. Weiße Schrift darauf ist gut lesbar.
-       Als Farbe für Text ist es auf Schwarz zu dunkel, darum gibt es keinen roten Text */
-    --red: #c8141f;
+    /* Ein Rot für alles: Logo, Band, Knöpfe, Linien, Warnung. Liegt zwischen dem Original-Logo (#96121c)
+       und dem Licht auf den Fotos. Als Textfarbe ist es auf Schwarz zu dunkel, darum gibt es keinen roten Text */
+    --red: #b5101b;
 
     --border: rgba(243, 237, 226, 0.16);
-    --line: #262020;
     --border-strong: rgba(243, 237, 226, 0.34);
     --border-field: rgba(243, 237, 226, 0.42);
 
@@ -66,26 +65,25 @@
     --font-display: "Oswald", "Oswald Fallback", "Arial Narrow", sans-serif;
 
     /* SCHRIFTSYSTEM: Alle Besucherseiten benutzen nur diese Rollen (geprüft mit tools/schrifttest.mjs).
-       section = Bereichsüberschrift, large = die vier Punkte bei „Mehr als nur Erschrecken“, heading = Zwischenüberschrift und wichtige Werte, number = die 31 im Datum.
-       Textfarben: --white (hell), --text (normal), --muted (gedämpft) */
-    --size-section: 38px;
-    --size-large: 32px;
-    --size-heading: 23px;
-    --type-section: 600 var(--size-section) / 1.08 var(--font-display);
-    --type-large: 500 var(--size-large) / 1.15 var(--font-display);
-    --type-heading: 500 var(--size-heading) / 1.25 var(--font-display);
-    --type-text: 400 17px / 1.6 var(--font-sans);
-    --type-strong: 600 17px / 1.6 var(--font-sans);
-    --type-small: 400 15px / 1.5 var(--font-sans);
-    --type-button: 500 18px / 1.2 var(--font-display);
-    --type-number: 600 88px / 1 var(--font-display);
+       poster = die eine riesige Sache, section = Bereichsüberschrift, heading = Zwischenüberschrift.
+       Alles in Oswald steht in Großbuchstaben. Textfarben: --white (hell), --text (normal), --muted (gedämpft) */
+    --size-poster: clamp(44px, 14.6vw, 72px);
+    --size-section: clamp(38px, 11.8vw, 56px);
+    --size-heading: 22px;
+    --type-poster: 700 var(--size-poster) / 1 var(--font-display);
+    --type-section: 700 var(--size-section) / 1 var(--font-display);
+    --type-heading: 600 var(--size-heading) / 1.15 var(--font-display);
+    --type-text: 400 17px / 1.5 var(--font-sans);
+    --type-strong: 600 17px / 1.5 var(--font-sans);
+    --type-small: 400 15px / 1.45 var(--font-sans);
+    --type-button: 600 17px / 1.2 var(--font-display);
 
-    --max-width: 1160px;
-    --gutter: 32px;
-    --header-height: 72px;
-    --section-space: 136px;
-    --title-space: 40px;
-    --radius: 6px;
+    --max-width: 1560px;
+    --gutter: 20px;
+    --edge: max(var(--gutter), (100vw - var(--max-width)) / 2); /* Abstand des Inhalts zum Bildschirmrand */
+    --header-height: 64px;
+    --section-space: 72px;
+    --title-space: 24px;
     --scroll-offset: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 20px);
     --modal-padding-compensation: 0px;
 
@@ -97,15 +95,9 @@
 /* Gehört zum Schriftsystem, darum hier und nicht in responsive.css */
 @media (min-width: 900px) {
     :root {
-        --size-section: 60px;
-        --size-large: 44px;
-        --size-heading: 26px;
-    }
-}
-
-@media (max-width: 359px) {
-    :root {
-        --size-section: 34px;
+        --size-poster: clamp(60px, 7.2vw, 120px);
+        --size-section: clamp(56px, 5.8vw, 92px);
+        --size-heading: 28px;
     }
 }
 
@@ -281,6 +273,7 @@ div[id] {
 .img-fallback-text {
     display: none;
     font: var(--type-heading);
+    text-transform: uppercase;
     color: var(--white);
 }
 
@@ -307,7 +300,6 @@ div[id] {
     min-height: 54px;
     padding: 0 30px;
     border: 1px solid transparent;
-    border-radius: var(--radius);
     text-align: center;
     cursor: pointer;
     transition:
@@ -317,7 +309,8 @@ div[id] {
         box-shadow var(--dur) var(--ease-out),
         transform var(--dur) var(--ease-out);
     font: var(--type-button);
-    letter-spacing: 0.01em;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     color: var(--white);
 }
 
@@ -345,8 +338,7 @@ div[id] {
 .primary-button:active,
 .secondary-button:active,
 .gallery-nav-button:active,
-.gallery-tab:active,
-.back-top:active {
+.arrow-button:active {
     transform: translate3d(0, 1px, 0) scale(0.985);
     transition-duration: 0.06s;
 }
@@ -354,7 +346,7 @@ div[id] {
 @media (hover: hover) and (pointer: fine) {
     .primary-button:hover {
         transform: translate3d(0, -2px, 0);
-        box-shadow: 0 10px 30px rgba(200, 20, 31, 0.35);
+        box-shadow: 0 10px 30px rgba(181, 16, 27, 0.45);
     }
 }
 
@@ -370,8 +362,7 @@ div[id] {
 }
 
 /* Textlinks: unterstrichen, mit Linie in der Akzentfarbe */
-.visit-facts a,
-.visit-info a,
+.visit-notes a,
 .text-button,
 .legal-body a,
 .nl-consent a,
@@ -390,8 +381,7 @@ div[id] {
         text-decoration-color var(--dur-fast) ease;
 }
 
-.visit-facts a:hover,
-.visit-info a:hover,
+.visit-notes a:hover,
 .text-button:hover,
 .legal-body a:hover,
 .nl-consent a:hover,

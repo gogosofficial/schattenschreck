@@ -79,7 +79,7 @@ const report = await Promise.all([[390, 844], [1440, 900]].map(async ([width, he
   await page.click("#nlSubmit");
   await page.waitForTimeout(400);
   await add("Erfolg");
-  await page.click(".shots.is-active .shot >> nth=0");
+  await page.click(".shots .shot >> nth=0");
   await page.waitForTimeout(700);
   await add("Galerie");
   for (const path of ["datenschutz", "newsletter-danke", "gibtsnicht"]) {

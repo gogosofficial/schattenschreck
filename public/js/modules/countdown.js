@@ -1,5 +1,5 @@
 /* =====================================================
-   COUNTDOWN: EINE ZEILE UNTER DEM DATUM
+   COUNTDOWN: EINE ZEILE BEIM DATUM
    Zählt ganze Tage nach deutscher Zeit. Am Eventtag steht hier, ob der Einlass offen ist.
 ===================================================== */
 

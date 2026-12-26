@@ -1,75 +1,462 @@
 /* =========================================================
    Schattenschreck – öffentliche Startseite
-   Breakpoints & Bedienhilfen: muss immer als LETZTE Datei eingebunden werden
+   Größere Bildschirme & Bedienhilfen: muss immer als LETZTE Datei eingebunden werden
    Reihenfolge: base, layout, sections, overlays, intro, responsive
+   Die anderen Dateien beschreiben das Handy, hier kommt dazu, was Tablet und PC anders machen.
    Höhen: nur --stable-h und die Klasse is-quer (js/intro-preflight.js), nie vh, svh, dvh
    oder max-height im @media. Sonst springt der Startbereich, wenn am Handy die Adressleiste ein- oder ausklappt.
    :where() zählt nicht zur Spezifität, es entscheidet also weiter die Reihenfolge.
 ========================================================= */
 
 /* =========================================================
-   TABLET UND HANDY (MAX 1000PX)
+   KLEINES HANDY
 ========================================================= */
 
-@media (max-width: 1000px) {
-    .desktop-nav {
+@media (max-width: 359px) {
+    .header-logo {
+        width: 164px;
+    }
+
+    .poster > div {
+        grid-template-columns: 64px 1fr;
+    }
+
+    .footer-links {
+        gap: 0 12px;
+    }
+}
+
+@media (max-width: 379px) {
+    :root {
+        --gutter: 16px;
+    }
+
+    .visit-actions {
+        column-gap: 12px;
+    }
+
+    .visit-actions .primary-button {
+        padding: 0 14px;
+    }
+}
+
+@media (max-width: 520px) {
+    /* Lange deutsche Komposita brechen auf schmalen Displays sauber um */
+    .legal-body p {
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
+
+    .cookie-banner {
+        left: 8px;
+        right: 8px;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        width: auto;
+        padding: 12px;
+    }
+
+    .cookie-banner-actions .secondary-button {
+        padding: 0 4px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 760px) {
+    .legal-toc {
+        padding: 16px;
+    }
+
+    .legal-toc ol {
+        columns: auto;
+    }
+
+    .footer-main {
+        gap: 8px;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 12px;
+        padding-top: 8px;
+    }
+
+    /* Die drei Links in einer Zeile */
+    .footer-links {
+        order: -1;
+        gap: 0 16px;
+    }
+}
+
+/* =========================================================
+   GROSSES HANDY UND TABLET (AB 600PX)
+========================================================= */
+
+@media (min-width: 600px) {
+    :root {
+        --gutter: 40px;
+    }
+
+    .hero-facts .primary-button,
+    .newsletter-submit,
+    .join .secondary-button {
+        width: auto;
+    }
+
+    /* Zusatz rechts neben der großen Zeile */
+    .poster > div {
+        grid-template-columns: calc(var(--size-poster) * 5.96) 1fr;
+        grid-template-rows: 1fr auto;
+        column-gap: 24px;
+        align-items: end;
+        padding: 0 0 14px;
+    }
+
+    .poster .poster-line {
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+
+    .poster dt {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    .poster dd:not(.poster-line) {
+        grid-row: 2;
+        grid-column: 2;
+    }
+
+    .visit-notes {
+        columns: 3;
+        column-gap: 32px;
+    }
+
+    .scene,
+    .scene-lead,
+    .scene-wide {
+        grid-column: auto;
+        min-height: 440px;
+    }
+
+    .scene .scene-text,
+    .scene:nth-child(2) .scene-text {
+        padding: 120px 24px 24px;
+    }
+
+    .scene:nth-child(odd) .scene-text {
+        padding-left: var(--gutter);
+    }
+
+    .scene:not(.scene-lead, .scene-wide) img {
+        top: 0;
+        height: 100%;
+    }
+
+    .scene-lead .sub-title {
+        font: var(--type-heading);
+    }
+
+    .nl-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .whatsapp {
+        grid-template-columns: 56px 1fr auto;
+        gap: 24px;
+    }
+
+    .whatsapp .secondary-button {
+        grid-column: auto;
+    }
+
+    /* Foto links scharf angeschnitten, Formular rechts */
+    .newsletter {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .newsletter-photo {
+        inset: 0 auto 0 0;
+        width: min(40%, 600px);
+        height: 100%;
+    }
+
+    .newsletter-head {
+        grid-row: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 40px 24px 32px var(--gutter);
+        background: linear-gradient(to bottom, rgba(26, 7, 9, 0) 30%, rgba(26, 7, 9, 0.9));
+    }
+
+    .newsletter-body {
+        padding: 40px var(--gutter) 32px;
+    }
+
+    /* Foto rechts scharf angeschnitten, daneben Schwarz */
+    .join-photo {
+        width: min(46%, 600px);
+        object-position: 30% 25%;
+        filter: none;
+    }
+
+    .join .section-title {
+        max-width: 6.5em;
+    }
+
+    .join::before {
+        content: none;
+    }
+
+    .join-inner {
+        padding: 72px 0 88px;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+    .newsletter {
+        grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    }
+
+    .newsletter-photo {
+        width: 45%;
+    }
+
+    .visit-photo {
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+        mask-image: linear-gradient(to right, transparent, #000 45%);
+    }
+}
+
+/* Vier Punkte und Logo in einer Kopfzeile: ab hier kein Handymenü mehr (MOBILE_NAV_MAX_WIDTH in config.js) */
+@media (min-width: 1001px) {
+    .menu-button,
+    .mobile-menu {
         display: none;
     }
 
-    .menu-button {
-        display: inline-flex;
+    .desktop-nav {
+        display: flex;
+    }
+}
+
+/* =========================================================
+   PC (AB 900PX, dieselbe Grenze wie bei den Schriftgrößen in base.css)
+========================================================= */
+
+@media (min-width: 900px) {
+    :root {
+        --gutter: 56px;
+        --header-height: 80px;
+        --section-space: 120px;
+        --title-space: 40px;
     }
 
-    /* Gestalt oben, Text unten */
-    .hero {
-        --photo-height: clamp(440px, var(--stable-h) * 0.82, 800px);
+    .header-logo {
+        width: 232px;
+    }
 
-        align-items: flex-end;
-        padding-bottom: 32px;
+    .header-home:not(.scrolled) .header-logo {
+        transform: scale(1.4);
+    }
+
+    /* Gestalt rechts, Satz links, die Eckdaten als eine Zeile unten über die ganze Breite */
+    .hero {
+        --photo-height: clamp(560px, var(--stable-h), 900px);
+
+        min-height: max(var(--stable-h) - 34px, 600px);
+        padding-bottom: 48px;
     }
 
     .hero-photo {
-        left: calc(50vw - var(--photo-width) * 0.455);
+        left: calc(68vw - var(--photo-width) * 0.46);
     }
 
     .hero-fog {
-        -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
-        mask-image: linear-gradient(to bottom, #000 60%, transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent 25%, #000 60%);
+        mask-image: linear-gradient(to right, transparent 25%, #000 60%);
     }
 
     .hero-fog > div {
-        left: -60%;
-        width: 220%;
+        left: -30%;
+        width: 160%;
     }
 
-    /* Dunkelt das Bild ab, wo der Text beginnt. Hängt am Text, damit es bei jeder Bildschirmhöhe passt */
     .hero-inner::before {
-        content: "";
-        position: absolute;
-        top: -140px;
-        right: calc(var(--gutter) * -1);
-        bottom: -32px;
-        left: calc(var(--gutter) * -1);
-        z-index: -1;
-        background: linear-gradient(to bottom, rgba(7, 6, 6, 0), rgba(7, 6, 6, 0.72) 150px, var(--bg) 300px);
+        top: auto;
+        height: 260px;
+        bottom: -48px;
+        background: linear-gradient(to bottom, rgba(7, 6, 6, 0), rgba(7, 6, 6, 0.85));
     }
 
-    .hero-logo {
-        width: 300px;
+    .hero-facts {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 4px solid var(--red);
     }
 
-    .hero-date {
-        margin-top: 24px;
+    .hero-facts .primary-button {
+        margin: 0 0 0 auto;
     }
 
-    .experience-layout {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Foto rechts scharf angeschnitten bis zum Bildschirmrand, die großen Zeilen links */
+    .visit {
+        --photo: min(38vw, 600px);
+    }
+
+    .visit-top {
+        padding: 104px 0 0;
+    }
+
+    .visit-photo {
+        width: var(--photo);
+        object-position: 50% 50%;
+    }
+
+    .visit-top::before {
+        inset: 0 0 0 auto;
+        width: var(--photo);
+        background: linear-gradient(to bottom, rgba(7, 6, 6, 0.55), rgba(7, 6, 6, 0) 160px);
+    }
+
+    .visit-title {
+        margin-bottom: 24px;
+    }
+
+    .visit-title,
+    .poster,
+    .visit-actions {
+        max-width: calc(100vw - var(--photo) - var(--edge) - var(--gutter));
+    }
+
+    .poster > div {
+        column-gap: 16px;
+        padding: 12px 0;
+        border-top: 1px solid var(--border-strong);
+    }
+
+    .visit-actions {
+        margin: 0;
+        padding: 24px 0 4px;
+        border-top: 1px solid var(--border-strong);
+    }
+
+    .visit-more {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 40px;
+        padding-top: 56px;
+    }
+
+    .visit-notes {
+        grid-column: span 3;
         column-gap: 40px;
+        margin: 0;
     }
 
-    .experience-stage {
-        height: auto;
-        aspect-ratio: 3 / 4;
+    /* Alle vier Fotos in einer Reihe */
+    .scenes {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .scene,
+    .scene-lead,
+    .scene-wide {
+        min-height: clamp(520px, 44vw, 700px);
+    }
+
+    .scene .scene-text,
+    .scene:nth-child(n) .scene-text {
+        padding: 120px 32px 28px;
+    }
+
+    .scene:first-child .scene-text {
+        padding-left: var(--edge);
+    }
+
+    /* Alle vier Überschriften auf einer Höhe */
+    .scene p {
+        min-height: 4.5em;
+    }
+
+    .gallery-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+        margin-bottom: 28px;
+    }
+
+    .gallery-head .section-title,
+    .gallery-controls .year-tabs {
+        margin: 0;
+    }
+
+    .gallery-controls {
+        gap: 40px;
+    }
+
+    .shots-arrows {
+        display: flex;
+        gap: 8px;
+    }
+
+    .shots {
+        --tile: clamp(200px, 17.6vw, 340px);
+    }
+
+    .newsletter-head {
+        padding: 56px 40px 48px var(--edge);
+    }
+
+    .newsletter-body {
+        padding: 56px var(--edge) 48px 72px;
+    }
+
+    .whatsapp {
+        padding-top: 56px;
+    }
+
+    .join {
+        margin-top: 104px;
+    }
+
+    .join-inner {
+        padding: 96px 0 112px;
+    }
+
+    footer {
+        padding-top: 80px;
+    }
+}
+
+/* Kleine Laptops und Tablets quer: schmaleres Foto, Warnhinweis über die ganze Breite */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .hero-facts {
+        gap: 16px;
+        white-space: nowrap;
+    }
+
+    .hero-facts .primary-button {
+        padding: 0 20px;
+    }
+
+    .visit {
+        --photo: 27vw;
+    }
+
+    .warning {
+        grid-column: 1 / -1;
+    }
+
+    .visit-notes {
+        grid-column: 1 / -1;
     }
 }
 
@@ -89,7 +476,7 @@
     }
 
     .year-tabs.gallery-tabs {
-        gap: 12px;
+        gap: 16px;
         margin: 0 56px 4px 4px;
     }
 
@@ -142,345 +529,59 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 }
 
 /* =========================================================
-   SCHMALER ALS 900PX (dieselbe Grenze wie bei den Schriftgrößen in base.css)
+   HANDY IM QUERFORMAT: Text links, Gestalt rechts, alles ohne Scrollen zu sehen
 ========================================================= */
 
-@media (max-width: 899px) {
-    .visit-card {
-        grid-template-columns: 1fr;
-    }
-
-    /* Zahl links, alles andere daneben */
-    .visit-date {
-        position: relative;
-        min-height: 128px;
-        padding: 20px 20px 20px 136px;
-    }
-
-    .visit-number {
-        position: absolute;
-        top: 20px;
-        left: 20px;
-    }
-
-    .visit-day {
-        margin: 0;
-    }
-
-    .visit-countdown {
-        margin-top: 4px;
-        padding: 0;
-        border: 0;
-    }
-
-    .visit-facts {
-        grid-template-columns: 1fr;
-        gap: 0;
-        padding: 0 20px;
-    }
-
-    .visit-facts > div {
-        padding: 16px 0;
-    }
-
-    .visit-facts > div + div {
-        border-top: 1px solid var(--border);
-    }
-
-    .visit-facts dd + dd {
-        margin-top: 2px;
-    }
-
-    .visit-info p {
-        margin-top: 2px;
-    }
-
-    .visit-actions {
-        padding: 4px 20px 16px;
-    }
-
-    /* Symbol links, daneben Antwort und ein Satz */
-    .visit-info {
-        grid-template-columns: 1fr;
-    }
-
-    .visit-info > li,
-    .visit-info > .visit-warning {
-        display: grid;
-        grid-template-columns: 28px 1fr;
-        column-gap: 16px;
-        align-content: start;
-        padding: 16px 20px;
-    }
-
-    .visit-info .icon {
-        grid-row: 1 / 3;
-        margin: 1px 0 0;
-    }
-
-    .connect-cards {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .connect-card {
-        padding: 24px 20px;
-    }
-}
-
-/* Tablet: Einlass, Ort und Eintritt passen nebeneinander, die Antworten in zwei Spalten */
-@media (min-width: 600px) and (max-width: 899px) {
-    .visit-facts {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-    }
-
-    .visit-facts > div + div {
-        border-top: 0;
-    }
-
-    .visit-info {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* =========================================================
-   MOBIL (MAX 760PX)
-========================================================= */
-
-@media (max-width: 760px) {
-    :root {
-        --gutter: 20px;
-        --header-height: 64px;
-        --section-space: 88px;
-        --title-space: 24px;
-    }
-
-    .header-logo {
-        height: 40px;
-    }
-
-    .hero-logo {
-        width: 252px;
-    }
-
-    .experience-layout {
-        display: block;
-    }
-
-    .experience-stage {
-        display: none;
-    }
-
-    /* Jeder Punkt ist ein großes Bild bis zum Rand, der Text steht unten darin */
-    .experience-list {
-        display: grid;
-        gap: 8px;
-        margin: 0 calc(var(--gutter) * -1);
-    }
-
-    .experience-item {
-        position: relative;
-        display: flex;
-        justify-content: flex-end;
-        min-height: 0;
-        aspect-ratio: 4 / 5;
-        overflow: hidden;
-    }
-
-    .experience-photo {
-        display: block;
-        position: absolute;
-        inset: 0;
-    }
-
-    .experience-photo img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: 50% 30%;
-    }
-
-    .experience-text {
-        position: relative;
-        padding: 96px var(--gutter) 24px;
-        background: linear-gradient(to bottom, rgba(7, 6, 6, 0), rgba(7, 6, 6, 0.78) 50%, rgba(7, 6, 6, 0.94));
-    }
-
-    .experience-item p {
-        max-width: 30em;
-        margin-top: 4px;
-    }
-
-    .year-tabs {
-        gap: 28px;
-        margin: 0 0 16px;
-    }
-
-    /* Wischbare Reihe bis zum Bildschirmrand, das nächste Bild schaut hervor */
-    .year-panels {
-        margin: 0 calc(var(--gutter) * -1);
-    }
-
-    .js-enabled .year-panels {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .shots,
-    .js-enabled .shots.is-active {
-        display: flex;
-        aspect-ratio: auto;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        scroll-snap-type: x mandatory;
-        scroll-padding-left: var(--gutter);
-        padding: 0 var(--gutter);
-        scrollbar-width: none;
-    }
-
-    .shots::-webkit-scrollbar {
-        display: none;
-    }
-
-    .js-enabled .shots:not(.is-active) {
-        display: none;
-    }
-
-    .shot {
-        flex: 0 0 min(78vw, 360px);
-        aspect-ratio: 3 / 4;
-        scroll-snap-align: start;
-    }
-
-    .legal-toc {
-        padding: 16px;
-    }
-
-    .join-inner {
-        display: block;
-    }
-
-    .join .secondary-button {
-        margin-top: 20px;
-    }
-
-    .footer-main {
-        gap: 16px;
-    }
-
-    .footer-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    /* Die drei Links in einer Zeile */
-    .footer-links {
-        order: -1;
-        gap: 0 16px;
-    }
-}
-
-/* Kleine Tablets: zwei Bilder nebeneinander, so bleiben sie unter ihrer echten Größe */
-@media (min-width: 560px) and (max-width: 760px) {
-    .experience-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        margin: 0;
-    }
-}
-
-/* =========================================================
-   KLEINES HANDY (MAX 520PX)
-========================================================= */
-
-@media (max-width: 520px) {
-    .legal-toc ol {
-        columns: auto;
-    }
-
-    .nl-fields {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-inner .primary-button,
-    .visit-actions .primary-button,
-    .visit-actions .text-button,
-    .newsletter-submit,
-    .connect-card .secondary-button,
-    .join .secondary-button {
-        width: 100%;
-    }
-
-    .share-status {
-        text-align: center;
-    }
-
-    /* Lange deutsche Komposita brechen auf schmalen Displays sauber um */
-    .legal-body p {
-        -webkit-hyphens: auto;
-        hyphens: auto;
-    }
-
-    .cookie-banner {
-        left: 8px;
-        right: 8px;
-        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-        width: auto;
-        padding: 12px;
-    }
-
-    .cookie-banner-actions .secondary-button {
-        padding: 0 4px;
-        white-space: nowrap;
-    }
-
-    .back-top {
-        right: 12px;
-    }
-}
-
-@media (max-width: 359px) {
-    .hero-logo {
-        width: 216px;
-    }
-
-    .footer-links {
-        gap: 0 12px;
-    }
-}
-
-/* Handy im Querformat: Text links, Gestalt rechts, alles ohne Scrollen zu sehen */
 @media (max-width: 1000px) {
+    html.is-quer {
+        --size-poster: 40px;
+        --size-section: 40px;
+    }
+
     :where(html.is-quer) .hero {
         --photo-height: max(var(--stable-h), 360px);
 
-        align-items: center;
-        min-height: var(--stable-h);
-        padding: 16px 0;
+        min-height: max(var(--stable-h) - 26px, 320px);
+        padding-bottom: 22px;
     }
 
     :where(html.is-quer) .hero-photo {
-        left: calc(70vw - var(--photo-width) * 0.46);
+        left: calc(74vw - var(--photo-width) * 0.46);
     }
 
     :where(html.is-quer) .hero-inner::before {
         content: none;
     }
 
-    :where(html.is-quer) .hero-logo {
-        width: 230px;
+    :where(html.is-quer) .hero-facts {
+        display: block;
+        margin-top: 8px;
+        padding: 0;
+        border: 0;
     }
 
-    :where(html.is-quer) .hero-date {
-        margin-top: 16px;
+    :where(html.is-quer) .hero-place,
+    :where(html.is-quer) .hero-free {
+        display: inline;
     }
 
-    :where(html.is-quer) .hero-text {
-        margin-bottom: 16px;
+    :where(html.is-quer) .hero-facts .primary-button {
+        display: flex;
+        width: max-content;
+        min-height: 46px;
+        margin: 10px 0 0;
     }
 
-    :where(html.is-quer) .hero-inner .primary-button {
-        width: auto;
+    :where(html.is-quer) .mobile-menu-panel a {
+        padding: 5px 0;
+    }
+
+    :where(html.is-quer) .mobile-menu-foot {
+        padding: 8px 0;
+    }
+
+    :where(html.is-quer) .scene {
+        min-height: 320px;
     }
 }
 
@@ -521,6 +622,7 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     .primary-button,
     .secondary-button,
     .gallery-badge,
+    .arrow-button,
     .nl-field input {
         border: 1px solid ButtonText;
     }

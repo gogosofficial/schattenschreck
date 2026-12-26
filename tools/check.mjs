@@ -263,7 +263,7 @@ for (const name of ["base", "layout", "sections", "overlays", "intro", "responsi
 
 /* ---------- 4b. Ein Rot für alles ---------- */
 const RED = read("public/css/base.css").match(/--red: (#[0-9a-f]{6})/)[1];
-for (const file of ["public/images/brand/logo-quadrat.svg", "public/images/brand/logo-kopf.svg", "public/images/brand/logo-quer.svg", "public/favicon.svg"]) {
+for (const file of ["public/images/brand/logo-quadrat.svg", "public/images/brand/logo-quer.svg", "public/favicon.svg"]) {
   expect(read(file).includes(RED), file, `benutzt nicht das Rot ${RED} aus base.css (tools/brand/build.py).`);
 }
 

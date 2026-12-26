@@ -1,11 +1,10 @@
 /* =====================================================
-   KOPFZEILE, NACH-OBEN-KNOPF UND AUFTRITT DER FOTOS
+   KOPFZEILE UND AUFTRITT DER FOTOS
 ===================================================== */
 
 import {
     header,
     heroSection,
-    mainElement,
     motionQuery,
     setBackgroundInert,
     setScrollLock,
@@ -14,7 +13,6 @@ import {
 import { getScrollY } from "./utils.js";
 
 export function initScrollAndReveal() {
-    const backTop = document.getElementById("backTop");
     let scrollTicking = false;
 
     function updateScrollState() {
@@ -23,10 +21,6 @@ export function initScrollAndReveal() {
         if (header) {
             header.classList.toggle("scrolled", y > 20);
         }
-
-        if (backTop) {
-            backTop.classList.toggle("visible", y > 600);
-        }
     }
 
     // Initialen Zustand sofort ohne Transition setzen
@@ -34,7 +28,6 @@ export function initScrollAndReveal() {
 
     window.requestAnimationFrame(() => {
         if (header) header.classList.add("transitions-ready");
-        if (backTop) backTop.classList.add("transitions-ready");
     });
 
     window.addEventListener(
@@ -50,30 +43,11 @@ export function initScrollAndReveal() {
         { passive: true }
     );
 
-    if (backTop) {
-        backTop.addEventListener("click", () => {
-            window.scrollTo({
-                top: 0,
-                behavior: state.reduceMotion ? "auto" : "smooth"
-            });
-            if (mainElement) {
-                mainElement.focus({ preventScroll: true });
-            }
-        });
-    }
-
-    // Startseite: Oben steht schon das große Logo. Das kleine in der Kopfzeile kommt erst, wenn es weggescrollt ist
-    const heroLogo = document.querySelector(".hero-logo");
-    if ("IntersectionObserver" in window && heroSection && heroLogo && header) {
-        // Kommen mehrere Meldungen auf einmal, zählt die letzte
-        new IntersectionObserver((entries) => {
-            header.classList.toggle("has-logo", !entries.at(-1).isIntersecting);
-        }, { rootMargin: "-40px 0px 0px 0px" }).observe(heroLogo);
+    // Außer Sicht steht der Nebel im Startbereich still
+    if ("IntersectionObserver" in window && heroSection) {
         new IntersectionObserver((entries) => {
             heroSection.classList.toggle("is-offscreen", !entries.at(-1).isIntersecting);
         }).observe(heroSection);
-    } else if (header) {
-        header.classList.add("has-logo");
     }
 
     initEntrances();
@@ -91,7 +65,7 @@ export function initScrollAndReveal() {
 /* Fotos kommen aus der Dunkelheit. Einmalig und nur für Elemente, die beim Laden noch unterhalb des Bildschirms liegen.
    Fließtext, Infos und Warnhinweis sind nie davon betroffen. */
 function initEntrances() {
-    const photos = document.querySelectorAll(".experience-stage, .experience-photo, .year-panels");
+    const photos = document.querySelectorAll(".scene img, .shots, .newsletter-photo, .join-photo");
     if (state.reduceMotion || !("IntersectionObserver" in window)) return;
 
     const pending = new Set();
