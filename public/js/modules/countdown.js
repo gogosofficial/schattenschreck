@@ -126,7 +126,7 @@ export function initCountdown() {
             setNumber(secondsEl, "seconds", "00");
 
             if (!Number.isNaN(lastEntryMs) && now < lastEntryMs) {
-                setStatusMessage("Es geht los – der Einlass ist geöffnet!");
+                setStatusMessage("Es geht los. Der Einlass ist geöffnet.");
                 return true;
             }
 

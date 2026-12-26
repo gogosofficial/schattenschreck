@@ -56,7 +56,7 @@ export function initShare() {
         }
 
         status.textContent = (await copyText(url))
-            ? "Link kopiert. Jetzt nur noch verschicken!"
-            : `Kopieren hat nicht geklappt. Hier ist der Link: ${url}`;
+            ? "Der Link ist kopiert. Du kannst ihn jetzt verschicken."
+            : `Das Kopieren hat nicht geklappt. Hier ist der Link: ${url}`;
     });
 }
