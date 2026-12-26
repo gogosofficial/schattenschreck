@@ -103,7 +103,7 @@ mustContainMarker("public/datenschutz.html", `<code>${marker}</code>`);
 for (const file of [...htmlFiles, "functions/dashboard.js"]) {
   const has = read(file).includes('<script src="/js/unterseite.js"></script>');
   if (file === "public/index.html") expect(!has, file, "unterseite.js gehört nur auf Unterseiten.");
-  else expect(has, file, "unterseite.js fehlt im <head>, sonst kommt beim Zurückgehen das Tor noch einmal.");
+  else expect(has, file, "unterseite.js fehlt im <head>, sonst kommt beim Zurückgehen das Intro noch einmal.");
 }
 function mustContainMarker(file, text) {
   expect(read(file).includes(text), file, `„${text}“ fehlt (passt nicht zu ${SUBPAGE_SCRIPT}).`);
@@ -257,8 +257,14 @@ for (const name of ["base", "layout", "sections", "overlays", "intro", "responsi
   const file = `public/css/${name}.css`;
   const css = read(file).replace(/\/\*[\s\S]*?\*\//g, "").replace(/--stable-h: 100s?vh;|@supports \(height: 100svh\)/g, "");
   for (const [found] of css.matchAll(/[\d.]+[sdl]?v(?:h|min|max|b)\b|@media[^{]*(?:height|aspect-ratio)\s*:[^{]*/g)) {
-    problem(file, `„${found.trim()}“ springt am Handy, wenn die Adressleiste ein- oder ausklappt. Stattdessen --stable-h oder die Klassen is-h800 bis is-quer nehmen (js/intro-preflight.js).`);
+    problem(file, `„${found.trim()}“ springt am Handy, wenn die Adressleiste ein- oder ausklappt. Stattdessen --stable-h oder die Klasse is-quer nehmen (js/intro-preflight.js).`);
   }
+}
+
+/* ---------- 4b. Ein Rot für alles ---------- */
+const RED = read("public/css/base.css").match(/--red: (#[0-9a-f]{6})/)[1];
+for (const file of ["public/images/brand/logo-quadrat.svg", "public/images/brand/logo-kopf.svg", "public/images/brand/logo-quer.svg", "public/favicon.svg"]) {
+  expect(read(file).includes(RED), file, `benutzt nicht das Rot ${RED} aus base.css (tools/brand/build.py).`);
 }
 
 /* ---------- 5. Galerie ---------- */
@@ -292,7 +298,7 @@ for (const [year, { images }] of Object.entries(GALLERY_SOURCE)) {
   expect(index.includes(`data-year="${year}"`), "public/index.html", `Jahresauswahl für ${year} fehlt.`);
 }
 const years = Object.keys(GALLERY_SOURCE).map(Number).sort((a, b) => a - b);
-mustContain("public/index.html", index, [`${years[0]} bis ${years.at(-1)}`, `${years[0]} – ${years.at(-1)}`]);
+mustContain("public/index.html", index, [`${years[0]} – ${years.at(-1)}`]);
 for (const [, year] of index.matchAll(/data-gallery-year="(\d+)"/g)) {
   expect(GALLERY_SOURCE[year], "public/index.html", `Galerie-Jahr ${year} gibt es in config.js nicht.`);
 }

@@ -7,7 +7,7 @@ Webseite zum Horror-Event **Schattenschreck** (31.10.2027, Wardersee) mit gesch�
 ```
 schattenschreck/
 ├── public/                     Statische Dateien (Build-Ausgabeverzeichnis für Cloudflare Pages)
-│   ├── index.html              Öffentliche Startseite (Tor, Hero mit Countdown, Besuch, Erlebnis, Galerie, Newsletter und WhatsApp, Mitmachen)
+│   ├── index.html              Öffentliche Startseite (Intro, Startbereich, Besuch, Erlebnis, Galerie, Newsletter und WhatsApp, Mitmachen)
 │   ├── impressum.html          /impressum
 │   ├── datenschutz.html        /datenschutz (mit Cookie-Einstellungen)
 │   ├── login.html              Team-Login
@@ -19,19 +19,19 @@ schattenschreck/
 │   ├── schattenschreck-2027.ics Kalendereintrag zum Herunterladen (Datum/Uhrzeit bei Änderungen anpassen)
 │   ├── favicon.svg, favicon.png, apple-touch-icon.png
 │   ├── fonts/                  Oswald und DM Sans als lokale Variable Fonts (woff2)
-│   ├── images/                 Logos (brand/, gogos.webp im Footer), Vorschaubild fürs Teilen (vorschau-2027.jpg; neues Bild immer mit neuem Dateinamen, sonst zeigt WhatsApp das alte), galerie/, tor/ (Bilder des Tors), dazu erzeugt mit tools/bilder.py: hero/, mitmachen/
+│   ├── images/                 Logos (brand/, gogos.webp im Footer), Vorschaubild fürs Teilen (vorschau-2027.jpg; neues Bild immer mit neuem Dateinamen, sonst zeigt WhatsApp das alte), galerie/, dazu hero/ und intro/ (gestalt.webp und schaedel.webp erzeugt tools/bilder.py)
 │   ├── css/                    Einbindung per <link> in genau dieser Reihenfolge (responsive.css immer zuletzt):
 │   │   ├── base.css            Schriften, Design-Tokens, Basis, Buttons & Links
-│   │   ├── layout.css          Header & Navigation, Hero, Flatterband, Abschnitte allgemein
+│   │   ├── layout.css          Kopfzeile & Navigation, Startbereich, Abschnitte allgemein
 │   │   ├── sections.css        Besuch, Erlebnis, Galerie, Newsletter, Mitmachen, Footer, Rechtsseiten
 │   │   ├── overlays.css        Galerie-Dialog, Cookie-Banner, Nach-oben-Button
-│   │   ├── intro.css           Tor-Intro, Auftritt von Fotos und Überschriften beim Scrollen
+│   │   ├── intro.css           Intro, Auftritt der Fotos beim Scrollen
 │   │   ├── responsive.css      Breakpoints, reduzierte Bewegung, Kontrast
 │   │   ├── app.css             Styles für Login und Dashboard (gleiche Farben & Schriften)
 │   │   └── 404.css, danke.css  Styles der Fehler- und der Newsletter-Danke-Seite
 │   └── js/
-│       ├── intro-preflight.js  Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Tor gezeigt wird (siehe „Wann das Tor kommt“); leitet alte Links (/#impressumModal, /#datenschutzModal) weiter; gibt die Seite frei, falls main.js nicht lädt
-│       ├── unterseite.js       Merker im <head> aller Unterseiten: von dort zurück zur Startseite kommt kein Tor
+│       ├── intro-preflight.js  Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Intro läuft (siehe „Wann das Intro kommt“); leitet alte Links (/#impressumModal, /#datenschutzModal) weiter; gibt die Seite frei, falls main.js nicht lädt
+│       ├── unterseite.js       Merker im <head> aller Unterseiten: von dort zurück zur Startseite kommt kein Intro
 │       ├── main.js             Einstieg der Startseite: importiert die Module und startet sie einzeln abgesichert
 │       ├── legal.js            Einstieg von /impressum und /datenschutz (Cookie-Einstellungen, Header, Nach-oben-Button)
 │       ├── danke.js            Einstieg von /newsletter-danke
@@ -43,9 +43,10 @@ schattenschreck/
 │       │   ├── images.js       Ersatztext, wenn ein Logo nicht lädt (<img data-fallback>)
 │       │   ├── share.js        „Freunden schicken“: Teilen-Menü oder Link kopieren (Text steht am Button in index.html)
 │       │   ├── experience.js   „Mehr als nur erschrecken“: Foto wechselt mit dem Punkt, der gerade gelesen wird
-│       │   ├── tape.js         Welle im Flatterband (Canvas)
-│       │   ├── reveal.js       Fotos kommen aus der Dunkelheit, Überschriften schieben sich hoch
-│       │   └── intro.js, navigation.js, gallery.js, countdown.js, newsletter.js, consent.js
+│       │   ├── reveal.js       Kopfzeile, Nach-oben-Knopf, Fotos kommen aus der Dunkelheit
+│       │   ├── intro.js        Ablauf des Intros: wo das Licht steht, Überspringen, langsame Geräte
+│       │   ├── fog.js          Zeichnet Licht, Nebel und Fotos des Intros (WebGL)
+│       │   └── navigation.js, gallery.js, countdown.js, newsletter.js, consent.js
 │       ├── login.js            Login-Formular: Validierung, Passwort anzeigen, Fehlermeldungen
 │       └── dashboard.js        Dashboard: Abmelden, Aufgaben-Fortschritt, Bereichsnavigation
 ├── functions/                  Cloudflare Pages Functions (serverseitig)
@@ -65,7 +66,7 @@ schattenschreck/
 │   ├── check.mjs               Prüft Eventdaten, interne Links, Bilder, Module, Galerie-Bilder und dass nichts von außen geladen wird
 │   ├── hoehentest.mjs          Höhentest im Browser: Beim Ein- und Ausklappen der Adressleiste darf nichts springen
 │   ├── schrifttest.mjs         Schrifttest im Browser: zählt Schriftkombinationen auf allen Besucherseiten (höchstens 10)
-│   ├── bilder.py               Baut Hero-, Hintergrund- und „Mitmachen“-Bilder aus den Galeriefotos
+│   ├── bilder.py               Baut die Bilder für Intro und Startbereich aus zwei Galeriefotos
 │   ├── ratelimit.sql           Tabelle für RATE_DB
 │   └── brand/                  Erzeugt Logos und Favicons (siehe CLAUDE.md)
 └── .github/workflows/check.yml Führt check.mjs, hoehentest.mjs und schrifttest.mjs bei jedem Push aus
@@ -86,30 +87,37 @@ Alle Besucherseiten (Startseite, Impressum, Datenschutz, 404, Danke-Seite) benut
 
 | Variable | Wofür | Aussehen |
 | --- | --- | --- |
-| `--type-hero` | Titel ganz oben | Oswald 600, Großbuchstaben |
-| `--type-section` | Bereichsüberschrift | Oswald 600, Großbuchstaben, 40 px Handy, 64 px ab 900 px |
-| `--type-heading` | Zwischenüberschrift, wichtige Werte | Oswald 500, 23 px Handy, 26 px ab 900 px |
+| `--type-section` | Bereichsüberschrift | Oswald 600, Großbuchstaben, 38 px Handy, 60 px ab 900 px |
+| `--type-large` | Die vier Punkte bei „Mehr als nur Erschrecken“ | Oswald 500, 32 px Handy, 44 px ab 900 px |
+| `--type-heading` | Zwischenüberschrift, wichtige Werte, Handymenü | Oswald 500, 23 px Handy, 26 px ab 900 px |
 | `--type-text`, `--type-strong` | Text, Betonung und Feldnamen | DM Sans 400 und 600, 17 px |
 | `--type-small` | Beschriftungen und Hinweise | DM Sans 400, 15 px |
-| `--type-button` | Button und Menü | Oswald 500, Großbuchstaben, 16 px |
-| `--type-count` | Countdown-Zahlen | Oswald 500, 28 px |
+| `--type-button` | Button und Menü | Oswald 500, 18 px |
+| `--type-number` | Die 31 im Datum | Oswald 600, 88 px |
 
-Textfarben: `--white` (hell), `--text` (normal), `--muted` (gedämpft) und `--error` (Warnung und Fehler). Ausnahmen gibt es nur für sehr kleine Handys und Querformat (`responsive.css`). `node tools/schrifttest.mjs` zählt alle Kombinationen und meldet mehr als 10. Das Skript braucht Playwright: `npm install --no-save playwright && npx playwright install chromium`.
+Textfarben: `--white` (hell), `--text` (normal) und `--muted` (gedämpft). Es gibt genau ein Rot, `--red` (`#c8141f`), auch im Logo (`tools/brand/build.py`). Es steht in Flächen, Linien und Symbolen, nie als Textfarbe: Dafür wäre es auf Schwarz zu dunkel. `node tools/schrifttest.mjs` zählt alle Kombinationen und meldet mehr als 10. Das Skript braucht Playwright: `npm install --no-save playwright && npx playwright install chromium`.
 
 ### Dein Besuch und Navigation
 
-- „Dein Besuch“: oben vier Eckdaten, darunter eine Liste, in der jede Zeile gleich gebaut ist (Überschrift, ganze Sätze). Eine neue Info kommt als weitere `.visit-row` dazu. Der Warnhinweis bleibt die erste Zeile.
-- Die früheren „Häufigen Fragen“ gibt es nicht mehr. Alte Links auf `/#faq` und `/#frage-alter` landen in „Dein Besuch“.
-- Am Handy steht neben dem Menü-Knopf der Name des aktuellen Bereichs, im offenen Menü ist er markiert. Beides kommt aus den Links der Hauptnavigation (`navigation.js`), dort also auch neue Bereiche eintragen.
+- „Dein Besuch“: oben eine Karte mit Datum, Einlass, Ort und Eintritt, darunter gleich gebaute Felder (`.visit-info`): Symbol, Überschrift, ein Satz. Die Überschrift ist immer schon die Antwort („Fotos ohne Blitz“). Eine neue Info kommt als weiteres `<li>` dazu. Der Warnhinweis bleibt das erste Feld.
+- Alte Links auf `/#faq` und `/#frage-alter` landen in „Dein Besuch“.
+- Navigation: Besuch, Erlebnis, Galerie, Newsletter. „Mitmachen“ steht bewusst nur ganz unten auf der Seite.
+- Das Logo in der Kopfzeile erscheint auf der Startseite erst, wenn das große Logo weggescrollt ist.
 - Datenschutz: Jede Überschrift hat eine Sprungmarke (`#punkt-1` und so weiter). Neue Punkte auch ins Inhaltsverzeichnis oben eintragen.
 
 ### Eventdaten ändern
 
 Maßgeblich ist `EVENT_CONFIG` in `public/js/modules/config.js`. Dieselben Daten stehen noch in `public/index.html` (Texte, Meta-Tags, JSON-LD), `public/404.html`, `public/schattenschreck-<Jahr>.ics`, `functions/dashboard.js`, `email-templates/willkommen.html` und oben in dieser README. Erst `config.js` ändern, dann `node tools/check.mjs` ausführen: Das Skript listet jede Stelle auf, die noch nicht passt. Es läuft auch bei jedem Push als GitHub Action.
 
-### Wann das Tor kommt
+### Intro
 
-| Fall | Tor |
+Eine Taschenlampe sucht im Nebel, findet den Schädel und geht aus. Dann geht rotes Licht an und die Gestalt steht da. Das letzte Bild liegt genau auf dem Foto im Startbereich, darum gibt es keinen sichtbaren Schnitt. Dauer etwa 5 Sekunden. Die erste Geste (Tippen, Scrollen, Taste) springt zum roten Licht, die zweite schließt, „Überspringen“ schließt sofort.
+
+`intro.js` rechnet aus, wo das Licht steht, `fog.js` zeichnet mit WebGL. Zeiten stehen in `INTRO_CONFIG` in `config.js`. Schafft das Gerät keine 45 Bilder pro Sekunde, wird gröber gezeichnet. Ohne WebGL, bei Ladefehlern oder sehr langsamem Netz (3 Sekunden) entfällt das Intro.
+
+### Wann das Intro kommt
+
+| Fall | Intro |
 |---|---|
 | Startseite neu öffnen | ja |
 | Startseite aktualisieren (auch mit `#galerie` in der Adresse oder nach einer Unterseite) | ja, die Seite springt nach oben, der Anker verschwindet |
@@ -118,11 +126,11 @@ Maßgeblich ist `EVENT_CONFIG` in `public/js/modules/config.js`. Dieselben Daten
 | Link direkt zu einem Bereich (`/#newsletter`) | nein |
 | `prefers-reduced-motion` | nein |
 
-Unterseiten setzen dafür mit `js/unterseite.js` den Merker `schattenschreck_von_unterseite` in `sessionStorage`, `js/intro-preflight.js` liest und löscht ihn. Jede neue Unterseite braucht das Skript im `<head>` (`check.mjs` meldet, wenn es fehlt). Dauer und Mindest-Bildrate stehen in `INTRO_CONFIG` in `config.js`: Unter 40 Bildern pro Sekunde fällt zuerst der vordere, dann der hintere Nebel weg.
+Unterseiten setzen dafür mit `js/unterseite.js` den Merker `schattenschreck_von_unterseite` in `sessionStorage`, `js/intro-preflight.js` liest und löscht ihn. Jede neue Unterseite braucht das Skript im `<head>` (`check.mjs` meldet, wenn es fehlt).
 
 ### Feste Fensterhöhe
 
-Am Handy klappt die Adressleiste beim Scrollen ein und aus. In Chrome auf dem iPhone ändern sich dabei `vh`, `svh` und `dvh`, der Hero würde springen. `js/intro-preflight.js` misst die Höhe darum einmal vor dem ersten Bild und setzt auf `<html>` die Variable `--stable-h` und die Klassen `is-h800`, `is-h700`, `is-h560` und `is-quer`. Neu gemessen wird nur bei neuer Breite (Drehen), am PC mit Maus auch bei neuer Höhe. Ohne JavaScript gilt `100svh`.
+Am Handy klappt die Adressleiste beim Scrollen ein und aus. In Chrome auf dem iPhone ändern sich dabei `vh`, `svh` und `dvh`, der Startbereich würde springen. `js/intro-preflight.js` misst die Höhe darum einmal vor dem ersten Bild und setzt auf `<html>` die Variable `--stable-h` und im Querformat die Klasse `is-quer`. Neu gemessen wird nur bei neuer Breite (Drehen), am PC mit Maus auch bei neuer Höhe. Ohne JavaScript gilt `100svh`.
 
 Im CSS der Startseite also nie `vh`, `svh`, `dvh` oder `max-height` im `@media` verwenden (`check.mjs` meldet es). Den Test im Browser startet man so:
 

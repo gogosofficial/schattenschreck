@@ -31,13 +31,13 @@ const browser = await browserType.launch();
 const problems = [];
 const rows = [];
 
-async function open(width, height, { gate = false, touch = true } = {}) {
+async function open(width, height, { touch = true } = {}) {
   const mobile = touch && browserType.name() !== "firefox" ? { isMobile: true, hasTouch: true } : {};
   const context = await browser.newContext({ viewport: { width, height }, ...mobile });
-  await context.addInitScript((skipGate) => {
-    if (skipGate) sessionStorage.setItem("schattenschreck_von_unterseite", "1");
+  await context.addInitScript(() => {
+    sessionStorage.setItem("schattenschreck_von_unterseite", "1");
     localStorage.setItem("schattenschreck_cookie_consent_v2", JSON.stringify({ choice: "denied", time: Date.now() }));
-  }, !gate);
+  });
   const page = await context.newPage();
   await page.goto(url, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
@@ -45,13 +45,11 @@ async function open(width, height, { gate = false, touch = true } = {}) {
   return page;
 }
 
-// Größe und Platz auf der Seite, auf ein hundertstel Pixel. Bewegte Teile (Nebel, Kamera) nur mit ihrer Layoutgröße
+// Größe und Platz auf der Seite, auf ein hundertstel Pixel
 const measure = (page, selectors) => page.evaluate((list) => Object.fromEntries(list.map((selector) => {
   const el = document.querySelector(selector);
   const rect = el.getBoundingClientRect();
-  const moving = el.closest(".tor-camera");
-  const box = moving ? [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]
-    : [rect.left, rect.top + (el.closest(".modal, .intro-screen, .header") ? 0 : window.scrollY), rect.width, rect.height];
+  const box = [rect.left, rect.top + (el.closest(".modal, .header") ? 0 : window.scrollY), rect.width, rect.height];
   return [selector, `${getComputedStyle(el).fontSize} ${box.map((n) => n.toFixed(2)).join(" ")}`];
 })), selectors);
 
@@ -71,24 +69,17 @@ async function resizeAndCompare(page, name, width, height, selectors) {
   }
 }
 
-const HERO = [".hero", ".hero-photo", ".hero-kicker", ".hero-title", ".hero-date", ".hero-actions", ".countdown-section", ".tape", ".header", "#eckdaten", "#erlebnis", "#galerie", "footer"];
-const GATE = [".tor-camera", ".tor-hintergrund", ".tor", ".tor-schatten", ".intro-logo", ".intro-hint"];
+const HERO = [".hero", ".hero-photo", ".hero-logo", ".hero-date", ".hero-text", ".hero-inner .primary-button", ".header", "#eckdaten", "#erlebnis", "#galerie", "footer"];
+const TURNED = HERO.slice(0, 6);
 const GALLERY = ["#galleryContent", "#galleryStage", "#galleryNext", "#galleryDownload"];
-const titleSize = (page) => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".hero-title")).fontSize));
 
 async function phone([width, height]) {
   const name = `${width} x ${height}`;
   const page = await open(width, height);
-  const seen = await page.evaluate(() => [".hero-date", ".hero-entry", ".hero-actions a"].filter((s) => document.querySelector(s).getBoundingClientRect().bottom > innerHeight));
+  const seen = await page.evaluate(() => [".hero-date", ".hero-text", ".hero-inner .primary-button"].filter((s) => document.querySelector(s).getBoundingClientRect().bottom > innerHeight));
   if (seen.length) problems.push(`${name}: nach dem Laden nicht im Bild: ${seen.join(", ")}`);
 
-  const start = await titleSize(page);
-  await page.setViewportSize({ width, height: height + 100 });
-  await page.waitForTimeout(60);
-  const taller = await titleSize(page);
-  await page.setViewportSize({ width, height });
-  await page.waitForTimeout(60);
-  rows.push(`${name.padEnd(10)} geladen ${start}px, 100 px höher ${taller}px, zurück ${await titleSize(page)}px`);
+  rows.push(`${name.padEnd(10)} Startbereich ${(await measure(page, [".hero"]))[".hero"].split(" ").at(-1)} px hoch`);
   await resizeAndCompare(page, name, width, height, HERO);
   await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
   await resizeAndCompare(page, `${name} gescrollt`, width, height, HERO);
@@ -99,7 +90,7 @@ async function phone([width, height]) {
     await page.setViewportSize({ width: w, height: h });
     await page.waitForTimeout(700);
     const fresh = await open(w, h);
-    const [turned, expected] = [await measure(page, HERO.slice(0, 7)), await measure(fresh, HERO.slice(0, 7))];
+    const [turned, expected] = [await measure(page, TURNED), await measure(fresh, TURNED)];
     for (const selector of Object.keys(expected)) {
       if (turned[selector] !== expected[selector]) problems.push(`${name} gedreht auf ${w} x ${h}: ${selector} ist „${turned[selector]}“ statt „${expected[selector]}“`);
     }
@@ -112,19 +103,16 @@ async function phone([width, height]) {
   await resizeAndCompare(page, `${name} Galerie`, width, height, GALLERY);
   await page.context().close();
 
-  const gate = await open(width, height, { gate: true });
-  await resizeAndCompare(gate, `${name} Tor`, width, height, GATE);
-  await gate.context().close();
 }
 
-// Am PC mit Maus wächst der Hero weiter mit der Fensterhöhe
+// Am PC mit Maus wächst der Startbereich weiter mit der Fensterhöhe
 async function desktop() {
   const page = await open(1440, 900, { touch: false });
   await page.setViewportSize({ width: 1440, height: 760 });
   await page.waitForTimeout(700);
   const fresh = await open(1440, 760, { touch: false });
-  const [turned, expected] = [await measure(page, HERO.slice(0, 7)), await measure(fresh, HERO.slice(0, 7))];
-  if (JSON.stringify(turned) !== JSON.stringify(expected)) problems.push("PC 1440: Hero passt sich der neuen Fensterhöhe nicht an.");
+  const [turned, expected] = [await measure(page, TURNED), await measure(fresh, TURNED)];
+  if (JSON.stringify(turned) !== JSON.stringify(expected)) problems.push("PC 1440: Startbereich passt sich der neuen Fensterhöhe nicht an.");
   await page.context().close();
   await fresh.context().close();
 }
@@ -141,5 +129,5 @@ if (problems.length) {
   console.error(`\n✗ ${problems.length} Probleme gefunden:\n\n  • ${problems.join("\n  • ")}`);
   process.exitCode = 1;
 } else {
-  console.log(`\n✓ Höhentest bestanden: ${PHONES.length} Handygrößen, Hero, Tor, Galerie und Drehen`);
+  console.log(`\n✓ Höhentest bestanden: ${PHONES.length} Handygrößen, Startbereich, Galerie und Drehen`);
 }

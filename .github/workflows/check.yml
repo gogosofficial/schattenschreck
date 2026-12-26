@@ -29,7 +29,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps --only-shell chromium
-      - name: Hero, Tor und Galerie bleiben beim Ein- und Ausklappen der Adressleiste gleich
+      - name: Startbereich und Galerie bleiben beim Ein- und Ausklappen der Adressleiste gleich
         run: node tools/hoehentest.mjs
       - name: Höchstens 10 Schriftkombinationen auf allen Besucherseiten
         run: node tools/schrifttest.mjs

@@ -1,7 +1,7 @@
 // Schrifttest: zählt alle Kombinationen aus Schrift, Größe, Stärke, Schreibweise und Farbe auf den Besucherseiten.
 // Benutzung:  node tools/schrifttest.mjs [Ordner]     (braucht Playwright, siehe README „Schriftsystem“)
 // Erlaubt sind je Bildschirmgröße höchstens 10, gezählt über alle Seiten und Zustände
-// (Tor, Startseite, Handymenü, Galerie, Cookie-Banner, Formular mit Fehlern, Serverfehler und Erfolg).
+// (Intro, Startseite, Handymenü, Galerie, Cookie-Banner, Formular mit Fehlern, Serverfehler und Erfolg).
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -30,7 +30,7 @@ const collect = () => {
   while (walker.nextNode()) if (walker.currentNode.data.trim()) texts.push([walker.currentNode.parentElement, walker.currentNode.data.trim()]);
   document.querySelectorAll("input:not([type=checkbox])").forEach((el) => texts.push([el, `Feld ${el.name}`]));
   for (const [el, text] of texts) {
-    if (/^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest(".sr-only, .nl-hp, .skip-link, .img-fallback-text, .intro-open")) continue;
+    if (/^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest(".sr-only, .nl-hp, .skip-link, .img-fallback-text")) continue;
     if (!el.checkVisibility({ visibilityProperty: true }) || !el.getClientRects().length) continue;
     const s = getComputedStyle(el);
     const key = [s.fontFamily.split(",")[0].replace(/"/g, ""), `${parseFloat(s.fontSize).toFixed(1).replace(".0", "")}px`, s.fontWeight, s.textTransform === "uppercase" ? "GROSS" : "normal", s.color].join(" ");
@@ -53,7 +53,7 @@ const report = await Promise.all([[390, 844], [1440, 900]].map(async ([width, he
 
   await page.goto(base);
   await page.waitForTimeout(500);
-  await add("Tor");
+  await add("Intro");
   await page.goto(`${base}/impressum`);
   await add("Impressum");
   await page.goto(base);
@@ -67,8 +67,6 @@ const report = await Promise.all([[390, 844], [1440, 900]].map(async ([width, he
     await page.keyboard.press("Escape");
     await page.waitForTimeout(400);
   }
-  for (const details of await page.$$("details")) await details.evaluate((el) => { el.open = true; });
-  await add("Aufgeklappt");
   await page.click("#nlSubmit");
   await add("Formular mit Fehlern");
   await page.fill("#nlName", "Test");
