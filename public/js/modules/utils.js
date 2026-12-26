@@ -2,17 +2,10 @@
    HILFSFUNKTIONEN OHNE ZUSTAND
 ===================================================== */
 
-export function clamp(value, min, max) {
-    return Math.min(max, Math.max(min, value));
-}
-
-export function invLerp(a, b, v) {
-    if (a === b) return 0;
-    return clamp((v - a) / (b - a), 0, 1);
-}
-
-export function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+// Weicher Übergang von 0 auf 1, während x von a nach b läuft
+export function ease(a, b, x) {
+    const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+    return t * t * (3 - 2 * t);
 }
 
 export function getScrollY() {

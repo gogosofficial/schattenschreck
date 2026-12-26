@@ -2,13 +2,13 @@
    Schattenschreck – öffentliche Startseite
    Breakpoints & Bedienhilfen: muss immer als LETZTE Datei eingebunden werden
    Reihenfolge: base, layout, sections, overlays, intro, responsive
-   Höhen: nur --stable-h und die Klassen is-h800 bis is-quer (js/intro-preflight.js), nie vh, svh, dvh
-   oder max-height im @media. Sonst springt der Hero, wenn am Handy die Adressleiste ein- oder ausklappt.
+   Höhen: nur --stable-h und die Klasse is-quer (js/intro-preflight.js), nie vh, svh, dvh
+   oder max-height im @media. Sonst springt der Startbereich, wenn am Handy die Adressleiste ein- oder ausklappt.
    :where() zählt nicht zur Spezifität, es entscheidet also weiter die Reihenfolge.
 ========================================================= */
 
 /* =========================================================
-   TABLET (MAX 1000PX)
+   TABLET UND HANDY (MAX 1000PX)
 ========================================================= */
 
 @media (max-width: 1000px) {
@@ -20,46 +20,19 @@
         display: inline-flex;
     }
 
-    .header-place {
-        display: block;
-    }
-
-    .header-inner {
-        gap: 12px;
-    }
-
-    /* Foto oben, Text unten. Der Schädel steht etwas rechts der Mitte und bleibt frei */
+    /* Gestalt oben, Text unten */
     .hero {
+        --photo-height: clamp(440px, var(--stable-h) * 0.82, 800px);
+
         align-items: flex-end;
-        min-height: max(var(--stable-h), 690px);
-        padding-bottom: 36px;
+        padding-bottom: 32px;
     }
 
     .hero-photo {
-        --size: clamp(470px, var(--stable-h) * 1.5 - 570px, 880px);
-
-        top: calc(var(--size) * -0.09);
-        right: auto;
-        bottom: auto;
-        left: calc(60vw - var(--size) * 0.664);
-    }
-
-    /* Dunkelt das Foto ab, wo der Text beginnt. Hängt am Text, damit es bei jeder Bildschirmhöhe passt */
-    .hero-inner::before {
-        content: "";
-        position: absolute;
-        top: -84px;
-        right: calc(var(--gutter) * -1);
-        bottom: -36px;
-        left: calc(var(--gutter) * -1);
-        z-index: -1;
-        background: linear-gradient(to bottom, rgba(6, 5, 5, 0), rgba(6, 5, 5, 0.6) 84px, rgba(6, 5, 5, 0.78) 170px, var(--bg) 330px);
+        left: calc(50vw - var(--photo-width) * 0.455);
     }
 
     .hero-fog {
-        bottom: auto;
-        width: 100%;
-        height: 46%;
         -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
         mask-image: linear-gradient(to bottom, #000 60%, transparent);
     }
@@ -67,7 +40,26 @@
     .hero-fog > div {
         left: -60%;
         width: 220%;
-        height: 100%;
+    }
+
+    /* Dunkelt das Bild ab, wo der Text beginnt. Hängt am Text, damit es bei jeder Bildschirmhöhe passt */
+    .hero-inner::before {
+        content: "";
+        position: absolute;
+        top: -140px;
+        right: calc(var(--gutter) * -1);
+        bottom: -32px;
+        left: calc(var(--gutter) * -1);
+        z-index: -1;
+        background: linear-gradient(to bottom, rgba(7, 6, 6, 0), rgba(7, 6, 6, 0.72) 150px, var(--bg) 300px);
+    }
+
+    .hero-logo {
+        width: 300px;
+    }
+
+    .hero-date {
+        margin-top: 24px;
     }
 
     .experience-layout {
@@ -78,34 +70,6 @@
     .experience-stage {
         height: auto;
         aspect-ratio: 3 / 4;
-    }
-
-    /* Foto oben, Text darunter */
-    .join {
-        display: block;
-        min-height: 0;
-        margin-top: 24px;
-        padding-bottom: 40px;
-    }
-
-    .join-photo {
-        position: relative;
-        left: 50%;
-        width: min(100%, 360px);
-        height: auto;
-        margin-bottom: -88px;
-    }
-
-    .join::after {
-        background: linear-gradient(to bottom, var(--bg), rgba(6, 5, 5, 0) 15%);
-    }
-
-    .join .section-text {
-        margin-top: 16px;
-    }
-
-    .join-actions {
-        margin-top: 24px;
     }
 }
 
@@ -146,7 +110,7 @@
     .gallery-stage {
         --stage-height: calc(var(--stable-h) - 212px);
         justify-self: center;
-        width: min(700px, 100vw - 34px, var(--stage-height) * var(--ratio, 0.75));
+        width: min(600px, 100vw - 34px, var(--stage-height) * var(--ratio, 0.75));
     }
 
     .gallery-counter {
@@ -178,43 +142,105 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 }
 
 /* =========================================================
-   SCHMALER ALS 900PX: „DEIN BESUCH“ UND „NICHTS VERPASSEN“ UNTEREINANDER
-   (dieselbe Grenze wie bei den Schriftgrößen in base.css)
+   SCHMALER ALS 900PX (dieselbe Grenze wie bei den Schriftgrößen in base.css)
 ========================================================= */
 
 @media (max-width: 899px) {
-    /* Eckdaten in zwei Spalten, Zeilen untereinander */
+    .visit-card {
+        grid-template-columns: 1fr;
+    }
+
+    /* Zahl links, alles andere daneben */
+    .visit-date {
+        position: relative;
+        min-height: 128px;
+        padding: 20px 20px 20px 136px;
+    }
+
+    .visit-number {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+    }
+
+    .visit-day {
+        margin: 0;
+    }
+
+    .visit-countdown {
+        margin-top: 4px;
+        padding: 0;
+        border: 0;
+    }
+
     .visit-facts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px 20px;
-        margin: 28px 0;
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 20px;
     }
 
-    .visit-rows {
-        margin-top: 40px;
+    .visit-facts > div {
+        padding: 16px 0;
     }
 
-    .visit-row {
-        display: block;
-        padding: 22px 0;
+    .visit-facts > div + div {
+        border-top: 1px solid var(--border);
     }
 
-    .visit-row .sub-title {
-        margin-bottom: 6px;
+    .visit-facts dd + dd {
+        margin-top: 2px;
     }
 
-    .visit-warning {
-        padding-left: 18px;
+    .visit-info p {
+        margin-top: 2px;
+    }
+
+    .visit-actions {
+        padding: 4px 20px 16px;
+    }
+
+    /* Symbol links, daneben Antwort und ein Satz */
+    .visit-info {
+        grid-template-columns: 1fr;
+    }
+
+    .visit-info > li,
+    .visit-info > .visit-warning {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        column-gap: 16px;
+        align-content: start;
+        padding: 16px 20px;
+    }
+
+    .visit-info .icon {
+        grid-row: 1 / 3;
+        margin: 1px 0 0;
     }
 
     .connect-cards {
         grid-template-columns: 1fr;
         gap: 16px;
-        margin-top: 28px;
     }
 
     .connect-card {
-        padding: 26px 20px 24px;
+        padding: 24px 20px;
+    }
+}
+
+/* Tablet: Einlass, Ort und Eintritt passen nebeneinander, die Antworten in zwei Spalten */
+@media (min-width: 600px) and (max-width: 899px) {
+    .visit-facts {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+
+    .visit-facts > div + div {
+        border-top: 0;
+    }
+
+    .visit-info {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
@@ -224,82 +250,71 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 
 @media (max-width: 760px) {
     :root {
-        --gutter: 18px;
+        --gutter: 20px;
         --header-height: 64px;
-        --section-space: 64px;
+        --section-space: 88px;
+        --title-space: 24px;
     }
 
-    .logo-link {
-        width: 150px;
+    .header-logo {
+        height: 40px;
     }
 
-    .hero-kicker {
-        margin-bottom: 10px;
-    }
-
-    .hero-title {
-        max-width: 7em;
-        font-size: clamp(42px, min(12.4vw, var(--stable-h) * 0.064), 68px);
-    }
-
-    .hero-date {
-        margin-top: 14px;
+    .hero-logo {
+        width: 252px;
     }
 
     .experience-layout {
         display: block;
     }
 
-    .experience .section-title {
-        margin-bottom: 24px;
-    }
-
     .experience-stage {
         display: none;
     }
 
+    /* Jeder Punkt ist ein großes Bild bis zum Rand, der Text steht unten darin */
+    .experience-list {
+        display: grid;
+        gap: 8px;
+        margin: 0 calc(var(--gutter) * -1);
+    }
+
     .experience-item {
-        display: block;
+        position: relative;
+        display: flex;
+        justify-content: flex-end;
         min-height: 0;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
     }
 
-    .experience-item + .experience-item {
-        margin-top: 24px;
-    }
-
-    /* Das Foto löst sich oben und unten ins Schwarz auf, die Überschrift steht schon darin */
     .experience-photo {
         display: block;
-        margin: 0 calc(var(--gutter) * -1) -40px;
-        aspect-ratio: 16 / 9;
-        overflow: hidden;
-        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 60%, transparent);
-        mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 60%, transparent);
+        position: absolute;
+        inset: 0;
     }
 
     .experience-photo img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 50% 28%;
+        object-position: 50% 30%;
     }
 
-    .experience-item:nth-child(2) img { object-position: 50% 70%; }
-    .experience-item:nth-child(3) img { object-position: 50% 90%; }
-    .experience-item:nth-child(4) img { object-position: 50% 66%; }
-
-    .experience-item h3 {
+    .experience-text {
         position: relative;
+        padding: 96px var(--gutter) 24px;
+        background: linear-gradient(to bottom, rgba(7, 6, 6, 0), rgba(7, 6, 6, 0.78) 50%, rgba(7, 6, 6, 0.94));
     }
 
     .experience-item p {
-        max-width: none;
-        margin-top: 8px;
+        max-width: 30em;
+        margin-top: 4px;
     }
 
     .year-tabs {
         gap: 28px;
-        margin: 16px 0;
+        margin: 0 0 16px;
     }
 
     /* Wischbare Reihe bis zum Bildschirmrand, das nächste Bild schaut hervor */
@@ -332,13 +347,21 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     }
 
     .shot {
-        flex: 0 0 min(72vw, 360px);
+        flex: 0 0 min(78vw, 360px);
         aspect-ratio: 3 / 4;
         scroll-snap-align: start;
     }
 
     .legal-toc {
         padding: 16px;
+    }
+
+    .join-inner {
+        display: block;
+    }
+
+    .join .secondary-button {
+        margin-top: 20px;
     }
 
     .footer-main {
@@ -358,21 +381,11 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     }
 }
 
-/* Kleine Tablets: zwei Punkte nebeneinander, die Fotos bleiben unter ihrer echten Größe */
-@media (min-width: 600px) and (max-width: 760px) {
+/* Kleine Tablets: zwei Bilder nebeneinander, so bleiben sie unter ihrer echten Größe */
+@media (min-width: 560px) and (max-width: 760px) {
     .experience-list {
-        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 40px 24px;
-    }
-
-    .experience-item + .experience-item {
-        margin-top: 0;
-    }
-
-    .experience-photo {
-        margin-right: 0;
-        margin-left: 0;
+        margin: 0;
     }
 }
 
@@ -389,49 +402,21 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
         grid-template-columns: 1fr;
     }
 
-    .join-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    /* Zwei Buttons nebeneinander wie im Hero */
-    .visit-actions > a,
-    .visit-actions > button {
-        flex: 1 1 0;
-        padding: 0 8px;
-        white-space: nowrap;
-    }
-
-    .hero-actions {
-        flex-wrap: nowrap;
-        gap: 10px;
-        margin-top: 18px;
-    }
-
-    .hero-actions > a {
-        flex: 1 1 0;
-        padding: 0 8px;
-        white-space: nowrap;
-    }
-
-    .countdown-section {
-        margin-top: 18px;
-    }
-
-    .join-actions .primary-button,
+    .hero-inner .primary-button,
+    .visit-actions .primary-button,
+    .visit-actions .text-button,
     .newsletter-submit,
-    .connect-card .secondary-button {
+    .connect-card .secondary-button,
+    .join .secondary-button {
         width: 100%;
     }
 
-    /* Rückmeldung von „Freunden schicken“ direkt unter den Button, der Link danach */
     .share-status {
         text-align: center;
     }
 
     /* Lange deutsche Komposita brechen auf schmalen Displays sauber um */
-    .legal-body p,
-    .section-text {
+    .legal-body p {
         -webkit-hyphens: auto;
         hyphens: auto;
     }
@@ -441,15 +426,10 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
         right: 8px;
         bottom: calc(8px + env(safe-area-inset-bottom, 0px));
         width: auto;
-        padding: 10px 12px 12px;
-    }
-
-    .cookie-banner-actions {
-        margin-top: 8px;
+        padding: 12px;
     }
 
     .cookie-banner-actions .secondary-button {
-        min-height: 44px;
         padding: 0 4px;
         white-space: nowrap;
     }
@@ -459,152 +439,48 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     }
 }
 
-/* Flache Laptops: Hero bleibt samt Countdown ohne Scrollen sichtbar */
-@media (min-width: 1001px) {
-    :where(html.is-h800) .hero {
-        padding-top: calc(var(--header-height) + 8px);
-        padding-bottom: 32px;
+@media (max-width: 359px) {
+    .hero-logo {
+        width: 216px;
     }
 
-    :where(html.is-h800) .hero-kicker {
-        margin-bottom: 8px;
-    }
-
-    :where(html.is-h800) .hero-title {
-        font-size: clamp(46px, min(7.2vw, var(--stable-h) * 0.11), 112px);
-    }
-
-    :where(html.is-h800) .hero-date {
-        margin-top: 14px;
-    }
-
-    :where(html.is-h800) .hero-actions,
-    :where(html.is-h800) .countdown-section {
-        margin-top: 18px;
-    }
-}
-
-@media (max-width: 380px) {
     .footer-links {
         gap: 0 12px;
     }
 }
 
-/* Kleine, flache Handys: Countdown bleibt komplett im Bild */
-@media (max-width: 520px) {
-    :where(html.is-h700) .hero {
-        min-height: var(--stable-h);
-        padding-bottom: 24px;
-    }
-
-    :where(html.is-h700) .hero-kicker {
-        margin-bottom: 8px;
-    }
-
-    :where(html.is-h700) .hero-title {
-        font-size: 40px;
-    }
-
-    :where(html.is-h700) .hero-date {
-        margin-top: 8px;
-    }
-
-    :where(html.is-h700) .hero-actions,
-    :where(html.is-h700) .countdown-section {
-        margin-top: 16px;
-    }
-
-    :where(html.is-h700) .countdown-header {
-        margin-bottom: 4px;
-    }
-}
-
-/* 320 px: Zeile über dem Titel bleibt einzeilig und damit unter dem Schädel */
-@media (max-width: 359px) {
-    .visit-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .visit-actions > a,
-    .visit-actions > button {
-        flex: none;
-    }
-
-    .header-place {
-        display: none;
-    }
-
-    .hero-kicker {
-        font-size: 15px;
-        white-space: nowrap;
-    }
-
-    :where(html.is-h700) .hero-title {
-        font-size: 36px;
-    }
-}
-
-/* Handy im Querformat: Text links, Foto rechts. Datum und „Besuch planen“ stehen ohne Scrollen da */
-:where(html.is-h560) .hero {
-    min-height: 0;
-}
-
+/* Handy im Querformat: Text links, Gestalt rechts, alles ohne Scrollen zu sehen */
 @media (max-width: 1000px) {
     :where(html.is-quer) .hero {
-        align-items: flex-start;
+        --photo-height: max(var(--stable-h), 360px);
+
+        align-items: center;
         min-height: var(--stable-h);
-        padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 4px);
-        padding-bottom: 40px;
+        padding: 16px 0;
     }
 
     :where(html.is-quer) .hero-photo {
-        --size: 420px;
-
-        top: 0;
-        right: 0;
-        left: auto;
+        left: calc(70vw - var(--photo-width) * 0.46);
     }
 
     :where(html.is-quer) .hero-inner::before {
         content: none;
     }
 
-    :where(html.is-quer) .hero-fog {
-        width: 50%;
-        height: 100%;
-        -webkit-mask-image: linear-gradient(to right, transparent, #000 40%);
-        mask-image: linear-gradient(to right, transparent, #000 40%);
-    }
-
-    :where(html.is-quer) .hero-kicker {
-        margin-bottom: 6px;
-    }
-
-    :where(html.is-quer) .hero-title {
-        max-width: 9em;
-        font-size: clamp(30px, var(--stable-h) * 0.105, 44px);
+    :where(html.is-quer) .hero-logo {
+        width: 230px;
     }
 
     :where(html.is-quer) .hero-date {
-        margin-top: 10px;
+        margin-top: 16px;
     }
 
-    :where(html.is-quer) .hero-actions {
-        margin-top: 14px;
-    }
-}
-
-/* Große Bildschirme: Titel und Skelett wachsen mit. Bei 1900 px beginnen sie mit den Werten aus layout.css */
-@media (min-width: 1900px) {
-    .hero-photo {
-        --size: min(var(--stable-h), 46.3vw, 1400px);
-
-        right: max(-20px, calc(500px - 15.6vw));
+    :where(html.is-quer) .hero-text {
+        margin-bottom: 16px;
     }
 
-    .hero-title {
-        font-size: min(5.9vw, var(--stable-h) * 0.12, 180px);
+    :where(html.is-quer) .hero-inner .primary-button {
+        width: auto;
     }
 }
 
@@ -634,7 +510,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     :root {
         --muted: #cbc4ba;
         --border: rgba(243, 237, 226, 0.34);
-        --border-light: rgba(243, 237, 226, 0.24);
     }
 }
 
@@ -648,9 +523,5 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     .gallery-badge,
     .nl-field input {
         border: 1px solid ButtonText;
-    }
-
-    .tape {
-        background: CanvasText;
     }
 }

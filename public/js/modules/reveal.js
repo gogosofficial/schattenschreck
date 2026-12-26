@@ -1,5 +1,5 @@
 /* =====================================================
-   SCROLL-ZUSTÄNDE, AUFTRITT VON FOTOS UND ÜBERSCHRIFTEN
+   KOPFZEILE, NACH-OBEN-KNOPF UND AUFTRITT DER FOTOS
 ===================================================== */
 
 import {
@@ -62,16 +62,18 @@ export function initScrollAndReveal() {
         });
     }
 
-    if ("IntersectionObserver" in window && heroSection) {
-        const heroObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    heroSection.classList.toggle("is-offscreen", !entry.isIntersecting);
-                });
-            },
-            { threshold: 0 }
-        );
-        heroObserver.observe(heroSection);
+    // Startseite: Oben steht schon das große Logo. Das kleine in der Kopfzeile kommt erst, wenn es weggescrollt ist
+    const heroLogo = document.querySelector(".hero-logo");
+    if ("IntersectionObserver" in window && heroSection && heroLogo && header) {
+        // Kommen mehrere Meldungen auf einmal, zählt die letzte
+        new IntersectionObserver((entries) => {
+            header.classList.toggle("has-logo", !entries.at(-1).isIntersecting);
+        }, { rootMargin: "-40px 0px 0px 0px" }).observe(heroLogo);
+        new IntersectionObserver((entries) => {
+            heroSection.classList.toggle("is-offscreen", !entries.at(-1).isIntersecting);
+        }).observe(heroSection);
+    } else if (header) {
+        header.classList.add("has-logo");
     }
 
     initEntrances();
@@ -86,12 +88,10 @@ export function initScrollAndReveal() {
     });
 }
 
-/* Fotos kommen aus der Dunkelheit, Überschriften schieben sich hinter einer Kante hoch.
-   Beides einmalig und nur für Elemente, die beim Laden noch unterhalb des Bildschirms liegen.
+/* Fotos kommen aus der Dunkelheit. Einmalig und nur für Elemente, die beim Laden noch unterhalb des Bildschirms liegen.
    Fließtext, Infos und Warnhinweis sind nie davon betroffen. */
 function initEntrances() {
-    const photos = document.querySelectorAll(".experience-stage, .experience-photo, .year-panels, .join-photo");
-    const titles = document.querySelectorAll("main .section-title");
+    const photos = document.querySelectorAll(".experience-stage, .experience-photo, .year-panels");
     if (state.reduceMotion || !("IntersectionObserver" in window)) return;
 
     const pending = new Set();
@@ -113,15 +113,6 @@ function initEntrances() {
 
     const isBelow = (el) => el.getBoundingClientRect().top > window.innerHeight;
 
-    titles.forEach((title) => {
-        if (!isBelow(title)) return;
-        const line = document.createElement("span");
-        line.className = "title-line";
-        line.append(...title.childNodes);
-        title.append(line);
-        title.classList.add("from-below", "is-pending");
-        pending.add(title);
-    });
     photos.forEach((photo) => {
         if (!isBelow(photo)) return;
         photo.classList.add("from-dark", "is-pending");

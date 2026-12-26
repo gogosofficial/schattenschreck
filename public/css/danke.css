@@ -7,13 +7,13 @@ body {
   place-items: center;
   padding: max(32px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
   background:
-    radial-gradient(ellipse at 50% 100%, rgba(170, 8, 18, 0.22), transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(200, 20, 31, 0.2), transparent 60%),
     var(--bg);
   text-align: center;
 }
 
 .thanks { width: 100%; max-width: 560px; }
-.thanks-logo { width: min(300px, 76vw); margin: 0 auto; }
+.thanks-logo { width: min(260px, 66vw); margin: 0 auto; }
 .thanks-logo-fallback { display: none; font: var(--type-section); color: var(--white); text-transform: uppercase; }
 .img-broken + .thanks-logo-fallback { display: block; }
 .thanks-label { margin: 48px 0 8px; }

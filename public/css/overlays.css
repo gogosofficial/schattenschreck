@@ -86,6 +86,7 @@ html.js-enabled:not(.modal-failed) .modal .modal-close {
     width: 46px;
     height: 46px;
     border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
     background: var(--bg);
     cursor: pointer;
     transition:
@@ -104,7 +105,7 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
    16. COOKIE-BANNER & NACH-OBEN-BUTTON
 ========================================================= */
 
-/* Unten rechts, damit Buttons und Countdown im Hero links frei bleiben. Am Handy über die ganze Breite (responsive.css) */
+/* Unten rechts, damit Text und Knopf im Startbereich links frei bleiben. Am Handy über die ganze Breite (responsive.css) */
 .cookie-banner {
     position: fixed;
     right: 16px;
@@ -113,9 +114,8 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
     width: 380px;
     padding: 16px;
     border: 1px solid var(--border-strong);
-    background: rgba(16, 13, 13, 0.97);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    border-radius: var(--radius);
+    background: var(--panel);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
     opacity: 0;
     transform: translateY(16px);
@@ -158,6 +158,7 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
     width: 48px;
     height: 48px;
     border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
     background: var(--panel);
     cursor: pointer;
     opacity: 0;

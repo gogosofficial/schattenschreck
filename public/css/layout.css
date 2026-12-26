@@ -1,11 +1,11 @@
 /* =========================================================
    Schattenschreck – öffentliche Startseite
-   Seitenrahmen: Header & Navigation, Hero, Flatterband, Abschnitte allgemein
+   Seitenrahmen: Kopfzeile & Navigation, Startbereich, Abschnitte allgemein
    Reihenfolge: base, layout, sections, overlays, intro, responsive
 ========================================================= */
 
 /* =========================================================
-   4. HEADER & NAVIGATION
+   4. KOPFZEILE & NAVIGATION
 ========================================================= */
 
 .header {
@@ -16,21 +16,17 @@
     z-index: 1000;
     padding-top: env(safe-area-inset-top, 0px);
     padding-right: var(--modal-padding-compensation);
-    background: linear-gradient(rgba(6, 5, 5, 0.85), rgba(6, 5, 5, 0)) padding-box;
     border-bottom: 1px solid transparent;
 }
 
 .header.transitions-ready {
     transition:
         background 0.25s ease,
-        border-color 0.25s ease,
-        opacity 0.35s ease;
+        border-color 0.25s ease;
 }
 
 .header.scrolled {
-    background: rgba(6, 5, 5, 0.94);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    background: rgba(7, 6, 6, 0.94);
     border-bottom-color: var(--border);
 }
 
@@ -45,19 +41,32 @@
 .logo-link {
     display: inline-flex;
     align-items: center;
-    width: 176px;
     flex-shrink: 0;
 }
 
 .header-logo {
-    width: 100%;
-    height: auto;
+    width: auto;
+    height: 46px;
+}
+
+/* Startseite: Das große Logo steht schon im Bild, das kleine kommt erst danach (js/modules/reveal.js) */
+.js-enabled .header-home .logo-link {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.js-enabled .header-home.has-logo .logo-link {
+    visibility: visible;
+    opacity: 1;
 }
 
 .desktop-nav {
     display: flex;
     align-items: center;
-    gap: clamp(14px, 2.2vw, 30px);
+    gap: 36px;
 }
 
 .desktop-nav a {
@@ -65,10 +74,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    transition: color 0.2s ease;
     font: var(--type-button);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     color: var(--white);
 }
 
@@ -77,9 +83,9 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 8px;
+    bottom: 6px;
     height: 2px;
-    background: var(--red-hover);
+    background: var(--red);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.25s var(--ease-out);
@@ -91,102 +97,50 @@
     transform: scaleX(1);
 }
 
-.desktop-nav .nav-cta {
-    min-height: 40px;
-    padding: 0 18px;
-    border: 1px solid var(--red-border);
-    background: rgba(194, 13, 24, 0.16);
-    transition:
-        background 0.2s ease,
-        border-color 0.2s ease;
-}
-
-.desktop-nav .nav-cta::after {
-    display: none;
-}
-
-.desktop-nav .nav-cta:hover,
-.desktop-nav .nav-cta:focus-visible,
-.desktop-nav .nav-cta[aria-current="true"] {
-    background: var(--red);
-    border-color: var(--red);
-}
-
-/* Am Handy steht neben dem Menü-Knopf, wo man gerade ist */
-.header-place {
-    display: none;
-    margin-left: auto;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    font: var(--type-button);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--white);
-}
-
-.header-place.is-visible {
-    opacity: 1;
-}
-
 .menu-button {
     display: none;
     align-items: center;
     justify-content: center;
     flex: none;
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
+    margin-right: -11px;
     padding: 0;
-    border: 1px solid var(--border-strong);
-    background: rgba(6, 5, 5, 0.5);
+    border: 0;
+    background: none;
     color: var(--white);
     cursor: pointer;
-    transition:
-        border-color 0.2s ease,
-        background-color 0.2s ease;
-}
-
-.menu-button:hover,
-.menu-button:focus-visible {
-    border-color: var(--white);
 }
 
 .menu-icon {
     position: relative;
-    width: 20px;
-    height: 14px;
+    width: 26px;
+    height: 12px;
 }
 
 .menu-icon span {
     position: absolute;
     left: 0;
+    top: 0;
     width: 100%;
     height: 2px;
-    background: var(--white);
-    transition:
-        transform 0.2s ease,
-        top 0.2s ease,
-        opacity 0.2s ease;
+    background: currentColor;
+    transition: transform 0.25s var(--ease-out);
 }
 
-.menu-icon span:nth-child(1) { top: 0; }
-.menu-icon span:nth-child(2) { top: 6px; }
-.menu-icon span:nth-child(3) { top: 12px; }
-
-.menu-button[aria-expanded="true"] .menu-icon span:nth-child(1) {
-    top: 6px;
-    transform: rotate(45deg);
+.menu-icon span + span {
+    top: 10px;
 }
 
-.menu-button[aria-expanded="true"] .menu-icon span:nth-child(2) {
-    opacity: 0;
+.menu-button[aria-expanded="true"] .menu-icon span {
+    transform: translateY(5px) rotate(45deg);
 }
 
-.menu-button[aria-expanded="true"] .menu-icon span:nth-child(3) {
-    top: 6px;
-    transform: rotate(-45deg);
+.menu-button[aria-expanded="true"] .menu-icon span + span {
+    transform: translateY(-5px) rotate(-45deg);
 }
 
-/* Mobiles Menü: vollflächig unter dem Header */
+/* Mobiles Menü: vollflächig unter der Kopfzeile */
 .mobile-menu {
     position: fixed;
     inset: 0;
@@ -205,7 +159,7 @@
     inset: 0;
     background: var(--bg);
     opacity: 0;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.2s ease;
 }
 
 .mobile-menu.open .mobile-menu-background {
@@ -220,69 +174,38 @@
     bottom: 0;
     overflow-y: auto;
     padding: 8px var(--gutter) calc(32px + env(safe-area-inset-bottom, 0px));
-    transform: translateY(-8px);
     opacity: 0;
-    transition:
-        transform 0.25s var(--ease-out),
-        opacity 0.25s ease;
+    transition: opacity 0.2s ease;
 }
 
 .mobile-menu.open .mobile-menu-panel {
-    transform: translateY(0);
     opacity: 1;
 }
 
 .mobile-menu-panel a {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--border-light);
-    transition: color 0.2s ease;
-    font: var(--type-button);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    align-items: center;
+    min-height: 68px;
+    border-bottom: 1px solid var(--border);
+    font: var(--type-heading);
     color: var(--white);
 }
 
-.mobile-menu-panel a:hover,
-.mobile-menu-panel a:focus-visible {
-    background: rgba(243, 237, 226, 0.06);
-}
-
-/* Aktueller Bereich: roter Strich davor, dazu aria-current für Screenreader */
-.mobile-menu-panel a[aria-current="true"] > span:first-child {
-    padding-left: 12px;
-    box-shadow: inset 4px 0 0 var(--red-hover);
-}
-
-.mobile-menu-panel .mobile-nav-sub {
-    text-align: right;
-    font: var(--type-small);
-    color: var(--muted);
-    letter-spacing: 0;
-    text-transform: none;
-}
-
-.mobile-menu-event {
-    margin-top: 24px;
-}
-
-.mobile-menu-event strong {
-    display: block;
-}
-
 /* =========================================================
-   5. HERO (FOTO, NEBEL, COUNTDOWN)
+   5. STARTBEREICH
+   Ein Bild, das Logo, eine Zeile, ein Knopf. Das Intro endet genau auf diesem Bild:
+   js/modules/intro.js misst .hero-photo aus.
 ========================================================= */
 
 .hero {
+    --photo-height: clamp(560px, var(--stable-h), 900px);
+    --photo-width: calc(var(--photo-height) * 2.25);
+
     position: relative;
     display: flex;
     align-items: center;
-    min-height: var(--stable-h);
-    padding: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 20px) 0 44px;
+    min-height: max(var(--stable-h), 560px);
+    padding: calc(var(--header-height) + env(safe-area-inset-top, 0px)) 0 40px;
     overflow: hidden;
     isolation: isolate;
 }
@@ -293,81 +216,52 @@
     z-index: -1;
 }
 
-/* Rotes Licht über die ganze Breite, passend zum Licht hinter dem Tor, damit der Übergang fließt */
-.hero-visual::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url("/images/hero/licht.webp") 50% 60% / cover;
-    opacity: 0.2;
-}
-
+/* Leichter Schatten hinter dem Menü, unter Logo und Text */
 .hero-visual::after {
     content: "";
     position: absolute;
-    inset: auto 0 0;
-    height: 24%;
-    background: linear-gradient(to bottom, rgba(6, 5, 5, 0), var(--bg));
+    inset: 0 0 auto;
+    height: 110px;
+    background: linear-gradient(rgba(7, 6, 6, 0.6), rgba(7, 6, 6, 0));
 }
 
-/* Quadrat aus tools/bilder.py: Ränder laufen durchsichtig aus. Das Foto darin ist höchstens 660 px breit */
+/* Die Gestalt steht im Bild bei 46 % der Breite. Alle Bildränder laufen in die Hintergrundfarbe aus */
 .hero-photo {
-    --size: min(var(--stable-h), 880px);
-
     position: absolute;
-    right: max(-20px, calc(50vw - 760px));
-    bottom: 0;
-    width: var(--size);
-    height: var(--size);
+    top: 0;
+    left: calc(64vw - var(--photo-width) * 0.46);
+    width: var(--photo-width);
+    height: var(--photo-height);
+    max-width: none;
 }
 
-/* Dieselbe Aufnahme, stark verwischt und dreimal so breit: darin löst sich das scharfe Foto auf */
-.hero-photo::before {
-    content: "";
-    position: absolute;
-    top: -62.5%;
-    left: -125%;
-    width: 300%;
-    height: 200%;
-    background: url("/images/hero/dunst.webp") 0 0 / 100% 100%;
-    mix-blend-mode: lighten;
-}
-
-.hero-photo img {
-    position: relative;
-    width: 100%;
-    height: 100%;
-}
-
-/* Zwei Schwaden ziehen ganz langsam über das Foto, nie über den Text */
+/* Zwei Schwaden ziehen ganz langsam durchs Bild */
 .hero-fog {
     position: absolute;
     top: 0;
+    left: 0;
     right: 0;
-    bottom: 0;
-    width: 50%;
+    height: var(--photo-height);
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 40%);
-    mask-image: linear-gradient(to right, transparent, #000 40%);
+    -webkit-mask-image: linear-gradient(to right, transparent 25%, #000 60%);
+    mask-image: linear-gradient(to right, transparent 25%, #000 60%);
 }
 
 .hero-fog > div {
     position: absolute;
     left: -30%;
-    bottom: -14%;
+    bottom: -6%;
     width: 160%;
-    height: 78%;
-    background: url("/images/tor/nebel-vorne.webp") 0 0 / 100% 100%;
-    opacity: 0.5;
-    animation: fogDrift 70s ease-in-out infinite alternate;
+    height: 70%;
+    background: url("/images/hero/nebel-vorne.webp") 0 0 / 100% 100%;
+    opacity: 0.4;
+    animation: fogDrift 60s ease-in-out infinite alternate;
     will-change: transform;
 }
 
 .hero-fog > div + div {
-    bottom: -30%;
-    background-image: url("/images/tor/nebel-hinten.webp");
-    opacity: 0.6;
-    animation: fogDriftBack 95s ease-in-out infinite alternate;
+    background-image: url("/images/hero/nebel-hinten.webp");
+    animation: fogDriftBack 85s ease-in-out infinite alternate;
 }
 
 @keyframes fogDrift {
@@ -380,7 +274,7 @@
     to { transform: translate3d(-15%, -4%, 0); }
 }
 
-/* Außer Sicht oder hinter dem Tor: nicht unnötig rechnen */
+/* Außer Sicht oder hinter dem Intro: nicht unnötig rechnen */
 .hero.is-offscreen .hero-fog > div,
 body.intro-active .hero-fog > div {
     animation-play-state: paused;
@@ -390,176 +284,27 @@ body.intro-active .hero-fog > div {
     position: relative;
 }
 
-.hero-kicker {
-    margin-bottom: 14px;
+.hero-logo {
+    width: clamp(340px, 34vw, 560px);
 }
 
-.hero-title {
-    max-width: 6.4em;
-    text-wrap: balance;
-    font: var(--type-hero);
-    color: var(--white);
-    letter-spacing: -0.012em;
-    text-transform: uppercase;
+.hero-logo img {
+    width: 100%;
 }
 
 .hero-date {
-    margin-top: clamp(18px, var(--stable-h) * 0.028, 30px);
-    font: var(--type-heading);
-    color: var(--white);
+    margin-top: 40px;
 }
 
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-    margin-top: clamp(20px, var(--stable-h) * 0.032, 32px);
-}
-
-/* Auch im Galerie-Overlay genutzt (Hinweis „Neue Bilder“) */
-.gallery-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 12px;
-    border: 1px solid var(--red-border);
-    background: rgba(20, 8, 9, 0.88);
-    font: var(--type-small);
-    color: var(--muted);
-}
-
-/* Countdown */
-.countdown-section {
-    margin-top: clamp(22px, var(--stable-h) * 0.04, 44px);
-}
-
-.countdown-header {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    margin-bottom: 8px;
-}
-
-.countdown-title {
-    font: var(--type-small);
-    color: var(--muted);
-}
-
-.countdown-status {
-    font: var(--type-strong);
-    color: var(--white);
-}
-
-.countdown-fallback {
-    max-width: 520px;
-    padding: 16px 18px;
-    border: 1px solid var(--border);
-    background: rgba(6, 5, 5, 0.6);
-    font: var(--type-small);
-    color: var(--muted);
-}
-
-.countdown {
-    display: none;
-    gap: clamp(20px, 2.4vw, 34px);
-}
-
-/* js-enabled wird im <head> gesetzt: Countdown-Platz ist ab dem ersten Paint reserviert */
-html.js-enabled:not(.countdown-failed) .countdown-fallback {
-    display: none;
-}
-
-html.js-enabled:not(.countdown-failed) .countdown {
-    display: flex;
-}
-
-.countdown-item {
-    min-width: 2.4ch;
-}
-
-.countdown-number {
-    display: block;
-    font-variant-numeric: tabular-nums;
-    font: var(--type-count);
-    color: var(--white);
-}
-
-.digit {
-    position: relative;
-    display: inline-block;
-}
-
-.digit > span {
-    display: inline-block;
-}
-
-.digit > .digit-old {
-    position: absolute;
-    inset: 0;
-}
-
-.countdown-label {
-    display: block;
-    margin-top: 4px;
-    font: var(--type-small);
-    color: var(--muted);
-}
-
-/* Tag nach dem Event: Dank statt Zahlen */
-.countdown-over {
-    max-width: 52ch;
-    padding-left: 18px;
-    border-left: 2px solid var(--red-hover);
-}
-
-.countdown-over-title {
-    margin-bottom: 6px;
-    font: var(--type-heading);
-    color: var(--white);
+.hero-text {
+    max-width: 24em;
+    margin: 4px 0 28px;
+    text-wrap: balance;
 }
 
 /* =========================================================
-   6. FLATTERBAND (wie die Absperrung im Garten)
-========================================================= */
-
-.tape {
-    position: relative;
-    z-index: 2;
-    height: 16px;
-    margin: -8px -2vw 0;
-    background: repeating-linear-gradient(
-        -45deg,
-        #e9e2d6 0 22px,
-        var(--red) 22px 44px
-    );
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-    transform: rotate(-0.7deg);
-}
-
-/* Mit JavaScript (js/modules/tape.js): dasselbe Band als feine Welle auf einem Canvas */
-.tape canvas {
-    display: none;
-    position: absolute;
-    top: -14px;
-    left: 0;
-    width: 100%;
-    height: 44px;
-}
-
-.tape.is-waving {
-    background: none;
-    box-shadow: none;
-}
-
-.tape.is-waving canvas {
-    display: block;
-    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.6));
-}
-
-/* =========================================================
-   7. ABSCHNITTE ALLGEMEIN
-   Abstände auf der Seite: 8, 16, 24, 40, 64, 104 px. Raster am PC: 12 Spalten, 24 px Abstand.
+   6. ABSCHNITTE ALLGEMEIN
+   Abstände auf der Seite: 8, 16, 24, 40, 80, 120 px
 ========================================================= */
 
 .section {
@@ -567,13 +312,16 @@ html.js-enabled:not(.countdown-failed) .countdown {
     padding: var(--section-space) 0 0;
 }
 
-/* Sprungziel: Überschrift landet 40 px unter dem Menü */
-.section[id] {
+/* Sprungziel: Überschrift landet 40 px unter der Kopfzeile */
+.section[id],
+.visit-old-link[id] {
     scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 40px - var(--section-space));
 }
 
 .section-title {
     max-width: 14em;
+    margin-bottom: var(--title-space);
+    text-wrap: balance;
     font: var(--type-section);
     text-transform: uppercase;
     color: var(--white);
@@ -584,8 +332,14 @@ html.js-enabled:not(.countdown-failed) .countdown {
     color: var(--white);
 }
 
-.section-text {
-    max-width: 52ch;
-    margin-top: 16px;
-    text-wrap: pretty;
+/* Liniensymbole, alle gleich groß und in der Akzentfarbe */
+.icon {
+    display: block;
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }

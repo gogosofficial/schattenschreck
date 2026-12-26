@@ -46,23 +46,19 @@
 
 :root {
     /* Nacht, Knochen, Nebel, Bengalo-Rot: aus den Fotos des Gartens abgeleitet */
-    --bg: #060505;
-    --bg-2: #0b0909;
-    --panel: #100d0d;
-    --panel-light: #171313;
+    --bg: #070606;
+    --panel: #131010;
 
     --white: #f3ede2;
     --text: #dcd5ca;
     --muted: #b9b0a5;
 
-    --red: #c20d18;
-    --red-hover: #e4141f;
-    --red-glow: #ff3b3b;
-    --red-border: rgba(228, 20, 31, 0.55);
-    --error: #ff5a52;
+    /* Ein Rot für alles: Logo, Knöpfe, Linien, Symbole, Warnung. Weiße Schrift darauf ist gut lesbar.
+       Als Farbe für Text ist es auf Schwarz zu dunkel, darum gibt es keinen roten Text */
+    --red: #c8141f;
 
     --border: rgba(243, 237, 226, 0.16);
-    --border-light: rgba(243, 237, 226, 0.08);
+    --line: #262020;
     --border-strong: rgba(243, 237, 226, 0.34);
     --border-field: rgba(243, 237, 226, 0.42);
 
@@ -70,25 +66,26 @@
     --font-display: "Oswald", "Oswald Fallback", "Arial Narrow", sans-serif;
 
     /* SCHRIFTSYSTEM: Alle Besucherseiten benutzen nur diese Rollen (geprüft mit tools/schrifttest.mjs).
-       Bereich = große Überschrift, Zwischen = Zwischenüberschrift und wichtige Werte.
-       Textfarben: --white (hell), --text (normal), --muted (gedämpft), --error (Warnung und Fehler) */
-    --size-hero: clamp(46px, min(7.2vw, var(--stable-h) * 0.12), 112px);
-    --size-section: 40px;
+       section = Bereichsüberschrift, large = die vier Punkte bei „Mehr als nur Erschrecken“, heading = Zwischenüberschrift und wichtige Werte, number = die 31 im Datum.
+       Textfarben: --white (hell), --text (normal), --muted (gedämpft) */
+    --size-section: 38px;
+    --size-large: 32px;
     --size-heading: 23px;
-    --type-hero: 600 var(--size-hero) / 1 var(--font-display);
     --type-section: 600 var(--size-section) / 1.08 var(--font-display);
+    --type-large: 500 var(--size-large) / 1.15 var(--font-display);
     --type-heading: 500 var(--size-heading) / 1.25 var(--font-display);
     --type-text: 400 17px / 1.6 var(--font-sans);
     --type-strong: 600 17px / 1.6 var(--font-sans);
     --type-small: 400 15px / 1.5 var(--font-sans);
-    --type-button: 500 16px / 1.2 var(--font-display);
-    --type-count: 500 28px / 1 var(--font-display);
+    --type-button: 500 18px / 1.2 var(--font-display);
+    --type-number: 600 88px / 1 var(--font-display);
 
-    --max-width: 1240px;
+    --max-width: 1160px;
     --gutter: 32px;
     --header-height: 72px;
-    --section-space: 104px;
-    --panel-red: #130d0d;
+    --section-space: 136px;
+    --title-space: 40px;
+    --radius: 6px;
     --scroll-offset: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 20px);
     --modal-padding-compensation: 0px;
 
@@ -100,14 +97,15 @@
 /* Gehört zum Schriftsystem, darum hier und nicht in responsive.css */
 @media (min-width: 900px) {
     :root {
-        --size-section: 64px;
+        --size-section: 60px;
+        --size-large: 44px;
         --size-heading: 26px;
     }
 }
 
 @media (max-width: 359px) {
     :root {
-        --size-section: 36px;
+        --size-section: 34px;
     }
 }
 
@@ -213,7 +211,7 @@ strong {
 }
 
 :focus-visible {
-    outline: 2px solid var(--red-glow);
+    outline: 2px solid var(--white);
     outline-offset: 4px;
 }
 
@@ -262,7 +260,6 @@ section[tabindex="-1"]:focus-visible {
     outline-offset: 3px;
 }
 
-/* Schräges Flatterband und gedrehtes Foto dürfen keinen seitlichen Scrollbalken erzeugen */
 main {
     isolation: isolate;
     overflow-x: clip;
@@ -307,9 +304,10 @@ div[id] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 52px;
-    padding: 0 28px;
+    min-height: 54px;
+    padding: 0 30px;
     border: 1px solid transparent;
+    border-radius: var(--radius);
     text-align: center;
     cursor: pointer;
     transition:
@@ -319,8 +317,7 @@ div[id] {
         box-shadow var(--dur) var(--ease-out),
         transform var(--dur) var(--ease-out);
     font: var(--type-button);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
     color: var(--white);
 }
 
@@ -331,13 +328,12 @@ div[id] {
 
 .primary-button:hover,
 .primary-button:focus-visible {
-    background: var(--red-hover);
-    border-color: var(--red-hover);
+    border-color: var(--white);
 }
 
 .secondary-button {
     border-color: var(--border-strong);
-    background: rgba(6, 5, 5, 0.45);
+    background: transparent;
 }
 
 .secondary-button:hover,
@@ -358,15 +354,25 @@ div[id] {
 @media (hover: hover) and (pointer: fine) {
     .primary-button:hover {
         transform: translate3d(0, -2px, 0);
-        box-shadow: 0 12px 34px rgba(194, 13, 24, 0.38);
+        box-shadow: 0 10px 30px rgba(200, 20, 31, 0.35);
     }
 }
 
-/* Textlinks: unterstrichen, Linie wird beim Hover rot und kräftiger */
-.countdown-fallback a,
-.countdown-over a,
-.visit-row a,
-.visit-contact a,
+/* Leise Nebenaktion neben einem Knopf */
+.text-button {
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font: var(--type-text);
+    color: var(--text);
+}
+
+/* Textlinks: unterstrichen, mit Linie in der Akzentfarbe */
+.visit-facts a,
+.visit-info a,
+.text-button,
 .legal-body a,
 .nl-consent a,
 .nl-error a,
@@ -376,18 +382,17 @@ div[id] {
 .footer-legal-link,
 .cookie-banner-text a {
     text-decoration: underline;
-    text-decoration-color: var(--red-glow);
-    text-decoration-thickness: 1px;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2px;
     text-underline-offset: 4px;
     transition:
         color var(--dur-fast) ease,
         text-decoration-color var(--dur-fast) ease;
 }
 
-.countdown-fallback a:hover,
-.countdown-over a:hover,
-.visit-row a:hover,
-.visit-contact a:hover,
+.visit-facts a:hover,
+.visit-info a:hover,
+.text-button:hover,
 .legal-body a:hover,
 .nl-consent a:hover,
 .nl-error a:hover,

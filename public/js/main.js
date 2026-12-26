@@ -16,7 +16,6 @@ import { initNewsletter } from "./modules/newsletter.js";
 import { initOverlays } from "./modules/overlays.js";
 import { initScrollAndReveal } from "./modules/reveal.js";
 import { initShare } from "./modules/share.js";
-import { initTape } from "./modules/tape.js";
 
 window.__schattenschreckInitialized = true;
 
@@ -35,7 +34,6 @@ try {
     initExperience,
     initGallery,
     initCountdown,
-    initTape,
     initShare,
     initNewsletter,
     initScrollAndReveal,

@@ -66,11 +66,13 @@ export const GALLERY_SOURCE = {
     }
 };
 
-/* ---- Intro-Feinabstimmung ---- */
+/* ---- Intro-Feinabstimmung (Sekunden) ---- */
 export const INTRO_CONFIG = {
-    durationMs: 3800, // Dauer der ganzen Fahrt durchs Tor
-    revealFrom: 0.8, // Ab hier (0 bis 1) geht das rote Licht in den Hero über
-    minFps: 40 // Darunter fällt zuerst der vordere, dann der hintere Nebel weg
+    torchOff: 2.75, // Die Taschenlampe geht aus
+    redOn: 3.3, // Das rote Licht geht an
+    end: 5, // Letztes Bild, danach blendet die Seite ein
+    loadTimeout: 3000, // Millisekunden: Sind die Bilder dann nicht da, entfällt das Intro
+    minFps: 45 // Darunter wird gröber gezeichnet
 };
 
 // Muss zum Breakpoint in css/responsive.css passen (Tablet: max-width 1000px)

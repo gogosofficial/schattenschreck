@@ -1,9 +1,9 @@
-/* Läuft synchron im <head> vor dem ersten Paint: misst die Fensterhöhe und entscheidet, ob das Tor gezeigt wird.
+/* Läuft synchron im <head> vor dem ersten Paint: misst die Fensterhöhe und entscheidet, ob das Intro läuft.
    Bewusst kein Modul (Module laufen erst nach dem Parsen) und in ES5-Syntax.
 
-   Tor:       neues Öffnen der Startseite; Aktualisieren (immer, auch mit Anker oder Merker)
-   Kein Tor:  Rückkehr von einer Unterseite, Zurück/Vor, Link zu einem Bereich (/#newsletter),
-              prefers-reduced-motion */
+   Intro:     neues Öffnen der Startseite; Aktualisieren (immer, auch mit Anker oder Merker)
+   Kein Intro: Rückkehr von einer Unterseite, Zurück/Vor, Link zu einem Bereich (/#newsletter),
+               prefers-reduced-motion */
 (function () {
     var docEl = document.documentElement;
 
@@ -17,7 +17,7 @@
     window.addEventListener("hashchange", redirectOldLegalLinks);
     if (redirectOldLegalLinks()) return;
 
-    /* Feste Fensterhöhe für Hero, Tor und Galerie (--stable-h und die Klassen is-h800 bis is-quer).
+    /* Feste Fensterhöhe für Startbereich, Intro und Galerie (--stable-h und die Klasse is-quer).
        Am Handy klappt die Adressleiste beim Scrollen ein und aus. In Chrome auf dem iPhone ändern sich dabei
        vh, svh und dvh. Neu gemessen wird darum nur, wenn sich die Breite ändert (Drehen, Fenster am PC),
        mit der Maus am PC auch bei neuer Höhe. */
@@ -27,13 +27,7 @@
         if (!height) return; // Noch unsichtbarer Tab: bis zur ersten echten Größe gilt 100svh aus base.css
         stableWidth = docEl.clientWidth;
         docEl.style.setProperty("--stable-h", height + "px");
-        var classes = {
-            "is-h800": height <= 800,
-            "is-h700": height <= 700,
-            "is-h560": height <= 560,
-            "is-quer": height <= 500 && window.innerWidth >= height
-        };
-        for (var name in classes) docEl.classList[classes[name] ? "add" : "remove"](name);
+        docEl.classList[height <= 500 && window.innerWidth >= height ? "add" : "remove"]("is-quer");
     }
     measureHeight();
     var settleTimer = 0;
@@ -91,7 +85,7 @@
         if (!reduceMotion && (isReload || (type !== "back_forward" && !fromSubpage && !hasHash))) {
             docEl.classList.add("intro-pending");
 
-            // Hinter dem Tor liegt immer der Seitenanfang: alte Scrollposition und Anker nicht wiederherstellen
+            // Hinter dem Intro liegt immer der Seitenanfang: alte Scrollposition und Anker nicht wiederherstellen
             if (window.history.scrollRestoration) {
                 window.history.scrollRestoration = "manual";
                 window.addEventListener("load", function () {
@@ -104,15 +98,12 @@
                 window.history.replaceState(null, "", window.location.pathname + window.location.search);
             }
 
-            // Bilder des Tors sofort laden, damit es gleich vollständig dasteht
-            ["hintergrund", "nebel-hinten", "zaun", "fluegel", "pfosten", "nebel-vorne"].forEach(function (name) {
-                var link = document.createElement("link");
-                link.rel = "preload";
-                link.as = "image";
-                if (name.indexOf("nebel") !== 0) link.fetchPriority = "high"; // Bei langsamem Netz zuerst das Tor, dann der Nebel
-                link.href = "/images/tor/" + name + ".webp";
-                document.head.appendChild(link);
-            });
+            // Der Schädel wird gleich gebraucht. Die Gestalt lädt das HTML selbst (Startbereich)
+            var link = document.createElement("link");
+            link.rel = "preload";
+            link.as = "image";
+            link.href = "/images/intro/schaedel.webp";
+            document.head.appendChild(link);
         }
     } catch (_) {
         docEl.classList.remove("intro-pending");

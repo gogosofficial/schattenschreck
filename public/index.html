@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Schattenschreck 2027: Horror-Event an Halloween in Wardersee</title>
     <meta name="description" content="Schattenschreck ist das kostenlose Horror-Event an Halloween in Wardersee: Nebel, Story, Rätsel und Live-Erschrecker. Sonntag, 31. Oktober 2027, Einlass 18 bis 20 Uhr.">
-    <meta name="theme-color" content="#060505">
+    <meta name="theme-color" content="#070606">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://schattenschreck.pages.dev/">
 
@@ -50,13 +50,13 @@
     <link rel="modulepreload" href="/js/modules/overlays.js">
     <link rel="modulepreload" href="/js/modules/images.js">
     <link rel="modulepreload" href="/js/modules/intro.js">
+    <link rel="modulepreload" href="/js/modules/fog.js">
     <link rel="modulepreload" href="/js/modules/consent.js">
     <link rel="modulepreload" href="/js/modules/navigation.js">
     <link rel="modulepreload" href="/js/modules/experience.js">
     <link rel="modulepreload" href="/js/modules/gallery.js">
     <link rel="modulepreload" href="/js/modules/countdown.js">
     <link rel="modulepreload" href="/js/modules/share.js">
-    <link rel="modulepreload" href="/js/modules/tape.js">
     <link rel="modulepreload" href="/js/modules/newsletter.js">
     <link rel="modulepreload" href="/js/modules/reveal.js">
 
@@ -93,50 +93,25 @@
     </a>
 
     <!-- =========================================================
-         INTRO: DAS TOR (js/modules/intro.js)
+         INTRO: DAS LICHT IM NEBEL (js/modules/intro.js)
     ========================================================= -->
-    <div class="intro-screen" id="introScreen" role="region" aria-label="Intro Schattenschreck">
-        <div class="tor-camera" id="torCamera" aria-hidden="true">
-            <div class="tor-hintergrund"></div>
-            <div class="tor-nebel tor-nebel-hinten" id="torNebelHinten"></div>
-            <div class="tor">
-                <div class="tor-zaun"></div>
-                <div class="tor-zaun is-mirrored"></div>
-                <div class="tor-fluegel" id="torLinks"></div>
-                <div class="tor-fluegel is-mirrored" id="torRechts"></div>
-                <div class="tor-pfosten"></div>
-                <div class="tor-pfosten is-mirrored"></div>
-            </div>
-            <div class="tor-nebel tor-nebel-vorne" id="torNebelVorne"></div>
-        </div>
-        <div class="tor-schatten" aria-hidden="true"></div>
-
-        <div class="intro-logo-wrap" id="introLogo">
-            <img class="intro-logo" src="/images/brand/logo-quer.svg" alt="Schattenschreck Horror" width="2567" height="464" decoding="async" fetchpriority="high" data-fallback>
-            <p class="img-fallback-text intro-title-fallback">Schattenschreck</p>
-        </div>
-
-        <div class="intro-hint" id="introHint"><p><span class="hint-touch">Tippen oder wischen</span><span class="hint-mouse">Klicken oder scrollen</span></p></div>
-
-        <button type="button" class="primary-button intro-open" id="introOpenButton">Seite öffnen</button>
+    <div class="intro-screen" id="introScreen" role="region" aria-label="Intro">
+        <canvas class="intro-canvas" id="introCanvas" aria-hidden="true"></canvas>
+        <button type="button" class="intro-skip" id="introSkip">Überspringen</button>
     </div>
 
     <!-- =========================================================
-         HEADER
+         KOPFZEILE (auf der Startseite erscheint das Logo erst nach dem Startbereich)
     ========================================================= -->
-    <header class="header" id="header">
+    <header class="header header-home" id="header">
         <div class="container header-inner">
-            <a
-                href="#top"
-                class="logo-link"
-                aria-label="Schattenschreck, zurück zum Seitenanfang"
-            >
+            <a href="#top" class="logo-link" aria-label="Schattenschreck, zurück zum Seitenanfang">
                 <img
                     class="header-logo"
-                    src="/images/brand/logo-quer.svg"
-                    alt="Schattenschreck Horror"
-                    width="2567"
-                    height="464"
+                    src="/images/brand/logo-kopf.svg"
+                    alt="Schattenschreck"
+                    width="1584"
+                    height="694"
                     decoding="async"
                     data-fallback
                 >
@@ -147,12 +122,8 @@
                 <a href="#eckdaten">Besuch</a>
                 <a href="#erlebnis">Erlebnis</a>
                 <a href="#galerie">Galerie</a>
-                <a href="#mitmachen">Mitmachen</a>
-                <a href="#newsletter" class="nav-cta">Newsletter</a>
+                <a href="#newsletter">Newsletter</a>
             </nav>
-
-            <!-- Handy: Name des Bereichs, in dem man gerade ist (js/modules/navigation.js) -->
-            <span class="header-place" id="headerPlace" aria-hidden="true"></span>
 
             <button
                 class="menu-button"
@@ -163,7 +134,6 @@
                 aria-controls="mobileMenu"
             >
                 <span class="menu-icon" aria-hidden="true">
-                    <span></span>
                     <span></span>
                     <span></span>
                 </span>
@@ -188,37 +158,10 @@
             class="mobile-menu-panel"
             aria-label="Mobile Navigation"
         >
-            <a href="#top">
-                <span>Startseite</span>
-            </a>
-
-            <a href="#eckdaten">
-                <span>Besuch</span>
-                <span class="mobile-nav-sub">Datum, Einlass, Ort</span>
-            </a>
-
-            <a href="#erlebnis">
-                <span>Erlebnis</span>
-            </a>
-
-            <a href="#galerie">
-                <span>Galerie</span>
-                <span class="mobile-nav-sub">2023 bis 2026</span>
-            </a>
-
-            <a href="#newsletter">
-                <span>Newsletter</span>
-            </a>
-
-            <a href="#mitmachen">
-                <span>Mitmachen</span>
-                <span class="mobile-nav-sub">Als Live-Erschrecker</span>
-            </a>
-
-            <p class="mobile-menu-event">
-                <strong>Sonntag, 31. Oktober 2027</strong>
-                Einlass 18 bis 20 Uhr
-            </p>
+            <a href="#eckdaten">Besuch</a>
+            <a href="#erlebnis">Erlebnis</a>
+            <a href="#galerie">Galerie</a>
+            <a href="#newsletter">Newsletter</a>
         </nav>
     </div>
 
@@ -228,88 +171,23 @@
     <main id="top" tabindex="-1">
         <section class="hero" id="mainContent" tabindex="-1">
             <div class="hero-visual" aria-hidden="true">
-                <div class="hero-photo"><img src="/images/hero/skelett.webp" alt="" width="800" height="800" decoding="async" fetchpriority="high"></div>
+                <img class="hero-photo" id="heroPhoto" src="/images/hero/gestalt.webp" alt="" width="1800" height="800" decoding="async" fetchpriority="high">
                 <div class="hero-fog"><div></div><div></div></div>
             </div>
 
-            <div class="container hero-inner" id="heroInner">
-                <p class="hero-kicker">Kostenloses Horror-Event an Halloween</p>
-
-                <h1 class="hero-title">
-                    Eine Nacht, die du nicht so schnell vergisst.
+            <div class="container hero-inner">
+                <h1 class="hero-logo">
+                    <img src="/images/brand/logo-quadrat.svg" alt="Schattenschreck Horror" width="1656" height="966" decoding="async" fetchpriority="high" data-fallback>
+                    <span class="img-fallback-text">Schattenschreck</span>
                 </h1>
-
-                <p class="hero-date"><time datetime="2027-10-31">Sonntag, 31. Oktober 2027</time></p>
-                <p class="hero-entry">Einlass 18 bis 20 Uhr in Wardersee</p>
-
-                <div class="hero-actions">
-                    <a href="#eckdaten" class="primary-button">
-                        Besuch planen
-                    </a>
-                    <a href="#galerie" class="secondary-button">
-                        Bilder ansehen
-                    </a>
-                </div>
-
-                <div class="countdown-section" id="countdownSection">
-                    <div class="countdown-header" id="countdownHeader">
-                        <div class="countdown-title">
-                            Noch so lange bis zum Einlass
-                        </div>
-
-                        <div
-                            class="countdown-status"
-                            id="countdownStatus"
-                            aria-live="polite"
-                            hidden
-                        ></div>
-                    </div>
-
-                    <!-- Statischer Fallback ohne JavaScript -->
-                    <div class="countdown-fallback">
-                        Datum und Einlasszeiten findest du unter <a href="#eckdaten">Dein Besuch</a>.
-                    </div>
-
-                    <!-- Dynamischer Countdown mit JavaScript (Sekundentakt für Screenreader ausgeblendet) -->
-                    <div class="countdown" id="countdownNumbers" aria-hidden="true">
-                        <div class="countdown-item">
-                            <span class="countdown-number" id="days">--</span>
-                            <span class="countdown-label">Tage</span>
-                        </div>
-
-                        <div class="countdown-item">
-                            <span class="countdown-number" id="hours">--</span>
-                            <span class="countdown-label">Stunden</span>
-                        </div>
-
-                        <div class="countdown-item">
-                            <span class="countdown-number" id="minutes">--</span>
-                            <span class="countdown-label">Minuten</span>
-                        </div>
-
-                        <div class="countdown-item">
-                            <span class="countdown-number" id="seconds">--</span>
-                            <span class="countdown-label">Sekunden</span>
-                        </div>
-                    </div>
-
-                    <!-- Ab dem Tag nach dem Event (deutsche Zeit) statt der Zahlen -->
-                    <div class="countdown-over" id="countdownOver" hidden>
-                        <p class="countdown-over-title">Danke an alle, die dabei waren!</p>
-                        <p>
-                            Der Nebel hat sich verzogen. Bilder findest du in der <a href="#galerie">Galerie</a>.
-                            Wie es weitergeht, erfährst du im <a href="#newsletter">Newsletter</a>.
-                        </p>
-                    </div>
-                </div>
+                <p class="sub-title hero-date"><time datetime="2027-10-31">Sonntag, 31. Oktober 2027</time></p>
+                <p class="hero-text">Horror-Event an Halloween in Wardersee. Der Eintritt ist kostenlos.</p>
+                <a href="#eckdaten" class="primary-button">Besuch planen</a>
             </div>
         </section>
 
-        <!-- Flatterband wie im Garten: trennt Hero und Inhalt -->
-        <div class="tape" aria-hidden="true"></div>
-
         <!-- =========================================================
-             DEIN BESUCH / ECKDATEN
+             DEIN BESUCH
         ========================================================= -->
         <section class="section visit" id="eckdaten" aria-labelledby="eckdatenHeading">
             <!-- Alte Links zu den früheren „Häufigen Fragen“ (/#faq) landen hier -->
@@ -318,77 +196,83 @@
             <div class="container">
                 <h2 class="section-title" id="eckdatenHeading">Dein Besuch</h2>
 
-                <dl class="visit-facts">
-                    <div>
-                        <dt>Wann</dt>
-                        <dd><time datetime="2027-10-31">31. Oktober 2027</time></dd>
+                <!-- Wann, wo, wie viel: die drei Fragen, die jeder zuerst hat -->
+                <div class="visit-card">
+                    <div class="visit-date">
+                        <p class="visit-day"><time datetime="2027-10-31"><span class="visit-number">31.</span> <span class="sub-title">Oktober 2027</span></time></p>
+                        <p>Sonntag, Halloween</p>
+                        <p class="visit-countdown" id="countdown"></p>
                     </div>
-                    <div>
-                        <dt>Einlass</dt>
-                        <dd><time datetime="18:00">18</time> bis <time datetime="20:00">20 Uhr</time></dd>
-                    </div>
-                    <div>
-                        <dt>Wo</dt>
-                        <dd>Wardersee</dd>
-                    </div>
-                    <div>
-                        <dt>Eintritt</dt>
-                        <dd>Kostenlos</dd>
-                    </div>
-                </dl>
 
-                <div class="visit-actions">
-                    <a class="primary-button" href="/schattenschreck-2027.ics" download>
-                        Termin speichern
-                    </a>
-                    <button
-                        type="button"
-                        class="secondary-button share-button"
-                        id="shareButton"
-                        data-share-title="Schattenschreck 2027"
-                        data-share-text="Kommst du mit zum Schattenschreck? Sonntag, 31.10.2027, Einlass 18 bis 20 Uhr in Wardersee. Eintritt frei."
-                    >
-                        Freunden schicken
-                    </button>
-                    <p class="share-status" id="shareStatus" role="status"></p>
-                </div>
+                    <dl class="visit-facts">
+                        <div>
+                            <dt>Einlass</dt>
+                            <dd class="sub-title"><time datetime="18:00">18</time> bis <time datetime="20:00">20 Uhr</time></dd>
+                            <dd>Der letzte Einlass ist um 20 Uhr.</dd>
+                        </div>
+                        <div>
+                            <dt>Ort</dt>
+                            <dd class="sub-title">Wardersee</dd>
+                            <dd>Geparkt wird an der Straße. Die genaue Adresse bekommst du auf Anfrage <a href="mailto:gogosofficialgroup@gmail.com?subject=Adresse%20Schattenschreck">per E-Mail</a>.</dd>
+                        </div>
+                        <div>
+                            <dt>Eintritt</dt>
+                            <dd class="sub-title">Kostenlos</dd>
+                            <dd>Du brauchst kein Ticket und keine Anmeldung.</dd>
+                        </div>
+                    </dl>
 
-                <!-- Jede Zeile ist gleich gebaut: Überschrift, ganze Sätze, Linie.
-                     Der Warnhinweis steht zuerst und wird nie eingeblendet oder versteckt -->
-                <div class="visit-rows">
-                    <div class="visit-row visit-warning" role="note" aria-labelledby="visitWarningTitle">
-                        <h3 class="sub-title" id="visitWarningTitle">Achtung: Nebel und Flackerlicht</h3>
-                        <p>
-                            Bei uns gibt es dichten Nebel und Flacker-/Blitzlicht. Wenn du darauf empfindlich reagierst,
-                            zum Beispiel bei Epilepsie oder Asthma, komm bitte nicht ohne ärztlichen Rat.
-                        </p>
-                    </div>
-                    <div class="visit-row">
-                        <h3 class="sub-title">Hinkommen</h3>
-                        <p>Geparkt wird an der Straße. Die genaue Adresse steht nicht öffentlich hier, du bekommst sie <a href="mailto:gogosofficialgroup@gmail.com?subject=Adresse%20Schattenschreck">per E-Mail auf Anfrage</a>.</p>
-                    </div>
-                    <div class="visit-row">
-                        <h3 class="sub-title">Der Rundgang</h3>
-                        <p>Du kommst ohne Ticket und ohne Anmeldung rein. Eine Runde dauert ungefähr 5 bis 10 Minuten und ist mit Rollstuhl machbar.</p>
-                    </div>
-                    <div class="visit-row" id="frage-alter">
-                        <h3 class="sub-title">Mit Kindern und Jugendlichen</h3>
-                        <p>Ein festes Mindestalter gibt es nicht. Wichtig ist, dass jeder reif genug ist und selbst versteht, worauf er sich einlässt.</p>
-                    </div>
-                    <div class="visit-row">
-                        <h3 class="sub-title">Fotos und Hunde</h3>
-                        <p>Fotos sind erlaubt, aber bitte ohne Blitz. Hunde bleiben zuhause.</p>
-                    </div>
-                    <div class="visit-row">
-                        <h3 class="sub-title">Schlechtes Wetter</h3>
-                        <p>Schattenschreck findet auch dann statt. Kurzfristige Infos stehen im <a href="https://whatsapp.com/channel/0029Vag7yzzATRSkigXng513" target="_blank" rel="noopener noreferrer">WhatsApp-Kanal<span class="sr-only"> (öffnet in neuem Tab)</span></a>.</p>
+                    <div class="visit-actions">
+                        <a class="primary-button" href="/schattenschreck-2027.ics" download>Termin speichern</a>
+                        <button
+                            type="button"
+                            class="text-button share-button"
+                            id="shareButton"
+                            data-share-title="Schattenschreck 2027"
+                            data-share-text="Kommst du mit zum Schattenschreck? Sonntag, 31.10.2027, Einlass 18 bis 20 Uhr in Wardersee. Eintritt frei."
+                        >Freunden schicken</button>
+                        <p class="share-status" id="shareStatus" role="status"></p>
                     </div>
                 </div>
 
-                <p class="visit-contact">
-                    Noch eine Frage? Schreib uns:
-                    <a href="mailto:gogosofficialgroup@gmail.com">gogosofficialgroup@gmail.com</a>
-                </p>
+                <!-- Die Überschrift ist immer schon die Antwort. Der Warnhinweis steht zuerst und wird nie versteckt -->
+                <ul class="visit-info">
+                    <li class="visit-warning">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 2.5 20h19zM12 10v4.5M12 17.2v.3"/></svg>
+                        <h3 class="sub-title">Nebel und Flackerlicht</h3>
+                        <p>Bei uns gibt es dichten Nebel und Flacker-/Blitzlicht. Reagierst du darauf empfindlich, zum Beispiel bei Epilepsie oder Asthma, komm bitte nicht ohne ärztlichen Rat.</p>
+                    </li>
+                    <li>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2"/></svg>
+                        <h3 class="sub-title">5 bis 10 Minuten</h3>
+                        <p>So lange dauert ungefähr eine Runde.</p>
+                    </li>
+                    <li id="frage-alter">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M17 12.5a2.5 2.5 0 1 0 0-5M18 15a5 5 0 0 1 3.5 5"/></svg>
+                        <h3 class="sub-title">Kein festes Mindestalter</h3>
+                        <p>Wichtig ist, dass du reif genug bist und verstehst, worauf du dich einlässt.</p>
+                    </li>
+                    <li>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 4.6h.01M10 8v6h5.5l2.5 5.5h2M10 11h4.5M7.5 11.2a5 5 0 1 0 6.8 6.6"/></svg>
+                        <h3 class="sub-title">Mit Rollstuhl machbar</h3>
+                        <p>Hast du dazu eine Frage, <a href="mailto:gogosofficialgroup@gmail.com?subject=Mit%20Rollstuhl%20zum%20Schattenschreck">schreib uns</a>.</p>
+                    </li>
+                    <li>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 16a4 4 0 1 1 .8-7.9A5 5 0 0 1 17.4 10 3 3 0 0 1 17 16zM8.5 19l-1 2M12.5 19l-1 2M16.5 19l-1 2"/></svg>
+                        <h3 class="sub-title">Auch bei schlechtem Wetter</h3>
+                        <p>Kurzfristige Infos stehen im <a href="#whatsapp">WhatsApp-Kanal</a>.</p>
+                    </li>
+                    <li>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h4l1.5-3h5L16 8h4v11H4zM12 10.2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+                        <h3 class="sub-title">Fotos ohne Blitz</h3>
+                        <p>Fotografieren ist erlaubt, der Blitz bleibt aus.</p>
+                    </li>
+                    <li>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 8.6a1.6 2.2 0 1 0 0-4.4 1.6 2.2 0 0 0 0 4.4zM16 8.6a1.6 2.2 0 1 0 0-4.4 1.6 2.2 0 0 0 0 4.4zM4.4 14a1.5 2 0 1 0 0-4 1.5 2 0 0 0 0 4zM19.6 14a1.5 2 0 1 0 0-4 1.5 2 0 0 0 0 4zM12 11c-2.6 0-5 3.2-5 5.8 0 1.7 1.1 2.7 2.6 2.7.9 0 1.5-.4 2.4-.4s1.5.4 2.4.4c1.5 0 2.6-1 2.6-2.7 0-2.6-2.4-5.8-5-5.8z"/></svg>
+                        <h3 class="sub-title">Hunde bleiben zuhause</h3>
+                        <p>Lass deinen Hund an diesem Abend bitte daheim.</p>
+                    </li>
+                </ul>
             </div>
         </section>
 
@@ -410,23 +294,31 @@
                 <ul class="experience-list" id="experienceList">
                     <li class="experience-item">
                         <figure class="experience-photo"><img src="/images/galerie/2024-2.webp" alt="Gestalt im schwarzen Kapuzenmantel unter gelben Laternen im roten Licht" width="600" height="800" decoding="async" loading="lazy"></figure>
-                        <h3>Live-Erschrecker</h3>
-                        <p>Im Dunkeln warten echte Menschen auf dich. Unser Team reagiert direkt auf deine Gruppe.</p>
+                        <div class="experience-text">
+                            <h3 class="experience-title">Live-Erschrecker</h3>
+                            <p>Im Dunkeln warten echte Menschen auf dich. Unser Team reagiert direkt auf deine Gruppe.</p>
+                        </div>
                     </li>
                     <li class="experience-item">
                         <figure class="experience-photo"><img src="/images/galerie/2023-2.webp" alt="Zwei dunkle Gestalten im roten Nebel vor dem Haus" width="600" height="800" decoding="async" loading="lazy"></figure>
-                        <h3>Atmosphäre</h3>
-                        <p>Dichter Nebel zieht durch den Garten und Licht flackert. Dazu hörst du unsere eigenen Sounds.</p>
+                        <div class="experience-text">
+                            <h3 class="experience-title">Atmosphäre</h3>
+                            <p>Dichter Nebel zieht durch den Garten und Licht flackert. Dazu hörst du unsere eigenen Sounds.</p>
+                        </div>
                     </li>
                     <li class="experience-item">
                         <figure class="experience-photo"><img src="/images/galerie/2025-4.webp" alt="Abgesperrter Weg durch den rot und orange beleuchteten Garten in der Dämmerung" width="600" height="800" decoding="async" loading="lazy"></figure>
-                        <h3>Geschichte</h3>
-                        <p>Alle Szenen hängen zusammen und erzählen eine eigene, düstere Geschichte.</p>
+                        <div class="experience-text">
+                            <h3 class="experience-title">Geschichte</h3>
+                            <p>Alle Szenen hängen zusammen und erzählen eine eigene, düstere Geschichte.</p>
+                        </div>
                     </li>
                     <li class="experience-item">
                         <figure class="experience-photo"><img src="/images/galerie/2026-2.webp" alt="Leuchtende Laterne neben einem Holzkreuz, alles in rotem Licht" width="600" height="800" decoding="async" loading="lazy"></figure>
-                        <h3>Rätsel</h3>
-                        <p>Unterwegs löst du selbst Rätsel. Nur so kommst du im Dunkeln weiter.</p>
+                        <div class="experience-text">
+                            <h3 class="experience-title">Rätsel</h3>
+                            <p>Unterwegs löst du selbst Rätsel. Nur so kommst du im Dunkeln weiter.</p>
+                        </div>
                     </li>
                 </ul>
             </div>
@@ -515,11 +407,11 @@
         </section>
 
         <!-- =========================================================
-             NICHTS VERPASSEN (NEWSLETTER UND WHATSAPP)
+             AUF DEM LAUFENDEN (NEWSLETTER UND WHATSAPP)
         ========================================================= -->
         <section class="section connect" id="newsletter" aria-labelledby="newsletterHeading">
             <div class="container">
-                <h2 class="section-title" id="newsletterHeading">Nichts verpassen</h2>
+                <h2 class="section-title" id="newsletterHeading">Bleib auf dem Laufenden</h2>
 
                 <!-- Zwei getrennte Flächen. Alles zum Newsletter, auch Fehler und Erfolg, bleibt in der ersten -->
                 <div class="connect-cards">
@@ -624,7 +516,8 @@
                         </div>
                     </div>
 
-                    <div class="connect-card">
+                    <div class="connect-card connect-whatsapp" id="whatsapp">
+                        <svg class="whatsapp-logo" viewBox="0 0 24 24" width="48" height="48" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                         <h3 class="sub-title">WhatsApp-Kanal</h3>
                         <p class="connect-text">Blicke hinter die Kulissen und kurzfristige Infos zum Einlass.</p>
                         <a class="secondary-button" href="https://whatsapp.com/channel/0029Vag7yzzATRSkigXng513" target="_blank" rel="noopener noreferrer">
@@ -639,23 +532,14 @@
              MITMACHEN (LIVE-ERSCHRECKER)
         ========================================================= -->
         <section class="join" id="mitmachen" aria-labelledby="mitmachenHeading">
-            <div class="join-photo">
-                <img src="/images/mitmachen/gestalt.webp" alt="Maskierte Gestalt mit Kapuze und Klinge in der Hand, in tiefes Rot getaucht" width="600" height="800" decoding="async" loading="lazy">
-            </div>
-
-            <div class="container join-copy">
-                <h2 class="section-title" id="mitmachenHeading">Lust, selbst zu erschrecken?</h2>
-
-                <p class="section-text">
-                    Dann mach beim nächsten Schattenschreck als Live-Erschrecker mit.
-                    Für die Bewerbung füllst du ein kurzes Formular aus.
-                </p>
-
-                <div class="join-actions">
-                    <a class="primary-button" href="https://tally.so/r/VL2y6M" target="_blank" rel="noopener noreferrer">
-                        Jetzt bewerben<span class="sr-only"> (öffnet tally.so in neuem Tab)</span>
-                    </a>
+            <div class="container join-inner">
+                <div>
+                    <h2 class="sub-title" id="mitmachenHeading">Willst du selbst erschrecken?</h2>
+                    <p>Bewirb dich als Live-Erschrecker für den nächsten Schattenschreck.</p>
                 </div>
+                <a class="secondary-button" href="https://tally.so/r/VL2y6M" target="_blank" rel="noopener noreferrer">
+                    Jetzt bewerben<span class="sr-only"> (öffnet tally.so in neuem Tab)</span>
+                </a>
             </div>
         </section>
 

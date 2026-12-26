@@ -1,12 +1,12 @@
 /* Läuft synchron im <head> aller Unterseiten (Impressum, Datenschutz, Login, Dashboard, 404, Newsletter-Danke).
-   Setzt einen kurzen Merker: Wer von hier zur Startseite zurückkommt, sieht das Tor nicht noch einmal.
+   Setzt einen kurzen Merker: Wer von hier zur Startseite zurückkommt, sieht das Intro nicht noch einmal.
    js/intro-preflight.js liest und löscht ihn. Bewusst kein Modul und in ES5-Syntax. */
 (function () {
     function remember() {
         try {
             window.sessionStorage.setItem("schattenschreck_von_unterseite", "1");
         } catch (_) {
-            // Speicher gesperrt: Dann kommt das Tor eben noch einmal
+            // Speicher gesperrt: Dann kommt das Intro eben noch einmal
         }
     }
     remember();

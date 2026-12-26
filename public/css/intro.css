@@ -1,229 +1,65 @@
 /* =========================================================
    Schattenschreck – öffentliche Startseite
-   Intro & Auftritt beim Scrollen
+   Intro (js/modules/intro.js) und Auftritt der Fotos beim Scrollen
    Reihenfolge: base, layout, sections, overlays, intro, responsive
 ========================================================= */
 
 /* =========================================================
-   17. INTRO: DAS TOR (BEWEGUNG SETZT js/modules/intro.js: NUR transform UND opacity)
-   Bilder, Maße und Ebenen kommen 1:1 aus Pauls Vorlage. Die Werte hier zeigen das geschlossene Tor.
+   17. INTRO
 ========================================================= */
 
+/* Nur sichtbar, wenn js/intro-preflight.js es vor dem ersten Bild freigibt */
 .intro-screen {
+    display: none;
     position: fixed;
     inset: 0;
     z-index: 6000;
-    display: none;
-    overflow: hidden;
     background: var(--bg);
-    perspective: 1200px;
-    perspective-origin: 50% calc(var(--stable-h) * 0.66);
-    cursor: pointer;
+    overflow: hidden;
     touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
+    cursor: pointer;
 }
 
-/* intro-pending kommt aus dem <head>: Das Tor steht ab dem ersten Bild */
 html.intro-pending .intro-screen,
-body.intro-active .intro-screen {
+body.intro-active .intro-screen,
+.intro-screen.is-leaving {
     display: block;
 }
 
-/* Höhe fest: Das Tor steht still, auch wenn die Adressleiste ein- oder ausklappt */
-.tor-camera {
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--stable-h);
-    transform-style: preserve-3d;
-    transform-origin: 50% 66%;
-    will-change: transform;
-}
-
-.tor-hintergrund {
-    position: absolute;
-    inset: -4%;
-    background: url("/images/tor/hintergrund.webp") 50% 60% / cover;
-    transform: translateZ(-900px) scale(1.75);
-}
-
-.tor-nebel {
-    position: absolute;
-    left: -50%;
-    width: 200%;
-    height: 62%;
-    background-size: 100% 100%;
-}
-
-.tor-nebel-hinten {
-    bottom: -4%;
-    background-image: url("/images/tor/nebel-hinten.webp");
-    opacity: 0.7;
-    transform: translate3d(0, 0, -420px) scale(1.5);
-}
-
-.tor-nebel-vorne {
-    bottom: -14%;
-    background-image: url("/images/tor/nebel-vorne.webp");
-    opacity: 0.42;
-    transform: translate3d(0, 0, 110px);
-}
-
-.tor {
-    position: absolute;
-    left: 50%;
-    bottom: -1%;
-    height: min(var(--stable-h) * 0.8, 128vw);
-    aspect-ratio: 1000 / 900;
-    transform: translateX(-50%);
-    transform-style: preserve-3d;
-}
-
-.tor > div {
-    position: absolute;
-    top: 0;
-    height: 100%;
-    transform-style: preserve-3d;
-}
-
-.tor > div::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-size: 100% 100%;
-}
-
-/* Die rechte Seite ist die linke, gespiegelt */
-.tor > .is-mirrored::before {
-    transform: scaleX(-1);
-}
-
-.tor-zaun {
-    width: 102%;
-    transform: translateZ(-30px);
-}
-
-.tor-zaun::before { background-image: url("/images/tor/zaun.webp"); }
-.tor-zaun { left: -90.6%; }
-.tor-zaun.is-mirrored { left: 88.6%; }
-
-.tor-pfosten {
-    left: 8.6%;
-    width: 15%;
-    transform: translateZ(8px);
-}
-
-.tor-pfosten::before { background-image: url("/images/tor/pfosten.webp"); }
-.tor-pfosten.is-mirrored { left: 76.4%; }
-
-.tor-fluegel {
-    left: 19.6%;
-    width: 31%;
-    transform-origin: 7.1% 50%;
-}
-
-.tor-fluegel::before { background-image: url("/images/tor/fluegel.webp"); }
-
-.tor-fluegel.is-mirrored {
-    left: 49.4%;
-    transform-origin: 92.9% 50%;
-}
-
-/* Dunkelt die Ränder ab und steht still, während die Kamera fährt */
-.tor-schatten {
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--stable-h);
-    background:
-        radial-gradient(ellipse 75% 70% at 50% 60%, transparent 45%, rgba(6, 5, 5, 0.75) 100%),
-        linear-gradient(rgba(6, 5, 5, 0.75), transparent 34%, transparent 80%, rgba(6, 5, 5, 0.85));
+.intro-screen.is-leaving {
+    opacity: 0;
     pointer-events: none;
+    transition: opacity 0.6s ease;
 }
 
-.intro-logo-wrap {
-    position: absolute;
-    top: calc(var(--stable-h) * 0.08);
-    left: 50%;
-    width: min(420px, 74vw);
-    transform: translateX(-50%);
-}
-
-.intro-logo {
+.intro-canvas {
+    display: block;
     width: 100%;
-    height: auto;
-    pointer-events: none;
+    height: 100%;
 }
 
-.intro-title-fallback {
-    margin: 0;
-    text-align: center;
-}
-
-.intro-hint {
+.intro-skip {
     position: absolute;
-    top: calc(var(--stable-h) * 0.08 + min(420px, 74vw) * 0.181 + 20px);
-    left: 0;
-    right: 0;
-    text-align: center;
+    right: calc(var(--gutter) - 12px);
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    min-height: 48px;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+    cursor: pointer;
     font: var(--type-small);
     color: var(--muted);
-}
-
-.hint-mouse {
-    display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .hint-touch {
-        display: none;
-    }
-
-    .hint-mouse {
-        display: inline;
-    }
-}
-
-/* Für Tastatur und Screenreader: erst bei Fokus zu sehen */
-.intro-open {
-    position: absolute;
-    left: 50%;
-    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
-    transform: translateX(-50%);
-}
-
-.intro-open:not(:focus) {
-    width: 1px;
-    height: 1px;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
 }
 
 /* =========================================================
    18. AUFTRITT BEIM SCROLLEN (KLASSEN SETZT js/modules/reveal.js)
 ========================================================= */
 
-/* Fotos: auf schwarzem Grund wirkt Deckkraft wie Helligkeit, 20 auf 100 % */
+/* Fotos: auf schwarzem Grund wirkt Deckkraft wie Helligkeit, 15 auf 100 % */
 .from-dark {
-    transition: opacity 0.9s ease;
+    transition: opacity 1.1s ease;
 }
 
 .from-dark.is-pending {
-    opacity: 0.2;
-}
-
-/* Überschriften: die Zeile schiebt sich hinter einer Kante hoch. Oben und unten Luft für Umlautpunkte und Kommas */
-.from-below {
-    clip-path: inset(-0.16em -0.1em -0.12em);
-}
-
-.title-line {
-    display: block;
-    transition: transform 0.6s var(--ease-out);
-}
-
-.is-pending > .title-line {
-    transform: translateY(130%);
+    opacity: 0.15;
 }
