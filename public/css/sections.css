@@ -263,7 +263,7 @@ html:not(.js-enabled) .share-button {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: min(var(--stable-h) * 0.56, 460px);
+    min-height: min(var(--stable-h) * 0.42, 340px);
 }
 
 .experience-item h3 {
