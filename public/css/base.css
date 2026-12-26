@@ -73,7 +73,7 @@
     --max-width: 1240px;
     --gutter: 32px;
     --header-height: 72px;
-    --section-space: 112px;
+    --section-space: 96px;
     --panel-red: #120b0b;
     --scroll-offset: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 20px);
     --modal-padding-compensation: 0px;

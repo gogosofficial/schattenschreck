@@ -111,7 +111,7 @@
     }
 
     .connect-whatsapp {
-        margin-top: 64px;
+        margin-top: 40px;
     }
 
     /* Foto oben, Text darunter */
@@ -119,13 +119,13 @@
         display: block;
         min-height: 0;
         margin-top: 24px;
-        padding-bottom: 64px;
+        padding-bottom: 40px;
     }
 
     .join-photo {
         position: relative;
         left: 50%;
-        width: min(100%, 440px);
+        width: min(100%, 360px);
         height: auto;
         margin-bottom: -88px;
     }
@@ -375,7 +375,7 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     }
 
     .shot {
-        flex: 0 0 78vw;
+        flex: 0 0 min(72vw, 360px);
         aspect-ratio: 3 / 4;
         scroll-snap-align: start;
     }
@@ -384,9 +384,20 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
         margin-bottom: 24px;
     }
 
+    .footer-main {
+        gap: 16px;
+    }
+
     .footer-bottom {
         align-items: flex-start;
         flex-direction: column;
+        gap: 8px;
+    }
+
+    /* Die drei Links in einer Zeile */
+    .footer-links {
+        order: -1;
+        gap: 0 16px;
     }
 }
 
@@ -553,6 +564,14 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 }
 
 @media (max-width: 380px) {
+    .footer-links {
+        gap: 0 12px;
+    }
+
+    .footer-legal-link {
+        font-size: 14px;
+    }
+
     .visit-fact dd {
         font-size: 21px;
     }
