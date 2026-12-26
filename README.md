@@ -19,7 +19,7 @@ schattenschreck/
 │   ├── schattenschreck-2027.ics Kalendereintrag zum Herunterladen (Datum/Uhrzeit bei Änderungen anpassen)
 │   ├── favicon.svg, favicon.png, apple-touch-icon.png
 │   ├── fonts/                  Oswald und DM Sans als lokale Variable Fonts (woff2)
-│   ├── images/                 Logos (brand/, gogos.webp im Footer), Vorschaubild fürs Teilen (og.jpg), galerie/, tor/ (Bilder des Tors), dazu erzeugt mit tools/bilder.py: hero/, mitmachen/, hintergrund/
+│   ├── images/                 Logos (brand/, gogos.webp im Footer), Vorschaubild fürs Teilen (og-2027.jpg; neues Bild immer mit neuem Dateinamen, sonst zeigt WhatsApp das alte), galerie/, tor/ (Bilder des Tors), dazu erzeugt mit tools/bilder.py: hero/, mitmachen/, hintergrund/
 │   ├── css/                    Einbindung per <link> in genau dieser Reihenfolge (responsive.css immer zuletzt):
 │   │   ├── base.css            Schriften, Design-Tokens, Basis, Buttons & Links
 │   │   ├── layout.css          Header & Navigation, Hero, Flatterband, Abschnitte allgemein
