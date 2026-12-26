@@ -114,20 +114,21 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
    16. COOKIE-BANNER & NACH-OBEN-BUTTON
 ========================================================= */
 
+/* Unten rechts, damit Buttons und Countdown im Hero links frei bleiben. Am Handy über die ganze Breite (responsive.css) */
 .cookie-banner {
     position: fixed;
-    left: 50%;
+    right: 16px;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     z-index: 4500;
-    width: min(calc(100% - 32px), 720px);
-    padding: 20px 22px;
+    width: 380px;
+    padding: 16px;
     border: 1px solid var(--border-strong);
     background: rgba(16, 13, 13, 0.97);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
     opacity: 0;
-    transform: translate(-50%, 16px);
+    transform: translateY(16px);
     transition:
         opacity 0.3s ease,
         transform 0.3s ease;
@@ -135,27 +136,19 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
 
 .cookie-banner.is-visible {
     opacity: 1;
-    transform: translate(-50%, 0);
-}
-
-.cookie-banner-title {
-    margin: 0 0 6px;
-    color: var(--white);
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.3;
+    transform: translateY(0);
 }
 
 .cookie-banner-text {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.45;
 }
 
 .cookie-banner-actions {
     display: flex;
-    gap: 10px;
-    margin-top: 16px;
+    gap: 8px;
+    margin-top: 12px;
 }
 
 /* Beide Entscheidungen gleich groß und gleich gut erreichbar */
