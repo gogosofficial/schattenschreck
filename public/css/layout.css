@@ -247,10 +247,6 @@
     opacity: 1;
 }
 
-.mobile-menu-label {
-    display: none;
-}
-
 .mobile-menu-panel a {
     display: flex;
     align-items: baseline;

@@ -79,6 +79,12 @@ Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/
 3. Dasselbe Bild in `public/index.html` im Abschnitt „Galerie“ beim passenden Jahr (`#bilder-<Jahr>`) als `.shot` ergänzen, mit derselben Beschreibung (`data-gallery-year`, `data-gallery-index` ab 0). Neues Jahr: auch einen Knopf `#jahr-<Jahr>` anlegen.
 4. `node tools/check.mjs` ausführen. Das Skript meldet Bilder, die auf der Seite fehlen oder anders beschrieben sind.
 
+### Fragen und Navigation
+
+- Häufige Fragen: nur aufnehmen, was nicht schon unter „Dein Besuch“ steht. Hat eine Frage eine `id` mit `frage-` am Anfang (z. B. `#frage-alter`), öffnet ein Link darauf die Antwort gleich mit (`faq.js`).
+- Am Handy steht neben dem Menü-Knopf der Name des aktuellen Bereichs, im offenen Menü ist er markiert. Beides kommt aus den Links der Hauptnavigation (`navigation.js`), dort also auch neue Bereiche eintragen.
+- Datenschutz: Jede Überschrift hat eine Sprungmarke (`#punkt-1` und so weiter). Neue Punkte auch ins Inhaltsverzeichnis oben eintragen.
+
 ### Eventdaten ändern
 
 Maßgeblich ist `EVENT_CONFIG` in `public/js/modules/config.js`. Dieselben Daten stehen noch in `public/index.html` (Texte, Meta-Tags, JSON-LD), `public/404.html`, `public/schattenschreck-<Jahr>.ics`, `functions/dashboard.js`, `email-templates/willkommen.html` und oben in dieser README. Erst `config.js` ändern, dann `node tools/check.mjs` ausführen: Das Skript listet jede Stelle auf, die noch nicht passt. Es läuft auch bei jedem Push als GitHub Action.
