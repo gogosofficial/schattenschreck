@@ -1,13 +1,12 @@
 """Benutzung:  python3 tools/bilder.py   (braucht pillow und numpy)
 
-Baut aus den Galeriebildern die Bilder für Hero, Hintergründe und „Mitmachen“. Nichts wird dazugemalt:
+Baut aus den Galeriebildern die Bilder für Hero und „Mitmachen“. Nichts wird dazugemalt:
 Wo ein Foto zu Ende ist, geht es in seine eigenen, stark verwischten Farben und dann ins Schwarz über.
 
   hero/skelett.webp      2023-1, 800 x 800, Ränder durchsichtig
   hero/dunst.webp        dieselbe Aufnahme verwischt und viel größer; liegt passgenau dahinter
   hero/licht.webp        roter Nebel über die ganze Breite, Farbe aus derselben Aufnahme, ohne Formen darin
   mitmachen/gestalt.webp und mitmachen/dunst.webp   ebenso aus 2024-3
-  hintergrund/*.webp     verwischte, sehr dunkle Hintergründe
 """
 from pathlib import Path
 import numpy as np
@@ -118,19 +117,6 @@ y, x = grid(300, 480)
 clouds = 1 + noise(300, 480, 6) * 0.7 + noise(300, 480, 11) * 0.35
 glow = np.exp(-(((x - 270) / 230) ** 2 + ((y - 170) / 130) ** 2))
 save("hero/licht.webp", FOG * 1.5 * glow * clouds, 82)
-
-
-# ---------- Hintergründe ----------
-def backdrop(name, source, sigma, crop=(0, 800)):
-    """Stark verwischt. Dunkel wird es erst im CSS über die Deckkraft, sonst entstehen sichtbare Farbstufen."""
-    a = load(source)[crop[0]:crop[1]]
-    a = np.asarray(Image.fromarray(a.astype("uint8")).resize((480, 320), Image.LANCZOS), dtype=float)
-    pad = int(sigma * 3)
-    a = blur(np.pad(a, ((pad, pad), (pad, pad), (0, 0)), mode="edge"), sigma)[pad:-pad, pad:-pad]
-    save(f"hintergrund/{name}.webp", a, 82)
-
-
-backdrop("dranbleiben", "2024-4", 14, (0, 640))
 
 
 # ---------- Mitmachen ----------

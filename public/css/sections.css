@@ -503,53 +503,24 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
    11. NICHTS VERPASSEN (NEWSLETTER UND WHATSAPP)
 ========================================================= */
 
-.connect::before {
-    background-image: url("/images/hintergrund/dranbleiben.webp");
-}
-
-.connect-layout {
+/* Zwei Flächen mit feinem Rand: PC nebeneinander, Handy untereinander (responsive.css) */
+.connect-cards {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 24px;
+    grid-template-columns: 7fr 5fr;
+    gap: 24px;
     align-items: start;
+    margin-top: 40px;
 }
 
-.connect .section-title {
-    grid-column: 1 / -1;
-    margin-bottom: 40px;
-}
-
-.connect-mail {
-    grid-column: 1 / span 7;
-}
-
-.connect-whatsapp {
-    grid-column: 9 / span 4;
-}
-
-.connect-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(24px, 2.2vw, 30px);
-    font-weight: 500;
-    line-height: 1.2;
-    text-transform: uppercase;
+.connect-card {
+    padding: 36px;
+    border: 1px solid var(--border);
+    background: var(--panel-red);
 }
 
 .connect-text {
-    max-width: 52ch;
-    margin: 8px 0 24px;
-    color: var(--white);
+    margin: 6px 0 20px;
     text-wrap: pretty;
-}
-
-/* Grün nur als kleines Zeichen */
-.whatsapp-icon {
-    flex: none;
-    color: var(--whatsapp);
 }
 
 .newsletter-form-wrap {
@@ -559,29 +530,29 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 .nl-fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 24px;
+    gap: 0 18px;
 }
 
 .nl-field {
-    margin: 0 0 16px;
+    margin: 0 0 18px;
 }
 
 .nl-field label {
     display: block;
     margin-bottom: 8px;
     color: var(--white);
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 600;
 }
 
 .nl-field input {
     display: block;
     width: 100%;
-    min-height: 52px;
+    height: 52px;
     padding: 0 14px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-field);
     border-radius: 0;
-    background: var(--bg-2);
+    background: var(--bg);
     color: var(--white);
     font-family: var(--font-sans);
     font-size: 17px; /* ≥ 16px verhindert Auto-Zoom auf iOS */
@@ -610,14 +581,14 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 /* Fehlerfeld mit Cursor darin: ein Rahmen, nicht zwei */
 .nl-field input[aria-invalid="true"]:focus {
-    box-shadow: 0 0 0 3px rgba(255, 138, 138, 0.35);
+    box-shadow: 0 0 0 3px rgba(255, 90, 82, 0.35);
 }
 
 .nl-field-err {
     margin: 8px 0 0;
     color: var(--error);
-    font-size: 16px;
-    line-height: 1.45;
+    font-size: 15px;
+    line-height: 1.5;
 }
 
 .nl-field-err:empty {
@@ -634,37 +605,54 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 .nl-consent {
-    display: flex;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 24px 1fr;
     gap: 12px;
     margin: 4px 0 0;
 }
 
 .nl-consent input {
-    flex-shrink: 0;
-    width: 22px;
-    height: 22px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
     margin: 2px 0 0;
-    accent-color: var(--red-hover);
+    border: 1px solid var(--border-field);
+    border-radius: 0;
+    background: var(--bg);
+    -webkit-appearance: none;
+    appearance: none;
     cursor: pointer;
 }
 
+.nl-consent input:checked {
+    border-color: var(--red);
+    background: var(--red);
+}
+
+/* Haken */
+.nl-consent input:checked::after {
+    content: "";
+    width: 12px;
+    height: 6px;
+    border: solid var(--white);
+    border-width: 0 0 3px 3px;
+    transform: translateY(-2px) rotate(-45deg);
+}
+
 .nl-consent label {
-    color: var(--white);
-    font-size: 16px;
-    line-height: 1.55;
     cursor: pointer;
     text-wrap: pretty;
 }
 
 .nl-consent-err {
-    margin-left: 34px;
+    margin-left: 36px;
 }
 
 .nl-error {
-    margin: 16px 0 0;
+    margin: 20px 0 0;
     color: var(--error);
-    font-size: 16px;
+    font-size: 15px;
 }
 
 .nl-error:empty {
@@ -674,12 +662,12 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 .nl-error:not(:empty) {
     padding: 10px 12px;
     border-left: 3px solid var(--error);
-    background: rgba(255, 138, 138, 0.08);
+    background: rgba(255, 90, 82, 0.08);
 }
 
 .newsletter-submit {
     gap: 10px;
-    margin-top: 24px;
+    margin-top: 20px;
 }
 
 .newsletter-submit:disabled {
@@ -701,61 +689,33 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     to { transform: rotate(360deg); }
 }
 
-.nl-note {
-    margin: 16px 0 0;
-    color: var(--text);
-    font-size: 16px;
+/* Hinweis und Erfolgsmeldung: unten in derselben Fläche, durch eine Linie getrennt */
+.nl-note,
+.newsletter-success {
+    margin: 22px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
 }
 
-.newsletter-success {
-    max-width: 460px;
+.nl-note {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
 }
 
 .newsletter-success:focus {
     outline: none;
 }
 
-.newsletter-success-icon {
-    display: inline-grid;
-    place-items: center;
-    width: 60px;
-    height: 60px;
-    margin-bottom: 18px;
-    border: 1px solid var(--red-border);
-    background: rgba(194, 13, 24, 0.16);
-    color: var(--white);
+.newsletter-success p {
+    margin-top: 8px;
+    text-wrap: pretty;
 }
 
-.newsletter-success-title {
-    margin: 0 0 12px;
+.newsletter-success strong {
     color: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(30px, 4vw, 38px);
     font-weight: 600;
-    line-height: 1;
-    text-transform: uppercase;
-}
-
-.newsletter-success-lead {
-    max-width: 340px;
-    color: var(--white);
-    text-wrap: balance;
-}
-
-.newsletter-success-sent {
-    margin: 20px 0 0;
-    padding: 12px 14px;
-    border: 1px solid var(--border);
-    background: var(--bg-2);
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.5;
     overflow-wrap: anywhere;
-}
-
-.newsletter-success-sent strong {
-    color: var(--white);
-    font-weight: 600;
 }
 
 .nl-retry {

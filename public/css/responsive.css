@@ -88,15 +88,6 @@
         font-size: 18px;
     }
 
-    .connect-mail,
-    .connect-whatsapp {
-        grid-column: 1 / -1;
-    }
-
-    .connect-whatsapp {
-        margin-top: 40px;
-    }
-
     /* Foto oben, Text darunter */
     .join {
         display: block;
@@ -359,10 +350,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
         scroll-snap-align: start;
     }
 
-    .connect .section-title {
-        margin-bottom: 24px;
-    }
-
     .legal-body {
         font-size: 16px;
     }
@@ -455,7 +442,7 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 
     .join-actions .primary-button,
     .newsletter-submit,
-    .connect-whatsapp .secondary-button {
+    .connect-card .secondary-button {
         width: 100%;
     }
 

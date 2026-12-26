@@ -651,16 +651,3 @@ html.js-enabled:not(.countdown-failed) .countdown {
     font-size: 18px;
     text-wrap: pretty;
 }
-
-/* Verwischtes Foto als Licht hinter einem Bereich, oben und unten weich ins Schwarz */
-.connect::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-size: cover;
-    background-position: center;
-    opacity: 0.2;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
-}
