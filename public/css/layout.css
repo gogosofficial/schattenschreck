@@ -270,8 +270,7 @@
     position: relative;
     display: flex;
     align-items: flex-end;
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: var(--svh-100);
     padding:
         calc(var(--header-height) + env(safe-area-inset-top, 0px) + 32px)
         0
@@ -301,9 +300,9 @@
     overflow: hidden;
 }
 
-.hero-photo-1 { margin: 16vh 0 9vh; }
-.hero-photo-2 { margin: 0 0 20vh; }
-.hero-photo-3 { margin: 26vh 0 0; }
+.hero-photo-1 { margin: calc(var(--vh-100) * 0.16) 0 calc(var(--vh-100) * 0.09); }
+.hero-photo-2 { margin: 0 0 calc(var(--vh-100) * 0.2); }
+.hero-photo-3 { margin: calc(var(--vh-100) * 0.26) 0 0; }
 
 .hero-photo img {
     position: absolute;
@@ -396,7 +395,7 @@
     max-width: 7.4em;
     color: var(--white);
     font-family: var(--font-display);
-    font-size: clamp(46px, min(5.8vw, 9.8vh), 104px);
+    font-size: clamp(46px, min(5.8vw, var(--vh-100) * 0.098), 104px);
     font-weight: 600;
     line-height: 0.96;
     letter-spacing: -0.012em;
@@ -464,7 +463,7 @@
 
 /* Countdown */
 .countdown-section {
-    margin-top: clamp(28px, 4.5vh, 56px);
+    margin-top: clamp(28px, var(--vh-100) * 0.045, 56px);
 }
 
 .countdown-header {

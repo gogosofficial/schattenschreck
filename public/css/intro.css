@@ -5,187 +5,206 @@
 ========================================================= */
 
 /* =========================================================
-   17. INTRO (FORTSCHRITT WIRD PER JS ÜBER CSS-VARIABLEN GESETZT)
+   17. INTRO: DAS TOR (BEWEGUNG SETZT js/modules/intro.js: NUR transform UND opacity)
+   Bilder, Maße und Ebenen kommen 1:1 aus Pauls Vorlage. Die Werte hier zeigen das geschlossene Tor.
 ========================================================= */
 
 .intro-screen {
-    --intro-bg-opacity: 1;
-    --intro-logo-scale: 1;
-    --intro-logo-y: 0px;
-    --intro-logo-opacity: 1;
-    --intro-glow-scale: 1;
-    --intro-glow-opacity: 0.65;
-    --intro-hint-opacity: 1;
-    --intro-hint-y: 0px;
-    --intro-skip-opacity: 1;
-    --intro-progress: 0;
-
     position: fixed;
     inset: 0;
     z-index: 6000;
     display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 24px 20px calc(28px + env(safe-area-inset-bottom, 0px));
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+    overflow: hidden;
+    background: var(--bg);
+    perspective: 1200px;
+    perspective-origin: 50% calc(var(--stable-h) * 0.66);
+    cursor: pointer;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
 }
 
-/* intro-pending kommt aus dem <head>: Intro steht beim Erstaufruf ab dem ersten Frame */
+/* intro-pending kommt aus dem <head>: Das Tor steht ab dem ersten Bild */
 html.intro-pending .intro-screen,
 body.intro-active .intro-screen {
-    display: flex;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+    display: block;
 }
 
-html.intro-pending .header,
-body.intro-active .header {
-    opacity: 0;
-    pointer-events: none;
+/* Unter dem Tor steht der Nebel im Hero still, damit die Fahrt flüssig bleibt */
+body.intro-active .hero-fog::before,
+body.intro-active .hero-fog::after {
+    animation-play-state: paused;
 }
 
-.intro-backdrop {
+/* Höhe fest: Das Tor steht still, auch wenn die Adressleiste ein- oder ausklappt */
+.tor-camera {
     position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 50% 44%, rgba(170, 8, 18, 0.2), rgba(3, 3, 3, 0.98) 62%),
-        #030303;
-    opacity: var(--intro-bg-opacity);
-    will-change: opacity;
+    inset: 0 0 auto;
+    height: var(--stable-h);
+    transform-style: preserve-3d;
+    transform-origin: 50% 66%;
+    will-change: transform;
 }
 
-.intro-stage {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    max-width: 680px;
+.tor-hintergrund {
+    position: absolute;
+    inset: -4%;
+    background: url("/images/tor/hintergrund.webp") 50% 60% / cover;
+    transform: translateZ(-900px) scale(1.75);
 }
 
-/* Feste Proportion des Logos (485 × 83) verhindert Rutschen beim Laden */
-.intro-logo-wrap {
-    position: relative;
-    width: min(520px, 84vw);
-    aspect-ratio: 485 / 83;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 56px;
-    opacity: var(--intro-logo-opacity);
-    transform: translate3d(0, var(--intro-logo-y), 0) scale(var(--intro-logo-scale));
-    transform-origin: center center;
-    will-change: transform, opacity;
+.tor-nebel {
+    position: absolute;
+    left: -50%;
+    width: 200%;
+    height: 62%;
+    background-size: 100% 100%;
 }
 
-.intro-logo-wrap::before {
+.tor-nebel-hinten {
+    bottom: -4%;
+    background-image: url("/images/tor/nebel-hinten.webp");
+    opacity: 0.7;
+    transform: translate3d(0, 0, -420px) scale(1.5);
+}
+
+.tor-nebel-vorne {
+    bottom: -14%;
+    background-image: url("/images/tor/nebel-vorne.webp");
+    opacity: 0.42;
+    transform: translate3d(0, 0, 110px);
+}
+
+.tor {
+    position: absolute;
+    left: 50%;
+    bottom: -1%;
+    height: min(var(--stable-h) * 0.8, 128vw);
+    aspect-ratio: 1000 / 900;
+    transform: translateX(-50%);
+    transform-style: preserve-3d;
+}
+
+.tor > div {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.tor > div::before {
     content: "";
     position: absolute;
-    width: 120%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(200, 10, 22, 0.26), transparent 65%);
-    opacity: var(--intro-glow-opacity);
-    transform: scale(var(--intro-glow-scale));
+    inset: 0;
+    background-size: 100% 100%;
+}
+
+/* Die rechte Seite ist die linke, gespiegelt */
+.tor > .is-mirrored::before {
+    transform: scaleX(-1);
+}
+
+.tor-zaun {
+    width: 102%;
+    transform: translateZ(-30px);
+}
+
+.tor-zaun::before { background-image: url("/images/tor/zaun.webp"); }
+.tor-zaun { left: -90.6%; }
+.tor-zaun.is-mirrored { left: 88.6%; }
+
+.tor-pfosten {
+    left: 8.6%;
+    width: 15%;
+    transform: translateZ(8px);
+}
+
+.tor-pfosten::before { background-image: url("/images/tor/pfosten.webp"); }
+.tor-pfosten.is-mirrored { left: 76.4%; }
+
+.tor-fluegel {
+    left: 19.6%;
+    width: 31%;
+    transform-origin: 7.1% 50%;
+}
+
+.tor-fluegel::before { background-image: url("/images/tor/fluegel.webp"); }
+
+.tor-fluegel.is-mirrored {
+    left: 49.4%;
+    transform-origin: 92.9% 50%;
+}
+
+/* Dunkelt die Ränder ab und steht still, während die Kamera fährt */
+.tor-schatten {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--stable-h);
+    background:
+        radial-gradient(ellipse 75% 70% at 50% 60%, transparent 45%, rgba(6, 5, 5, 0.75) 100%),
+        linear-gradient(rgba(6, 5, 5, 0.75), transparent 34%, transparent 80%, rgba(6, 5, 5, 0.85));
     pointer-events: none;
-    will-change: transform, opacity;
+}
+
+.intro-logo-wrap {
+    position: absolute;
+    top: calc(var(--stable-h) * 0.08);
+    left: 50%;
+    width: min(420px, 74vw);
+    transform: translateX(-50%);
 }
 
 .intro-logo {
-    position: relative;
-    z-index: 1;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.9));
+    height: auto;
     pointer-events: none;
 }
 
 .intro-title-fallback {
-    position: relative;
-    z-index: 1;
     margin: 0;
-    font-size: clamp(28px, 6vw, 44px);
-}
-
-.intro-actions {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    width: min(300px, 82vw);
     text-align: center;
 }
 
-.intro-status-group {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    opacity: var(--intro-hint-opacity);
-    transform: translate3d(0, var(--intro-hint-y), 0);
-    will-change: transform, opacity;
-}
-
-.intro-progress-track {
-    position: relative;
-    width: 100%;
-    height: 2px;
-    background: rgba(243, 237, 226, 0.16);
-    overflow: hidden;
-}
-
-.intro-progress-fill {
-    width: 100%;
-    height: 100%;
-    background: var(--red-hover);
-    transform: scaleX(var(--intro-progress));
-    transform-origin: left center;
-    will-change: transform;
-}
-
 .intro-hint {
-    color: var(--text);
-    font-size: 15px;
+    position: absolute;
+    top: calc(var(--stable-h) * 0.08 + min(420px, 74vw) * 0.181 + 20px);
+    left: 0;
+    right: 0;
+    text-align: center;
+    font: 400 15px / 1.5 var(--font-sans);
+    color: #b9b0a5;
 }
 
-.intro-enter-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    padding: 0 22px;
-    border: 1px solid var(--border-strong);
-    background: rgba(16, 13, 13, 0.85);
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    opacity: var(--intro-skip-opacity);
-    transition:
-        background 0.2s ease,
-        border-color 0.2s ease;
+.hint-mouse {
+    display: none;
 }
 
-.intro-enter-btn:hover,
-.intro-enter-btn:focus-visible {
-    background: var(--red);
-    border-color: var(--red);
+@media (hover: hover) and (pointer: fine) {
+    .hint-touch {
+        display: none;
+    }
+
+    .hint-mouse {
+        display: inline;
+    }
+}
+
+/* Für Tastatur und Screenreader: erst bei Fokus zu sehen */
+.intro-open {
+    position: absolute;
+    left: 50%;
+    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+}
+
+.intro-open:not(:focus) {
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
 
 /* =========================================================

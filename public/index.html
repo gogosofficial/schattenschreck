@@ -16,10 +16,10 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
     <meta property="og:url" content="https://schattenschreck.pages.dev/">
-    <meta property="og:image" content="https://schattenschreck.pages.dev/images/og.jpg">
+    <meta property="og:image" content="https://schattenschreck.pages.dev/images/vorschau-2027.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Schattenschreck-Logo vor rot beleuchtetem Nebel im Garten">
+    <meta property="og:image:alt" content="Skelett am Eisenzaun im roten Nebel, Schattenschreck am 31.10.2027 in Wardersee">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -72,7 +72,7 @@
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "isAccessibleForFree": true,
         "inLanguage": "de",
-        "image": ["https://schattenschreck.pages.dev/images/og.jpg", "https://schattenschreck.pages.dev/images/brand/logo-quadrat-dunkel.png"],
+        "image": ["https://schattenschreck.pages.dev/images/vorschau-2027.jpg", "https://schattenschreck.pages.dev/images/brand/logo-quadrat-dunkel.png"],
         "url": "https://schattenschreck.pages.dev/",
         "location": {
             "@type": "Place",
@@ -92,53 +92,32 @@
     </a>
 
     <!-- =========================================================
-         PROGRESS-DRIVEN CINEMATIC INTRO
+         INTRO: DAS TOR (js/modules/intro.js)
     ========================================================= -->
-    <div
-        class="intro-screen"
-        id="introScreen"
-        role="region"
-        aria-label="Intro Schattenschreck"
-    >
-        <div class="intro-backdrop" aria-hidden="true"></div>
-
-        <div class="intro-stage">
-            <div class="intro-logo-wrap" id="introLogoWrap">
-                <img
-                    class="intro-logo"
-                    src="/images/brand/logo-quer.svg"
-                    alt="Schattenschreck Horror"
-                    width="2567"
-                    height="464"
-                    decoding="async"
-                    fetchpriority="high"
-                    data-fallback
-                >
-                <p class="img-fallback-text intro-title-fallback">
-                    Schattenschreck
-                </p>
+    <div class="intro-screen" id="introScreen" role="region" aria-label="Intro Schattenschreck">
+        <div class="tor-camera" id="torCamera" aria-hidden="true">
+            <div class="tor-hintergrund"></div>
+            <div class="tor-nebel tor-nebel-hinten" id="torNebelHinten"></div>
+            <div class="tor">
+                <div class="tor-zaun"></div>
+                <div class="tor-zaun is-mirrored"></div>
+                <div class="tor-fluegel" id="torLinks"></div>
+                <div class="tor-fluegel is-mirrored" id="torRechts"></div>
+                <div class="tor-pfosten"></div>
+                <div class="tor-pfosten is-mirrored"></div>
             </div>
-
-            <div class="intro-actions">
-                <div class="intro-status-group">
-                    <div class="intro-progress-track" aria-hidden="true">
-                        <div class="intro-progress-fill"></div>
-                    </div>
-
-                    <p class="intro-hint">
-                        Nach unten scrollen oder wischen ↓
-                    </p>
-                </div>
-
-                <button
-                    type="button"
-                    class="intro-enter-btn"
-                    id="introSkipButton"
-                >
-                    Intro überspringen
-                </button>
-            </div>
+            <div class="tor-nebel tor-nebel-vorne" id="torNebelVorne"></div>
         </div>
+        <div class="tor-schatten" aria-hidden="true"></div>
+
+        <div class="intro-logo-wrap" id="introLogo">
+            <img class="intro-logo" src="/images/brand/logo-quer.svg" alt="Schattenschreck Horror" width="2567" height="464" decoding="async" fetchpriority="high" data-fallback>
+            <p class="img-fallback-text intro-title-fallback">Schattenschreck</p>
+        </div>
+
+        <div class="intro-hint" id="introHint"><p><span class="hint-touch">Tippen oder wischen</span><span class="hint-mouse">Klicken oder scrollen</span></p></div>
+
+        <button type="button" class="primary-button intro-open" id="introOpenButton">Seite öffnen</button>
     </div>
 
     <!-- =========================================================
@@ -931,9 +910,6 @@
                             rel="noopener noreferrer"
                         >
                             Jetzt bewerben<span class="sr-only"> (öffnet tally.so in neuem Tab)</span>
-                        </a>
-                        <a class="text-link" href="/login.html">
-                            Schon im Team? Zum Login
                         </a>
                     </div>
                 </div>

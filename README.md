@@ -7,7 +7,7 @@ Webseite zum Horror-Event **Schattenschreck** (31.10.2027, Wardersee) mit gesch�
 ```
 schattenschreck/
 ├── public/                     Statische Dateien (Build-Ausgabeverzeichnis für Cloudflare Pages)
-│   ├── index.html              Öffentliche Startseite (Intro, Hero mit Countdown, Besuch, Erlebnis, Galerie, Newsletter, FAQ, Mitmachen)
+│   ├── index.html              Öffentliche Startseite (Intro mit dem Tor, Hero mit Countdown, Besuch, Erlebnis, Galerie, Newsletter, FAQ, Mitmachen)
 │   ├── impressum.html          /impressum
 │   ├── datenschutz.html        /datenschutz (mit Cookie-Einstellungen)
 │   ├── login.html              Team-Login
@@ -19,18 +19,19 @@ schattenschreck/
 │   ├── schattenschreck-2027.ics Kalendereintrag zum Herunterladen (Datum/Uhrzeit bei Änderungen anpassen)
 │   ├── favicon.svg, favicon.png, apple-touch-icon.png
 │   ├── fonts/                  Oswald und DM Sans als lokale Variable Fonts (woff2)
-│   ├── images/                 Logo, GOGOS-Logo, Vorschaubild fürs Teilen (og.jpg), galerie/
+│   ├── images/                 Logo, GOGOS-Logo, Vorschaubild fürs Teilen (vorschau-2027.jpg; neues Bild immer mit neuem Dateinamen, sonst zeigt WhatsApp das alte), galerie/, tor/ (Bilder des Tors)
 │   ├── css/                    Einbindung per <link> in genau dieser Reihenfolge (responsive.css immer zuletzt):
 │   │   ├── base.css            Schriften, Design-Tokens, Basis, Buttons & Links
 │   │   ├── layout.css          Header & Navigation, Hero, Flatterband, Abschnitte allgemein
 │   │   ├── sections.css        Besuch, Erlebnis, Galerie, Newsletter, FAQ, Mitmachen, Footer, Rechtsseiten
 │   │   ├── overlays.css        Galerie-Dialog, Cookie-Banner, Nach-oben-Button
-│   │   ├── intro.css           Intro, Einblenden beim Scrollen
+│   │   ├── intro.css           Intro (Tor), Einblenden beim Scrollen
 │   │   ├── responsive.css      Breakpoints, reduzierte Bewegung, Kontrast
 │   │   ├── app.css             Styles für Login und Dashboard (gleiche Farben & Schriften)
 │   │   └── 404.css, danke.css  Styles der Fehler- und der Newsletter-Danke-Seite
 │   └── js/
-│       ├── intro-preflight.js  Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Intro gezeigt wird; leitet alte Links (/#impressumModal, /#datenschutzModal) weiter; gibt die Seite frei, falls main.js nicht lädt
+│       ├── intro-preflight.js  Läuft synchron im <head> vor dem ersten Paint: misst die Fensterhöhe; entscheidet, ob das Tor gezeigt wird; leitet alte Links (/#impressumModal, /#datenschutzModal) weiter; gibt die Seite frei, falls main.js nicht lädt
+│       ├── unterseite.js       Merker im <head> aller Unterseiten: von dort zurück zur Startseite kommt kein Tor
 │       ├── main.js             Einstieg der Startseite: importiert die Module und startet sie einzeln abgesichert
 │       ├── legal.js            Einstieg von /impressum und /datenschutz (Cookie-Einstellungen, Header, Nach-oben-Button)
 │       ├── danke.js            Einstieg von /newsletter-danke
@@ -59,9 +60,10 @@ schattenschreck/
 ├── tools/
 │   ├── hash.mjs                Lokales Hilfsskript: erzeugt Passwort-Hashes für die USERS-Variable
 │   ├── check.mjs               Prüft Eventdaten, interne Links, Bilder, Module und Galerie-Anzahl
+│   ├── hoehentest.mjs          Höhentest im Browser: Beim Ein- und Ausklappen der Adressleiste darf nichts springen
 │   ├── ratelimit.sql           Tabelle für RATE_DB
 │   └── brand/                  Erzeugt Logos und Favicons (siehe CLAUDE.md)
-└── .github/workflows/check.yml Führt tools/check.mjs bei jedem Push aus
+└── .github/workflows/check.yml Führt check.mjs und hoehentest.mjs bei jedem Push aus
 ```
 
 Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/images/`. Die Seite lädt beim Aufruf nichts von Dritten nach (so steht es auch in der Datenschutzerklärung, Punkt 5). Die E-Mail-Vorlagen laden ihr Logo mit voller Adresse von der eigenen Domain (`/images/brand/logo-mail.png`) und nutzen nur System-Schriften.
@@ -76,6 +78,30 @@ Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/
 ### Eventdaten ändern
 
 Maßgeblich ist `EVENT_CONFIG` in `public/js/modules/config.js`. Dieselben Daten stehen noch in `public/index.html` (Texte, Meta-Tags, JSON-LD), `public/404.html`, `public/schattenschreck-<Jahr>.ics`, `functions/dashboard.js`, `email-templates/willkommen.html` und oben in dieser README. Erst `config.js` ändern, dann `node tools/check.mjs` ausführen: Das Skript listet jede Stelle auf, die noch nicht passt. Es läuft auch bei jedem Push als GitHub Action.
+
+### Wann das Tor kommt
+
+| Fall | Tor |
+|---|---|
+| Startseite neu öffnen | ja |
+| Startseite aktualisieren (auch mit `#galerie` in der Adresse oder nach einer Unterseite) | ja, die Seite springt nach oben, der Anker verschwindet |
+| Rückkehr von Impressum, Datenschutz, Login, Dashboard, 404 oder Newsletter-Danke (Link, Logo, Zurück) | nein, bei „Zurück“ an der alten Stelle |
+| Zurück/Vor im Browser | nein |
+| Link direkt zu einem Bereich (`/#newsletter`) | nein |
+| `prefers-reduced-motion` | nein |
+
+Unterseiten setzen dafür mit `js/unterseite.js` den Merker `schattenschreck_von_unterseite` in `sessionStorage`, `js/intro-preflight.js` liest und löscht ihn. Jede neue Unterseite braucht das Skript im `<head>` (`check.mjs` meldet, wenn es fehlt). Dauer und Mindest-Bildrate stehen in `INTRO_CONFIG` in `config.js`: Unter 40 Bildern pro Sekunde fällt zuerst der vordere, dann der hintere Nebel weg.
+
+### Feste Fensterhöhe
+
+Am Handy klappt die Adressleiste beim Scrollen ein und aus. In manchen Browsern ändern sich dabei `vh`, `svh`, `dvh` und `max-height` im `@media`, der Hero würde springen. `js/intro-preflight.js` misst die Werte darum einmal vor dem ersten Bild und setzt auf `<html>` die Variablen `--vh-100`, `--svh-100`, `--dvh-100` (entsprechen `100vh`, `100svh`, `100dvh` beim Laden), `--stable-h` (für das Tor) und bei flachen Fenstern die Klasse `is-h560`. Neu gemessen wird nur bei neuer Breite (Drehen), am PC mit Maus auch bei neuer Höhe.
+
+Im CSS der Startseite also nie direkt `vh`, `svh`, `dvh` oder `max-height` im `@media` verwenden (`check.mjs` meldet es). Den Test im Browser startet man so:
+
+```bash
+npm install --no-save playwright && npx playwright install chromium
+node tools/hoehentest.mjs
+```
 
 ### JavaScript-Module
 

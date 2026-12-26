@@ -32,6 +32,9 @@ html.js-enabled:not(.modal-failed) .modal {
     inset: 0;
     z-index: 5000;
     display: grid;
+    /* Feste Zeile: Der Dialog bleibt stehen, wenn die Adressleiste ein- oder ausklappt */
+    grid-template-rows: minmax(calc(var(--dvh-100) - 48px - env(safe-area-inset-bottom, 0px)), auto);
+    align-content: start;
     place-items: center;
     padding: 24px 24px calc(24px + env(safe-area-inset-bottom, 0px));
     background: rgba(0, 0, 0, 0.86);
@@ -55,8 +58,7 @@ html.js-enabled:not(.modal-failed) .modal.open {
 html.js-enabled:not(.modal-failed) .modal .modal-content {
     width: min(760px, 100%);
     margin: 0;
-    max-height: 92vh;
-    max-height: 92dvh;
+    max-height: calc(var(--dvh-100) * 0.92);
     overflow-y: auto;
     overscroll-behavior: contain;
     box-shadow: 0 30px 100px rgba(0, 0, 0, 0.8);

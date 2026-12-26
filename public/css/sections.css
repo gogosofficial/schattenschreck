@@ -325,8 +325,7 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 .gallery-stage {
     position: relative;
     width: 100%;
-    height: min(52vh, 640px);
-    height: min(52dvh, 640px);
+    height: min(var(--dvh-100) * 0.52, 640px);
     margin-top: 18px;
     background: #000000;
     overflow: hidden;

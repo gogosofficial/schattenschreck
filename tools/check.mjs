@@ -2,7 +2,8 @@
 // Prüft ohne Abhängigkeiten, ob
 //   1. Datum und Zeiten des Events überall zusammenpassen (Quelle: public/js/modules/config.js),
 //   2. interne Links, Anker, Bilder, Skripte und Styles existieren,
-//   3. die Galerie-Anzahl zu den Bilddateien und Texten passt.
+//   3. im CSS der Startseite keine Fensterhöhe steht, die am Handy mit der Adressleiste springt (siehe tools/hoehentest.mjs),
+//   4. die Galerie-Anzahl zu den Bilddateien und Texten passt.
 // Läuft bei jedem Push als GitHub Action (.github/workflows/check.yml).
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, posix, relative } from "node:path";
@@ -21,7 +22,7 @@ const expect = (ok, file, text) => { if (!ok) problem(file, text); };
 
 // config.js hat keine Importe und lässt sich deshalb direkt als Modul laden
 const CONFIG = "public/js/modules/config.js";
-const { EVENT_CONFIG, GALLERY_SOURCE, INTRO_CONFIG } =
+const { EVENT_CONFIG, GALLERY_SOURCE } =
   await import("data:text/javascript;charset=utf-8," + encodeURIComponent(read(CONFIG)));
 
 const publicFiles = listFiles("public");
@@ -92,8 +93,20 @@ if (!existsSync(join(ROOT, icsPath))) {
   mustContain(icsPath, ics, [`DTSTART:${utc(start)}`, `DTEND:${utc(end)}`, `Einlass ${E.span}`, `Schattenschreck ${E.year}`]);
 }
 
-// Intro-Schlüssel steht doppelt (Modul und synchrones Skript im <head>)
-mustContain("public/js/intro-preflight.js", read("public/js/intro-preflight.js"), [`"${INTRO_CONFIG.sessionKey}"`]);
+// Merker „von einer Unterseite“: Alle Unterseiten setzen ihn, die Startseite liest ihn, der Datenschutztext nennt ihn
+const SUBPAGE_SCRIPT = "public/js/unterseite.js";
+const marker = read(SUBPAGE_SCRIPT).match(/setItem\("([^"]+)"/)?.[1];
+expect(marker, SUBPAGE_SCRIPT, "Name des Merkers nicht gefunden.");
+mustContainMarker("public/js/intro-preflight.js", `"${marker}"`);
+mustContainMarker("public/datenschutz.html", `<code>${marker}</code>`);
+for (const file of [...htmlFiles, "functions/dashboard.js"]) {
+  const has = read(file).includes('<script src="/js/unterseite.js"></script>');
+  if (file === "public/index.html") expect(!has, file, "unterseite.js gehört nur auf Unterseiten.");
+  else expect(has, file, "unterseite.js fehlt im <head>, sonst kommt beim Zurückgehen das Tor noch einmal.");
+}
+function mustContainMarker(file, text) {
+  expect(read(file).includes(text), file, `„${text}“ fehlt (passt nicht zu ${SUBPAGE_SCRIPT}).`);
+}
 
 // Kein anderes ausgeschriebenes Datum und keine andere Einlasszeit stehen gelassen? („Stand: …“ im Datenschutz ist ausgenommen)
 const visibleFiles = [...htmlFiles, "functions/dashboard.js", ...listFiles("email-templates")];
@@ -206,7 +219,19 @@ for (const file of htmlFiles) {
 publicFiles.filter((f) => f.startsWith("public/js/modules/"))
   .forEach((f) => expect(usedModules.has(f), f, "Modul wird nirgends importiert."));
 
-/* ---------- 3. Galerie ---------- */
+/* ---------- 3. Feste Fensterhöhe ---------- */
+for (const name of ["base", "layout", "sections", "overlays", "intro", "responsive"]) {
+  const file = `public/css/${name}.css`;
+  // Erlaubt sind nur die Startwerte in base.css und die Regel für Besucher ohne JavaScript
+  const css = read(file).replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/--(?:vh|svh|dvh)-100: 100[sd]?vh;|@supports \(height: 100svh\)/g, "")
+    .replace(/@media \(max-height: 560px\) \{\s*:where\(html:not\(\.js-enabled\)\)/g, "");
+  for (const [found] of css.matchAll(/[\d.]+[sdl]?v(?:h|min|max|b)\b|@media[^{]*(?:height|aspect-ratio)\s*:[^{]*/g)) {
+    problem(file, `„${found.trim()}“ springt am Handy, wenn die Adressleiste ein- oder ausklappt. Stattdessen --vh-100, --svh-100, --dvh-100 oder die Klasse is-h560 nehmen (js/intro-preflight.js).`);
+  }
+}
+
+/* ---------- 4. Galerie ---------- */
 const galleryFiles = publicFiles.filter((f) => f.startsWith("public/images/galerie/")).map((f) => posix.basename(f));
 const expectedImages = new Set();
 let total = 0;

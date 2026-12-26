@@ -254,12 +254,12 @@
     }
 
     html.js-enabled:not(.modal-failed) .modal {
+        grid-template-rows: minmax(calc(var(--dvh-100) - 20px - env(safe-area-inset-bottom, 0px)), auto);
         padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
     }
 
     html.js-enabled:not(.modal-failed) .modal .modal-content {
-        max-height: 96vh;
-        max-height: 96dvh;
+        max-height: calc(var(--dvh-100) * 0.96);
         padding: 22px 16px;
     }
 
@@ -269,8 +269,7 @@
     }
 
     .gallery-stage {
-        height: min(54vh, 560px);
-        height: min(54dvh, 560px);
+        height: min(var(--dvh-100) * 0.54, 560px);
     }
 
     .gallery-tab {
@@ -307,8 +306,12 @@
 }
 
 /* Flache Querformat-Displays: Hero darf wachsen statt zu quetschen */
+:where(html.is-h560) .hero {
+    min-height: 0;
+}
+
 @media (max-height: 560px) {
-    .hero {
+    :where(html:not(.js-enabled)) .hero {
         min-height: 0;
     }
 }

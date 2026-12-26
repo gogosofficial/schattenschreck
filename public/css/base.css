@@ -89,6 +89,22 @@
    2. BASIS
 ========================================================= */
 
+/* Fensterhöhe, die beim Ein- und Ausklappen der Adressleiste gleich bleibt. js/intro-preflight.js misst die Werte
+   beim Laden und überschreibt sie. Was hier steht, gilt nur ohne JavaScript. */
+html {
+    --vh-100: 100vh;
+    --svh-100: 100vh;
+    --dvh-100: 100vh;
+    --stable-h: var(--svh-100);
+}
+
+@supports (height: 100svh) {
+    html {
+        --svh-100: 100svh;
+        --dvh-100: 100dvh;
+    }
+}
+
 *,
 *::before,
 *::after {
@@ -312,7 +328,6 @@ div[id] {
 .whatsapp-button:active,
 .gallery-nav-button:active,
 .gallery-tab:active,
-.intro-enter-btn:active,
 .back-top:active {
     transform: translate3d(0, 1px, 0) scale(0.985);
     transition-duration: 0.06s;

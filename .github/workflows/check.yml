@@ -17,3 +17,17 @@ jobs:
           persist-credentials: false
       - name: Eventdaten, Links, Bilder und Galerie prüfen
         run: node tools/check.mjs
+
+  hoehentest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Browser installieren
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps --only-shell chromium
+      - name: Hero, Tor und Galerie bleiben beim Ein- und Ausklappen der Adressleiste gleich
+        run: node tools/hoehentest.mjs
