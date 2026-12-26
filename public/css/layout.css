@@ -295,12 +295,12 @@
     z-index: -1;
 }
 
-/* Rotes Licht über die ganze Breite: dasselbe Bild wie hinter dem Tor, damit der Übergang fließt */
+/* Rotes Licht über die ganze Breite, passend zum Licht hinter dem Tor, damit der Übergang fließt */
 .hero-visual::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: url("/images/tor/licht.webp") 50% 60% / cover;
+    background: url("/images/hero/licht.webp") 50% 60% / cover;
     opacity: 0.2;
 }
 
@@ -360,7 +360,7 @@
     bottom: -14%;
     width: 160%;
     height: 78%;
-    background: url("/images/tor/nebel-1.webp") 0 0 / 100% 100%;
+    background: url("/images/tor/nebel-vorne.webp") 0 0 / 100% 100%;
     opacity: 0.5;
     animation: fogDrift 70s ease-in-out infinite alternate;
     will-change: transform;
@@ -368,7 +368,7 @@
 
 .hero-fog > div + div {
     bottom: -30%;
-    background-image: url("/images/tor/nebel-2.webp");
+    background-image: url("/images/tor/nebel-hinten.webp");
     opacity: 0.6;
     animation: fogDriftBack 95s ease-in-out infinite alternate;
 }

@@ -6,7 +6,7 @@
 
 /* =========================================================
    17. INTRO: DAS TOR (BEWEGUNG SETZT js/modules/intro.js: NUR transform UND opacity)
-   Maße, Farben und Ebenen kommen aus Pauls Vorlage. Die Werte hier zeigen das geschlossene Tor.
+   Bilder, Maße und Ebenen kommen 1:1 aus Pauls Vorlage. Die Werte hier zeigen das geschlossene Tor.
 ========================================================= */
 
 .intro-screen {
@@ -16,15 +16,15 @@
     display: none;
     overflow: hidden;
     background: var(--bg);
-    perspective: 1100px;
-    perspective-origin: 50% 62%;
+    perspective: 1200px;
+    perspective-origin: 50% 66%;
     cursor: pointer;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
 }
 
-/* intro-pending kommt aus dem <head>: Das Tor steht beim Erstaufruf ab dem ersten Frame */
+/* intro-pending kommt aus dem <head>: Das Tor steht ab dem ersten Bild */
 html.intro-pending .intro-screen,
 body.intro-active .intro-screen {
     display: block;
@@ -34,91 +34,112 @@ body.intro-active .intro-screen {
     position: absolute;
     inset: 0;
     transform-style: preserve-3d;
-    transform-origin: 50% 62%;
+    transform-origin: 50% 66%;
     will-change: transform;
 }
 
-.tor-licht {
+.tor-hintergrund {
     position: absolute;
-    inset: -6%;
-    background: url("/images/tor/licht.webp") 50% 52% / cover;
-    transform: translate3d(-5%, 0, -700px) scale(1.72);
-}
-
-.tor-schatten {
-    position: absolute;
-    inset: -6%;
-    background:
-        radial-gradient(ellipse 60% 56% at 50% 60%, transparent 25%, rgba(6, 5, 5, 0.5) 68%, #060505 100%),
-        linear-gradient(#060505 2%, rgba(6, 5, 5, 0.55) 26%, transparent 48%, transparent 72%, #060505 99%);
-    transform: translateZ(-690px) scale(1.66);
+    inset: -4%;
+    background: url("/images/tor/hintergrund.webp") 50% 60% / cover;
+    transform: translateZ(-900px) scale(1.75);
 }
 
 .tor-nebel {
     position: absolute;
     left: -50%;
     width: 200%;
-    height: 70%;
+    height: 62%;
     background-size: 100% 100%;
 }
 
 .tor-nebel-hinten {
-    bottom: -22%;
-    background-image: url("/images/tor/nebel-2.webp");
-    opacity: 0.8;
-    transform: translate3d(0, 0, -300px) scale(1.3);
+    bottom: -4%;
+    background-image: url("/images/tor/nebel-hinten.webp");
+    opacity: 0.7;
+    transform: translate3d(0, 0, -420px) scale(1.5);
 }
 
 .tor-nebel-vorne {
-    bottom: -8%;
-    background-image: url("/images/tor/nebel-1.webp");
-    opacity: 0.45;
-    transform: translate3d(0, 0, 90px);
+    bottom: -14%;
+    background-image: url("/images/tor/nebel-vorne.webp");
+    opacity: 0.42;
+    transform: translate3d(0, 0, 110px);
 }
 
 .tor {
     position: absolute;
     left: 50%;
-    bottom: 0;
-    height: min(78vh, 122vw);
+    bottom: -1%;
+    height: min(80vh, 128vw);
     aspect-ratio: 1000 / 900;
     transform: translateX(-50%);
     transform-style: preserve-3d;
 }
 
-/* Die SVGs sind auf ihren Inhalt zugeschnitten, die Prozentwerte setzen sie wieder ins Raster 1000 × 900 */
 .tor > div {
     position: absolute;
     top: 0;
     height: 100%;
+    transform-style: preserve-3d;
+}
+
+.tor > div::before {
+    content: "";
+    position: absolute;
+    inset: 0;
     background-size: 100% 100%;
 }
 
-.tor .tor-pfosten {
-    left: -76%;
-    width: 252%;
-    height: 104.889%;
-    background-image: url("/images/tor/torpfosten.svg");
-    transform: translateZ(3px);
+/* Die rechte Seite ist die linke, gespiegelt */
+.tor > .is-mirrored::before {
+    transform: scaleX(-1);
 }
 
-.tor .tor-links {
-    left: 20%;
-    width: 32%;
-    background-image: url("/images/tor/fluegel-links.svg");
-    transform-origin: 3.75% 50%;
+.tor-zaun {
+    width: 102%;
+    transform: translateZ(-30px);
 }
 
-.tor .tor-rechts {
-    left: 48%;
-    width: 32%;
-    background-image: url("/images/tor/fluegel-rechts.svg");
-    transform-origin: 96.25% 50%;
+.tor-zaun::before { background-image: url("/images/tor/zaun.webp"); }
+.tor-zaun { left: -90.6%; }
+.tor-zaun.is-mirrored { left: 88.6%; }
+
+.tor-pfosten {
+    left: 8.6%;
+    width: 15%;
+    transform: translateZ(8px);
+}
+
+.tor-pfosten::before { background-image: url("/images/tor/pfosten.webp"); }
+.tor-pfosten.is-mirrored { left: 76.4%; }
+
+.tor-fluegel {
+    left: 19.6%;
+    width: 31%;
+    transform-origin: 7.1% 50%;
+}
+
+.tor-fluegel::before { background-image: url("/images/tor/fluegel.webp"); }
+
+.tor-fluegel.is-mirrored {
+    left: 49.4%;
+    transform-origin: 92.9% 50%;
+}
+
+/* Dunkelt die Ränder ab und steht still, während die Kamera fährt */
+.tor-schatten {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 75% 70% at 50% 60%, transparent 45%, rgba(6, 5, 5, 0.75) 100%),
+        linear-gradient(rgba(6, 5, 5, 0.75), transparent 34%, transparent 80%, rgba(6, 5, 5, 0.85));
+    pointer-events: none;
 }
 
 .intro-logo-wrap {
     position: absolute;
-    top: 9%;
+    top: 8%;
     left: 50%;
     width: min(420px, 74vw);
     transform: translateX(-50%);
@@ -138,18 +159,13 @@ body.intro-active .intro-screen {
 
 .intro-hint {
     position: absolute;
-    top: calc(9% + min(420px, 74vw) * 0.181 + 22px);
+    top: calc(8% + min(420px, 74vw) * 0.181 + 20px);
     left: 0;
     right: 0;
-    color: var(--muted);
-    font-size: 15px;
+    color: #c9c1b6;
+    font-size: 16px;
     line-height: 1.4;
     text-align: center;
-}
-
-/* Erscheint erst nach einer Sekunde */
-.intro-hint p {
-    animation: hintIn 0.8s ease 1s both;
 }
 
 .hint-mouse {
@@ -164,10 +180,6 @@ body.intro-active .intro-screen {
     .hint-mouse {
         display: inline;
     }
-}
-
-@keyframes hintIn {
-    from { opacity: 0; }
 }
 
 /* Für Tastatur und Screenreader: erst bei Fokus zu sehen */

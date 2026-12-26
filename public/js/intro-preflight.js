@@ -1,5 +1,9 @@
-/* Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Intro gezeigt wird.
-   Bewusst kein Modul (Module laufen erst nach dem Parsen) und in ES5-Syntax. */
+/* Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Tor gezeigt wird.
+   Bewusst kein Modul (Module laufen erst nach dem Parsen) und in ES5-Syntax.
+
+   Tor:       neues Öffnen der Startseite; Aktualisieren (immer, auch mit Anker oder Merker)
+   Kein Tor:  Rückkehr von einer Unterseite, Zurück/Vor, Link zu einem Bereich (/#newsletter),
+              prefers-reduced-motion */
 (function () {
     var docEl = document.documentElement;
 
@@ -8,46 +12,66 @@
     function redirectOldLegalLinks() {
         var target = LEGAL_PAGES[window.location.hash];
         if (target) window.location.replace(target);
+        return Boolean(target);
     }
-    redirectOldLegalLinks();
     window.addEventListener("hashchange", redirectOldLegalLinks);
+    if (redirectOldLegalLinks()) return;
+
+    // Merker aus js/unterseite.js: einmal lesen, sofort löschen
+    function takeSubpageMarker() {
+        try {
+            var found = window.sessionStorage.getItem("schattenschreck_von_unterseite") === "1";
+            window.sessionStorage.removeItem("schattenschreck_von_unterseite");
+            return found;
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function navigationType() {
+        var perf = window.performance || {};
+        var entry = perf.getEntriesByType ? perf.getEntriesByType("navigation")[0] : null;
+        if (entry) return entry.type;
+        // Ältere Safari-Versionen: 0 = neu, 1 = aktualisiert, 2 = zurück/vor
+        return ["navigate", "reload", "back_forward"][perf.navigation ? perf.navigation.type : 0];
+    }
 
     try {
         docEl.classList.add("js-enabled");
 
-        var SESSION_KEY = "schattenschreck_intro_seen_2027"; // Muss zu INTRO_CONFIG in js/modules/config.js passen
-        var FORCE_DEV_INTRO = false;
+        var fromSubpage = takeSubpageMarker();
+        // Zurück aus dem Browser-Cache: Die Seite steht noch, wie sie war. Nur der Merker muss weg
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) takeSubpageMarker();
+        });
 
-        var reduceMotion = false;
-        if (window.matchMedia) {
-            reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        }
+        var type = navigationType();
+        var reduceMotion = Boolean(window.matchMedia) && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var hasHash = window.location.hash.length > 1;
+        var isReload = type === "reload";
 
-        var hasHash = Boolean(window.location.hash && window.location.hash !== "#");
-        var navEntries = (window.performance && window.performance.getEntriesByType)
-            ? window.performance.getEntriesByType("navigation")
-            : [];
-        var navType = (navEntries && navEntries[0]) ? navEntries[0].type : "";
-        var isReloadOrBackForward = (navType === "reload" || navType === "back_forward");
-
-        var hasSeenIntro = false;
-        if (!FORCE_DEV_INTRO) {
-            try {
-                hasSeenIntro = window.sessionStorage.getItem(SESSION_KEY) === "1";
-            } catch (_) {
-                hasSeenIntro = false;
-            }
-        }
-
-        if (!reduceMotion && !hasHash && !hasSeenIntro && !isReloadOrBackForward) {
+        if (!reduceMotion && (isReload || (type !== "back_forward" && !fromSubpage && !hasHash))) {
             docEl.classList.add("intro-pending");
 
+            // Hinter dem Tor liegt immer der Seitenanfang: alte Scrollposition und Anker nicht wiederherstellen
+            if (window.history.scrollRestoration) {
+                window.history.scrollRestoration = "manual";
+                window.addEventListener("load", function () {
+                    window.setTimeout(function () {
+                        window.history.scrollRestoration = "auto"; // Für „Zurück“ von einer Unterseite
+                    }, 0);
+                });
+            }
+            if (hasHash) {
+                window.history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
+
             // Bilder des Tors sofort laden, damit es gleich vollständig dasteht
-            ["licht.webp", "nebel-1.webp", "nebel-2.webp", "torpfosten.svg", "fluegel-links.svg", "fluegel-rechts.svg"].forEach(function (file) {
+            ["hintergrund", "nebel-hinten", "zaun", "fluegel", "pfosten", "nebel-vorne"].forEach(function (name) {
                 var link = document.createElement("link");
                 link.rel = "preload";
                 link.as = "image";
-                link.href = "/images/tor/" + file;
+                link.href = "/images/tor/" + name + ".webp";
                 document.head.appendChild(link);
             });
         }

@@ -68,11 +68,9 @@ export const GALLERY_SOURCE = {
 
 /* ---- Intro-Feinabstimmung ---- */
 export const INTRO_CONFIG = {
-    sessionKey: "schattenschreck_intro_seen_2027", // Muss zu SESSION_KEY in js/intro-preflight.js passen
-    forceAlwaysShowInDev: false, // Bei Bedarf synchron mit FORCE_DEV_INTRO in js/intro-preflight.js auf true setzen
-
-    durationMs: 3400, // Dauer der ganzen Fahrt durchs Tor
-    revealFrom: 0.8 // Ab hier (0 bis 1) geht der rote Nebel in den Hero über
+    durationMs: 3800, // Dauer der ganzen Fahrt durchs Tor
+    revealFrom: 0.8, // Ab hier (0 bis 1) geht das rote Licht in den Hero über
+    minFps: 40 // Darunter fällt zuerst der vordere, dann der hintere Nebel weg
 };
 
 // Muss zum Breakpoint in css/responsive.css passen (Tablet: max-width 1000px)

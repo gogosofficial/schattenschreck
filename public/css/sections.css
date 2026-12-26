@@ -65,8 +65,11 @@
 }
 
 .visit-link {
+    display: flex;
+    align-items: center;
     width: fit-content;
-    padding: 4px 0;
+    min-height: 44px;
+    margin-top: 0;
     text-decoration: underline;
     text-decoration-color: var(--red-hover);
     text-underline-offset: 4px;
@@ -1065,13 +1068,18 @@ footer {
     gap: 24px 40px;
 }
 
-.footer-name {
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1.2;
-    text-transform: uppercase;
+.footer-logo-frame {
+    width: 145px;
+    margin-bottom: 16px;
+}
+
+.footer-logo {
+    width: 100%;
+    height: auto;
+}
+
+.footer-logo-frame .img-fallback-text {
+    font-size: 18px;
 }
 
 .footer-description {

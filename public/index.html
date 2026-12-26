@@ -98,16 +98,19 @@
     ========================================================= -->
     <div class="intro-screen" id="introScreen" role="region" aria-label="Intro Schattenschreck">
         <div class="tor-camera" id="torCamera" aria-hidden="true">
-            <div class="tor-licht"></div>
-            <div class="tor-schatten"></div>
+            <div class="tor-hintergrund"></div>
             <div class="tor-nebel tor-nebel-hinten" id="torNebelHinten"></div>
             <div class="tor">
+                <div class="tor-zaun"></div>
+                <div class="tor-zaun is-mirrored"></div>
+                <div class="tor-fluegel" id="torLinks"></div>
+                <div class="tor-fluegel is-mirrored" id="torRechts"></div>
                 <div class="tor-pfosten"></div>
-                <div class="tor-links" id="torLinks"></div>
-                <div class="tor-rechts" id="torRechts"></div>
+                <div class="tor-pfosten is-mirrored"></div>
             </div>
             <div class="tor-nebel tor-nebel-vorne" id="torNebelVorne"></div>
         </div>
+        <div class="tor-schatten" aria-hidden="true"></div>
 
         <div class="intro-logo-wrap" id="introLogo">
             <img class="intro-logo" src="/images/brand/logo-quer.svg" alt="Schattenschreck Horror" width="2567" height="464" decoding="async" fetchpriority="high" data-fallback>
@@ -351,6 +354,22 @@
                     </div>
                 </dl>
 
+                <div class="visit-actions">
+                    <a class="primary-button" href="/schattenschreck-2027.ics" download>
+                        Termin speichern
+                    </a>
+                    <button
+                        type="button"
+                        class="secondary-button share-button"
+                        id="shareButton"
+                        data-share-title="Schattenschreck 2027"
+                        data-share-text="Kommst du mit zum Schattenschreck? Sonntag, 31.10.2027, Einlass 18 bis 20 Uhr in Wardersee. Eintritt frei."
+                    >
+                        Freunden schicken
+                    </button>
+                    <p class="share-status" id="shareStatus" role="status"></p>
+                </div>
+
                 <!-- Sicherheitshinweis: bewusst ohne Einblend-Animation, immer sichtbar -->
                 <div class="visit-warning" role="note" aria-labelledby="visitWarningTitle">
                     <svg class="visit-warning-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
@@ -416,22 +435,6 @@
                         <li>5 bis 10 Minuten Nebel, Rätsel und Live-Erschrecker überstehen.</li>
                     </ol>
                 </div>
-
-                <div class="visit-actions">
-                    <a class="primary-button" href="/schattenschreck-2027.ics" download>
-                        Termin speichern
-                    </a>
-                    <button
-                        type="button"
-                        class="secondary-button share-button"
-                        id="shareButton"
-                        data-share-title="Schattenschreck 2027"
-                        data-share-text="Kommst du mit zum Schattenschreck? Sonntag, 31.10.2027, Einlass 18 bis 20 Uhr in Wardersee. Eintritt frei."
-                    >
-                        Freunden schicken
-                    </button>
-                    <p class="share-status" id="shareStatus" role="status"></p>
-                </div>
             </div>
         </section>
 
@@ -446,7 +449,7 @@
                 <div class="experience-stage" id="experienceStage">
                     <img src="/images/galerie/2024-2.webp" alt="Gestalt im schwarzen Kapuzenmantel unter gelben Laternen im roten Licht" width="600" height="800" decoding="async" loading="lazy" class="is-active">
                     <img src="/images/galerie/2023-2.webp" alt="Zwei dunkle Gestalten im roten Nebel vor dem Haus" width="600" height="800" decoding="async" loading="lazy">
-                    <img src="/images/galerie/2025-3.webp" alt="Vornübergebeugte Puppe mit Axt im Rücken neben einem Holzkreuz auf dem Rasen" width="600" height="800" decoding="async" loading="lazy">
+                    <img src="/images/galerie/2025-4.webp" alt="Abgesperrter Weg durch den rot und orange beleuchteten Garten in der Dämmerung" width="600" height="800" decoding="async" loading="lazy">
                     <img src="/images/galerie/2026-2.webp" alt="Leuchtende Laterne neben einem Holzkreuz, alles in rotem Licht" width="600" height="800" decoding="async" loading="lazy">
                 </div>
 
@@ -462,7 +465,7 @@
                         <p>Dichter Nebel, flackerndes Licht und eigene Sounds. Ab dem ersten Schritt bist du in einer anderen Welt.</p>
                     </li>
                     <li class="experience-item">
-                        <figure class="experience-photo"><img src="/images/galerie/2025-3.webp" alt="Vornübergebeugte Puppe mit Axt im Rücken neben einem Holzkreuz auf dem Rasen" width="600" height="800" decoding="async" loading="lazy"></figure>
+                        <figure class="experience-photo"><img src="/images/galerie/2025-4.webp" alt="Abgesperrter Weg durch den rot und orange beleuchteten Garten in der Dämmerung" width="600" height="800" decoding="async" loading="lazy"></figure>
                         <h3>Geschichte</h3>
                         <p>Nicht nur einzelne Schreckmomente: Alle Szenen hängen zusammen und erzählen eine eigene, düstere Geschichte.</p>
                     </li>
@@ -765,7 +768,7 @@
         ========================================================= -->
         <section class="join" id="mitmachen" aria-labelledby="mitmachenHeading">
             <div class="join-photo">
-                <img src="/images/mitmachen/gestalt.webp" alt="Verschwommene Gestalt mit Kapuze hält sich eine Klinge vors Gesicht, alles in Rot" width="600" height="800" decoding="async" loading="lazy">
+                <img src="/images/mitmachen/gestalt.webp" alt="Maskierte Gestalt mit Kapuze und Klinge in der Hand, in tiefes Rot getaucht" width="600" height="800" decoding="async" loading="lazy">
             </div>
 
             <div class="container join-copy">
@@ -794,7 +797,10 @@
         <div class="container">
             <div class="footer-main">
                 <div class="footer-brand">
-                    <p class="footer-name">GOGOS Gruppe</p>
+                    <div class="footer-logo-frame">
+                        <img class="footer-logo" src="/images/gogos.webp" alt="GOGOS Gruppe" width="290" height="104" loading="lazy" decoding="async" data-fallback>
+                        <p class="img-fallback-text">GOGOS Gruppe</p>
+                    </div>
 
                     <p class="footer-description">
                         Schattenschreck ist ein privates Horror-Event der GOGOS Gruppe in Wardersee.
@@ -821,7 +827,7 @@
                 </div>
 
                 <div class="footer-credit">
-                    Mit <span class="footer-credit-heart" aria-hidden="true">♥</span> gebaut von <a href="https://siteforge-hosting.pages.dev/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">SiteForge</a>
+                    Mit <span class="footer-credit-heart" aria-hidden="true">♥</span> gebaut von <a href="https://siteforge-hosting.pages.dev/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">SiteForge<span class="sr-only"> (öffnet in neuem Tab)</span></a>
                 </div>
 
                 <div class="footer-links">
@@ -906,7 +912,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Bild in voller Größe öffnen
+                    Bild in voller Größe öffnen<span class="sr-only"> (in neuem Tab)</span>
                 </a>
             </div>
         </div>

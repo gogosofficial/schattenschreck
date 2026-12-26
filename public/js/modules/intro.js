@@ -2,11 +2,12 @@
    INTRO: FAHRT DURCHS TOR
    Das Tor steht still, der Nebel zieht. Eine Geste oder Taste startet die ganze Fahrt.
    Zum Schluss blendet das Intro aus, darunter liegt schon der Hero.
+   Ob das Tor kommt, hat js/intro-preflight.js schon vor dem ersten Bild entschieden.
 ===================================================== */
 
 import { INTRO_CONFIG } from "./config.js";
 import { docEl, heroSection, motionQuery, setBackgroundInert } from "./state.js";
-import { easeInOutCubic, getScrollY, invLerp } from "./utils.js";
+import { easeInOutCubic, invLerp } from "./utils.js";
 
 // Notfall-Freigabe: Seite nutzbar machen, egal in welchem Zustand das Intro hängt
 export function releaseIntro() {
@@ -17,14 +18,8 @@ export function releaseIntro() {
     setBackgroundInert(false);
 }
 
-function hasSeenIntro() {
-    if (INTRO_CONFIG.forceAlwaysShowInDev) return false;
-    try {
-        return window.sessionStorage.getItem(INTRO_CONFIG.sessionKey) === "1";
-    } catch (_) {
-        return false;
-    }
-}
+// Schweres Tor: läuft langsam an, schwingt aus und federt minimal nach
+const swing = (x) => easeInOutCubic(x) + Math.sin(invLerp(0.86, 1, x) * Math.PI) * 0.018;
 
 export function initIntro() {
     const el = Object.fromEntries(
@@ -33,69 +28,98 @@ export function initIntro() {
         )
     );
     const { introScreen, introOpenButton } = el;
-    const hasHash = window.location.hash.length > 1;
-    const wasPreparedInHead = docEl.classList.contains("intro-pending");
 
-    if (
-        Object.values(el).includes(null) ||
-        motionQuery.matches ||
-        hasSeenIntro() ||
-        hasHash ||
-        getScrollY() > 10 ||
-        (!wasPreparedInHead && !INTRO_CONFIG.forceAlwaysShowInDev)
-    ) {
+    if (Object.values(el).includes(null) || motionQuery.matches || !docEl.classList.contains("intro-pending")) {
         releaseIntro();
         return;
     }
 
-    const post = introScreen.querySelector(".tor-pfosten");
-    const openedAt = window.performance.now();
-    let startedAt = 0; // 0 = Tor steht noch
+    let started = false;
     let done = false;
     let rafId = 0;
+    let lastTime = 0;
+    let total = 0; // Sekunden, die das Tor schon zu sehen ist
+    let driven = 0; // Millisekunden der Fahrt. Zählt Bild für Bild: Im Hintergrund-Tab bleibt die Fahrt stehen
 
     document.body.classList.add("intro-active");
     docEl.classList.remove("intro-pending");
     setBackgroundInert(true);
 
-    // Kurven und Werte aus der Vorlage. p = Fortschritt 0 bis 1, t = Sekunden seit dem Öffnen der Seite
-    function draw(p, t) {
-        const left = easeInOutCubic(invLerp(0.05, 0.8, p));
-        const right = easeInOutCubic(invLerp(0.09, 0.86, p));
-        const jolt = Math.sin(invLerp(0, 0.07, p) * Math.PI) * 1.2; // Kurzer Ruck, bevor es aufgeht
-        el.torLinks.style.transform = `rotateY(${jolt + left * 80}deg)`;
-        el.torRechts.style.transform = `rotateY(${-jolt * 0.6 - right * 74}deg)`;
-        el.torCamera.style.transform = `translateZ(${Math.pow(invLerp(0.4, 1, p), 2) * 760}px)`;
+    // Reihenfolge, in der Nebel wegfällt, wenn das Gerät nicht hinterherkommt. level: 1 = sichtbar, 0 = weg
+    const fogs = [
+        { el: el.torNebelVorne, level: 1, dropped: false },
+        { el: el.torNebelHinten, level: 1, dropped: false }
+    ];
+    let probeFrames = 0;
+    let probeTime = 0;
+    let settleUntil = 0.5; // Der Seitenaufbau am Anfang zählt nicht mit
 
-        // Zieht mit 9 bzw. 6 px pro Sekunde und kehrt weich um, bevor der Bildrand frei würde
-        const room = window.innerWidth * 0.3;
-        const drift = (speed) => Math.sin((t * speed) / room) * room;
-        el.torNebelVorne.style.transform = `translate3d(${p * 40 - drift(9)}px, ${-p * 60}px, 90px) scale(${1 + p * 0.9})`;
-        el.torNebelHinten.style.transform = `translate3d(${drift(6)}px, 0, -300px) scale(${1.3 + p * 0.4})`;
-        el.torNebelVorne.style.opacity = 0.45 + 0.5 * Math.sin(invLerp(0.1, 1, p) * Math.PI);
+    function resetProbe(pause = 0) {
+        probeFrames = 0;
+        probeTime = 0;
+        settleUntil = Math.max(settleUntil, total + pause);
+    }
 
-        el.introLogo.style.opacity = 1 - invLerp(0.3, 0.6, p);
-        el.introHint.style.opacity = 1 - invLerp(0, 0.12, p);
-        // Einzeln statt am Tor als Ganzem: Deckkraft auf dem Elternelement würde die räumliche Tiefe plattdrücken
-        const gate = 1 - invLerp(0.84, 0.97, p);
-        [post, el.torLinks, el.torRechts].forEach((part) => {
-            part.style.opacity = gate;
+    function watchFrameRate(delta) {
+        fogs.forEach((fog) => {
+            if (!fog.dropped || fog.level === 0) return;
+            fog.level = Math.max(0, fog.level - delta / 400);
+            if (fog.level === 0) fog.el.hidden = true;
         });
+
+        const next = fogs.find((fog) => !fog.dropped);
+        if (!next || total < settleUntil) return;
+        probeFrames += 1;
+        probeTime += delta;
+        if (probeTime < 600) return;
+        const tooSlow = probeFrames / (probeTime / 1000) < INTRO_CONFIG.minFps;
+        if (tooSlow) next.dropped = true;
+        resetProbe(tooSlow ? 0.5 : 0);
+    }
+
+    // Kurven und Werte aus Pauls Vorlage. p = Fortschritt 0 bis 1, t = Sekunden seit dem Öffnen der Seite
+    function draw(p, t) {
+        const jolt = Math.sin(invLerp(0, 0.05, p) * Math.PI * 2) * 0.7; // Kurzer Ruck, bevor es aufgeht
+        el.torLinks.style.transform = `rotateY(${jolt + swing(invLerp(0.05, 0.74, p)) * 84}deg)`;
+        el.torRechts.style.transform = `rotateY(${-jolt - swing(invLerp(0.085, 0.8, p)) * 81}deg)`;
+
+        const forward = Math.pow(invLerp(0.36, 1, p), 2.1);
+        el.torCamera.style.transform = `translate3d(0, ${Math.sin(p * 9) * forward * 3}px, ${forward * 980}px)`;
+
+        const drift = Math.sin(t * 0.05) * 60;
+        el.torNebelVorne.style.transform = `translate3d(${drift - 40 * p}px, 0, 110px) scale(${1 + p * 0.7})`;
+        el.torNebelHinten.style.transform = `translate3d(${-drift}px, 0, -420px) scale(1.5)`;
+        el.torNebelVorne.style.opacity = (0.42 + 0.4 * Math.sin(invLerp(0.1, 1, p) * Math.PI)) * fogs[0].level;
+        el.torNebelHinten.style.opacity = 0.7 * fogs[1].level;
+
+        el.introLogo.style.opacity = 1 - invLerp(0.2, 0.45, p);
+        el.introHint.style.opacity = 1 - invLerp(0, 0.08, p);
         introScreen.style.opacity = 1 - invLerp(INTRO_CONFIG.revealFrom, 1, p);
     }
 
     function frame(now) {
-        const p = startedAt ? invLerp(0, INTRO_CONFIG.durationMs, now - startedAt) : 0;
-        if (p >= 1) {
-            finish(true);
+        const delta = lastTime ? Math.min(Math.max(now - lastTime, 0), 100) : 0;
+        lastTime = now;
+        total += delta / 1000;
+        if (started) driven += delta;
+        if (driven >= INTRO_CONFIG.durationMs) {
+            finish();
             return;
         }
-        draw(p, (now - openedAt) / 1000);
+        watchFrameRate(delta);
+        draw(driven / INTRO_CONFIG.durationMs, total);
         rafId = window.requestAnimationFrame(frame);
     }
 
     function start() {
-        if (!startedAt) startedAt = window.performance.now();
+        started = true;
+    }
+
+    // Startet die Fahrt, ohne dass die Seite dahinter mitscrollt. Zoomen mit Strg + Rad bleibt möglich
+    function onScrollGesture(event) {
+        if (event.ctrlKey) return;
+        if (event.cancelable) event.preventDefault();
+        start();
     }
 
     function onKeyDown(event) {
@@ -111,47 +135,41 @@ export function initIntro() {
         start();
     }
 
-    // Der Browser stellt nachträglich eine tiefere Scrollposition wieder her: Intro lautlos beenden
-    function onScroll() {
-        if (getScrollY() > 40) finish(false);
+    // Tab gewechselt: danach genau dort weitermachen und die Pause nicht als Ruckler zählen
+    function onVisibilityChange() {
+        lastTime = 0;
+        resetProbe(0.5);
     }
 
     function onMotionChange(event) {
-        if (event.matches) finish(true);
+        if (event.matches) finish();
     }
 
-    function finish(markAsSeen) {
+    function finish() {
         if (done) return;
         done = true;
         window.cancelAnimationFrame(rafId);
-        introScreen.removeEventListener("pointerdown", start);
-        window.removeEventListener("wheel", start);
+        window.removeEventListener("wheel", onScrollGesture);
         window.removeEventListener("keydown", onKeyDown);
-        window.removeEventListener("scroll", onScroll);
+        document.removeEventListener("visibilitychange", onVisibilityChange);
         motionQuery.removeEventListener("change", onMotionChange);
 
-        if (markAsSeen) {
-            try {
-                window.sessionStorage.setItem(INTRO_CONFIG.sessionKey, "1");
-            } catch (_) {
-                // SessionStorage optional
-            }
-        }
-
         const focusWasInside = introScreen.contains(document.activeElement);
+        window.scrollTo({ top: 0, behavior: "instant" });
         releaseIntro();
         if (focusWasInside && heroSection) heroSection.focus({ preventScroll: true });
     }
 
-    introOpenButton.addEventListener("click", () => finish(true));
+    introOpenButton.addEventListener("click", finish);
     introScreen.addEventListener("pointerdown", start);
-    window.addEventListener("wheel", start, { passive: true });
+    introScreen.addEventListener("touchmove", onScrollGesture, { passive: false });
+    window.addEventListener("wheel", onScrollGesture, { passive: false });
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
     motionQuery.addEventListener("change", onMotionChange);
     // Rückkehr aus dem Browser-Cache bei noch laufendem Intro
     window.addEventListener("pageshow", (event) => {
-        if (event.persisted) finish(false);
+        if (event.persisted) finish();
     });
 
     rafId = window.requestAnimationFrame(frame);
