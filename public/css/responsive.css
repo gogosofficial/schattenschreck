@@ -70,15 +70,6 @@
         height: 100%;
     }
 
-    /* Reihenfolge im HTML: Eckdaten, Buttons, Warnhinweis, Gut zu wissen, Ablauf */
-    .visit-grid {
-        display: block;
-    }
-
-    .visit-info {
-        margin-top: 40px;
-    }
-
     .faq-layout {
         display: block;
     }
@@ -255,36 +246,32 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
         font-size: 17px;
     }
 
+    /* Eckdaten in zwei Spalten, Zeilen untereinander */
     .visit-facts {
-        gap: 24px 16px;
-        margin-top: 24px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 20px;
+        margin: 28px 0;
     }
 
-    .visit-actions {
-        margin-top: 24px;
+    .visit-facts dd {
+        font-size: 23px;
     }
 
-    .visit-info {
-        margin: 40px calc(var(--gutter) * -1) 0;
-        padding: 32px var(--gutter) 16px;
-    }
-
-    .visit-steps {
+    .visit-rows {
         margin-top: 40px;
     }
 
-    .visit-steps ol {
-        grid-template-columns: 1fr;
-        gap: 8px;
-        margin-top: 16px;
-    }
-
     .visit-row {
-        min-height: 48px;
+        display: block;
+        padding: 22px 0;
     }
 
-    .visit-steps li::before {
-        font-size: 48px;
+    .visit-row .sub-title {
+        margin-bottom: 6px;
+    }
+
+    .visit-warning {
+        padding-left: 18px;
     }
 
     .experience-layout {
@@ -450,20 +437,11 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     }
 
     /* Zwei Buttons nebeneinander wie im Hero */
-    .visit-actions {
-        gap: 8px;
-    }
-
     .visit-actions > a,
     .visit-actions > button {
         flex: 1 1 0;
-        padding: 0 4px;
-        letter-spacing: 0.03em;
+        padding: 0 8px;
         white-space: nowrap;
-    }
-
-    html:not(.js-enabled) .visit-actions > a {
-        flex-basis: 100%;
     }
 
     .hero-actions {
@@ -492,20 +470,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
     /* Rückmeldung von „Freunden schicken“ direkt unter den Button, der Link danach */
     .share-status {
         text-align: center;
-    }
-
-    .visit-warning {
-        gap: 12px;
-        padding: 16px;
-    }
-
-    .visit-warning-icon {
-        width: 26px;
-        height: 26px;
-    }
-
-    .visit-warning-title {
-        font-size: 18px;
     }
 
     .faq-question {
@@ -588,14 +552,6 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
         font-size: 14px;
     }
 
-    .visit-fact dd {
-        font-size: 21px;
-    }
-
-    .visit-row {
-        grid-template-columns: 24px 76px minmax(0, 1fr);
-        gap: 12px;
-    }
 }
 
 /* Kleine, flache Handys: Countdown bleibt komplett im Bild */
@@ -629,9 +585,14 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 
 /* 320 px: Zeile über dem Titel bleibt einzeilig und damit unter dem Schädel */
 @media (max-width: 350px) {
-    /* Zweizeilig: normaler Abstand zu „Wardersee“ */
-    .visit-link {
-        margin: 4px 0 0;
+    .visit-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .visit-actions > a,
+    .visit-actions > button {
+        flex: none;
     }
 
     .header-place {

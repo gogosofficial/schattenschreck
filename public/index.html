@@ -319,37 +319,25 @@
              DEIN BESUCH / ECKDATEN
         ========================================================= -->
         <section class="section visit" id="eckdaten" aria-labelledby="eckdatenHeading">
-            <div class="container visit-grid">
-                <h2 class="section-title visit-title" id="eckdatenHeading">Dein Besuch</h2>
+            <div class="container">
+                <h2 class="section-title" id="eckdatenHeading">Dein Besuch</h2>
 
                 <dl class="visit-facts">
-                    <div class="visit-fact">
+                    <div>
                         <dt>Wann</dt>
-                        <dd>
-                            <time datetime="2027-10-31">31. Oktober 2027</time>
-                            <span class="visit-sub">Sonntag, Halloween</span>
-                        </dd>
+                        <dd><time datetime="2027-10-31">31. Oktober 2027</time></dd>
                     </div>
-                    <div class="visit-fact">
+                    <div>
                         <dt>Einlass</dt>
-                        <dd>
-                            <time datetime="18:00">18</time> bis <time datetime="20:00">20 Uhr</time>
-                            <span class="visit-sub">Letzter Einlass 20 Uhr</span>
-                        </dd>
+                        <dd><time datetime="18:00">18</time> bis <time datetime="20:00">20 Uhr</time></dd>
                     </div>
-                    <div class="visit-fact">
+                    <div>
                         <dt>Wo</dt>
-                        <dd>
-                            Wardersee
-                            <a class="visit-sub visit-link" href="mailto:gogosofficialgroup@gmail.com?subject=Adresse%20Schattenschreck">Adresse auf Anfrage</a>
-                        </dd>
+                        <dd>Wardersee</dd>
                     </div>
-                    <div class="visit-fact">
+                    <div>
                         <dt>Eintritt</dt>
-                        <dd>
-                            Kostenlos
-                            <span class="visit-sub">Ohne Anmeldung</span>
-                        </dd>
+                        <dd>Kostenlos</dd>
                     </div>
                 </dl>
 
@@ -369,66 +357,42 @@
                     <p class="share-status" id="shareStatus" role="status"></p>
                 </div>
 
-                <!-- Sicherheitshinweis: bewusst ohne Einblend-Animation, immer sichtbar -->
-                <div class="visit-warning" role="note" aria-labelledby="visitWarningTitle">
-                    <svg class="visit-warning-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
-                        <path d="M12 3 1.8 21h20.4L12 3Z"/>
-                        <path d="M12 10v5M12 18v.01"/>
-                    </svg>
-                    <div>
-                        <h3 class="visit-warning-title" id="visitWarningTitle">
-                            Achtung: dichter Nebel und Flacker-/Blitzlicht
-                        </h3>
+                <!-- Jede Zeile ist gleich gebaut: Überschrift, ganze Sätze, Linie.
+                     Der Warnhinweis steht zuerst und wird nie eingeblendet oder versteckt -->
+                <div class="visit-rows">
+                    <div class="visit-row visit-warning" role="note" aria-labelledby="visitWarningTitle">
+                        <h3 class="sub-title" id="visitWarningTitle">Achtung: Nebel und Flackerlicht</h3>
                         <p>
-                            Wenn du darauf empfindlich reagierst, zum Beispiel bei Epilepsie oder Asthma, komm bitte nicht ohne ärztlichen Rat.
+                            Bei uns gibt es dichten Nebel und Flacker-/Blitzlicht. Wenn du darauf empfindlich reagierst,
+                            zum Beispiel bei Epilepsie oder Asthma, komm bitte nicht ohne ärztlichen Rat.
                         </p>
+                    </div>
+                    <div class="visit-row">
+                        <h3 class="sub-title">Hinkommen</h3>
+                        <p>Geparkt wird an der Straße. Die genaue Adresse steht nicht öffentlich hier, du bekommst sie <a href="mailto:gogosofficialgroup@gmail.com?subject=Adresse%20Schattenschreck">per E-Mail auf Anfrage</a>.</p>
+                    </div>
+                    <div class="visit-row">
+                        <h3 class="sub-title">Der Rundgang</h3>
+                        <p>Du kommst ohne Ticket und ohne Anmeldung rein. Eine Runde dauert ungefähr 5 bis 10 Minuten und ist mit Rollstuhl machbar.</p>
+                    </div>
+                    <div class="visit-row">
+                        <h3 class="sub-title">Mit Kindern und Jugendlichen</h3>
+                        <p>Ein festes Mindestalter gibt es nicht. Wichtig ist, dass jeder reif genug ist und selbst versteht, worauf er sich einlässt.</p>
+                    </div>
+                    <div class="visit-row">
+                        <h3 class="sub-title">Fotos und Hunde</h3>
+                        <p>Fotos sind erlaubt, aber bitte ohne Blitz. Hunde bleiben zuhause.</p>
+                    </div>
+                    <div class="visit-row">
+                        <h3 class="sub-title">Schlechtes Wetter</h3>
+                        <p>Schattenschreck findet auch dann statt. Kurzfristige Infos stehen im <a href="https://whatsapp.com/channel/0029Vag7yzzATRSkigXng513" target="_blank" rel="noopener noreferrer">WhatsApp-Kanal<span class="sr-only"> (öffnet in neuem Tab)</span></a>.</p>
                     </div>
                 </div>
 
-                <div class="visit-info">
-                    <h3 class="sub-title">Gut zu wissen</h3>
-                    <dl>
-                        <div class="visit-row">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-                            <dt>Dauer</dt>
-                            <dd>Ungefähr 5 bis 10 Minuten</dd>
-                        </div>
-                        <div class="visit-row">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.8-7 8-7s7.4 2.6 8 7"/></svg>
-                            <dt>Alter</dt>
-                            <dd>Kein festes Mindestalter. <a class="text-link" href="#frage-alter">Was wichtig ist</a></dd>
-                        </div>
-                        <div class="visit-row">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="4.5" r="1.5"/><path d="M10 8v6h5l3 5M10 10.5h4.5M7.5 12a5 5 0 1 0 6.8 6.5"/></svg>
-                            <dt>Rollstuhl</dt>
-                            <dd>Machbar</dd>
-                        </div>
-                        <div class="visit-row">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15a4 4 0 1 1 .8-7.9A5 5 0 0 1 17.3 9 3 3 0 0 1 17 15H7ZM8.5 18l-1 3M12.5 18l-1 3M16.5 18l-1 3"/></svg>
-                            <dt>Wetter</dt>
-                            <dd>Auch bei schlechtem Wetter</dd>
-                        </div>
-                        <div class="visit-row">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h4l1.5-2.5h7L17 8h4v11H3V8Z"/><circle cx="12" cy="13" r="3.5"/></svg>
-                            <dt>Fotos</dt>
-                            <dd>Erlaubt, aber ohne Blitz</dd>
-                        </div>
-                        <div class="visit-row">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="7" cy="10.5" rx="1.7" ry="2.2"/><ellipse cx="10.3" cy="6.5" rx="1.7" ry="2.3"/><ellipse cx="14.7" cy="6.5" rx="1.7" ry="2.3"/><ellipse cx="18" cy="10.5" rx="1.7" ry="2.2"/><path d="M12.5 12c-2.6 0-5 3-5 5 0 1.6 1.2 2.5 2.6 2.5.9 0 1.5-.4 2.4-.4s1.5.4 2.4.4c1.4 0 2.6-.9 2.6-2.5 0-2-2.4-5-5-5Z"/></svg>
-                            <dt>Hunde</dt>
-                            <dd>Bleiben bitte zuhause</dd>
-                        </div>
-                    </dl>
-                </div>
-
-                <div class="visit-steps">
-                    <h3 class="sub-title">So läuft’s ab</h3>
-                    <ol>
-                        <li>An der Straße parken.</li>
-                        <li>Ohne Ticket reinkommen.</li>
-                        <li>Nebel, Rätsel und Live-Erschrecker überstehen.</li>
-                    </ol>
-                </div>
+                <p class="visit-contact">
+                    Noch eine Frage? Schreib uns:
+                    <a href="mailto:gogosofficialgroup@gmail.com">gogosofficialgroup@gmail.com</a>
+                </p>
             </div>
         </section>
 

@@ -59,7 +59,7 @@
     --red-hover: #e4141f;
     --red-glow: #ff3b3b;
     --red-border: rgba(228, 20, 31, 0.55);
-    --error: #ff8a8a;
+    --error: #ff5a52;
 
     --whatsapp: #25d366;
 
@@ -342,7 +342,8 @@ div[id] {
 .countdown-fallback a,
 .countdown-over a,
 .faq-contact a,
-.text-link,
+.visit-row a,
+.visit-contact a,
 .legal-body a,
 .nl-consent a,
 .nl-error a,
@@ -364,7 +365,8 @@ div[id] {
 .countdown-fallback a:hover,
 .countdown-over a:hover,
 .faq-contact a:hover,
-.text-link:hover,
+.visit-row a:hover,
+.visit-contact a:hover,
 .legal-body a:hover,
 .nl-consent a:hover,
 .nl-error a:hover,
