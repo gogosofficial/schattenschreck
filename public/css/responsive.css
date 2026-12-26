@@ -70,14 +70,6 @@
         height: 100%;
     }
 
-    .faq-layout {
-        display: block;
-    }
-
-    .faq-list {
-        margin-top: 16px;
-    }
-
     .experience-layout {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 40px;
@@ -472,16 +464,7 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
         text-align: center;
     }
 
-    .faq-question {
-        padding: 20px 0;
-    }
-
-    .faq-answer-inner p {
-        padding-right: 0;
-    }
-
     /* Lange deutsche Komposita brechen auf schmalen Displays sauber um */
-    .faq-answer-inner p,
     .legal-body p,
     .section-text {
         -webkit-hyphens: auto;

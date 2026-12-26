@@ -338,10 +338,8 @@ div[id] {
 }
 
 /* Textlinks: unterstrichen, Linie wird beim Hover rot und kräftiger */
-.faq-answer-inner a,
 .countdown-fallback a,
 .countdown-over a,
-.faq-contact a,
 .visit-row a,
 .visit-contact a,
 .legal-body a,
@@ -361,10 +359,8 @@ div[id] {
         text-decoration-color var(--dur-fast) ease;
 }
 
-.faq-answer-inner a:hover,
 .countdown-fallback a:hover,
 .countdown-over a:hover,
-.faq-contact a:hover,
 .visit-row a:hover,
 .visit-contact a:hover,
 .legal-body a:hover,

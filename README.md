@@ -7,7 +7,7 @@ Webseite zum Horror-Event **Schattenschreck** (31.10.2027, Wardersee) mit gesch�
 ```
 schattenschreck/
 ├── public/                     Statische Dateien (Build-Ausgabeverzeichnis für Cloudflare Pages)
-│   ├── index.html              Öffentliche Startseite (Tor, Hero mit Countdown, Besuch, Erlebnis, Galerie, FAQ, Newsletter und WhatsApp, Mitmachen)
+│   ├── index.html              Öffentliche Startseite (Tor, Hero mit Countdown, Besuch, Erlebnis, Galerie, Newsletter und WhatsApp, Mitmachen)
 │   ├── impressum.html          /impressum
 │   ├── datenschutz.html        /datenschutz (mit Cookie-Einstellungen)
 │   ├── login.html              Team-Login
@@ -23,7 +23,7 @@ schattenschreck/
 │   ├── css/                    Einbindung per <link> in genau dieser Reihenfolge (responsive.css immer zuletzt):
 │   │   ├── base.css            Schriften, Design-Tokens, Basis, Buttons & Links
 │   │   ├── layout.css          Header & Navigation, Hero, Flatterband, Abschnitte allgemein
-│   │   ├── sections.css        Besuch, Erlebnis, Galerie, FAQ, Newsletter, Mitmachen, Footer, Rechtsseiten
+│   │   ├── sections.css        Besuch, Erlebnis, Galerie, Newsletter, Mitmachen, Footer, Rechtsseiten
 │   │   ├── overlays.css        Galerie-Dialog, Cookie-Banner, Nach-oben-Button
 │   │   ├── intro.css           Tor-Intro, Auftritt von Fotos und Überschriften beim Scrollen
 │   │   ├── responsive.css      Breakpoints, reduzierte Bewegung, Kontrast
@@ -45,7 +45,7 @@ schattenschreck/
 │       │   ├── experience.js   „Mehr als nur erschrecken“: Foto wechselt mit dem Punkt, der gerade gelesen wird
 │       │   ├── tape.js         Welle im Flatterband (Canvas)
 │       │   ├── reveal.js       Fotos kommen aus der Dunkelheit, Überschriften schieben sich hoch
-│       │   └── intro.js, navigation.js, gallery.js, countdown.js, newsletter.js, faq.js, consent.js
+│       │   └── intro.js, navigation.js, gallery.js, countdown.js, newsletter.js, consent.js
 │       ├── login.js            Login-Formular: Validierung, Passwort anzeigen, Fehlermeldungen
 │       └── dashboard.js        Dashboard: Abmelden, Aufgaben-Fortschritt, Bereichsnavigation
 ├── functions/                  Cloudflare Pages Functions (serverseitig)
@@ -79,9 +79,10 @@ Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/
 3. Dasselbe Bild in `public/index.html` im Abschnitt „Galerie“ beim passenden Jahr (`#bilder-<Jahr>`) als `.shot` ergänzen, mit derselben Beschreibung (`data-gallery-year`, `data-gallery-index` ab 0). Neues Jahr: auch einen Knopf `#jahr-<Jahr>` anlegen.
 4. `node tools/check.mjs` ausführen. Das Skript meldet Bilder, die auf der Seite fehlen oder anders beschrieben sind.
 
-### Fragen und Navigation
+### Dein Besuch und Navigation
 
-- Häufige Fragen: nur aufnehmen, was nicht schon unter „Dein Besuch“ steht. Hat eine Frage eine `id` mit `frage-` am Anfang (z. B. `#frage-alter`), öffnet ein Link darauf die Antwort gleich mit (`faq.js`).
+- „Dein Besuch“: oben vier Eckdaten, darunter eine Liste, in der jede Zeile gleich gebaut ist (Überschrift, ganze Sätze). Eine neue Info kommt als weitere `.visit-row` dazu. Der Warnhinweis bleibt die erste Zeile.
+- Die früheren „Häufigen Fragen“ gibt es nicht mehr. Alte Links auf `/#faq` und `/#frage-alter` landen in „Dein Besuch“.
 - Am Handy steht neben dem Menü-Knopf der Name des aktuellen Bereichs, im offenen Menü ist er markiert. Beides kommt aus den Links der Hauptnavigation (`navigation.js`), dort also auch neue Bereiche eintragen.
 - Datenschutz: Jede Überschrift hat eine Sprungmarke (`#punkt-1` und so weiter). Neue Punkte auch ins Inhaltsverzeichnis oben eintragen.
 
@@ -143,7 +144,7 @@ Die ausgegebene Zeile in `USERS` einfügen. Wer aus `USERS` entfernt wird, ist s
 
 ## Newsletter (Brevo)
 
-Das Formular auf der Startseite (zwischen FAQ und „Mitmachen“, in der Navigation als „Newsletter“ verlinkt) schickt Vorname, E-Mail und Einwilligung an `/api/newsletter`. Die Function prüft Herkunft (Origin), Eingaben und das versteckte Honeypot-Feld und ruft dann `POST https://api.brevo.com/v3/contacts/doubleOptinConfirmation` auf. Brevo verschickt die Bestätigungsmail; erst nach dem Klick landet der Kontakt in der Liste und wird auf `/newsletter-danke.html` (gleiche Domain wie die Anfrage) weitergeleitet.
+Das Formular auf der Startseite (zwischen Galerie und „Mitmachen“, in der Navigation als „Newsletter“ verlinkt) schickt Vorname, E-Mail und Einwilligung an `/api/newsletter`. Die Function prüft Herkunft (Origin), Eingaben und das versteckte Honeypot-Feld und ruft dann `POST https://api.brevo.com/v3/contacts/doubleOptinConfirmation` auf. Brevo verschickt die Bestätigungsmail; erst nach dem Klick landet der Kontakt in der Liste und wird auf `/newsletter-danke.html` (gleiche Domain wie die Anfrage) weitergeleitet.
 
 Einmalig in Brevo einrichten:
 

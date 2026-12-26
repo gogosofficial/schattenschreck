@@ -58,7 +58,6 @@
     <link rel="modulepreload" href="/js/modules/share.js">
     <link rel="modulepreload" href="/js/modules/tape.js">
     <link rel="modulepreload" href="/js/modules/newsletter.js">
-    <link rel="modulepreload" href="/js/modules/faq.js">
     <link rel="modulepreload" href="/js/modules/reveal.js">
 
     <script type="application/ld+json">
@@ -148,7 +147,6 @@
                 <a href="#eckdaten">Besuch</a>
                 <a href="#erlebnis">Erlebnis</a>
                 <a href="#galerie">Galerie</a>
-                <a href="#faq">Fragen</a>
                 <a href="#mitmachen">Mitmachen</a>
                 <a href="#newsletter" class="nav-cta">Newsletter</a>
             </nav>
@@ -206,10 +204,6 @@
             <a href="#galerie">
                 <span>Galerie</span>
                 <span class="mobile-nav-sub">2023 bis 2026</span>
-            </a>
-
-            <a href="#faq">
-                <span>Fragen</span>
             </a>
 
             <a href="#newsletter">
@@ -319,6 +313,9 @@
              DEIN BESUCH / ECKDATEN
         ========================================================= -->
         <section class="section visit" id="eckdaten" aria-labelledby="eckdatenHeading">
+            <!-- Alte Links zu den früheren „Häufigen Fragen“ (/#faq) landen hier -->
+            <div class="visit-old-link" id="faq"></div>
+
             <div class="container">
                 <h2 class="section-title" id="eckdatenHeading">Dein Besuch</h2>
 
@@ -375,7 +372,7 @@
                         <h3 class="sub-title">Der Rundgang</h3>
                         <p>Du kommst ohne Ticket und ohne Anmeldung rein. Eine Runde dauert ungefähr 5 bis 10 Minuten und ist mit Rollstuhl machbar.</p>
                     </div>
-                    <div class="visit-row">
+                    <div class="visit-row" id="frage-alter">
                         <h3 class="sub-title">Mit Kindern und Jugendlichen</h3>
                         <p>Ein festes Mindestalter gibt es nicht. Wichtig ist, dass jeder reif genug ist und selbst versteht, worauf er sich einlässt.</p>
                     </div>
@@ -514,55 +511,6 @@
                             <img src="/images/galerie/2023-3.webp" alt="Dichter weißer Nebel zieht bei Tageslicht über Gartenzaun und Holzkreuze" width="600" height="800" decoding="async" loading="lazy">
                         </button>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             FAQ
-        ========================================================= -->
-        <section class="section faq" id="faq" aria-labelledby="faqHeading">
-            <div class="container faq-layout">
-                <h2 class="section-title" id="faqHeading">Häufige Fragen</h2>
-
-                <div class="faq-list">
-                    <details class="faq-item">
-                        <summary class="faq-question">
-                            <span class="faq-question-text">Wo genau ist das?</span>
-                            <span class="faq-plus" aria-hidden="true"></span>
-                        </summary>
-                        <div class="faq-answer">
-                            <div class="faq-answer-inner">
-                                <p>In Wardersee. Die genaue Adresse steht hier nicht öffentlich. Wenn du Fragen zum Weg hast, <a href="mailto:gogosofficialgroup@gmail.com?subject=Weg%20zu%20Schattenschreck">schreib uns eine E-Mail</a>.</p>
-                            </div>
-                        </div>
-                    </details>
-                    <details class="faq-item" id="frage-alter">
-                        <summary class="faq-question">
-                            <span class="faq-question-text">Für welches Alter ist das?</span>
-                            <span class="faq-plus" aria-hidden="true"></span>
-                        </summary>
-                        <div class="faq-answer">
-                            <div class="faq-answer-inner">
-                                <p>Ein festes Mindestalter gibt es nicht. Wichtig ist, dass du vom Kopf her reif genug bist und selbst verstehst, worauf du dich einlässt.</p>
-                            </div>
-                        </div>
-                    </details>
-                    <details class="faq-item">
-                        <summary class="faq-question">
-                            <span class="faq-question-text">Was ist bei schlechtem Wetter?</span>
-                            <span class="faq-plus" aria-hidden="true"></span>
-                        </summary>
-                        <div class="faq-answer">
-                            <div class="faq-answer-inner">
-                                <p>Schattenschreck findet auch dann statt. Kurzfristige Infos bekommst du in unserem <a href="https://whatsapp.com/channel/0029Vag7yzzATRSkigXng513" target="_blank" rel="noopener noreferrer">WhatsApp-Kanal<span class="sr-only"> (öffnet in neuem Tab)</span></a>.</p>
-                            </div>
-                        </div>
-                    </details>
-                    <p class="faq-contact">
-                        Noch eine Frage? Schreib uns:
-                        <a href="mailto:gogosofficialgroup@gmail.com">gogosofficialgroup@gmail.com</a>
-                    </p>
                 </div>
             </div>
         </section>

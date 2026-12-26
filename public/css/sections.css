@@ -1,6 +1,6 @@
 /* =========================================================
    Schattenschreck – öffentliche Startseite
-   Inhalte: Besuch, Erlebnis, Galerie, Newsletter, FAQ, WhatsApp & Mitmachen, Footer, Rechtsseiten
+   Inhalte: Besuch, Erlebnis, Galerie, Newsletter & WhatsApp, Mitmachen, Footer, Rechtsseiten
    Reihenfolge: base, layout, sections, overlays, intro, responsive
 ========================================================= */
 
@@ -11,6 +11,16 @@
 /* Ein ruhiges rotes Licht von oben, sonst nichts hinter dem Text */
 .visit {
     background: radial-gradient(ellipse 90% 520px at 70% 0, #2a070b, transparent);
+}
+
+/* Sprungziel wie der Bereich selbst (.section[id] in layout.css) */
+.visit-old-link {
+    position: absolute;
+    top: 0;
+}
+
+.visit-old-link[id] {
+    scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 40px - var(--section-space));
 }
 
 .visit-facts {
@@ -764,121 +774,6 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 
 .nl-retry:hover {
     color: #ffffff;
-}
-
-/* =========================================================
-   12. FAQ (NATIVE DETAILS + ANIMATION PER JS)
-========================================================= */
-
-.faq::before {
-    background-image: url("/images/hintergrund/fragen.webp");
-}
-
-.faq-layout {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 24px;
-    align-items: start;
-}
-
-.faq .section-title {
-    grid-column: 1 / span 5;
-}
-
-.faq-list {
-    grid-column: 6 / span 7;
-}
-
-.faq-item {
-    scroll-margin-top: var(--scroll-offset);
-    border-bottom: 1px solid var(--border);
-}
-
-.faq-item:last-child {
-    border-bottom: 0;
-}
-
-.faq-question {
-    width: 100%;
-    padding: 24px 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 32px;
-    align-items: center;
-    gap: 20px;
-    color: var(--white);
-    cursor: pointer;
-    list-style: none;
-}
-
-.faq-question::-webkit-details-marker {
-    display: none;
-}
-
-.faq-question::marker {
-    content: "";
-}
-
-.faq-question:focus-visible {
-    outline-offset: 2px;
-}
-
-.faq-question-text {
-    min-width: 0;
-    font-size: clamp(19px, 2vw, 22px);
-    font-weight: 600;
-    line-height: 1.35;
-    text-wrap: balance;
-    transition: color var(--dur-fast) ease;
-}
-
-.faq-plus {
-    position: relative;
-    width: 32px;
-    height: 32px;
-    justify-self: end;
-}
-
-.faq-plus::before,
-.faq-plus::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 18px;
-    height: 2px;
-    background: var(--red-glow);
-    transform: translate(-50%, -50%);
-}
-
-.faq-plus::after {
-    transform: translate(-50%, -50%) rotate(90deg);
-    transition: transform var(--dur) var(--ease-out);
-}
-
-.faq-item[open] .faq-plus::after {
-    transform: translate(-50%, -50%) rotate(0deg);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .faq-question:hover .faq-question-text {
-        color: var(--red-glow);
-    }
-}
-
-.faq-answer {
-    overflow: hidden;
-}
-
-.faq-answer-inner p {
-    max-width: 60ch;
-    padding: 0 40px 24px 0;
-    color: var(--white);
-    text-wrap: pretty;
-}
-
-.faq-contact {
-    margin-top: 16px;
-    color: var(--white);
 }
 
 /* =========================================================
