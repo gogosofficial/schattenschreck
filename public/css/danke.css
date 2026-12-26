@@ -4,12 +4,12 @@
 @font-face { font-family: "Oswald"; src: url("/fonts/oswald.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }
 :root {
-  --bg: #090909;
-  --white: #f5f5f2;
-  --text: #e2e2df;
-  --muted: #a8a8a2;
-  --red: #b20812;
-  --red-hover: #d8111e;
+  --bg: #060505;
+  --white: #f3ede2;
+  --text: #dcd5ca;
+  --muted: #a9a198;
+  --red: #c20d18;
+  --red-hover: #e4141f;
   --border: rgba(255, 255, 255, 0.13);
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --font-display: "Oswald", "Arial Narrow", sans-serif;
@@ -26,8 +26,7 @@ body {
   place-items: center;
   padding: max(32px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(150, 0, 12, 0.22), transparent 55%),
-    radial-gradient(circle at 50% 110%, rgba(130, 0, 12, 0.10), transparent 45%),
+    radial-gradient(ellipse at 50% 100%, rgba(170, 8, 18, 0.22), transparent 60%),
     var(--bg);
   color: var(--text);
   font: 16px/1.6 var(--font-sans);
@@ -41,10 +40,9 @@ body {
 
 .thanks-logo {
   display: block;
-  width: min(360px, 82vw);
+  width: min(300px, 76vw);
   height: auto;
   margin: 0 auto;
-  filter: drop-shadow(0 12px 40px rgba(178, 8, 18, 0.25));
 }
 .thanks-logo-fallback {
   display: none;
@@ -57,21 +55,17 @@ body {
 .img-broken { display: none; }
 .img-broken + .thanks-logo-fallback { display: block; }
 
-.thanks-rule { width: 44px; height: 2px; margin: 32px auto 26px; background: var(--red-hover); border: 0; }
-
 .thanks-label {
-  margin: 0 0 12px;
-  color: var(--muted);
-  font: 600 12px/1.4 var(--font-display);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  margin: 48px 0 8px;
+  color: var(--white);
+  font-size: 17px;
 }
 .thanks-label span { color: var(--red-hover); }
 
 h1 {
   margin: 0;
   color: var(--white);
-  font: 600 clamp(40px, 11vw, 64px)/1 var(--font-display);
+  font: 600 clamp(44px, 12vw, 80px)/0.98 var(--font-display);
   letter-spacing: -0.01em;
   text-transform: uppercase;
   text-wrap: balance;
@@ -80,28 +74,25 @@ h1 {
 .thanks-text {
   max-width: 420px;
   margin: 20px auto 0;
-  color: var(--muted);
+  color: var(--text);
   font-size: 17px;
-  line-height: 1.7;
+  line-height: 1.65;
   text-wrap: pretty;
 }
 .thanks-text strong { color: var(--white); font-weight: 600; }
 
 .thanks-button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  width: 100%;
-  max-width: 340px;
-  min-height: 56px;
-  margin: 36px auto 0;
+  min-height: 52px;
+  margin: 34px auto 0;
   padding: 0 28px;
   border: 1px solid var(--red);
   background: var(--red);
   color: #fff;
-  font: 600 15px var(--font-display);
-  letter-spacing: 0.16em;
+  font: 500 16px var(--font-display);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
   transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.28s var(--ease-out), transform 0.28s var(--ease-out);
@@ -112,8 +103,8 @@ h1 {
   .thanks-button:hover { box-shadow: 0 12px 32px rgba(178, 8, 18, 0.32); }
 }
 
-.thanks-foot { display: flex; justify-content: center; gap: 4px 24px; margin: 20px 0 0; font-size: 13px; }
-.thanks-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: underline; text-decoration-color: var(--red-hover); text-underline-offset: 3px; }
+.thanks-foot { display: flex; justify-content: center; gap: 4px 24px; margin: 20px 0 0; font-size: 15px; }
+.thanks-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
 .thanks-foot a:hover { color: var(--white); }
 
 /* Sanftes Einblenden */

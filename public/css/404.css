@@ -27,7 +27,7 @@ h1 {
   text-transform: uppercase;
   text-wrap: balance;
 }
-p { max-width: 40ch; margin: 22px auto 0; color: #a9a198; text-wrap: pretty; }
+p { max-width: 40ch; margin: 22px auto 0; color: #dcd5ca; text-wrap: pretty; }
 .button {
   display: inline-flex;
   align-items: center;
@@ -44,6 +44,6 @@ p { max-width: 40ch; margin: 22px auto 0; color: #a9a198; text-wrap: pretty; }
   transition: background 0.18s ease;
 }
 .button:hover { background: #e4141f; }
-.foot { display: flex; justify-content: center; gap: 4px 24px; font-size: 14px; }
+.foot { display: flex; justify-content: center; gap: 4px 24px; font-size: 15px; }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; color: #a9a198; text-underline-offset: 4px; }
 .foot a:hover { color: #fff; }

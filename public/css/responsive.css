@@ -384,6 +384,18 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
         margin-bottom: 24px;
     }
 
+    .legal-body {
+        font-size: 16px;
+    }
+
+    .legal-body h2 {
+        font-size: 19px;
+    }
+
+    .legal-toc {
+        padding: 16px;
+    }
+
     .footer-main {
         gap: 16px;
     }
@@ -424,6 +436,10 @@ html.js-enabled:not(.modal-failed):where(.is-quer) .modal {
 ========================================================= */
 
 @media (max-width: 520px) {
+    .legal-toc ol {
+        columns: auto;
+    }
+
     .nl-fields {
         grid-template-columns: 1fr;
     }
