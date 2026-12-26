@@ -1,6 +1,6 @@
 /* =====================================================
-   GALERIE (JAHRESAUSWAHL AUF DER SEITE, OVERLAY, SWIPE, PRELOAD)
-   Bilder und Jahre des Overlays stehen in config.js, die Bilder auf der Seite in index.html.
+   GALERIE (OVERLAY-STEUERUNG, TABS, SWIPE, PRELOAD)
+   Bilder und Jahre stehen in config.js.
 ===================================================== */
 
 import { GALLERY_PATH, GALLERY_SOURCE } from "./config.js";
@@ -72,74 +72,9 @@ function scheduleInitialPreload() {
     }
 }
 
-/* ---- Jahresauswahl auf der Seite ---- */
-
-const FADE_MS = 450; // Muss zur Transition von .shots in sections.css passen
-
-function initYearTabs() {
-    const tabs = Array.from(document.querySelectorAll("#yearTabs .year-tab"));
-    if (tabs.length === 0) return;
-
-    const panelOf = (tab) => document.getElementById(tab.getAttribute("aria-controls"));
-    let current = tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
-
-    async function select(tab) {
-        if (tab === current) return;
-        const oldPanel = panelOf(current);
-        const newPanel = panelOf(tab);
-        current = tab;
-        tabs.forEach((other) => {
-            other.setAttribute("aria-selected", other === tab ? "true" : "false");
-            other.tabIndex = other === tab ? 0 : -1;
-        });
-
-        // Erst überblenden, wenn die sichtbaren Bilder da sind, höchstens aber kurz warten
-        newPanel.classList.add("is-active");
-        newPanel.scrollLeft = 0;
-        const images = Array.from(newPanel.querySelectorAll("img"));
-        images.forEach((img) => {
-            img.loading = "eager";
-        });
-        await Promise.race([
-            Promise.allSettled(images.slice(0, 2).map((img) => img.decode())),
-            new Promise((resolve) => window.setTimeout(resolve, 600))
-        ]);
-        if (current !== tab) {
-            // In der Zwischenzeit wurde schon weitergetippt
-            if (panelOf(current) !== newPanel) newPanel.classList.remove("is-active");
-            return;
-        }
-
-        document.querySelectorAll("#yearPanels .shots").forEach((panel) => {
-            panel.classList.toggle("is-shown", panel === newPanel);
-        });
-        window.setTimeout(() => {
-            if (panelOf(current) !== oldPanel) oldPanel.classList.remove("is-active");
-        }, FADE_MS);
-    }
-
-    tabs.forEach((tab, index) => {
-        tab.addEventListener("click", () => select(tab));
-        tab.addEventListener("keydown", (event) => {
-            const target = {
-                ArrowRight: tabs[(index + 1) % tabs.length],
-                ArrowLeft: tabs[(index - 1 + tabs.length) % tabs.length],
-                Home: tabs[0],
-                End: tabs[tabs.length - 1]
-            }[event.key];
-            if (!target) return;
-            event.preventDefault();
-            target.focus();
-            select(target);
-        });
-    });
-}
-
 /* ---- Overlay ---- */
 
 export function initGallery() {
-    initYearTabs();
-
     const modal = document.getElementById("galleryModal");
     const closeButton = document.getElementById("galleryClose");
     const tabsEl = document.getElementById("galleryTabs");
@@ -169,7 +104,7 @@ export function initGallery() {
         galleryYears.forEach((year) => {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "year-tab gallery-tab";
+            btn.className = "gallery-tab";
             btn.dataset.year = year;
             btn.setAttribute("role", "tab");
             btn.setAttribute("aria-selected", "false");
@@ -183,6 +118,7 @@ export function initGallery() {
         if (!tabsEl) return;
         tabsEl.querySelectorAll(".gallery-tab").forEach((btn) => {
             const active = btn.dataset.year === currentYear;
+            btn.classList.toggle("is-active", active);
             btn.setAttribute("aria-selected", active ? "true" : "false");
         });
     }
@@ -199,8 +135,6 @@ export function initGallery() {
         imageEl.classList.remove("img-broken", "is-loaded");
         stageEl.classList.add("stage-busy");
         imageEl.onload = () => {
-            // Der Rahmen übernimmt das Seitenverhältnis des Bildes, so gibt es keine schwarzen Balken
-            stageEl.style.setProperty("--ratio", String(imageEl.naturalWidth / imageEl.naturalHeight));
             window.requestAnimationFrame(() =>
                 window.requestAnimationFrame(() => {
                     imageEl.classList.add("is-loaded");
@@ -252,7 +186,7 @@ export function initGallery() {
 
     renderTabs();
 
-    // Öffnen über alle Trigger (Bilder auf der Seite)
+    // Öffnen über alle Trigger (Vorschaubilder, Jahres-Direktwahl, „Alle Bilder ansehen“)
     document.querySelectorAll("[data-gallery-open]").forEach((btn) => {
         btn.setAttribute("aria-haspopup", "dialog");
         btn.setAttribute("aria-controls", "galleryModal");

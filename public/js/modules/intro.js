@@ -1,25 +1,10 @@
 /* =====================================================
-   INTRO: DAS LICHT IM NEBEL
-   Eine Taschenlampe sucht im Dunkeln, findet den Schädel und geht aus. Dann geht rotes Licht an
-   und jemand steht da. Dieses letzte Bild ist genau der Startbereich, das Intro blendet nur noch aus.
-   Ob es läuft, hat js/intro-preflight.js schon vor dem ersten Bild entschieden. Gezeichnet wird in fog.js.
+   FORTSCHRITTSBASIERTES CINEMATIC INTRO
 ===================================================== */
 
 import { INTRO_CONFIG } from "./config.js";
-import { createFog } from "./fog.js";
 import { docEl, heroSection, motionQuery, setBackgroundInert } from "./state.js";
-import { ease } from "./utils.js";
-
-const { torchOff, redOn, end, loadTimeout, minFps } = INTRO_CONFIG;
-
-// Weg des Lichts über das Foto: Sekunde, waagerecht, senkrecht (0 bis 1). Rippen, Schulter, Schädel
-const PATH = [
-    [0, 0.6, 0.8],
-    [0.75, 0.68, 0.6],
-    [1.4, 0.3, 0.53],
-    [2, 0.35, 0.285],
-    [99, 0.35, 0.285]
-];
+import { clamp, easeInOutQuad, easeOutCubic, getScrollY, invLerp } from "./utils.js";
 
 // Notfall-Freigabe: Seite nutzbar machen, egal in welchem Zustand das Intro hängt
 export function releaseIntro() {
@@ -30,214 +15,346 @@ export function releaseIntro() {
     setBackgroundInert(false);
 }
 
-// Alle Werte für ein Bild. t = Sekunden seit dem Start, photo = Platz der Gestalt im Startbereich
-function scene(t, width, height, photo) {
-    const upright = width < height;
-    // Mit dem Heranfahren höchstens 800 px, so hoch ist das Foto
-    const skullHeight = Math.min(height * (upright ? 0.86 : 1.25), 727) * (1 + 0.1 * ease(1.4, 3, t));
-    const skullWidth = skullHeight * 0.75;
-    const left = width / 2 - skullWidth * 0.37;
-    const top = height * (upright ? 0.4 : 0.44) - skullHeight * 0.3;
-
-    const next = PATH.findIndex(([time]) => time > t);
-    const [from, to] = [PATH[next - 1], PATH[next]];
-    const step = ease(from[0], to[0], t);
-    // Die Hand, die die Lampe hält, ist nie ganz ruhig
-    const u = from[1] + (to[1] - from[1]) * step + Math.sin(t * 5.1) * 0.006;
-    const v = from[2] + (to[2] - from[2]) * step + Math.sin(t * 6.3 + 1) * 0.005;
-
-    // Die Gestalt kommt ein Stück näher und bleibt dann genau dort stehen, wo sie im Startbereich steht
-    const zoom = 1 + 0.12 * (1 - ease(redOn, end, t));
-    return {
-        time: t + 20,
-        skullBox: [left, top, skullWidth, skullHeight],
-        spot: [left + u * skullWidth, top + v * skullHeight],
-        radius: skullHeight * (upright ? 0.17 + 0.05 * ease(1.9, 2.6, t) : 0.2 + 0.12 * ease(1.9, 2.6, t)),
-        torch: ease(0.15, 0.5, t) * (1 - ease(torchOff, torchOff + 0.22, t)),
-        red: ease(redOn, redOn + 0.9, t),
-        swell: ease(redOn, end - 0.1, t) ** 1.5,
-        figureBox: [
-            photo.left - photo.width * (zoom - 1) * 0.46,
-            photo.top - photo.height * (zoom - 1) * 0.35,
-            photo.width * zoom,
-            photo.height * zoom
-        ]
-    };
-}
-
-function loadImage(img) {
-    if (typeof img.decode === "function") return img.decode();
-    return new Promise((resolve, reject) => {
-        if (img.complete) resolve();
-        img.onload = resolve;
-        img.onerror = reject;
-    });
-}
-
 export function initIntro() {
     const introScreen = document.getElementById("introScreen");
-    const canvas = document.getElementById("introCanvas");
-    const skipButton = document.getElementById("introSkip");
-    const heroPhoto = document.getElementById("heroPhoto");
+    const introSkipButton = document.getElementById("introSkipButton");
 
-    if (!introScreen || !canvas || !skipButton || !heroPhoto || motionQuery.matches || !docEl.classList.contains("intro-pending")) {
-        releaseIntro();
+    if (!introScreen || !introSkipButton) {
+        docEl.classList.remove("intro-pending");
+        document.body.classList.remove("intro-active");
         return;
     }
 
-    let fog = null;
-    let done = false;
-    let rafId = 0;
-    let lastTime = 0;
-    let seconds = 0; // Zählt Bild für Bild: Im Hintergrund-Tab bleibt das Intro stehen
-    let elapsed = 0; // Echte Zeit: Auch auf einem sehr langsamen Gerät ist nach end + 1,5 Sekunden Schluss
-    let lastGesture = 0;
-    let size = { width: 0, height: 0 };
-    let photo = null;
-    let scale = Math.min(window.devicePixelRatio || 1, 1.25);
-    let probeFrames = 0;
-    let probeTime = 0;
+    let hasSeenIntro = false;
+    if (!INTRO_CONFIG.forceAlwaysShowInDev) {
+        try {
+            hasSeenIntro = window.sessionStorage.getItem(INTRO_CONFIG.sessionKey) === "1";
+        } catch (_) {
+            hasSeenIntro = false;
+        }
+    }
 
+    const hasHash = Boolean(window.location.hash && window.location.hash !== "#");
+    const currentScrollY = getScrollY();
+    const wasPreparedInHead = docEl.classList.contains("intro-pending");
+
+    if (
+        motionQuery.matches ||
+        hasSeenIntro ||
+        hasHash ||
+        currentScrollY > 10 ||
+        (!wasPreparedInHead && !INTRO_CONFIG.forceAlwaysShowInDev)
+    ) {
+        docEl.classList.remove("intro-pending");
+        document.body.classList.remove("intro-active");
+        introScreen.hidden = true;
+        return;
+    }
+
+    // Zustände: "active" | "completing" | "completed"
+    let state = "active";
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let rafId = null;
+    const startedAtTop = getScrollY() <= 10;
+
+    // Touch-Tracking-Variablen (pro Geste konstant gehalten)
+    let activeTouchId = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartProgress = 0;
+    let currentGestureFullDistancePx = INTRO_CONFIG.minTouchDistancePx;
+    let isHorizontalGesture = false;
+
+    introScreen.hidden = false;
     document.body.classList.add("intro-active");
     docEl.classList.remove("intro-pending");
+
     setBackgroundInert(true);
 
-    function measure() {
-        size = { width: introScreen.clientWidth, height: introScreen.clientHeight };
-        photo = heroPhoto.getBoundingClientRect();
-        fog.resize(size.width, size.height, scale);
+    function computeTouchFullDistancePx() {
+        const vhDistance = window.innerHeight * INTRO_CONFIG.touchViewportRatio;
+        return clamp(vhDistance, INTRO_CONFIG.minTouchDistancePx, INTRO_CONFIG.maxTouchDistancePx);
     }
 
-    // Kommt das Gerät nicht hinterher, wird gröber gezeichnet. Im Nebel fällt das kaum auf
-    function watchFrameRate(delta) {
-        probeFrames += 1;
-        probeTime += delta;
-        if (probeTime < 0.12) return;
-        const fps = probeFrames / probeTime;
-        if (fps < minFps && scale > 0.4) {
-            // Je langsamer das Gerät, desto größer der Schritt nach unten
-            scale = Math.max(0.4, scale * Math.min(0.75, Math.sqrt(fps / 60)));
-            measure();
+    function applyVisualProgress(p) {
+        const pLead = INTRO_CONFIG.phaseLeadInEnd;
+        const pCurtain = INTRO_CONFIG.phaseCurtainEnd;
+
+        const phase1 = invLerp(0, pLead, p);
+        const phase2 = easeInOutQuad(invLerp(pLead, pCurtain, p));
+        const phase3 = easeOutCubic(invLerp(pCurtain, 1, p));
+
+        const logoScale = 1 - 0.015 * phase1 - 0.115 * phase2 - 0.05 * phase3;
+        const logoY = -(6 * phase1) - 38 * phase2 - 26 * phase3;
+        const logoOpacity = 1 - 0.15 * phase2 - 0.85 * phase3;
+
+        const glowScale = 1 + 0.12 * phase1 + 0.18 * phase2;
+        const glowOpacity = 0.65 + 0.25 * phase1 - 0.55 * phase2 - 0.35 * phase3;
+
+        const bgOpacity = 1 - 0.22 * phase2 - 0.78 * phase3;
+
+        // Hinweis & Fortschrittsbalken treten zurück, Skip-Button bleibt bis Phase 3 klar sichtbar
+        const hintFade = clamp(invLerp(0.08, 0.62, p), 0, 1);
+        const hintOpacity = 1 - hintFade;
+        const hintY = 10 * hintFade;
+        const skipOpacity = 1 - 0.85 * phase3;
+
+        introScreen.style.setProperty("--intro-progress", p.toFixed(4));
+        introScreen.style.setProperty("--intro-logo-scale", logoScale.toFixed(4));
+        introScreen.style.setProperty("--intro-logo-y", `${logoY.toFixed(2)}px`);
+        introScreen.style.setProperty("--intro-logo-opacity", clamp(logoOpacity, 0, 1).toFixed(4));
+        introScreen.style.setProperty("--intro-glow-scale", glowScale.toFixed(4));
+        introScreen.style.setProperty("--intro-glow-opacity", clamp(glowOpacity, 0, 1).toFixed(4));
+        introScreen.style.setProperty("--intro-bg-opacity", clamp(bgOpacity, 0, 1).toFixed(4));
+        introScreen.style.setProperty("--intro-hint-opacity", hintOpacity.toFixed(4));
+        introScreen.style.setProperty("--intro-hint-y", `${hintY.toFixed(2)}px`);
+        introScreen.style.setProperty("--intro-skip-opacity", clamp(skipOpacity, 0.15, 1).toFixed(4));
+    }
+
+    function ensureAnimationLoop() {
+        if (rafId !== null || state === "completed") return;
+        rafId = window.requestAnimationFrame(stepAnimation);
+    }
+
+    function stepAnimation() {
+        rafId = null;
+        if (state === "completed") return;
+
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) > 0.0015) {
+            currentProgress += diff * INTRO_CONFIG.smoothingFactor;
+        } else {
+            currentProgress = targetProgress;
         }
-        probeFrames = 0;
-        probeTime = 0;
-    }
 
-    function frame(now) {
-        const delta = lastTime ? (now - lastTime) / 1000 : 0;
-        lastTime = now;
-        elapsed += delta;
-        seconds += Math.min(delta, 0.1); // Nach einem Hänger geht es weiter, statt zu springen
-        if (seconds >= end || elapsed >= end + 1.5) {
-            finish();
+        applyVisualProgress(currentProgress);
+
+        if (targetProgress >= 1 && currentProgress >= 0.992) {
+            completeIntro(false, true);
             return;
         }
-        // Manche Browser stellen beim Aktualisieren trotzdem die alte Scrollposition wieder her
-        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
-        if (delta) watchFrameRate(delta);
-        fog.draw(scene(seconds, size.width, size.height, photo));
-        rafId = window.requestAnimationFrame(frame);
-    }
 
-    // Erste Geste: gleich zum roten Licht. Zweite Geste: Seite sofort zeigen
-    function hurry() {
-        const now = performance.now();
-        if (now - lastGesture < 500) {
-            lastGesture = now; // Ein Schwung am Mausrad oder ein Wisch zählt nur einmal
-            return;
-        }
-        lastGesture = now;
-        if (fog && seconds < torchOff) seconds = torchOff;
-        else finish();
-    }
-
-    function onScrollGesture(event) {
-        if (event.ctrlKey) return; // Zoomen mit Strg + Rad bleibt möglich
-        if (event.cancelable) event.preventDefault();
-        hurry();
-    }
-
-    function onPointerDown(event) {
-        if (!skipButton.contains(event.target)) hurry();
-    }
-
-    function onKeyDown(event) {
-        if (event.ctrlKey || event.metaKey || event.altKey || event.key === "Shift") return;
-        if (event.key === "Tab") {
-            event.preventDefault();
-            skipButton.focus();
-        } else if (event.key === "Escape") {
-            finish();
-        } else if (document.activeElement !== skipButton) {
-            event.preventDefault();
-            hurry();
+        if (Math.abs(targetProgress - currentProgress) > 0.0015 || state === "completing") {
+            ensureAnimationLoop();
         }
     }
 
-    function onVisibilityChange() {
-        lastTime = 0;
-    }
-
-    function onMotionChange(event) {
-        if (event.matches) finish();
-    }
-
-    function finish() {
-        if (done) return;
-        done = true;
-        window.cancelAnimationFrame(rafId);
-        window.removeEventListener("wheel", onScrollGesture);
+    function cleanupIntroListeners() {
+        window.removeEventListener("wheel", onWheel);
+        window.removeEventListener("touchstart", onTouchStart);
+        window.removeEventListener("touchmove", onTouchMove);
+        window.removeEventListener("touchend", onTouchEnd);
+        window.removeEventListener("touchcancel", onTouchCancel);
         window.removeEventListener("keydown", onKeyDown);
-        window.removeEventListener("resize", onResize);
-        document.removeEventListener("visibilitychange", onVisibilityChange);
-        motionQuery.removeEventListener("change", onMotionChange);
+        window.removeEventListener("scroll", onUnexpectedScrollRestore);
+        motionQuery.removeEventListener("change", onMotionPreferenceChange);
+    }
 
-        const focusWasInside = introScreen.contains(document.activeElement);
-        window.scrollTo({ top: 0, behavior: "instant" });
+    function completeIntro(moveFocusToHero, markAsSeen) {
+        if (state === "completed") return;
+        state = "completed";
+
+        if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+
+        cleanupIntroListeners();
+
+        if (markAsSeen) {
+            try {
+                window.sessionStorage.setItem(INTRO_CONFIG.sessionKey, "1");
+            } catch (_) {
+                // SessionStorage optional
+            }
+        }
+
+        const focusWasInsideIntro = introScreen.contains(document.activeElement);
+
         docEl.classList.remove("intro-pending");
         document.body.classList.remove("intro-active");
         setBackgroundInert(false);
-        if (focusWasInside && heroSection) heroSection.focus({ preventScroll: true });
+        introScreen.hidden = true;
 
-        // Die Seite ist schon bedienbar, das letzte Bild blendet nur noch aus
-        introScreen.classList.add("is-leaving");
-        window.setTimeout(() => {
-            introScreen.hidden = true;
-            if (fog) fog.release();
-        }, 700);
+        // Nur wenn das Intro wirklich am Seitenanfang gestartet wurde, evtl. minimalen Drift sofort korrigieren
+        const currentY = getScrollY();
+        if (startedAtTop && currentY > 0 && currentY < 120 && markAsSeen) {
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
+
+        if ((moveFocusToHero || focusWasInsideIntro) && heroSection) {
+            heroSection.focus({ preventScroll: true });
+        }
     }
 
-    function onResize() {
-        if (fog && introScreen.clientWidth !== size.width) measure();
-    }
-
-    skipButton.addEventListener("click", finish);
-    introScreen.addEventListener("pointerdown", onPointerDown);
-    introScreen.addEventListener("touchmove", onScrollGesture, { passive: false });
-    canvas.addEventListener("webglcontextlost", finish);
-    window.addEventListener("wheel", onScrollGesture, { passive: false });
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("resize", onResize);
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    motionQuery.addEventListener("change", onMotionChange);
-    // Rückkehr aus dem Browser-Cache bei noch laufendem Intro
+    // Rückkehr aus dem Browser-Cache bei noch laufendem Intro: sofort lautlos beenden
     window.addEventListener("pageshow", (event) => {
-        if (event.persisted) finish();
+        if (event.persisted) completeIntro(false, false);
     });
 
-    // Bei sehr langsamem Netz lieber gleich die Seite zeigen als lange Schwarz
-    const giveUp = window.setTimeout(finish, loadTimeout);
-    const skull = new Image();
-    skull.src = "/images/intro/schaedel.webp";
-    Promise.all([loadImage(skull), loadImage(heroPhoto)]).then(() => {
-        window.clearTimeout(giveUp);
-        if (done) return;
-        fog = createFog(canvas, skull, heroPhoto);
-        if (!fog) {
-            finish();
+    // Falls der Browser nach Script-Start noch eine gespeicherte tiefere Scrollposition wiederherstellt:
+    // Intro sofort lautlos freigeben, ohne an den Seitenanfang zu springen.
+    function onUnexpectedScrollRestore() {
+        if (state === "completed") return;
+        const y = getScrollY();
+        if (y > 40) {
+            completeIntro(false, false);
+        }
+    }
+
+    function normalizeWheelDelta(event) {
+        let deltaY = event.deltaY;
+        if (event.deltaMode === 1) {
+            deltaY *= 24;
+        } else if (event.deltaMode === 2) {
+            deltaY *= window.innerHeight * 0.85;
+        }
+        return clamp(deltaY, -INTRO_CONFIG.maxSingleWheelStepPx, INTRO_CONFIG.maxSingleWheelStepPx);
+    }
+
+    function onWheel(event) {
+        if (state !== "active") return;
+        if (event.ctrlKey || event.metaKey) return;
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY) * 1.3) return;
+
+        const deltaPx = normalizeWheelDelta(event);
+        if (Math.abs(deltaPx) < 0.5) return;
+
+        targetProgress = clamp(targetProgress + deltaPx / INTRO_CONFIG.wheelDistancePx, 0, 1);
+
+        if (targetProgress >= 1) {
+            state = "completing";
+        }
+
+        ensureAnimationLoop();
+    }
+
+    function onTouchStart(event) {
+        if (state !== "active") return;
+
+        if (event.touches.length !== 1) {
+            activeTouchId = null;
             return;
         }
-        measure();
-        rafId = window.requestAnimationFrame(frame);
-    }).catch(finish);
+
+        const touch = event.touches[0];
+        activeTouchId = touch.identifier;
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        touchStartProgress = targetProgress;
+        // Strecke einmalig beim Start der Geste berechnen (stabil gegen Browserleisten-Resize)
+        currentGestureFullDistancePx = computeTouchFullDistancePx();
+        isHorizontalGesture = false;
+    }
+
+    function onTouchMove(event) {
+        if (state !== "active" || activeTouchId === null) return;
+        if (event.touches.length !== 1) return;
+
+        const touch = event.touches[0];
+        if (touch.identifier !== activeTouchId) return;
+
+        const deltaX = touchStartX - touch.clientX;
+        const deltaY = touchStartY - touch.clientY;
+
+        if (!isHorizontalGesture && Math.abs(deltaX) > Math.abs(deltaY) * 1.25 && Math.abs(deltaX) > 12) {
+            isHorizontalGesture = true;
+        }
+        if (isHorizontalGesture) return;
+
+        targetProgress = clamp(touchStartProgress + deltaY / currentGestureFullDistancePx, 0, 1);
+
+        if (targetProgress >= 1) {
+            state = "completing";
+        }
+
+        ensureAnimationLoop();
+    }
+
+    function onTouchEnd(event) {
+        if (activeTouchId === null) return;
+
+        const endedTouch = Array.from(event.changedTouches || []).find((t) => t.identifier === activeTouchId);
+        if (!endedTouch && event.touches && event.touches.length > 0) return;
+
+        activeTouchId = null;
+        if (state !== "active") return;
+
+        if (targetProgress >= INTRO_CONFIG.touchCommitThreshold) {
+            targetProgress = 1;
+            state = "completing";
+        } else {
+            targetProgress = 0;
+        }
+        ensureAnimationLoop();
+    }
+
+    // Abgebrochene Geste (touchcancel) bestätigt niemals automatisch das Intro
+    function onTouchCancel() {
+        if (activeTouchId === null) return;
+        activeTouchId = null;
+
+        if (state === "completing") {
+            state = "active";
+        }
+        if (state === "active") {
+            targetProgress = 0;
+            ensureAnimationLoop();
+        }
+    }
+
+    function onKeyDown(event) {
+        if (state !== "active" && state !== "completing") return;
+
+        if (event.key === "Escape") {
+            event.preventDefault();
+            completeIntro(true, true);
+            return;
+        }
+
+        if (event.key === "Tab") {
+            event.preventDefault();
+            introSkipButton.focus();
+            return;
+        }
+
+        if (event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ") {
+            if (document.activeElement === introSkipButton && event.key === " ") {
+                return;
+            }
+            event.preventDefault();
+            const step = event.key === "ArrowDown" ? 0.28 : 0.55;
+            targetProgress = clamp(targetProgress + step, 0, 1);
+            if (targetProgress >= 1) {
+                state = "completing";
+            }
+            ensureAnimationLoop();
+        } else if (event.key === "ArrowUp" || event.key === "PageUp") {
+            event.preventDefault();
+            targetProgress = clamp(targetProgress - 0.28, 0, 1);
+            ensureAnimationLoop();
+        }
+    }
+
+    function onMotionPreferenceChange(event) {
+        if (event.matches && state !== "completed") {
+            completeIntro(false, true);
+        }
+    }
+
+    introSkipButton.addEventListener("click", () => {
+        completeIntro(true, true);
+    });
+
+    applyVisualProgress(0);
+
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchCancel, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("scroll", onUnexpectedScrollRestore, { passive: true });
+    motionQuery.addEventListener("change", onMotionPreferenceChange);
 }

@@ -90,8 +90,7 @@ export async function onRequestGet({ request, env }) {
 <title>Dashboard — Schattenschreck</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/app.css">
-<script src="/js/unterseite.js"></script></head>
+<link rel="stylesheet" href="/css/app.css"></head>
 <body data-user="${esc(email)}">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 <header class="header"><div class="container header-inner">

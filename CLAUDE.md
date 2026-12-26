@@ -6,16 +6,8 @@ Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions
 - Kein Framework, kein Build-Schritt, keine externen Skripte oder Schriften.
 - JavaScript der Startseite: native ES-Module in `public/js/modules/`, gestartet von `public/js/main.js`. Gemeinsamer Zustand (reduceMotion, offenes Overlay, inert, Scroll-Sperre) nur in `state.js`, Overlay-Logik nur in `overlays.js`. Keine zirkulären Importe. Jedes Modul braucht eine `modulepreload`-Zeile im HTML.
 - Impressum und Datenschutz sind eigene Seiten (`impressum.html`, `datenschutz.html`, Einstieg `public/js/legal.js`). Footer und Cookie-Banner stehen in allen drei Seiten: Änderungen überall nachziehen. Der Datenschutztext muss zum Code passen (Cookies, localStorage-Schlüssel, Dauer); keine rechtlichen Aussagen erfinden.
-- Startseite: Intro, Startbereich (ein Foto, Logo, Datum, ein Satz, ein Knopf), dann Besuch, Erlebnis, Galerie, Newsletter/WhatsApp, Mitmachen (nur eine ruhige Zeile ganz unten, nicht in der Navigation). Pro Bereich höchstens ein roter Button (`.primary-button`), jede Info nur einmal, wenige starke Animationen statt vieler kleiner. „Dein Besuch“: Karte mit Datum, Einlass, Ort, Eintritt, darunter gleich gebaute Felder (`.visit-info`), deren Überschrift schon die Antwort ist; der Warnhinweis ist das erste Feld. `/#faq` und `/#frage-alter` führen zu „Dein Besuch“.
-- Intro: `intro.js` (Ablauf) und `fog.js` (WebGL). Das letzte Bild muss genau auf `#heroPhoto` im Startbereich liegen. Licht geht nur weich an und aus, kein Flackern, kein Blitz. Fehlt WebGL oder ein Bild, entfällt es.
-- `images/hero/gestalt.webp` und `images/intro/schaedel.webp` erzeugt `python3 tools/bilder.py` aus den Galeriefotos. Nicht von Hand bearbeiten, keine Stock- oder KI-Bilder. Fotos nie breiter als 600 px zeigen (Auflösung der Originale), nur die unscharfe Gestalt bis 900 px Höhe.
-- Vorschaubild zum Teilen: `images/vorschau-2027.jpg` (1200 x 630 px, von Paul, nicht nachbearbeiten). Neues Bild immer mit neuem Dateinamen, sonst zeigt WhatsApp das alte.
-- Animationen nur über Deckkraft und `transform`, kein Flackern. Fließtext, Infos und Warnhinweis werden nie ausgeblendet. Bei `prefers-reduced-motion` bewegt sich nichts, ohne JavaScript ist alles lesbar.
-- `public/js/intro-preflight.js` und `public/js/unterseite.js` bleiben normale synchrone Skripte im `<head>` (ES5). Das erste entscheidet, ob das Intro läuft, das zweite setzt auf jeder Unterseite (auch Dashboard) den Merker `schattenschreck_von_unterseite`, damit es bei der Rückkehr nicht noch einmal kommt. Regeln: README, „Wann das Intro kommt“.
-- Alle Bilder, Schriften, Icons, CSS und Skripte liegen im Repo. Von außen lädt nur der Google Tag Manager nach Einwilligung (`check.mjs` prüft das).
+- `public/js/intro-preflight.js` bleibt ein normales synchrones Skript im `<head>` (ES5).
 - CSS: `base, layout, sections, overlays, intro, responsive` per `<link>` in dieser Reihenfolge, kein `@import`. Breakpoints gehören in `responsive.css`. Login/Dashboard nutzen `app.css`.
-- Schriften nur über die Rollen `--type-*` und Textfarben nur `--white`, `--text`, `--muted` aus `base.css` (Tabelle in der README). Ein einziges Rot: `--red` (`#c8141f`), nie als Textfarbe, auch im Logo gleich (`check.mjs` prüft das). Keine eigenen `font-size`, `font-weight` oder Farbtöne, höchstens 10 Kombinationen: nach CSS-Änderungen `node tools/schrifttest.mjs` ausführen. 404 und Danke-Seite laden `base.css` mit.
-- Höhen auf der Startseite nur über `--stable-h` und die Klasse `is-quer` (`intro-preflight.js`), nie `vh`/`svh`/`dvh` oder `max-height` im `@media`: sonst springt der Startbereich am Handy mit der Adressleiste. Nach Änderungen an Startbereich oder Galerie `node tools/hoehentest.mjs` ausführen (Playwright, läuft auch als GitHub Action).
 - Content-Security-Policy in `public/_headers`: keine Inline-Styles, Inline-Skripte oder `on…`-Attribute im HTML. Logos mit Ersatztext bekommen `data-fallback`.
 - Team-Zuteilung steht nur in der Cloudflare-Variable `TEAM_ASSIGN`, nie im Code. PBKDF2 bleibt bei 100000 Iterationen (Limit von Cloudflare Workers).
 - Eventdaten und Galerie: `public/js/modules/config.js`. **Nach jeder Änderung `node tools/check.mjs` ausführen** (läuft auch als GitHub Action).
@@ -23,7 +15,7 @@ Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions
 
 ## Logos & Favicons
 - **Logos liegen immer in `public/images/brand/`** (SVG und PNG, transparent und `-dunkel`). Übersicht: `public/images/brand/README.md`.
-- Kopfzeile: `/images/brand/logo-kopf.svg` (`width="1584" height="694"`, ohne „HORROR“). Groß: `/images/brand/logo-quadrat.svg` (`width="1656" height="966"`). `logo-quer.svg` nutzen Login, Dashboard und Mails.
+- Standard-Logo auf Seiten: `/images/brand/logo-quer.svg` (`width="2567" height="464"`).
 - Favicons/App-Icons liegen im Root von `public/`: `favicon.ico`, `favicon.svg`, `favicon-16/32/48.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `site.webmanifest`.
 - Head-Block für jede neue Seite:
   ```html
@@ -33,4 +25,4 @@ Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions
   <link rel="manifest" href="/site.webmanifest">
   ```
 - Alles davon wird erzeugt mit `python3 tools/brand/build.py` (braucht `pip install potracer pillow numpy`) aus den Originalen in `tools/brand/quellen/`. Neues Logo = Original dort ersetzen und Skript erneut ausführen.
-- Markenfarben: Rot `#c8141f`, Weiß `#e6e6e6`, Hintergrund `#0c0a0b`.
+- Markenfarben: Rot `#96121c`, Weiß `#e6e6e6`, Hintergrund `#0c0a0b`.

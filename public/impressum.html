@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Impressum | Schattenschreck</title>
     <meta name="description" content="Impressum der Website zum Horror-Event Schattenschreck.">
-    <meta name="theme-color" content="#070606">
+    <meta name="theme-color" content="#060505">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://schattenschreck.pages.dev/impressum">
 
@@ -23,9 +23,6 @@
     <link rel="stylesheet" href="/css/sections.css">
     <link rel="stylesheet" href="/css/overlays.css">
     <link rel="stylesheet" href="/css/responsive.css">
-
-    <!-- Merker für die Startseite: von hier zurück ohne Intro -->
-    <script src="/js/unterseite.js"></script>
 
     <link rel="modulepreload" href="/js/legal.js">
     <link rel="modulepreload" href="/js/modules/config.js">
@@ -47,10 +44,10 @@
             <a href="/" class="logo-link" aria-label="Zur Startseite von Schattenschreck">
                 <img
                     class="header-logo"
-                    src="/images/brand/logo-kopf.svg"
-                    alt="Schattenschreck"
-                    width="1584"
-                    height="694"
+                    src="/images/brand/logo-quer.svg"
+                    alt="Schattenschreck Horror"
+                    width="2567"
+                    height="464"
                     decoding="async"
                     data-fallback
                 >
@@ -127,8 +124,17 @@
             <div class="footer-main">
                 <div class="footer-brand">
                     <div class="footer-logo-frame">
-                        <img class="footer-logo" src="/images/gogos.webp" alt="GOGOS Gruppe" width="290" height="104" loading="lazy" decoding="async" data-fallback>
-                        <p class="img-fallback-text">GOGOS Gruppe</p>
+                        <img
+                            class="footer-logo"
+                            src="/images/gogos.webp"
+                            alt="GOGOS Gruppe"
+                            width="290"
+                            height="104"
+                            loading="lazy"
+                            decoding="async"
+                            data-fallback
+                        />
+                        <span class="img-fallback-text">GOGOS Gruppe</span>
                     </div>
 
                     <p class="footer-description">
@@ -156,7 +162,7 @@
                 </div>
 
                 <div class="footer-credit">
-                    Mit <span class="footer-credit-heart" aria-hidden="true">♥</span> gebaut von <a href="https://siteforge-hosting.pages.dev/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">SiteForge<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+                    Mit <span class="footer-credit-heart" aria-hidden="true">♥</span> gebaut von <a href="https://siteforge-hosting.pages.dev/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">SiteForge</a>
                 </div>
 
                 <div class="footer-links">
@@ -184,10 +190,14 @@
         aria-describedby="cookieBannerText"
         hidden
     >
-        <h2 class="sr-only" id="cookieBannerTitle">Datenschutz &amp; Cookies</h2>
+        <h2 class="cookie-banner-title" id="cookieBannerTitle">Datenschutz &amp; Cookies</h2>
         <p class="cookie-banner-text" id="cookieBannerText">
-            Dürfen wir mit Google Analytics zählen, wie die Seite genutzt wird?
-            Mehr dazu im <a href="/datenschutz">Datenschutz</a>.
+            Wir nutzen technisch notwendige Speicherfunktionen. Nur wenn du
+            zustimmst, laden wir zusätzlich Google Analytics über den Google Tag
+            Manager, um Besuche und Nutzung der Seite auszuwerten. Details findest du in unserer
+            <a href="/datenschutz">Datenschutzerklärung</a>
+            und im
+            <a href="/impressum">Impressum</a>.
         </p>
         <div class="cookie-banner-actions">
             <!-- Beide Entscheidungen bewusst gleich gestaltet -->
@@ -202,7 +212,7 @@
         type="button"
         aria-label="Zurück zum Seitenanfang"
     >
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
+        ↑
     </button>
 
     <script type="module" src="/js/legal.js"></script>

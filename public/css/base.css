@@ -46,67 +46,43 @@
 
 :root {
     /* Nacht, Knochen, Nebel, Bengalo-Rot: aus den Fotos des Gartens abgeleitet */
-    --bg: #070606;
-    --panel: #131010;
+    --bg: #060505;
+    --bg-2: #0b0909;
+    --panel: #100d0d;
+    --panel-light: #171313;
 
     --white: #f3ede2;
     --text: #dcd5ca;
-    --muted: #b9b0a5;
+    --muted: #a9a198;
+    --muted-subtle: #948c84;
 
-    /* Ein Rot für alles: Logo, Knöpfe, Linien, Symbole, Warnung. Weiße Schrift darauf ist gut lesbar.
-       Als Farbe für Text ist es auf Schwarz zu dunkel, darum gibt es keinen roten Text */
-    --red: #c8141f;
+    --red: #c20d18;
+    --red-hover: #e4141f;
+    --red-glow: #ff3b3b;
+    --red-border: rgba(228, 20, 31, 0.55);
+    --ember: rgba(170, 8, 18, 0.16);
+    --error: #ff8a8a;
 
-    --border: rgba(243, 237, 226, 0.16);
-    --line: #262020;
-    --border-strong: rgba(243, 237, 226, 0.34);
-    --border-field: rgba(243, 237, 226, 0.42);
+    --whatsapp: #25d366;
+    --whatsapp-text: #4be383;
+
+    --border: rgba(243, 237, 226, 0.14);
+    --border-light: rgba(243, 237, 226, 0.08);
+    --border-strong: rgba(243, 237, 226, 0.28);
 
     --font-sans: "DM Sans", "DM Sans Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     --font-display: "Oswald", "Oswald Fallback", "Arial Narrow", sans-serif;
 
-    /* SCHRIFTSYSTEM: Alle Besucherseiten benutzen nur diese Rollen (geprüft mit tools/schrifttest.mjs).
-       section = Bereichsüberschrift, large = die vier Punkte bei „Mehr als nur Erschrecken“, heading = Zwischenüberschrift und wichtige Werte, number = die 31 im Datum.
-       Textfarben: --white (hell), --text (normal), --muted (gedämpft) */
-    --size-section: 38px;
-    --size-large: 32px;
-    --size-heading: 23px;
-    --type-section: 600 var(--size-section) / 1.08 var(--font-display);
-    --type-large: 500 var(--size-large) / 1.15 var(--font-display);
-    --type-heading: 500 var(--size-heading) / 1.25 var(--font-display);
-    --type-text: 400 17px / 1.6 var(--font-sans);
-    --type-strong: 600 17px / 1.6 var(--font-sans);
-    --type-small: 400 15px / 1.5 var(--font-sans);
-    --type-button: 500 18px / 1.2 var(--font-display);
-    --type-number: 600 88px / 1 var(--font-display);
-
-    --max-width: 1160px;
+    --max-width: 1240px;
     --gutter: 32px;
     --header-height: 72px;
-    --section-space: 136px;
-    --title-space: 40px;
-    --radius: 6px;
+    --section-space: clamp(72px, 10vw, 136px);
     --scroll-offset: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 20px);
     --modal-padding-compensation: 0px;
 
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --dur-fast: 0.18s;
     --dur: 0.28s;
-}
-
-/* Gehört zum Schriftsystem, darum hier und nicht in responsive.css */
-@media (min-width: 900px) {
-    :root {
-        --size-section: 60px;
-        --size-large: 44px;
-        --size-heading: 26px;
-    }
-}
-
-@media (max-width: 359px) {
-    :root {
-        --size-section: 34px;
-    }
 }
 
 /* =========================================================
@@ -117,18 +93,6 @@
 *::before,
 *::after {
     box-sizing: border-box;
-}
-
-/* Fensterhöhe, die beim Ein- und Ausklappen der Adressleiste gleich bleibt. js/intro-preflight.js misst sie
-   vor dem ersten Bild und überschreibt den Wert hier. Er gilt nur ohne JavaScript. */
-html {
-    --stable-h: 100vh;
-}
-
-@supports (height: 100svh) {
-    html {
-        --stable-h: 100svh;
-    }
 }
 
 html {
@@ -143,22 +107,20 @@ html {
     text-size-adjust: 100%;
 }
 
-html.is-loading {
-    scroll-behavior: auto;
-}
-
 body {
     margin: 0;
     padding: 0;
     padding-right: var(--modal-padding-compensation);
     min-width: 320px;
     background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
-    font: var(--type-text);
-    color: var(--text);
 }
 
 body.overlay-locked,
@@ -169,7 +131,7 @@ body.intro-active {
 
 ::selection {
     background: var(--red);
-    color: var(--white);
+    color: #ffffff;
 }
 
 img {
@@ -199,19 +161,13 @@ summary,
 h1,
 h2,
 h3,
-h4,
 p,
 figure {
     margin: 0;
 }
 
-strong {
-    font: var(--type-strong);
-    color: var(--white);
-}
-
 :focus-visible {
-    outline: 2px solid var(--white);
+    outline: 2px solid var(--red-glow);
     outline-offset: 4px;
 }
 
@@ -247,11 +203,11 @@ section[tabindex="-1"]:focus-visible {
     z-index: 7000;
     padding: 12px 18px;
     background: var(--red);
+    color: #ffffff;
+    font-weight: 600;
     border: 1px solid #ffffff;
     transform: translateY(-200%);
     transition: transform 0.2s ease;
-    font: var(--type-strong);
-    color: var(--white);
 }
 
 .skip-link:focus {
@@ -260,8 +216,8 @@ section[tabindex="-1"]:focus-visible {
     outline-offset: 3px;
 }
 
+/* Schräges Flatterband und gedrehtes Foto dürfen keinen seitlichen Scrollbalken erzeugen */
 main {
-    isolation: isolate;
     overflow-x: clip;
 }
 
@@ -280,7 +236,10 @@ div[id] {
 /* Bild-Fallbacks: Text statt kaputtem Bild */
 .img-fallback-text {
     display: none;
-    font: var(--type-heading);
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--white);
 }
 
@@ -299,16 +258,22 @@ div[id] {
 ========================================================= */
 
 .primary-button,
-.secondary-button {
+.secondary-button,
+.whatsapp-button {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 54px;
-    padding: 0 30px;
+    min-height: 52px;
+    padding: 0 28px;
     border: 1px solid transparent;
-    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
     text-align: center;
+    text-transform: uppercase;
     cursor: pointer;
     transition:
         background var(--dur-fast) ease,
@@ -316,24 +281,24 @@ div[id] {
         color var(--dur-fast) ease,
         box-shadow var(--dur) var(--ease-out),
         transform var(--dur) var(--ease-out);
-    font: var(--type-button);
-    letter-spacing: 0.01em;
-    color: var(--white);
 }
 
 .primary-button {
     border-color: var(--red);
     background: var(--red);
+    color: #ffffff;
 }
 
 .primary-button:hover,
 .primary-button:focus-visible {
-    border-color: var(--white);
+    background: var(--red-hover);
+    border-color: var(--red-hover);
 }
 
 .secondary-button {
     border-color: var(--border-strong);
-    background: transparent;
+    background: rgba(6, 5, 5, 0.45);
+    color: var(--white);
 }
 
 .secondary-button:hover,
@@ -344,8 +309,10 @@ div[id] {
 
 .primary-button:active,
 .secondary-button:active,
+.whatsapp-button:active,
 .gallery-nav-button:active,
 .gallery-tab:active,
+.intro-enter-btn:active,
 .back-top:active {
     transform: translate3d(0, 1px, 0) scale(0.985);
     transition-duration: 0.06s;
@@ -354,52 +321,50 @@ div[id] {
 @media (hover: hover) and (pointer: fine) {
     .primary-button:hover {
         transform: translate3d(0, -2px, 0);
-        box-shadow: 0 10px 30px rgba(200, 20, 31, 0.35);
+        box-shadow: 0 12px 34px rgba(194, 13, 24, 0.38);
     }
 }
 
-/* Leise Nebenaktion neben einem Knopf */
-.text-button {
-    min-height: 48px;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-    font: var(--type-text);
-    color: var(--text);
-}
-
-/* Textlinks: unterstrichen, mit Linie in der Akzentfarbe */
-.visit-facts a,
-.visit-info a,
-.text-button,
+/* Textlinks: unterstrichen, Linie wird beim Hover rot und kräftiger */
+.text-link,
+.faq-answer-inner a,
+.countdown-fallback a,
+.countdown-over a,
 .legal-body a,
 .nl-consent a,
 .nl-error a,
-.nl-retry,
 .footer-email,
 .footer-credit-link,
 .footer-legal-link,
 .cookie-banner-text a {
+    color: var(--white);
     text-decoration: underline;
-    text-decoration-color: var(--red);
-    text-decoration-thickness: 2px;
+    text-decoration-color: rgba(243, 237, 226, 0.4);
+    text-decoration-thickness: 1px;
     text-underline-offset: 4px;
     transition:
         color var(--dur-fast) ease,
         text-decoration-color var(--dur-fast) ease;
 }
 
-.visit-facts a:hover,
-.visit-info a:hover,
-.text-button:hover,
+.text-link:hover,
+.faq-answer-inner a:hover,
+.countdown-fallback a:hover,
+.countdown-over a:hover,
 .legal-body a:hover,
 .nl-consent a:hover,
 .nl-error a:hover,
-.nl-retry:hover,
 .footer-email:hover,
 .footer-credit-link:hover,
 .footer-legal-link:hover,
 .cookie-banner-text a:hover {
-    color: var(--white);
+    color: #ffffff;
+    text-decoration-color: var(--red-glow);
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
 }

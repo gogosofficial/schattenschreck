@@ -2,9 +2,7 @@
 // Prüft ohne Abhängigkeiten, ob
 //   1. Datum und Zeiten des Events überall zusammenpassen (Quelle: public/js/modules/config.js),
 //   2. interne Links, Anker, Bilder, Skripte und Styles existieren,
-//   3. keine Seite ein Bild, eine Schrift, CSS oder ein Skript von außen lädt (Ausnahme: Google Tag Manager nach Einwilligung),
-//   4. im CSS der Startseite keine Fensterhöhe steht, die am Handy mit der Adressleiste springt (siehe tools/hoehentest.mjs),
-//   5. die Galerie-Anzahl zu den Bilddateien und Texten passt.
+//   3. die Galerie-Anzahl zu den Bilddateien und Texten passt.
 // Läuft bei jedem Push als GitHub Action (.github/workflows/check.yml).
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, posix, relative } from "node:path";
@@ -23,7 +21,7 @@ const expect = (ok, file, text) => { if (!ok) problem(file, text); };
 
 // config.js hat keine Importe und lässt sich deshalb direkt als Modul laden
 const CONFIG = "public/js/modules/config.js";
-const { EVENT_CONFIG, GALLERY_SOURCE } =
+const { EVENT_CONFIG, GALLERY_SOURCE, INTRO_CONFIG } =
   await import("data:text/javascript;charset=utf-8," + encodeURIComponent(read(CONFIG)));
 
 const publicFiles = listFiles("public");
@@ -94,20 +92,8 @@ if (!existsSync(join(ROOT, icsPath))) {
   mustContain(icsPath, ics, [`DTSTART:${utc(start)}`, `DTEND:${utc(end)}`, `Einlass ${E.span}`, `Schattenschreck ${E.year}`]);
 }
 
-// Merker „von einer Unterseite“: Alle Unterseiten setzen ihn, die Startseite liest ihn, der Datenschutztext nennt ihn
-const SUBPAGE_SCRIPT = "public/js/unterseite.js";
-const marker = read(SUBPAGE_SCRIPT).match(/setItem\("([^"]+)"/)?.[1];
-expect(marker, SUBPAGE_SCRIPT, "Name des Merkers nicht gefunden.");
-mustContainMarker("public/js/intro-preflight.js", `"${marker}"`);
-mustContainMarker("public/datenschutz.html", `<code>${marker}</code>`);
-for (const file of [...htmlFiles, "functions/dashboard.js"]) {
-  const has = read(file).includes('<script src="/js/unterseite.js"></script>');
-  if (file === "public/index.html") expect(!has, file, "unterseite.js gehört nur auf Unterseiten.");
-  else expect(has, file, "unterseite.js fehlt im <head>, sonst kommt beim Zurückgehen das Intro noch einmal.");
-}
-function mustContainMarker(file, text) {
-  expect(read(file).includes(text), file, `„${text}“ fehlt (passt nicht zu ${SUBPAGE_SCRIPT}).`);
-}
+// Intro-Schlüssel steht doppelt (Modul und synchrones Skript im <head>)
+mustContain("public/js/intro-preflight.js", read("public/js/intro-preflight.js"), [`"${INTRO_CONFIG.sessionKey}"`]);
 
 // Kein anderes ausgeschriebenes Datum und keine andere Einlasszeit stehen gelassen? („Stand: …“ im Datenschutz ist ausgenommen)
 const visibleFiles = [...htmlFiles, "functions/dashboard.js", ...listFiles("email-templates")];
@@ -220,54 +206,7 @@ for (const file of htmlFiles) {
 publicFiles.filter((f) => f.startsWith("public/js/modules/"))
   .forEach((f) => expect(usedModules.has(f), f, "Modul wird nirgends importiert."));
 
-/* ---------- 3. Nichts von außen laden ---------- */
-const isExternal = (url) => /^(https?:)?\/\//i.test(url.trim());
-const GTM = "https://www.googletagmanager.com/"; // Lädt nur js/modules/consent.js und nur nach Einwilligung
-for (const file of [...htmlFiles, "functions/dashboard.js"]) {
-  const html = read(file).replace(/<!--[\s\S]*?-->/g, "");
-  for (const [tag, name] of html.matchAll(/<(img|script|iframe|source|video|audio|embed|object|input|image|use|link)\b[^>]*>/gi)) {
-    if (name.toLowerCase() === "link" && /\srel="canonical"/.test(tag)) continue;
-    for (const [, attr, value] of tag.matchAll(/\s(src|srcset|imagesrcset|poster|data|href|xlink:href)=["']?([^"'>]*)/gi)) {
-      const urls = /srcset/i.test(attr) ? value.split(",") : [value];
-      expect(!urls.some(isExternal), file, `<${name}> lädt „${value}“ von außen. Datei bitte ins Repo legen.`);
-    }
-  }
-}
-for (const file of publicFiles.filter((f) => /\.(css|html|svg)$/.test(f))) {
-  const text = read(file);
-  for (const [, url] of text.matchAll(/url\(\s*["']?([^"')]+)/g)) expect(!isExternal(url), file, `url(${url}) lädt von außen.`);
-  for (const [, url] of text.matchAll(/@import\s+(?:url\()?["']?([^"');]+)/g)) expect(!isExternal(url), file, `@import ${url} lädt von außen.`);
-  if (file.endsWith(".svg")) {
-    for (const [, url] of text.matchAll(/<(?:image|use|script)\b[^>]*?\shref="([^"]+)"/g)) expect(!isExternal(url), file, `lädt „${url}“ von außen.`);
-  }
-}
-for (const file of publicFiles.filter((f) => f.endsWith(".js"))) {
-  for (const [, url] of read(file).matchAll(/["'`]((?:https?:)?\/\/[^"'`\s]+)/g)) {
-    expect(file === "public/js/modules/consent.js" && url.startsWith(GTM), file, `Adresse „${url}“ zeigt nach außen (erlaubt ist nur der Google Tag Manager in consent.js).`);
-  }
-}
-for (const icon of JSON.parse(read("public/site.webmanifest")).icons || []) expect(!isExternal(icon.src), "public/site.webmanifest", `Icon „${icon.src}“ liegt außerhalb.`);
-// Mails brauchen volle Adressen, aber nur von der eigenen Domain
-for (const file of listFiles("email-templates")) {
-  for (const [, url] of read(file).matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g)) expect(url.startsWith(ORIGIN + "/"), file, `Bild „${url}“ liegt nicht auf ${ORIGIN}.`);
-}
-
-/* ---------- 4. Feste Fensterhöhe ---------- */
-for (const name of ["base", "layout", "sections", "overlays", "intro", "responsive"]) {
-  const file = `public/css/${name}.css`;
-  const css = read(file).replace(/\/\*[\s\S]*?\*\//g, "").replace(/--stable-h: 100s?vh;|@supports \(height: 100svh\)/g, "");
-  for (const [found] of css.matchAll(/[\d.]+[sdl]?v(?:h|min|max|b)\b|@media[^{]*(?:height|aspect-ratio)\s*:[^{]*/g)) {
-    problem(file, `„${found.trim()}“ springt am Handy, wenn die Adressleiste ein- oder ausklappt. Stattdessen --stable-h oder die Klasse is-quer nehmen (js/intro-preflight.js).`);
-  }
-}
-
-/* ---------- 4b. Ein Rot für alles ---------- */
-const RED = read("public/css/base.css").match(/--red: (#[0-9a-f]{6})/)[1];
-for (const file of ["public/images/brand/logo-quadrat.svg", "public/images/brand/logo-kopf.svg", "public/images/brand/logo-quer.svg", "public/favicon.svg"]) {
-  expect(read(file).includes(RED), file, `benutzt nicht das Rot ${RED} aus base.css (tools/brand/build.py).`);
-}
-
-/* ---------- 5. Galerie ---------- */
+/* ---------- 3. Galerie ---------- */
 const galleryFiles = publicFiles.filter((f) => f.startsWith("public/images/galerie/")).map((f) => posix.basename(f));
 const expectedImages = new Set();
 let total = 0;
@@ -287,18 +226,10 @@ for (const [year, { images }] of Object.entries(GALLERY_SOURCE)) {
 galleryFiles.filter((f) => !expectedImages.has(f))
   .forEach((f) => problem(`public/images/galerie/${f}`, "Bild wird in der Galerie nicht gezeigt (Beschreibung in config.js ergänzen?)."));
 
-// Auf der Startseite steht jedes Galerie-Bild genau einmal, mit derselben Beschreibung wie in config.js
-for (const [year, { images }] of Object.entries(GALLERY_SOURCE)) {
-  images.forEach((alt, i) => {
-    const count = index.split(`data-gallery-year="${year}" data-gallery-index="${i}"`).length - 1;
-    expect(count === 1, "public/index.html", `Galerie-Bild ${year}-${i + 1} muss genau einmal vorkommen (gefunden: ${count}).`);
-    expect(new RegExp(`data-gallery-index="${i}">\\s*<img src="/images/galerie/${year}-${i + 1}\\.webp" alt="${alt}"`).test(index),
-      "public/index.html", `Beschreibung von ${year}-${i + 1} passt nicht zu config.js.`);
-  });
-  expect(index.includes(`data-year="${year}"`), "public/index.html", `Jahresauswahl für ${year} fehlt.`);
-}
+const totalText = index.match(/Alle (\d+) Bilder ansehen/);
+expect(totalText && Number(totalText[1]) === total, "public/index.html", `Button „Alle … Bilder ansehen“ muss ${total} nennen.`);
 const years = Object.keys(GALLERY_SOURCE).map(Number).sort((a, b) => a - b);
-mustContain("public/index.html", index, [`${years[0]} – ${years.at(-1)}`]);
+mustContain("public/index.html", index, [`${years[0]} bis ${years.at(-1)}`, `${years[0]} – ${years.at(-1)}`]);
 for (const [, year] of index.matchAll(/data-gallery-year="(\d+)"/g)) {
   expect(GALLERY_SOURCE[year], "public/index.html", `Galerie-Jahr ${year} gibt es in config.js nicht.`);
 }

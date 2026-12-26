@@ -91,7 +91,6 @@ export function initActiveNav() {
     if (entries.length === 0) return;
 
     const visible = new Set();
-    const mobileLinks = Array.from(document.querySelectorAll('.mobile-menu-panel a[href^="#"]'));
 
     function update() {
         // Der oberste sichtbare Abschnitt gilt als aktiv
@@ -99,13 +98,6 @@ export function initActiveNav() {
         entries.forEach((entry) => {
             if (entry === active) entry.link.setAttribute("aria-current", "true");
             else entry.link.removeAttribute("aria-current");
-        });
-
-        // Handymenü: gleicher Bereich, ganz oben „Startseite“
-        const current = active ? active.link.getAttribute("href") : "#top";
-        mobileLinks.forEach((link) => {
-            if (link.getAttribute("href") === current) link.setAttribute("aria-current", "true");
-            else link.removeAttribute("aria-current");
         });
     }
 

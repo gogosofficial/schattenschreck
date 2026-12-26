@@ -1,5 +1,5 @@
 /* =====================================================
-   KOPFZEILE, NACH-OBEN-KNOPF UND AUFTRITT DER FOTOS
+   SCROLL-ZUSTÄNDE, SELEKTIVES REVEAL & BFCACHE-SCHUTZ
 ===================================================== */
 
 import {
@@ -62,65 +62,125 @@ export function initScrollAndReveal() {
         });
     }
 
-    // Startseite: Oben steht schon das große Logo. Das kleine in der Kopfzeile kommt erst, wenn es weggescrollt ist
-    const heroLogo = document.querySelector(".hero-logo");
-    if ("IntersectionObserver" in window && heroSection && heroLogo && header) {
-        // Kommen mehrere Meldungen auf einmal, zählt die letzte
-        new IntersectionObserver((entries) => {
-            header.classList.toggle("has-logo", !entries.at(-1).isIntersecting);
-        }, { rootMargin: "-40px 0px 0px 0px" }).observe(heroLogo);
-        new IntersectionObserver((entries) => {
-            heroSection.classList.toggle("is-offscreen", !entries.at(-1).isIntersecting);
-        }).observe(heroSection);
-    } else if (header) {
-        header.classList.add("has-logo");
+    if ("IntersectionObserver" in window && heroSection) {
+        const heroObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    heroSection.classList.toggle("is-offscreen", !entry.isIntersecting);
+                });
+            },
+            { threshold: 0 }
+        );
+        heroObserver.observe(heroSection);
     }
 
-    initEntrances();
+    // Selektives Reveal: Bereits sichtbare oder oberhalb liegende Elemente werden NIEMALS ausgeblendet
+    const revealElements = Array.from(document.querySelectorAll(".reveal"));
+    let revealObserver = null;
 
-    // Browser stellt die Seite aus dem Zwischenspeicher wieder her: Sperren lösen
+    function revealAllImmediately() {
+        if (revealObserver) {
+            revealObserver.disconnect();
+            revealObserver = null;
+        }
+        revealElements.forEach((el) => {
+            el.classList.remove("reveal-pending", "reveal-animate");
+        });
+    }
+
+    function setupSelectiveReveals() {
+        if (state.reduceMotion || !("IntersectionObserver" in window)) {
+            revealAllImmediately();
+            return;
+        }
+
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 800;
+        const belowFoldElements = [];
+
+        revealElements.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            // Nur Elemente vorbereiten, die noch deutlich unterhalb des aktuellen Sichtbereichs liegen
+            if (rect.top > viewportHeight * 0.96) {
+                el.classList.add("reveal-pending");
+                belowFoldElements.push(el);
+            } else {
+                el.classList.remove("reveal-pending", "reveal-animate");
+            }
+        });
+
+        if (belowFoldElements.length === 0) return;
+
+        window.requestAnimationFrame(() => {
+            belowFoldElements.forEach((el) => {
+                if (el.classList.contains("reveal-pending")) {
+                    el.classList.add("reveal-animate");
+                }
+            });
+        });
+
+        try {
+            revealObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const revealedEl = entry.target;
+                            revealedEl.classList.remove("reveal-pending");
+                            revealObserver.unobserve(revealedEl);
+                            // Nach der Einblend-Animation Klassen entfernen, damit Hover-Transitions wieder greifen
+                            window.setTimeout(() => {
+                                revealedEl.classList.remove(
+                                    "reveal-animate",
+                                    "delay-1",
+                                    "delay-2",
+                                    "delay-3"
+                                );
+                            }, 900);
+                        }
+                    });
+                },
+                {
+                    threshold: 0.08,
+                    rootMargin: "0px 0px -20px 0px"
+                }
+            );
+
+            belowFoldElements.forEach((el) => revealObserver.observe(el));
+        } catch (_) {
+            revealAllImmediately();
+        }
+    }
+
+    setupSelectiveReveals();
+
+    // Falls der Browser bei Reload/Zurücknavigation die Scrollposition erst bei pageshow anwendet:
+    // Alle nun im Sichtfeld liegenden Elemente sofort ohne Animation sichtbar schalten.
     window.addEventListener("pageshow", (event) => {
         updateScrollState();
-        if (event.persisted && !state.openOverlay) {
-            setBackgroundInert(false);
-            setScrollLock(false);
+
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        revealElements.forEach((el) => {
+            if (el.classList.contains("reveal-pending")) {
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= vh * 0.98) {
+                    el.classList.remove("reveal-pending", "reveal-animate");
+                    if (revealObserver) {
+                        revealObserver.unobserve(el);
+                    }
+                }
+            }
+        });
+
+        if (event.persisted) {
+            if (!state.openOverlay) {
+                setBackgroundInert(false);
+                setScrollLock(false);
+            }
         }
     });
-}
-
-/* Fotos kommen aus der Dunkelheit. Einmalig und nur für Elemente, die beim Laden noch unterhalb des Bildschirms liegen.
-   Fließtext, Infos und Warnhinweis sind nie davon betroffen. */
-function initEntrances() {
-    const photos = document.querySelectorAll(".experience-stage, .experience-photo, .year-panels");
-    if (state.reduceMotion || !("IntersectionObserver" in window)) return;
-
-    const pending = new Set();
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) show(entry.target);
-            });
-        },
-        // Nach oben fast unbegrenzt: Was beim schnellen Springen übersprungen wurde, erscheint trotzdem
-        { rootMargin: "100000px 0px -12% 0px" }
-    );
-
-    function show(el) {
-        el.classList.remove("is-pending");
-        pending.delete(el);
-        observer.unobserve(el);
-    }
-
-    const isBelow = (el) => el.getBoundingClientRect().top > window.innerHeight;
-
-    photos.forEach((photo) => {
-        if (!isBelow(photo)) return;
-        photo.classList.add("from-dark", "is-pending");
-        pending.add(photo);
-    });
-    pending.forEach((el) => observer.observe(el));
 
     motionQuery.addEventListener("change", (event) => {
-        if (event.matches) pending.forEach(show);
+        if (event.matches) {
+            revealAllImmediately();
+        }
     });
 }

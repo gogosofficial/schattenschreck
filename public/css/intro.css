@@ -1,65 +1,205 @@
 /* =========================================================
    Schattenschreck – öffentliche Startseite
-   Intro (js/modules/intro.js) und Auftritt der Fotos beim Scrollen
+   Intro & Einblenden beim Scrollen
    Reihenfolge: base, layout, sections, overlays, intro, responsive
 ========================================================= */
 
 /* =========================================================
-   17. INTRO
+   17. INTRO (FORTSCHRITT WIRD PER JS ÜBER CSS-VARIABLEN GESETZT)
 ========================================================= */
 
-/* Nur sichtbar, wenn js/intro-preflight.js es vor dem ersten Bild freigibt */
 .intro-screen {
-    display: none;
+    --intro-bg-opacity: 1;
+    --intro-logo-scale: 1;
+    --intro-logo-y: 0px;
+    --intro-logo-opacity: 1;
+    --intro-glow-scale: 1;
+    --intro-glow-opacity: 0.65;
+    --intro-hint-opacity: 1;
+    --intro-hint-y: 0px;
+    --intro-skip-opacity: 1;
+    --intro-progress: 0;
+
     position: fixed;
     inset: 0;
     z-index: 6000;
-    background: var(--bg);
-    overflow: hidden;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     touch-action: none;
-    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
+/* intro-pending kommt aus dem <head>: Intro steht beim Erstaufruf ab dem ersten Frame */
 html.intro-pending .intro-screen,
-body.intro-active .intro-screen,
-.intro-screen.is-leaving {
-    display: block;
+body.intro-active .intro-screen {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
-.intro-screen.is-leaving {
+html.intro-pending .header,
+body.intro-active .header {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.6s ease;
 }
 
-.intro-canvas {
-    display: block;
+.intro-backdrop {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 44%, rgba(170, 8, 18, 0.2), rgba(3, 3, 3, 0.98) 62%),
+        #030303;
+    opacity: var(--intro-bg-opacity);
+    will-change: opacity;
+}
+
+.intro-stage {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 680px;
+}
+
+/* Feste Proportion des Logos (485 × 83) verhindert Rutschen beim Laden */
+.intro-logo-wrap {
+    position: relative;
+    width: min(520px, 84vw);
+    aspect-ratio: 485 / 83;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 56px;
+    opacity: var(--intro-logo-opacity);
+    transform: translate3d(0, var(--intro-logo-y), 0) scale(var(--intro-logo-scale));
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+.intro-logo-wrap::before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 10, 22, 0.26), transparent 65%);
+    opacity: var(--intro-glow-opacity);
+    transform: scale(var(--intro-glow-scale));
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.intro-logo {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.9));
+    pointer-events: none;
 }
 
-.intro-skip {
-    position: absolute;
-    right: calc(var(--gutter) - 12px);
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    min-height: 48px;
-    padding: 0 12px;
-    border: 0;
-    background: none;
+.intro-title-fallback {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: clamp(28px, 6vw, 44px);
+}
+
+.intro-actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: min(300px, 82vw);
+    text-align: center;
+}
+
+.intro-status-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    opacity: var(--intro-hint-opacity);
+    transform: translate3d(0, var(--intro-hint-y), 0);
+    will-change: transform, opacity;
+}
+
+.intro-progress-track {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background: rgba(243, 237, 226, 0.16);
+    overflow: hidden;
+}
+
+.intro-progress-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--red-hover);
+    transform: scaleX(var(--intro-progress));
+    transform-origin: left center;
+    will-change: transform;
+}
+
+.intro-hint {
+    color: var(--text);
+    font-size: 15px;
+}
+
+.intro-enter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border: 1px solid var(--border-strong);
+    background: rgba(16, 13, 13, 0.85);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     cursor: pointer;
-    font: var(--type-small);
-    color: var(--muted);
+    opacity: var(--intro-skip-opacity);
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.intro-enter-btn:hover,
+.intro-enter-btn:focus-visible {
+    background: var(--red);
+    border-color: var(--red);
 }
 
 /* =========================================================
-   18. AUFTRITT BEIM SCROLLEN (KLASSEN SETZT js/modules/reveal.js)
+   18. EINBLENDEN BEIM SCROLLEN
+   Nur Elemente, die beim Laden unterhalb des Viewports liegen, erhalten .reveal-pending
 ========================================================= */
 
-/* Fotos: auf schwarzem Grund wirkt Deckkraft wie Helligkeit, 15 auf 100 % */
-.from-dark {
-    transition: opacity 1.1s ease;
+.reveal.reveal-pending {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
 }
 
-.from-dark.is-pending {
-    opacity: 0.15;
+.reveal.reveal-animate {
+    transition:
+        opacity 0.5s var(--ease-out),
+        transform 0.5s var(--ease-out);
 }

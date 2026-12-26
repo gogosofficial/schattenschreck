@@ -7,7 +7,7 @@ Webseite zum Horror-Event **Schattenschreck** (31.10.2027, Wardersee) mit gesch�
 ```
 schattenschreck/
 ├── public/                     Statische Dateien (Build-Ausgabeverzeichnis für Cloudflare Pages)
-│   ├── index.html              Öffentliche Startseite (Intro, Startbereich, Besuch, Erlebnis, Galerie, Newsletter und WhatsApp, Mitmachen)
+│   ├── index.html              Öffentliche Startseite (Intro, Hero mit Countdown, Besuch, Erlebnis, Galerie, Newsletter, FAQ, Mitmachen)
 │   ├── impressum.html          /impressum
 │   ├── datenschutz.html        /datenschutz (mit Cookie-Einstellungen)
 │   ├── login.html              Team-Login
@@ -19,19 +19,18 @@ schattenschreck/
 │   ├── schattenschreck-2027.ics Kalendereintrag zum Herunterladen (Datum/Uhrzeit bei Änderungen anpassen)
 │   ├── favicon.svg, favicon.png, apple-touch-icon.png
 │   ├── fonts/                  Oswald und DM Sans als lokale Variable Fonts (woff2)
-│   ├── images/                 Logos (brand/, gogos.webp im Footer), Vorschaubild fürs Teilen (vorschau-2027.jpg; neues Bild immer mit neuem Dateinamen, sonst zeigt WhatsApp das alte), galerie/, dazu hero/ und intro/ (gestalt.webp und schaedel.webp erzeugt tools/bilder.py)
+│   ├── images/                 Logo, GOGOS-Logo, Vorschaubild fürs Teilen (og.jpg), galerie/
 │   ├── css/                    Einbindung per <link> in genau dieser Reihenfolge (responsive.css immer zuletzt):
 │   │   ├── base.css            Schriften, Design-Tokens, Basis, Buttons & Links
-│   │   ├── layout.css          Kopfzeile & Navigation, Startbereich, Abschnitte allgemein
-│   │   ├── sections.css        Besuch, Erlebnis, Galerie, Newsletter, Mitmachen, Footer, Rechtsseiten
+│   │   ├── layout.css          Header & Navigation, Hero, Flatterband, Abschnitte allgemein
+│   │   ├── sections.css        Besuch, Erlebnis, Galerie, Newsletter, FAQ, Mitmachen, Footer, Rechtsseiten
 │   │   ├── overlays.css        Galerie-Dialog, Cookie-Banner, Nach-oben-Button
-│   │   ├── intro.css           Intro, Auftritt der Fotos beim Scrollen
+│   │   ├── intro.css           Intro, Einblenden beim Scrollen
 │   │   ├── responsive.css      Breakpoints, reduzierte Bewegung, Kontrast
 │   │   ├── app.css             Styles für Login und Dashboard (gleiche Farben & Schriften)
 │   │   └── 404.css, danke.css  Styles der Fehler- und der Newsletter-Danke-Seite
 │   └── js/
-│       ├── intro-preflight.js  Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Intro läuft (siehe „Wann das Intro kommt“); leitet alte Links (/#impressumModal, /#datenschutzModal) weiter; gibt die Seite frei, falls main.js nicht lädt
-│       ├── unterseite.js       Merker im <head> aller Unterseiten: von dort zurück zur Startseite kommt kein Intro
+│       ├── intro-preflight.js  Läuft synchron im <head> vor dem ersten Paint: entscheidet, ob das Intro gezeigt wird; leitet alte Links (/#impressumModal, /#datenschutzModal) weiter; gibt die Seite frei, falls main.js nicht lädt
 │       ├── main.js             Einstieg der Startseite: importiert die Module und startet sie einzeln abgesichert
 │       ├── legal.js            Einstieg von /impressum und /datenschutz (Cookie-Einstellungen, Header, Nach-oben-Button)
 │       ├── danke.js            Einstieg von /newsletter-danke
@@ -42,11 +41,7 @@ schattenschreck/
 │       │   ├── overlays.js     Öffnen/Schließen, Escape, Fokusfalle für Menü und Galerie
 │       │   ├── images.js       Ersatztext, wenn ein Logo nicht lädt (<img data-fallback>)
 │       │   ├── share.js        „Freunden schicken“: Teilen-Menü oder Link kopieren (Text steht am Button in index.html)
-│       │   ├── experience.js   „Mehr als nur erschrecken“: Foto wechselt mit dem Punkt, der gerade gelesen wird
-│       │   ├── reveal.js       Kopfzeile, Nach-oben-Knopf, Fotos kommen aus der Dunkelheit
-│       │   ├── intro.js        Ablauf des Intros: wo das Licht steht, Überspringen, langsame Geräte
-│       │   ├── fog.js          Zeichnet Licht, Nebel und Fotos des Intros (WebGL)
-│       │   └── navigation.js, gallery.js, countdown.js, newsletter.js, consent.js
+│       │   └── intro.js, navigation.js, gallery.js, countdown.js, newsletter.js, faq.js, reveal.js, consent.js
 │       ├── login.js            Login-Formular: Validierung, Passwort anzeigen, Fehlermeldungen
 │       └── dashboard.js        Dashboard: Abmelden, Aufgaben-Fortschritt, Bereichsnavigation
 ├── functions/                  Cloudflare Pages Functions (serverseitig)
@@ -63,13 +58,10 @@ schattenschreck/
 │   └── willkommen.html         Willkommensmail nach der Bestätigung (Anrede: {{ contact.VORNAME }})
 ├── tools/
 │   ├── hash.mjs                Lokales Hilfsskript: erzeugt Passwort-Hashes für die USERS-Variable
-│   ├── check.mjs               Prüft Eventdaten, interne Links, Bilder, Module, Galerie-Bilder und dass nichts von außen geladen wird
-│   ├── hoehentest.mjs          Höhentest im Browser: Beim Ein- und Ausklappen der Adressleiste darf nichts springen
-│   ├── schrifttest.mjs         Schrifttest im Browser: zählt Schriftkombinationen auf allen Besucherseiten (höchstens 10)
-│   ├── bilder.py               Baut die Bilder für Intro und Startbereich aus zwei Galeriefotos
+│   ├── check.mjs               Prüft Eventdaten, interne Links, Bilder, Module und Galerie-Anzahl
 │   ├── ratelimit.sql           Tabelle für RATE_DB
 │   └── brand/                  Erzeugt Logos und Favicons (siehe CLAUDE.md)
-└── .github/workflows/check.yml Führt check.mjs, hoehentest.mjs und schrifttest.mjs bei jedem Push aus
+└── .github/workflows/check.yml Führt tools/check.mjs bei jedem Push aus
 ```
 
 Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/images/`. Die Seite lädt beim Aufruf nichts von Dritten nach (so steht es auch in der Datenschutzerklärung, Punkt 5). Die E-Mail-Vorlagen laden ihr Logo mit voller Adresse von der eigenen Domain (`/images/brand/logo-mail.png`) und nutzen nur System-Schriften.
@@ -78,66 +70,12 @@ Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/
 
 1. Bild als `<Jahr>-<Nr>.webp` (Anzeige) und `<Jahr>-<Nr>.jpg` (Link „Bild in voller Größe öffnen“) nach `public/images/galerie/` legen, Hochformat 3:4.
 2. In `public/js/modules/config.js` in `GALLERY_SOURCE` beim Jahr unter `images` eine kurze Bildbeschreibung anhängen bzw. ein neues Jahr eintragen. Die Zahl der Beschreibungen ist die Zahl der Bilder; sie werden als alt-Text vorgelesen.
-3. Dasselbe Bild in `public/index.html` im Abschnitt „Galerie“ beim passenden Jahr (`#bilder-<Jahr>`) als `.shot` ergänzen, mit derselben Beschreibung (`data-gallery-year`, `data-gallery-index` ab 0). Neues Jahr: auch einen Knopf `#jahr-<Jahr>` anlegen.
-4. `node tools/check.mjs` ausführen. Das Skript meldet Bilder, die auf der Seite fehlen oder anders beschrieben sind.
-
-### Schriftsystem
-
-Alle Besucherseiten (Startseite, Impressum, Datenschutz, 404, Danke-Seite) benutzen nur die Rollen aus `base.css`:
-
-| Variable | Wofür | Aussehen |
-| --- | --- | --- |
-| `--type-section` | Bereichsüberschrift | Oswald 600, Großbuchstaben, 38 px Handy, 60 px ab 900 px |
-| `--type-large` | Die vier Punkte bei „Mehr als nur Erschrecken“ | Oswald 500, 32 px Handy, 44 px ab 900 px |
-| `--type-heading` | Zwischenüberschrift, wichtige Werte, Handymenü | Oswald 500, 23 px Handy, 26 px ab 900 px |
-| `--type-text`, `--type-strong` | Text, Betonung und Feldnamen | DM Sans 400 und 600, 17 px |
-| `--type-small` | Beschriftungen und Hinweise | DM Sans 400, 15 px |
-| `--type-button` | Button und Menü | Oswald 500, 18 px |
-| `--type-number` | Die 31 im Datum | Oswald 600, 88 px |
-
-Textfarben: `--white` (hell), `--text` (normal) und `--muted` (gedämpft). Es gibt genau ein Rot, `--red` (`#c8141f`), auch im Logo (`tools/brand/build.py`). Es steht in Flächen, Linien und Symbolen, nie als Textfarbe: Dafür wäre es auf Schwarz zu dunkel. `node tools/schrifttest.mjs` zählt alle Kombinationen und meldet mehr als 10. Das Skript braucht Playwright: `npm install --no-save playwright && npx playwright install chromium`.
-
-### Dein Besuch und Navigation
-
-- „Dein Besuch“: oben eine Karte mit Datum, Einlass, Ort und Eintritt, darunter gleich gebaute Felder (`.visit-info`): Symbol, Überschrift, ein Satz. Die Überschrift ist immer schon die Antwort („Fotos ohne Blitz“). Eine neue Info kommt als weiteres `<li>` dazu. Der Warnhinweis bleibt das erste Feld.
-- Alte Links auf `/#faq` und `/#frage-alter` landen in „Dein Besuch“.
-- Navigation: Besuch, Erlebnis, Galerie, Newsletter. „Mitmachen“ steht bewusst nur ganz unten auf der Seite.
-- Das Logo in der Kopfzeile erscheint auf der Startseite erst, wenn das große Logo weggescrollt ist.
-- Datenschutz: Jede Überschrift hat eine Sprungmarke (`#punkt-1` und so weiter). Neue Punkte auch ins Inhaltsverzeichnis oben eintragen.
+3. Optional: Vorschaubild im Abschnitt „Galerie“ in `public/index.html` tauschen (`data-gallery-year`, `data-gallery-index` ab 0) und die Zahl im Button „Alle 18 Bilder ansehen“ anpassen.
+4. `node tools/check.mjs` ausführen.
 
 ### Eventdaten ändern
 
 Maßgeblich ist `EVENT_CONFIG` in `public/js/modules/config.js`. Dieselben Daten stehen noch in `public/index.html` (Texte, Meta-Tags, JSON-LD), `public/404.html`, `public/schattenschreck-<Jahr>.ics`, `functions/dashboard.js`, `email-templates/willkommen.html` und oben in dieser README. Erst `config.js` ändern, dann `node tools/check.mjs` ausführen: Das Skript listet jede Stelle auf, die noch nicht passt. Es läuft auch bei jedem Push als GitHub Action.
-
-### Intro
-
-Eine Taschenlampe sucht im Nebel, findet den Schädel und geht aus. Dann geht rotes Licht an und die Gestalt steht da. Das letzte Bild liegt genau auf dem Foto im Startbereich, darum gibt es keinen sichtbaren Schnitt. Dauer etwa 5 Sekunden. Die erste Geste (Tippen, Scrollen, Taste) springt zum roten Licht, die zweite schließt, „Überspringen“ schließt sofort.
-
-`intro.js` rechnet aus, wo das Licht steht, `fog.js` zeichnet mit WebGL. Zeiten stehen in `INTRO_CONFIG` in `config.js`. Schafft das Gerät keine 45 Bilder pro Sekunde, wird gröber gezeichnet. Ohne WebGL, bei Ladefehlern oder sehr langsamem Netz (3 Sekunden) entfällt das Intro.
-
-### Wann das Intro kommt
-
-| Fall | Intro |
-|---|---|
-| Startseite neu öffnen | ja |
-| Startseite aktualisieren (auch mit `#galerie` in der Adresse oder nach einer Unterseite) | ja, die Seite springt nach oben, der Anker verschwindet |
-| Rückkehr von Impressum, Datenschutz, Login, Dashboard, 404 oder Newsletter-Danke (Link, Logo, Zurück) | nein, bei „Zurück“ an der alten Stelle |
-| Zurück/Vor im Browser | nein |
-| Link direkt zu einem Bereich (`/#newsletter`) | nein |
-| `prefers-reduced-motion` | nein |
-
-Unterseiten setzen dafür mit `js/unterseite.js` den Merker `schattenschreck_von_unterseite` in `sessionStorage`, `js/intro-preflight.js` liest und löscht ihn. Jede neue Unterseite braucht das Skript im `<head>` (`check.mjs` meldet, wenn es fehlt).
-
-### Feste Fensterhöhe
-
-Am Handy klappt die Adressleiste beim Scrollen ein und aus. In Chrome auf dem iPhone ändern sich dabei `vh`, `svh` und `dvh`, der Startbereich würde springen. `js/intro-preflight.js` misst die Höhe darum einmal vor dem ersten Bild und setzt auf `<html>` die Variable `--stable-h` und im Querformat die Klasse `is-quer`. Neu gemessen wird nur bei neuer Breite (Drehen), am PC mit Maus auch bei neuer Höhe. Ohne JavaScript gilt `100svh`.
-
-Im CSS der Startseite also nie `vh`, `svh`, `dvh` oder `max-height` im `@media` verwenden (`check.mjs` meldet es). Den Test im Browser startet man so:
-
-```bash
-npm install --no-save playwright && npx playwright install chromium
-node tools/hoehentest.mjs
-```
 
 ### JavaScript-Module
 
@@ -169,7 +107,7 @@ Die ausgegebene Zeile in `USERS` einfügen. Wer aus `USERS` entfernt wird, ist s
 
 ## Newsletter (Brevo)
 
-Das Formular auf der Startseite (zwischen Galerie und „Mitmachen“, in der Navigation als „Newsletter“ verlinkt) schickt Vorname, E-Mail und Einwilligung an `/api/newsletter`. Die Function prüft Herkunft (Origin), Eingaben und das versteckte Honeypot-Feld und ruft dann `POST https://api.brevo.com/v3/contacts/doubleOptinConfirmation` auf. Brevo verschickt die Bestätigungsmail; erst nach dem Klick landet der Kontakt in der Liste und wird auf `/newsletter-danke.html` (gleiche Domain wie die Anfrage) weitergeleitet.
+Das Formular auf der Startseite (zwischen Galerie und FAQ, in der Navigation als „Newsletter“ verlinkt) schickt Vorname, E-Mail und Einwilligung an `/api/newsletter`. Die Function prüft Herkunft (Origin), Eingaben und das versteckte Honeypot-Feld und ruft dann `POST https://api.brevo.com/v3/contacts/doubleOptinConfirmation` auf. Brevo verschickt die Bestätigungsmail; erst nach dem Klick landet der Kontakt in der Liste und wird auf `/newsletter-danke.html` (gleiche Domain wie die Anfrage) weitergeleitet.
 
 Einmalig in Brevo einrichten:
 

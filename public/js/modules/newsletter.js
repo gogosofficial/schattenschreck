@@ -104,7 +104,7 @@ export function initNewsletter() {
     }
 
     const ERROR_TEXT = {
-        invalid_email: "Mit dieser E-Mail-Adresse klappt es nicht. Schau noch einmal, ob sie stimmt.",
+        invalid_email: "Diese E-Mail-Adresse wurde nicht akzeptiert. Bitte prüfe deine Eingabe.",
         invalid_name: "Bitte gib nur deinen Vornamen ein (ohne Links oder Sonderzeichen).",
         consent: "Bitte bestätige, dass du Infos per E-Mail erhalten möchtest."
     };
@@ -165,14 +165,14 @@ export function initNewsletter() {
                 formErr.textContent =
                     "Das waren zu viele Anmeldungen hintereinander. Schau in dein Postfach (auch Spam) oder versuche es später noch einmal.";
             } else if (response.status === 403) {
-                formErr.textContent = "Die Anmeldung wurde blockiert. Lade die Seite neu und versuche es noch einmal.";
+                formErr.textContent = "Anmeldung blockiert. Lade die Seite neu und versuche es erneut.";
             } else {
                 formErr.textContent =
-                    "Die Anmeldung hat gerade nicht geklappt. Versuche es in ein paar Minuten noch einmal oder schreib uns an gogosofficialgroup@gmail.com.";
+                    "Die Anmeldung hat gerade nicht geklappt. Versuche es in ein paar Minuten erneut oder schreib uns an gogosofficialgroup@gmail.com.";
             }
         } catch (err) {
             formErr.textContent =
-                "Du hast gerade keine Verbindung. Prüfe dein Internet und versuche es noch einmal.";
+                "Keine Verbindung zum Server. Prüfe deine Internetverbindung und versuche es erneut.";
         }
 
         setBusy(false);
