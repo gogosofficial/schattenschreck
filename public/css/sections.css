@@ -892,6 +892,7 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
 }
 
 .faq-item {
+    scroll-margin-top: var(--scroll-offset);
     border-bottom: 1px solid var(--border);
 }
 
@@ -975,6 +976,11 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     padding: 0 40px 24px 0;
     color: var(--white);
     text-wrap: pretty;
+}
+
+.faq-contact {
+    margin-top: 16px;
+    color: var(--white);
 }
 
 /* =========================================================

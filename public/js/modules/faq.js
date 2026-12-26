@@ -119,4 +119,19 @@ export function initFaq() {
             }
         });
     });
+
+    // Link direkt zu einer Frage (z. B. #frage-alter): Die Antwort ist schon offen, wenn man ankommt
+    function openLinkedItem(hash) {
+        const target = faqItems.find((item) => item.id && `#${item.id}` === hash);
+        if (!target) return;
+        faqItems.forEach((other) => {
+            if (other !== target) closeDetailsItem(other, false);
+        });
+        openDetailsItem(target, false);
+    }
+    document.addEventListener("click", (event) => {
+        const link = event.target.closest('a[href^="#frage-"]');
+        if (link) openLinkedItem(link.getAttribute("href"));
+    });
+    openLinkedItem(window.location.hash);
 }
