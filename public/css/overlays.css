@@ -97,19 +97,6 @@ html.js-enabled:not(.modal-failed) .modal .modal-close:focus-visible {
     background: var(--red);
 }
 
-.modal-label {
-    padding-right: 60px;
-    margin-bottom: 8px;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.modal-title {
-    padding-right: 60px;
-    margin: 0 0 24px;
-    font-size: clamp(32px, 5vw, 48px);
-}
-
 /* =========================================================
    16. COOKIE-BANNER & NACH-OBEN-BUTTON
 ========================================================= */

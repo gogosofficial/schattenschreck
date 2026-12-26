@@ -169,7 +169,7 @@ export function initGallery() {
         galleryYears.forEach((year) => {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "gallery-tab";
+            btn.className = "year-tab gallery-tab";
             btn.dataset.year = year;
             btn.setAttribute("role", "tab");
             btn.setAttribute("aria-selected", "false");
@@ -183,7 +183,6 @@ export function initGallery() {
         if (!tabsEl) return;
         tabsEl.querySelectorAll(".gallery-tab").forEach((btn) => {
             const active = btn.dataset.year === currentYear;
-            btn.classList.toggle("is-active", active);
             btn.setAttribute("aria-selected", active ? "true" : "false");
         });
     }
@@ -200,6 +199,8 @@ export function initGallery() {
         imageEl.classList.remove("img-broken", "is-loaded");
         stageEl.classList.add("stage-busy");
         imageEl.onload = () => {
+            // Der Rahmen übernimmt das Seitenverhältnis des Bildes, so gibt es keine schwarzen Balken
+            stageEl.style.setProperty("--ratio", String(imageEl.naturalWidth / imageEl.naturalHeight));
             window.requestAnimationFrame(() =>
                 window.requestAnimationFrame(() => {
                     imageEl.classList.add("is-loaded");

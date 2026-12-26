@@ -132,6 +132,80 @@
     }
 }
 
+/* Große Galerie-Ansicht im Hochformat: Bild über die ganze Breite, Zähler in einer Zeile, Knöpfe darunter */
+@media (max-width: 1000px) and (orientation: portrait) {
+    html.js-enabled:not(.modal-failed) .modal {
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
+        padding: 6px 8px;
+    }
+
+    html.js-enabled:not(.modal-failed) .modal .modal-close {
+        top: 6px;
+        right: 8px;
+    }
+
+    .year-tabs.gallery-tabs {
+        gap: 12px;
+        margin: 0 56px 4px 4px;
+    }
+
+    .year-tab.gallery-tab {
+        min-width: 44px;
+        font-size: 21px;
+    }
+
+    .gallery-view {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "stage stage"
+            "info  info"
+            "prev  next"
+            "link  link";
+        gap: 0 8px;
+    }
+
+    .gallery-stage {
+        --stage-height: calc(100vh - 212px);
+        --stage-height: calc(100dvh - 212px);
+        justify-self: center;
+        width: min(700px, 100vw - 34px, var(--stage-height) * var(--ratio, 0.75));
+    }
+
+    .gallery-counter {
+        padding: 8px 0;
+        text-align: center;
+        line-height: 1.4;
+    }
+
+    .gallery-download {
+        grid-area: link;
+        justify-self: center;
+    }
+}
+
+/* Handy quer: wenig Höhe, das Bild bekommt fast alles davon */
+@media (max-height: 500px) and (orientation: landscape) {
+    html.js-enabled:not(.modal-failed) .modal {
+        padding: 6px;
+    }
+
+    .year-tabs.gallery-tabs {
+        margin-bottom: 0;
+    }
+
+    .gallery-stage {
+        --stage-height: calc(100vh - 128px);
+        --stage-height: calc(100dvh - 128px);
+    }
+
+    .gallery-note {
+        display: none;
+    }
+}
+
 /* =========================================================
    MOBIL (MAX 760PX)
 ========================================================= */
@@ -373,48 +447,6 @@
     .section-text {
         -webkit-hyphens: auto;
         hyphens: auto;
-    }
-
-    html.js-enabled:not(.modal-failed) .modal {
-        padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
-    }
-
-    html.js-enabled:not(.modal-failed) .modal .modal-content {
-        max-height: 96vh;
-        max-height: 96dvh;
-        padding: 22px 16px;
-    }
-
-    html.js-enabled:not(.modal-failed) .modal .modal-close {
-        top: 10px;
-        right: 10px;
-    }
-
-    .gallery-stage {
-        height: min(54vh, 560px);
-        height: min(54dvh, 560px);
-    }
-
-    .gallery-tab {
-        flex: 1 1 auto;
-        padding: 0 10px;
-    }
-
-    .gallery-controls {
-        gap: 8px;
-    }
-
-    .gallery-nav-button {
-        padding: 0 12px;
-    }
-
-    .gallery-counter-num,
-    .gallery-counter-year {
-        display: block;
-    }
-
-    .gallery-counter-year::before {
-        content: none;
     }
 
     .cookie-banner {

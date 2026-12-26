@@ -864,46 +864,38 @@
                 ×
             </button>
 
-            <div class="modal-label">
-                Rückblick · 2023 – 2026
-            </div>
-
-            <h2 class="modal-title gallery-modal-title" id="galleryTitle">
-                Galerie
-            </h2>
+            <h2 class="sr-only" id="galleryTitle">Galerie, Rückblick 2023 – 2026</h2>
 
             <!-- Jahres-Tabs werden per JavaScript aus GALLERY_DATA erzeugt -->
-            <div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="Jahr auswählen"></div>
+            <div class="year-tabs gallery-tabs" id="galleryTabs" role="tablist" aria-label="Jahr auswählen"></div>
 
-            <div class="gallery-note" id="galleryNote" hidden>
-                <span class="hero-badge hero-badge-highlight" id="galleryNoteText"></span>
-            </div>
-
-            <div class="gallery-stage" id="galleryStage">
-                <img
-                    id="galleryImage"
-                    alt=""
-                    decoding="async"
-                    draggable="false"
-                >
-                <span class="img-fallback-text">Bild konnte nicht geladen werden</span>
-            </div>
-
-            <div class="gallery-controls">
-                <button type="button" class="gallery-nav-button" id="galleryPrev" aria-label="Vorheriges Bild">
+            <div class="gallery-view">
+                <button type="button" class="gallery-nav-button gallery-prev" id="galleryPrev" aria-label="Vorheriges Bild">
                     ← Zurück
                 </button>
 
-                <div class="gallery-counter" id="galleryCounter" aria-live="polite">
-                    <span class="gallery-counter-num" id="galleryCounterNum">1 / 5</span><span class="gallery-counter-year" id="galleryCounterYear">Schattenschreck 2026</span>
+                <div class="gallery-stage" id="galleryStage">
+                    <img
+                        id="galleryImage"
+                        alt=""
+                        decoding="async"
+                        draggable="false"
+                    >
+                    <span class="img-fallback-text">Bild konnte nicht geladen werden</span>
+                    <div class="gallery-note" id="galleryNote" hidden>
+                        <span class="hero-badge hero-badge-highlight" id="galleryNoteText"></span>
+                    </div>
                 </div>
 
-                <button type="button" class="gallery-nav-button" id="galleryNext" aria-label="Nächstes Bild">
+                <button type="button" class="gallery-nav-button gallery-next" id="galleryNext" aria-label="Nächstes Bild">
                     Weiter →
                 </button>
-            </div>
 
-            <div class="gallery-actions">
+                <div class="gallery-counter" id="galleryCounter" aria-live="polite">
+                    <span class="gallery-counter-num" id="galleryCounterNum">1 / 5</span>
+                    <span id="galleryCounterYear">Schattenschreck 2026</span>
+                </div>
+
                 <a
                     class="gallery-download"
                     id="galleryDownload"

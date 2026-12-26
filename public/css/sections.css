@@ -435,27 +435,51 @@ html.modal-failed #galleryModal {
 
 /* ---- Overlay (nutzt die .modal-Basis aus Abschnitt 15) ---- */
 html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
-    width: min(760px, 100%);
+    width: auto;
+    max-width: 100%;
+    max-height: 100%;
+    padding: 8px 24px;
 }
 
-.gallery-modal-title {
-    margin-bottom: 18px;
+/* Jahre wie auf der Startseite (.year-tabs), rechts bleibt Platz für das Schließen-Kreuz */
+.year-tabs.gallery-tabs {
+    margin: 0 64px 8px 0;
 }
 
-.gallery-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+/* Liegt auf dem Bild, damit es keine Höhe kostet */
+.gallery-note {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1;
 }
 
-.gallery-tab,
+/* PC: Zurück und Weiter neben dem Bild, darunter Zähler und Link. Hochformat: siehe responsive.css */
+.gallery-view {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas:
+        "prev stage next"
+        "info info  info";
+    align-items: center;
+    gap: 0 16px;
+}
+
+.gallery-prev {
+    grid-area: prev;
+}
+
+.gallery-next {
+    grid-area: next;
+}
+
 .gallery-nav-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 46px;
-    padding: 0 18px;
-    border: 1px solid var(--border);
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--border-strong);
     background: transparent;
     color: var(--text);
     font-family: var(--font-display);
@@ -471,33 +495,23 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
         color 0.2s ease;
 }
 
-.gallery-tab:hover,
-.gallery-tab:focus-visible,
 .gallery-nav-button:hover,
 .gallery-nav-button:focus-visible {
-    border-color: var(--border-strong);
+    border-color: var(--red);
     background: rgba(243, 237, 226, 0.07);
     color: #ffffff;
 }
 
-.gallery-tab.is-active {
-    border-color: var(--red);
-    background: var(--red);
-    color: #ffffff;
-}
-
-.gallery-note {
-    margin-top: 14px;
-}
-
-/* Bühne im Hochformat, weil alle Aufnahmen hochkant sind */
+/* Rahmen genau so groß wie das Bild: --ratio (Breite durch Höhe) setzt gallery.js.
+   Höhe höchstens 80 % des Fensters, dabei bleibt immer Platz für Jahre und Zähler. */
 .gallery-stage {
+    --stage-height: min(80vh, 100vh - 168px);
+    --stage-height: min(80dvh, 100dvh - 168px);
     position: relative;
-    width: 100%;
-    height: min(52vh, 640px);
-    height: min(52dvh, 640px);
-    margin-top: 18px;
-    background: #000000;
+    grid-area: stage;
+    width: min(700px, 100vw - 340px, var(--stage-height) * var(--ratio, 0.75));
+    aspect-ratio: var(--ratio, 0.75);
+    background: var(--panel);
     overflow: hidden;
     touch-action: pan-y;
 }
@@ -553,39 +567,24 @@ html.js-enabled:not(.modal-failed) #galleryModal .modal-content {
     color: var(--muted);
 }
 
-.gallery-controls {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 12px;
-    margin-top: 14px;
-}
-
 .gallery-counter {
-    min-width: 0;
-    text-align: center;
+    grid-area: info;
     color: var(--muted);
     font-size: 15px;
+    white-space: nowrap;
 }
 
 .gallery-counter-num {
+    margin-right: 8px;
     color: var(--white);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
 
-.gallery-counter-year::before {
-    content: ", ";
-}
-
-.gallery-actions {
-    display: flex;
-    justify-content: center;
-    margin-top: 6px;
-}
-
 .gallery-download {
     display: inline-flex;
+    grid-area: info;
+    justify-self: end;
     align-items: center;
     min-height: 44px;
     color: var(--muted);

@@ -604,8 +604,7 @@ html.js-enabled:not(.countdown-failed) .countdown {
 }
 
 .section-title,
-.sub-title,
-.modal-title {
+.sub-title {
     color: var(--white);
     font-family: var(--font-display);
     font-weight: 600;
