@@ -8,10 +8,10 @@ export const docEl = document.documentElement;
 export const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 export const header = document.getElementById("header");
-export const mainElement = document.getElementById("top");
+export const mainElement = document.querySelector("main");
 export const footerElement = document.getElementById("footer");
 export const cookieBanner = document.getElementById("cookieBanner");
-export const heroSection = document.getElementById("mainContent");
+export const heroSection = document.getElementById("inhalt");
 
 export const state = {
     reduceMotion: motionQuery.matches,

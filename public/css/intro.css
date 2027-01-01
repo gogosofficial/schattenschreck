@@ -1,12 +1,7 @@
 /* =========================================================
-   Schattenschreck – öffentliche Startseite
-   Intro & Einblenden beim Scrollen
-   Reihenfolge: base, layout, sections, overlays, intro, responsive
-========================================================= */
-
-/* =========================================================
-   17. INTRO: DAS TOR (BEWEGUNG SETZT js/modules/intro.js: NUR transform UND opacity)
-   Bilder, Maße und Ebenen kommen 1:1 aus Pauls Vorlage. Die Werte hier zeigen das geschlossene Tor.
+   INTRO: DAS TOR
+   Dunkler Umriss im Nebel. Bewegung setzt js/modules/intro.js, nur transform und opacity.
+   Die Werte hier zeigen das geschlossene Tor.
 ========================================================= */
 
 .intro-screen {
@@ -15,7 +10,7 @@
     z-index: 6000;
     display: none;
     overflow: hidden;
-    background: var(--bg);
+    background: var(--nacht);
     perspective: 1200px;
     perspective-origin: 50% calc(var(--stable-h) * 0.66);
     cursor: pointer;
@@ -26,14 +21,11 @@
 
 /* intro-pending kommt aus dem <head>: Das Tor steht ab dem ersten Bild */
 html.intro-pending .intro-screen,
-body.intro-active .intro-screen {
-    display: block;
-}
+body.intro-active .intro-screen { display: block; }
 
-/* Unter dem Tor steht der Nebel im Hero still, damit die Fahrt flüssig bleibt */
-body.intro-active .hero-fog::before,
-body.intro-active .hero-fog::after {
-    animation-play-state: paused;
+.intro-screen.is-skipping {
+    opacity: 0 !important;
+    transition: opacity 0.25s;
 }
 
 /* Höhe fest: Das Tor steht still, auch wenn die Adressleiste ein- oder ausklappt */
@@ -49,7 +41,7 @@ body.intro-active .hero-fog::after {
 .tor-hintergrund {
     position: absolute;
     inset: -4%;
-    background: url("/images/tor/hintergrund.webp") 50% 60% / cover;
+    background: url("/images/tor/daemmerung.webp") 50% 60% / cover;
     transform: translateZ(-900px) scale(1.75);
 }
 
@@ -70,7 +62,7 @@ body.intro-active .hero-fog::after {
 
 .tor-nebel-vorne {
     bottom: -14%;
-    background-image: url("/images/tor/nebel-vorne.webp");
+    background-image: url("/images/tor/nebel-grau.webp");
     opacity: 0.42;
     transform: translate3d(0, 0, 110px);
 }
@@ -79,7 +71,7 @@ body.intro-active .hero-fog::after {
     position: absolute;
     left: 50%;
     bottom: -1%;
-    height: min(var(--stable-h) * 0.8, 128vw);
+    height: min(var(--stable-h) * 0.78, 128vw);
     aspect-ratio: 1000 / 900;
     transform: translateX(-50%);
     transform-style: preserve-3d;
@@ -100,40 +92,19 @@ body.intro-active .hero-fog::after {
 }
 
 /* Die rechte Seite ist die linke, gespiegelt */
-.tor > .is-mirrored::before {
-    transform: scaleX(-1);
-}
+.tor > .is-mirrored::before { transform: scaleX(-1); }
 
-.tor-zaun {
-    width: 102%;
-    transform: translateZ(-30px);
-}
-
-.tor-zaun::before { background-image: url("/images/tor/zaun.webp"); }
-.tor-zaun { left: -90.6%; }
+.tor-zaun { left: -90.6%; width: 102%; transform: translateZ(-30px); }
 .tor-zaun.is-mirrored { left: 88.6%; }
+.tor-zaun::before { background-image: url("/images/tor/zaun-umriss.webp"); }
 
-.tor-pfosten {
-    left: 8.6%;
-    width: 15%;
-    transform: translateZ(8px);
-}
-
-.tor-pfosten::before { background-image: url("/images/tor/pfosten.webp"); }
+.tor-pfosten { left: 8.6%; width: 15%; transform: translateZ(8px); }
 .tor-pfosten.is-mirrored { left: 76.4%; }
+.tor-pfosten::before { background-image: url("/images/tor/pfosten-umriss.webp"); }
 
-.tor-fluegel {
-    left: 19.6%;
-    width: 31%;
-    transform-origin: 7.1% 50%;
-}
-
-.tor-fluegel::before { background-image: url("/images/tor/fluegel.webp"); }
-
-.tor-fluegel.is-mirrored {
-    left: 49.4%;
-    transform-origin: 92.9% 50%;
-}
+.tor-fluegel { left: 19.6%; width: 31%; transform-origin: 7.1% 50%; }
+.tor-fluegel.is-mirrored { left: 49.4%; transform-origin: 92.9% 50%; }
+.tor-fluegel::before { background-image: url("/images/tor/fluegel-umriss.webp"); }
 
 /* Dunkelt die Ränder ab und steht still, während die Kamera fährt */
 .tor-schatten {
@@ -141,16 +112,17 @@ body.intro-active .hero-fog::after {
     inset: 0 0 auto;
     height: var(--stable-h);
     background:
-        radial-gradient(ellipse 75% 70% at 50% 60%, transparent 45%, rgba(6, 5, 5, 0.75) 100%),
-        linear-gradient(rgba(6, 5, 5, 0.75), transparent 34%, transparent 80%, rgba(6, 5, 5, 0.85));
+        radial-gradient(ellipse 75% 70% at 50% 60%, transparent 45%, rgba(13, 10, 10, 0.7) 100%),
+        linear-gradient(rgba(13, 10, 10, 0.85), transparent 34%, transparent 80%, rgba(13, 10, 10, 0.85));
     pointer-events: none;
 }
 
+/* Logo und Knopf stehen im Himmel, nie auf dem Tor */
 .intro-logo-wrap {
     position: absolute;
-    top: calc(var(--stable-h) * 0.08);
+    top: calc(var(--stable-h) * 0.07);
     left: 50%;
-    width: min(420px, 74vw);
+    width: min(400px, 74vw, var(--stable-h) * 0.5);
     transform: translateX(-50%);
 }
 
@@ -160,65 +132,20 @@ body.intro-active .hero-fog::after {
     pointer-events: none;
 }
 
-.intro-title-fallback {
-    margin: 0;
-    text-align: center;
-}
-
-.intro-hint {
-    position: absolute;
-    top: calc(var(--stable-h) * 0.08 + min(420px, 74vw) * 0.181 + 20px);
-    left: 0;
-    right: 0;
-    text-align: center;
-    font: 400 15px / 1.5 var(--font-sans);
-    color: #b9b0a5;
-}
-
-.hint-mouse {
-    display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .hint-touch {
-        display: none;
-    }
-
-    .hint-mouse {
-        display: inline;
-    }
-}
-
-/* Für Tastatur und Screenreader: erst bei Fokus zu sehen */
 .intro-open {
     position: absolute;
-    left: 50%;
-    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
-    transform: translateX(-50%);
-}
-
-.intro-open:not(:focus) {
-    width: 1px;
-    height: 1px;
-    min-height: 0;
-    padding: 0;
+    top: env(safe-area-inset-top, 0px);
+    right: 8px;
+    min-height: 48px;
+    padding: 0 14px;
     border: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
+    background: none;
+    color: var(--knochen-matt);
+    font-size: var(--s-klein);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
 }
 
-/* =========================================================
-   18. EINBLENDEN BEIM SCROLLEN
-   Nur Elemente, die beim Laden unterhalb des Viewports liegen, erhalten .reveal-pending
-========================================================= */
-
-.reveal.reveal-pending {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-}
-
-.reveal.reveal-animate {
-    transition:
-        opacity 0.5s var(--ease-out),
-        transform 0.5s var(--ease-out);
+@media (max-width: 920px) {
+    .intro-logo-wrap { top: calc(var(--stable-h) * 0.07 + 20px); }
 }

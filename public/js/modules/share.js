@@ -1,7 +1,7 @@
 /* =====================================================
    „FREUNDEN SCHICKEN“
    Teilen-Menü des Geräts, sonst Link kopieren, sonst Link anzeigen.
-   Titel und Text stehen als data-Attribute am Button in index.html.
+   Titel und Text stehen als data-Attribute am Button in besuch.html.
 ===================================================== */
 
 async function copyText(text) {
@@ -35,8 +35,7 @@ export function initShare() {
     const status = document.getElementById("shareStatus");
     if (!button || !status) return;
 
-    const canonical = document.querySelector('link[rel="canonical"]');
-    const url = canonical ? canonical.href : `${window.location.origin}/`;
+    const url = button.dataset.shareUrl;
 
     button.addEventListener("click", async () => {
         status.textContent = "";

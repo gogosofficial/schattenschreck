@@ -1,0 +1,198 @@
+/* =========================================================
+   GRUNDLAGEN: Schriften, Farben, Größen, Basis
+   Reihenfolge auf den Seiten: grundlagen, bausteine, dann start + intro oder seiten
+========================================================= */
+
+@font-face {
+    font-family: "Protest Strike";
+    src: url("/fonts/protest-strike.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DM Sans";
+    src: url("/fonts/dm-sans.woff2") format("woff2");
+    font-weight: 100 1000;
+    font-display: swap;
+}
+
+:root {
+    /* Farben, aus den Fotos abgelesen */
+    --nacht: #0d0a0a;
+    --nacht-hell: #1a1415;
+    --daemmerung: #24324b;
+    --rot: #b8141f;
+    --rot-hell: #c61a25; /* nur Hover */
+    --laterne: #eeb043; /* nur als kleines Licht und auf dem Ortsschild */
+    --knochen: #ece3d2;
+    --knochen-matt: #bdb3a4;
+    --tinte: #1c1414; /* Schrift auf Knochen */
+
+    /* Schrift */
+    --plakat: "Protest Strike", Impact, "Arial Black", sans-serif;
+    --text: "DM Sans", system-ui, -apple-system, sans-serif;
+    --s-klein: 0.9375rem;
+    --s-text: 1.0625rem;
+    --s-gross: 1.25rem;
+    --s-h3: 1.75rem;
+    --s-h2: clamp(2.375rem, 1.5rem + 3.9vw, 4.75rem);
+    --s-h1: clamp(2.3rem, 0.8rem + 8.4vw, 7.5rem);
+
+    /* Raster und Abstände */
+    --rand: clamp(20px, 5vw, 64px);
+    --aussen: min(160px, max(var(--rand), (100vw - 1280px) / 2)); /* bis an den Bildschirmrand */
+    --luecke: clamp(16px, 2.2vw, 32px);
+    --abschnitt: clamp(72px, 11vw, 168px);
+    --kopf-h: 76px;
+
+    /* Startwerte, bis js/fenster.js gemessen hat */
+    --vh-100: 100vh;
+    --svh-100: 100vh;
+    --dvh-100: 100vh;
+    --stable-h: var(--svh-100);
+    --modal-padding-compensation: 0px;
+}
+
+@supports (height: 100svh) {
+    :root {
+        --svh-100: 100svh;
+        --dvh-100: 100dvh;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--nacht);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--kopf-h) + 20px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    position: relative;
+    margin: 0;
+    min-width: 300px;
+    color: var(--knochen);
+    font: 400 var(--s-text) / 1.6 var(--text);
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.overlay-locked {
+    overflow: hidden;
+    padding-right: var(--modal-padding-compensation);
+}
+
+main {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    overflow: clip;
+}
+
+main:focus,
+section:focus {
+    outline: none;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--plakat);
+    font-weight: 400;
+    line-height: 1;
+    text-wrap: balance;
+}
+
+h1 { font-size: var(--s-h1); line-height: 0.94; }
+h2 { font-size: var(--s-h2); }
+h3 { font-size: var(--s-h3); line-height: 1.1; }
+
+p { margin: 0 0 1em; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+
+ul,
+ol,
+dl,
+dd,
+figure {
+    margin: 0;
+    padding: 0;
+}
+
+ul,
+ol { list-style: none; }
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--rot);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+}
+
+@media (hover: hover) {
+    a:hover { text-decoration-color: currentColor; }
+}
+
+button {
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid var(--laterne);
+    outline-offset: 3px;
+}
+
+[hidden] { display: none !important; }
+
+.nur-vorlesen,
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.rahmen {
+    width: min(1280px, 100% - 2 * var(--rand));
+    margin-inline: auto;
+}
+
+@media (max-width: 920px) {
+    :root { --kopf-h: 62px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (prefers-contrast: more) {
+    :root { --knochen-matt: var(--knochen); }
+}

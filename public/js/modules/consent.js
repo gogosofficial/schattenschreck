@@ -156,7 +156,7 @@ function hideCookieBanner() {
     );
 }
 
-// Banner erst einblenden, wenn das Cinematic Intro beendet/übersprungen ist
+// Banner erst einblenden, wenn das Intro vorbei ist
 function showCookieBannerAfterIntro() {
     if (!isIntroBlocking()) {
         showCookieBanner(false);
