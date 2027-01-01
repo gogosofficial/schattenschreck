@@ -302,7 +302,7 @@ html:not(.js-enabled) .countdown-zahlen { display: none; }
 
 /* Die Aufnahme ist vom Nachmittag: hier in die Dämmerung geholt */
 /* Nah und unscharf fotografiert: klein halten und das Rot dämpfen */
-.station-erschrecker .station-foto img { object-position: 18% 40%; filter: brightness(0.74); }
+.station-erschrecker .station-foto img { object-position: 18% 40%; filter: brightness(0.62) contrast(2); }
 
 .station-nebel .station-foto img { filter: brightness(0.62) contrast(1.15) saturate(0.8); }
 

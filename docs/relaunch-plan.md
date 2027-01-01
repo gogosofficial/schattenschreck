@@ -38,7 +38,7 @@ Technik dazu:
 - [x] Impressum, Datenschutz, Danke, 404, Login, Dashboard, Mails
 - [x] Prüfrunde 2
 - [x] Repo aufräumen, README, CLAUDE.md
-- [ ] Prüfrunde 3
+- [x] Prüfrunde 3
 - [ ] Nach `main`, Live-Seite geprüft
 
 ## Prüfrunden
@@ -47,12 +47,14 @@ Technik dazu:
 
 **Runde 2 (Unterseiten):** 5 neue Prüfer, kein schwerer Fund. Behoben: „Zurück“ am Handy schließt jetzt das große Bild, Seiten ragen bei stark vergrößerter Schrift nicht mehr heraus, harte Kante im Himmel kurzer Seiten, Datum brach ungünstig um, zweites Foto auf /mitmachen, Loch im Raster 2025, Menü und Banner im Querformat, Plakat-Text sagt jetzt auch, was Schattenschreck ist, Lageplan im Dashboard passt aufs Handy, Mail-Fußzeile größer. Nicht übernommen: „Coming soon“ streichen (Text von Paul). Lighthouse mobil: Leistung 96 bis 100, alles andere 100.
 
+**Runde 3 (vor der Veröffentlichung):** 5 neue Prüfer. Behoben: Cookie-Banner lag über dem offenen Menü und ließ Tipps durch, Datum auf /besuch bei großer Schrift abgeschnitten, harte Kanten in Nebel und Himmel auf breiten Schirmen, Gestalt auf dem roten Foto jetzt erkennbar, Umbrüche.
+
 ## Offen für Paul
 
 - Das Bewerbungsformular bei Tally nennt noch den 31. Oktober 2026 ab 17:00 Uhr und den Garten. Bitte dort auf 2027, ab 18:30 Uhr, Bad Segeberg ändern.
 - Zwei Newsletter-Mails sind versprochen und müssen in Brevo verschickt werden: eine mit der Adresse, eine kurz vor dem 31. Oktober.
 - Datenschutz: Das Widerspruchsrecht (Art. 21 DSGVO) und die Bewerbungsdaten aus dem Tally-Formular kommen nicht vor, wie schon im alten Text. Bitte prüfen lassen.
-- Mitmachen: Gibt es ein Mindestalter für Live-Erschrecker, Proben, und wie geht es nach dem Formular weiter? Besuch: Brauchen Kinder eine Begleitung?
+- Mitmachen: Gibt es ein Mindestalter für Live-Erschrecker, Proben, und wie geht es nach dem Formular weiter? Besuch: Ab welchem Alter empfohlen, brauchen Kinder eine Begleitung, wie lange geht der Abend, wird man angefasst?
 - Die Zonen im Team-Dashboard (`ZONES` in `functions/dashboard.js`) zeigen noch den alten Platz.
 - Adresse, Anfahrt, Parken, Barrierefreiheit, Dauer der Runde und Regelung bei schlechtem Wetter (kommen im Sommer 2027).
 - Die beiden Mail-Vorlagen müssen nach dem Umbau in Brevo neu eingefügt werden.

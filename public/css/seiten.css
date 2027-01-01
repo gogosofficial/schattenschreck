@@ -38,7 +38,7 @@
 .eckdaten dt { color: var(--knochen-matt); }
 .eckdaten dd { font: 400 clamp(1.5rem, 0.9rem + 1.9vw, 2.75rem) / 1.08 var(--plakat); }
 .eckdaten dd span { display: block; }
-.eckdaten time { white-space: nowrap; }
+@media (min-width: 721px) { .eckdaten time { white-space: nowrap; } }
 .eckdaten small { display: block; margin-top: 8px; max-width: 30rem; font: 400 var(--s-text) / 1.5 var(--text); }
 
 /* Warnung: abgesperrt, mit Flatterband oben und unten */
@@ -221,6 +221,7 @@ html:not(.js-enabled) .mitnehmen button { display: none; }
 }
 
 .jahr + .jahr { margin-top: clamp(40px, 5vw, 80px); }
+.jahr h2, .jahrgang h2 { overflow-wrap: normal; }
 .jahr h2 { font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem); line-height: 0.85; }
 .jahr h3 { margin: 12px 0 10px; }
 .jahr p { max-width: 26rem; }
@@ -247,7 +248,7 @@ html:not(.js-enabled) .mitnehmen button { display: none; }
 }
 
 .mitmachen-foto { margin-left: calc(-1 * var(--aussen)); }
-.mitmachen-foto img { aspect-ratio: 3 / 3.9; object-position: 30% 50%; filter: brightness(0.82); }
+.mitmachen-foto img { aspect-ratio: 3 / 3.9; object-position: 30% 50%; filter: brightness(0.62) contrast(2); }
 /* Auf sehr breiten Schirmen endet das Foto an der Textkante statt irgendwo dazwischen */
 @media (min-width: 1600px) { .mitmachen-foto { margin-left: 0; } }
 .mitmachen-kopf .knopf { margin-top: 26px; }
