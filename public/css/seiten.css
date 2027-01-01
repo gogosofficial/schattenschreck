@@ -5,7 +5,7 @@
 
 .seite { position: relative; padding-bottom: clamp(8px, 3vw, 48px); }
 .seite .himmel { height: min(900px, 100%); }
-.seite h1 { font-size: clamp(2.5rem, 1.2rem + 5.6vw, 6rem); }
+.seite h1 { font-size: min(13vw, clamp(2.5rem, 1.2rem + 5.6vw, 6rem)); }
 .seite .rahmen { position: relative; }
 
 .einleitung {
@@ -306,8 +306,8 @@ html:not(.js-enabled) .besuch-wege button { display: none; }
 
 /* ---------- Tablet und Handy ---------- */
 @media (max-width: 920px) {
-    .eckdaten { grid-template-columns: auto 1fr; gap: 16px 32px; }
-    .eck-wann ~ div:last-child { grid-column: 1 / -1; }
+    .eckdaten { display: flex; flex-wrap: wrap; gap: 16px 32px; }
+    .eck-wann, .eck-wann ~ div:last-child { flex: 1 0 100%; }
 }
 
 @media (max-width: 720px) {
@@ -321,6 +321,8 @@ html:not(.js-enabled) .besuch-wege button { display: none; }
     .mitmachen-text,
     .mitmachen-kopf .rahmen,
     .kurz .rahmen { grid-template-columns: 1fr; }
+
+    .jahre { column-gap: clamp(14px, 5.5vw, 28px); }
 
     /* Das Band läuft links herunter, die Jahre stehen daneben */
     .strang { left: -18px; }
@@ -342,6 +344,9 @@ html:not(.js-enabled) .besuch-wege button { display: none; }
     .mitmachen-foto img { aspect-ratio: 1 / 0.86; object-position: 50% 30%; transform: scale(1.3); transform-origin: 20% 40%; }
     .mitmachen-kopf .knopf,
     .kurz-wege .knopf { width: 100%; }
+    /* Handy quer: flache Fotos, damit die Überschrift im ersten Bild steht */
+    .is-h560 .mitmachen-foto img,
+    .is-h560 .kurz-foto img { aspect-ratio: 1 / 0.3; }
     .kurz-foto { order: -1; margin-inline: calc(-1 * var(--rand)); }
     .kurz .rahmen { padding-top: 0; }
     .kurz-foto img { aspect-ratio: 1 / 0.8; max-height: none; object-position: 50% 20%; }

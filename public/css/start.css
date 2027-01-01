@@ -84,7 +84,7 @@
 .countdown p { margin: 0; }
 
 .countdown-zahlen {
-    --ziffer: clamp(2.375rem, 4.6vw, 4.5rem);
+    --ziffer: clamp(1.9rem, 4.6vw, 4.5rem);
     display: flex;
     align-items: flex-end;
     gap: 0 clamp(14px, 2vw, 32px);
@@ -108,9 +108,10 @@ html:not(.js-enabled) .countdown { display: none; }
     .countdown-zahlen { column-gap: clamp(20px, 2.2vw, 32px); }
 
     /* Unten links Datum und Knopf, unten rechts der Countdown, beide auf einer Linie */
-    .start-text { display: grid; grid-template-columns: auto 1fr; align-items: end; }
+    .start-text { display: grid; grid-template-columns: auto 1fr; column-gap: 40px; align-items: end; }
     .start h1, .start-satz { grid-column: 1 / -1; }
     .countdown { justify-self: end; }
+    .countdown-text { max-width: 13em; text-align: right; }
 }
 
 /* Flatterband, straff vor dem Garten */
@@ -592,6 +593,12 @@ html:not(.js-enabled) .zettel form { display: none; }
 }
 
 /* ---------- Tablet und Handy ---------- */
+@media (min-width: 641px) and (max-width: 760px) {
+    .start-text { column-gap: 24px; }
+    .start-wege { column-gap: 16px; }
+    .countdown-zahlen { column-gap: 14px; }
+}
+
 @media (max-width: 920px) {
     .start-foto { right: 0; height: min(78%, 760px); }
     .umzug h2 { grid-column: 1 / -1; }

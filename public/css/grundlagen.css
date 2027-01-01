@@ -36,7 +36,7 @@
     --s-text: 1.0625rem;
     --s-gross: 1.25rem;
     --s-h3: 1.75rem;
-    --s-h2: clamp(2.375rem, 1.5rem + 3.9vw, 4.75rem);
+    --s-h2: min(12.5vw, clamp(2.375rem, 1.5rem + 3.9vw, 4.75rem)); /* vw: auch bei doppelter Schriftgröße passt das längste Wort */
     --s-h1: clamp(2.3rem, 0.8rem + 8.4vw, 7.5rem);
 
     /* Raster und Abstände */
@@ -177,7 +177,9 @@ button {
     white-space: nowrap;
 }
 
-.am-stueck { white-space: nowrap; }
+/* Bricht als Ganzes um, nur bei sehr großer Schrift auch innen */
+.am-stueck { display: inline-block; max-width: 100%; }
+a.am-stueck { margin-block: -10px; padding-block: 10px; } /* größere Tippfläche */
 
 .rahmen {
     width: min(1280px, 100% - 2 * var(--rand));
