@@ -26,6 +26,7 @@ async function open(width, height, { gate = false, touch = true, path = "/" } = 
     localStorage.setItem("schattenschreck_cookie_consent_v2", JSON.stringify({ choice: "denied", time: Date.now() }));
   }, !gate);
   const page = await context.newPage();
+  await page.clock.setFixedTime(new Date("2027-09-01T12:00:00Z")); // Sonst ändert der Countdown beim Messen seine Breite
   await page.goto(url + path, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(400);

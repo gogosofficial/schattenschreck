@@ -118,7 +118,7 @@
 .countdown-zahlen b {
     font: 400 1.875rem / 1 var(--plakat);
     display: inline-block;
-    min-width: 1.18em;
+    min-width: 1.32em; /* damit beim Zählen nichts wackelt */
     text-align: right;
 }
 
@@ -610,6 +610,7 @@ html:not(.js-enabled) .augen-platz { display: none; }
     .countdown { width: 88%; justify-content: center; margin: 0 0 0 6%; padding: 4px 22px; clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%); }
     .countdown-zahlen { gap: 0 10px; flex-wrap: wrap; }
     .countdown-zahlen b { font-size: 1.5rem; }
+    @media (max-width: 359px) { .countdown { padding-inline: 16px; } .countdown-zahlen { column-gap: 5px; } .countdown-zahlen b { font-size: 1.25rem; } }
     .countdown-zahlen i { font-size: 0.8125rem; }
     .countdown-zahlen span:last-child { display: none; } /* ohne Sekunden */
 
