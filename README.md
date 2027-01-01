@@ -1,113 +1,66 @@
 # Schattenschreck
 
-Webseite zum Horror-Event **Schattenschreck** (31.10.2027, Wardersee) mit geschütztem Team-Bereich für Live-Erschrecker. Gehostet auf **Cloudflare Pages** (statische Dateien aus `public/` plus Pages Functions aus `functions/`).
+Webseite zum Horror-Event **Schattenschreck** (31.10.2027, ab 18:30 Uhr, Bad Segeberg) mit geschütztem Team-Bereich für Live-Erschrecker. Gehostet auf **Cloudflare Pages** (statische Dateien aus `public/` plus Pages Functions aus `functions/`).
 
-## Ordnerstruktur
+Seiten: `/` (Startseite mit Tor-Intro), `/besuch`, `/galerie`, `/ueber-uns`, `/mitmachen`, `/impressum`, `/datenschutz`, `/newsletter-danke`, 404. `/umzug` ist die kurze Adresse für das Plakat in Wardersee und leitet auf `/#umzug`. `/login` und `/dashboard` sind nirgends verlinkt.
 
-```
-schattenschreck/
-├── public/                     Statische Dateien (Build-Ausgabeverzeichnis für Cloudflare Pages)
-│   ├── index.html              Öffentliche Startseite (Intro mit dem Tor, Hero mit Countdown, Besuch, Erlebnis, Galerie, Newsletter, FAQ, Mitmachen)
-│   ├── impressum.html          /impressum
-│   ├── datenschutz.html        /datenschutz (mit Cookie-Einstellungen)
-│   ├── login.html              Team-Login
-│   ├── newsletter-danke.html   Zielseite nach dem Klick auf den Bestätigungslink („Anmeldung bestätigt“)
-│   ├── 404.html                Fehlerseite für unbekannte Adressen
-│   ├── _redirects              Leitet alte Asset-Pfade (/ss.css, /login.js, /dash.js) auf die neuen um
-│   ├── _headers                Cache- und Sicherheits-Header für Cloudflare Pages
-│   ├── robots.txt, sitemap.xml Hinweise für Suchmaschinen
-│   ├── schattenschreck-2027.ics Kalendereintrag zum Herunterladen (Datum/Uhrzeit bei Änderungen anpassen)
-│   ├── favicon.svg, favicon.png, apple-touch-icon.png
-│   ├── fonts/                  Oswald und DM Sans als lokale Variable Fonts (woff2)
-│   ├── images/                 Logo, GOGOS-Logo, Vorschaubild fürs Teilen (vorschau-2027.jpg; neues Bild immer mit neuem Dateinamen, sonst zeigt WhatsApp das alte), galerie/, tor/ (Bilder des Tors)
-│   ├── css/                    Einbindung per <link> in genau dieser Reihenfolge (responsive.css immer zuletzt):
-│   │   ├── base.css            Schriften, Design-Tokens, Basis, Buttons & Links
-│   │   ├── layout.css          Header & Navigation, Hero, Flatterband, Abschnitte allgemein
-│   │   ├── sections.css        Besuch, Erlebnis, Galerie, Newsletter, FAQ, Mitmachen, Footer, Rechtsseiten
-│   │   ├── overlays.css        Galerie-Dialog, Cookie-Banner, Nach-oben-Button
-│   │   ├── intro.css           Intro (Tor), Einblenden beim Scrollen
-│   │   ├── responsive.css      Breakpoints, reduzierte Bewegung, Kontrast
-│   │   ├── app.css             Styles für Login und Dashboard (gleiche Farben & Schriften)
-│   │   └── 404.css, danke.css  Styles der Fehler- und der Newsletter-Danke-Seite
-│   └── js/
-│       ├── intro-preflight.js  Läuft synchron im <head> vor dem ersten Paint: misst die Fensterhöhe; entscheidet, ob das Tor gezeigt wird; leitet alte Links (/#impressumModal, /#datenschutzModal) weiter; gibt die Seite frei, falls main.js nicht lädt
-│       ├── unterseite.js       Merker im <head> aller Unterseiten: von dort zurück zur Startseite kommt kein Tor
-│       ├── main.js             Einstieg der Startseite: importiert die Module und startet sie einzeln abgesichert
-│       ├── legal.js            Einstieg von /impressum und /datenschutz (Cookie-Einstellungen, Header, Nach-oben-Button)
-│       ├── danke.js            Einstieg von /newsletter-danke
-│       ├── modules/            Native ES-Module
-│       │   ├── config.js       Eventdaten, Galerie, Intro-Feinabstimmung, GTM-ID (HIER ANPASSEN)
-│       │   ├── utils.js        Kleine Hilfsfunktionen ohne Zustand
-│       │   ├── state.js        Gemeinsamer Zustand: reduceMotion, offenes Overlay, inert, Scroll-Sperre
-│       │   ├── overlays.js     Öffnen/Schließen, Escape, Fokusfalle für Menü und Galerie
-│       │   ├── images.js       Ersatztext, wenn ein Logo nicht lädt (<img data-fallback>)
-│       │   ├── share.js        „Freunden schicken“: Teilen-Menü oder Link kopieren (Text steht am Button in index.html)
-│       │   └── intro.js, navigation.js, gallery.js, countdown.js, newsletter.js, faq.js, reveal.js, consent.js
-│       ├── login.js            Login-Formular: Validierung, Passwort anzeigen, Fehlermeldungen
-│       └── dashboard.js        Dashboard: Abmelden, Aufgaben-Fortschritt, Bereichsnavigation
-├── functions/                  Cloudflare Pages Functions (serverseitig)
-│   ├── dashboard.js            GET /dashboard: prüft die Sitzung und rendert das Dashboard (Posten, Aufgaben, Karte, Regeln)
-│   └── api/
-│       ├── login.js            POST /api/login: prüft E-Mail + Passwort, setzt Sitzungs-Cookie
-│       ├── logout.js           POST /api/logout: löscht das Sitzungs-Cookie
-│       └── newsletter.js       POST /api/newsletter: prüft die Eingaben, startet Brevo-Double-Opt-In
-├── lib/
-│   ├── auth.js                 Gemeinsame Auth-Logik: PBKDF2-Passwortprüfung (100000 Iterationen, Limit von Cloudflare Workers), signierte Sitzungen (HMAC)
-│   └── ratelimit.js            Begrenzung gegen zu viele Versuche (optionales D1-Binding RATE_DB)
-├── email-templates/            E-Mail-Vorlagen zum Einfügen in Brevo (werden nicht ausgeliefert)
-│   ├── doi-bestaetigung.html   Double-Opt-In-Bestätigungsmail (Link: {{ doubleoptin }})
-│   └── willkommen.html         Willkommensmail nach der Bestätigung (Anrede: {{ contact.VORNAME }})
-├── tools/
-│   ├── hash.mjs                Lokales Hilfsskript: erzeugt Passwort-Hashes für die USERS-Variable
-│   ├── check.mjs               Prüft Eventdaten, interne Links, Bilder, Module und Galerie-Anzahl
-│   ├── hoehentest.mjs          Höhentest im Browser: Beim Ein- und Ausklappen der Adressleiste darf nichts springen
-│   ├── ratelimit.sql           Tabelle für RATE_DB
-│   └── brand/                  Erzeugt Logos und Favicons (siehe CLAUDE.md)
-└── .github/workflows/check.yml Führt check.mjs und hoehentest.mjs bei jedem Push aus
+Plan, Design-Entscheidungen und offene Punkte vom Umbau 2027: [`docs/relaunch-plan.md`](docs/relaunch-plan.md).
+
+## Ordner
+
+| Ort | Inhalt |
+|---|---|
+| `public/*.html` | Die Seiten. Kopf, Menü, Fuß, Banner und Galerie darin kommen aus `tools/bausteine/` |
+| `public/css/` | `grundlagen` (Farben, Schriften, Größen), `bausteine` (Kopf, Fuß, Knöpfe, Flatterband, große Ansicht), `start` + `intro` (Startseite), `seiten` (Unterseiten), `app` (Login, Dashboard) |
+| `public/js/` | `fenster.js`, `intro-preflight.js`, `unterseite.js` laufen synchron im `<head>`. `main.js` startet die Startseite, `unterseiten.js` alle anderen, beide holen sich Module aus `modules/` |
+| `public/images/` | `galerie/` (Fotos), `band/` (Flatterband), `tor/` (Intro), `brand/` (Logos), Vorschaubild zum Teilen |
+| `functions/`, `lib/` | Serverseite: Newsletter, Login, Dashboard, Schutz gegen zu viele Versuche |
+| `email-templates/` | Zwei Mails zum Einfügen in Brevo |
+| `tools/` | Skripte zum Bauen und Prüfen |
+
+Die Seite lädt beim Aufruf nichts von fremden Servern.
+
+## Etwas ändern
+
+**Texte:** direkt in der passenden Datei in `public/`. Ausnahme: Alles zwischen `<!-- bau:… -->` und `<!-- /bau:… -->` kommt aus `tools/bausteine/` und wird mit `node tools/bausteine.mjs` in alle Seiten geschrieben.
+
+**Datum, Uhrzeit, Ort:** zuerst `EVENT_CONFIG` in `public/js/modules/config.js`, dann `node tools/check.mjs`. Das Skript nennt jede Stelle, die noch nicht passt (Seiten, Kalenderdatei, Dashboard, Mails, diese README). Eine Endzeit gibt es nicht.
+
+**Adresse und Anfahrt (Sommer 2027):** In `public/besuch.html` ist die Stelle mit `ANFAHRT` markiert. Dort steht auch, welche Sätze dann wegfallen. Dazu den Absatz im Bereich `#umzug` der Startseite, das JSON-LD und die Kalenderdatei anpassen.
+
+**Fotos austauschen:** Datei in `public/images/galerie/` mit gleichem Namen ersetzen (`2024-2.webp`, Hochformat 3:4, gern 1200 × 1600 oder größer). Mehr ist nicht nötig, die Ausschnitte macht das CSS. Browser behalten das alte Bild bis zu einer Woche.
+
+**Foto ergänzen:** als `<Jahr>-<Nr>.webp` ablegen, in `config.js` bei `GALLERY` eine Beschreibung anhängen, `node tools/bausteine.mjs` ausführen und die Zahl „18 Bilder“ in `index.html` und `galerie.html` ändern.
+
+**Vorschaubild zum Teilen:** 1200 × 630. Ein neues Bild braucht einen neuen Dateinamen, sonst zeigt WhatsApp das alte.
+
+**Flatterband:** wird mit `node tools/flatterband.mjs` gerechnet.
+
+## Prüfen
+
+```bash
+node tools/check.mjs          # Eventdaten, Links, Bilder, Bausteine, Sicherheitsregeln
+node tools/hoehentest.mjs     # Seite springt am Handy nicht (braucht Playwright)
+node tools/vorschau.mjs       # Seite lokal ansehen, verhält sich wie Cloudflare. Der Newsletter ist dort nur eine Attrappe
 ```
 
-Schriften, Logos und Galerie-Bilder liegen lokal in `public/fonts/` und `public/images/`. Die Seite lädt beim Aufruf nichts von Dritten nach (so steht es auch in der Datenschutzerklärung, Punkt 5). Die E-Mail-Vorlagen laden ihr Logo mit voller Adresse von der eigenen Domain (`/images/brand/logo-mail.png`) und nutzen nur System-Schriften.
+Die ersten beiden laufen bei jedem Push als GitHub Action.
 
-### Galerie-Bilder ergänzen
-
-1. Bild als `<Jahr>-<Nr>.webp` (Anzeige) und `<Jahr>-<Nr>.jpg` (Link „Bild in voller Größe öffnen“) nach `public/images/galerie/` legen, Hochformat 3:4.
-2. In `public/js/modules/config.js` in `GALLERY_SOURCE` beim Jahr unter `images` eine kurze Bildbeschreibung anhängen bzw. ein neues Jahr eintragen. Die Zahl der Beschreibungen ist die Zahl der Bilder; sie werden als alt-Text vorgelesen.
-3. Optional: Vorschaubild im Abschnitt „Galerie“ in `public/index.html` tauschen (`data-gallery-year`, `data-gallery-index` ab 0) und die Zahl im Button „Alle 18 Bilder ansehen“ anpassen.
-4. `node tools/check.mjs` ausführen.
-
-### Eventdaten ändern
-
-Maßgeblich ist `EVENT_CONFIG` in `public/js/modules/config.js`. Dieselben Daten stehen noch in `public/index.html` (Texte, Meta-Tags, JSON-LD), `public/404.html`, `public/schattenschreck-<Jahr>.ics`, `functions/dashboard.js`, `email-templates/willkommen.html` und oben in dieser README. Erst `config.js` ändern, dann `node tools/check.mjs` ausführen: Das Skript listet jede Stelle auf, die noch nicht passt. Es läuft auch bei jedem Push als GitHub Action.
-
-### Wann das Tor kommt
+## Wann das Tor kommt
 
 | Fall | Tor |
 |---|---|
 | Startseite neu öffnen | ja |
-| Startseite aktualisieren (auch mit `#galerie` in der Adresse oder nach einer Unterseite) | ja, die Seite springt nach oben, der Anker verschwindet |
-| Rückkehr von Impressum, Datenschutz, Login, Dashboard, 404 oder Newsletter-Danke (Link, Logo, Zurück) | nein, bei „Zurück“ an der alten Stelle |
-| Zurück/Vor im Browser | nein |
-| Link direkt zu einem Bereich (`/#newsletter`) | nein |
+| Startseite aktualisieren (auch mit Anker oder nach einer Unterseite) | ja, die Seite springt nach oben |
+| Rückkehr von einer Unterseite, Zurück/Vor im Browser | nein |
+| Link direkt zu einem Bereich (`/#newsletter`, `/umzug`) | nein |
 | `prefers-reduced-motion` | nein |
 
-Unterseiten setzen dafür mit `js/unterseite.js` den Merker `schattenschreck_von_unterseite` in `sessionStorage`, `js/intro-preflight.js` liest und löscht ihn. Jede neue Unterseite braucht das Skript im `<head>` (`check.mjs` meldet, wenn es fehlt). Dauer und Mindest-Bildrate stehen in `INTRO_CONFIG` in `config.js`: Unter 40 Bildern pro Sekunde fällt zuerst der vordere, dann der hintere Nebel weg.
+Unterseiten setzen dafür mit `js/unterseite.js` einen Merker in `sessionStorage`, `js/intro-preflight.js` liest und löscht ihn. Dauer und Mindest-Bildrate stehen in `INTRO_CONFIG` in `config.js`.
 
-### Feste Fensterhöhe
+## Feste Fensterhöhe
 
-Am Handy klappt die Adressleiste beim Scrollen ein und aus. In manchen Browsern ändern sich dabei `vh`, `svh`, `dvh` und `max-height` im `@media`, der Hero würde springen. `js/intro-preflight.js` misst die Werte darum einmal vor dem ersten Bild und setzt auf `<html>` die Variablen `--vh-100`, `--svh-100`, `--dvh-100` (entsprechen `100vh`, `100svh`, `100dvh` beim Laden), `--stable-h` (für das Tor) und bei flachen Fenstern die Klasse `is-h560`. Neu gemessen wird nur bei neuer Breite (Drehen), am PC mit Maus auch bei neuer Höhe.
-
-Im CSS der Startseite also nie direkt `vh`, `svh`, `dvh` oder `max-height` im `@media` verwenden (`check.mjs` meldet es). Den Test im Browser startet man so:
-
-```bash
-npm install --no-save playwright && npx playwright install chromium
-node tools/hoehentest.mjs
-```
-
-### JavaScript-Module
-
-- Neues Modul: Datei in `public/js/modules/` anlegen, in `main.js` importieren und in `index.html` eine `modulepreload`-Zeile ergänzen (`check.mjs` meldet, wenn sie fehlt).
-- Importe nur in eine Richtung, nie im Kreis: `config`/`utils` → `state` → `overlays` → alles andere.
-- CSS und JS werden mit `must-revalidate` ausgeliefert (`_headers`), damit nach einem Deploy nie alte und neue Module gemischt laufen.
+Am Handy klappt die Adressleiste beim Scrollen ein und aus. In manchen Browsern ändern sich dabei `vh`, `svh`, `dvh` und `max-height` im `@media`, die Seite würde springen. `js/fenster.js` misst die Werte darum einmal vor dem ersten Bild und setzt `--vh-100`, `--svh-100`, `--dvh-100`, `--stable-h` und bei flachen Fenstern die Klasse `is-h560`. Neu gemessen wird nur beim Drehen, am PC auch bei neuer Höhe. Im CSS der Webseite nur diese Werte benutzen.
 
 ## Konfiguration in Cloudflare
 
@@ -133,7 +86,7 @@ Die ausgegebene Zeile in `USERS` einfügen. Wer aus `USERS` entfernt wird, ist s
 
 ## Newsletter (Brevo)
 
-Das Formular auf der Startseite (zwischen Galerie und FAQ, in der Navigation als „Newsletter“ verlinkt) schickt Vorname, E-Mail und Einwilligung an `/api/newsletter`. Die Function prüft Herkunft (Origin), Eingaben und das versteckte Honeypot-Feld und ruft dann `POST https://api.brevo.com/v3/contacts/doubleOptinConfirmation` auf. Brevo verschickt die Bestätigungsmail; erst nach dem Klick landet der Kontakt in der Liste und wird auf `/newsletter-danke.html` (gleiche Domain wie die Anfrage) weitergeleitet.
+Das Formular auf der Startseite (`/#newsletter`) schickt Vorname, E-Mail und Einwilligung an `/api/newsletter`. Die Function prüft Herkunft (Origin), Eingaben und das versteckte Honeypot-Feld und ruft dann `POST https://api.brevo.com/v3/contacts/doubleOptinConfirmation` auf. Brevo verschickt die Bestätigungsmail; erst nach dem Klick landet der Kontakt in der Liste und wird auf `/newsletter-danke.html` (gleiche Domain wie die Anfrage) weitergeleitet.
 
 Einmalig in Brevo einrichten:
 
@@ -145,11 +98,9 @@ Einmalig in Brevo einrichten:
 
 Wird eine Vorlage im Repo geändert, muss ihr Inhalt in Brevo neu eingefügt werden, das passiert nicht automatisch.
 
-Hinweis: Wird der Abschnitt in der Datenschutzerklärung (Punkt 8) geändert, etwa weil das Öffnungs-/Klick-Tracking in Brevo abgeschaltet wird, den Text entsprechend anpassen.
-
 ## Cookie-Einwilligung
 
-`public/js/modules/consent.js` speichert die Entscheidung mit Zeitstempel in `localStorage` (`schattenschreck_cookie_consent_v2`) und fragt nach 12 Monaten neu (`CONSENT_MONTHS` in `config.js`). Alte v1-Einträge werden beim nächsten Besuch übernommen, die 12 Monate zählen dann ab diesem Tag. Der Google Tag Manager lädt nur nach Zustimmung. Google Analytics 4 (`G-ETWRR52YNY`) läuft als Tag **im Tag Manager**: kein eigenes gtag-Skript in den Code einbauen, sonst wird doppelt gezählt. Beim Widerruf werden `_ga` und `_ga_*` gelöscht und Google Analytics abgeschaltet. Auf `/impressum` und `/datenschutz` erscheint der Banner nicht von selbst. Schlüssel, Dauer und gespeicherte Daten stehen in `public/datenschutz.html` (Punkt 3, 4 und 9): bei Änderungen beides anpassen, auch das Stand-Datum.
+`public/js/modules/consent.js` speichert die Entscheidung mit Zeitstempel in `localStorage` (`schattenschreck_cookie_consent_v2`) und fragt nach 12 Monaten neu (`CONSENT_MONTHS` in `config.js`). Alte v1-Einträge werden beim nächsten Besuch übernommen, die 12 Monate zählen dann ab diesem Tag. Der Google Tag Manager lädt nur nach Zustimmung. Google Analytics 4 (`G-ETWRR52YNY`) läuft als Tag **im Tag Manager**: kein eigenes gtag-Skript in den Code einbauen, sonst wird doppelt gezählt. Beim Widerruf werden `_ga` und `_ga_*` gelöscht und Google Analytics abgeschaltet. Der Banner kommt erst nach dem Intro und dem ersten Scrollen oder Tippen. Auf Seiten mit `data-banner="ruhig"` am `<body>` (Impressum, Datenschutz, Danke) kommt er nicht von selbst. Schlüssel, Dauer und gespeicherte Daten stehen in `public/datenschutz.html` (Punkt 3, 4 und 9): bei Änderungen beides anpassen, auch das Stand-Datum.
 
 ## Schutz gegen zu viele Versuche (optional, D1)
 
@@ -202,8 +153,8 @@ Wer wo steht, gehört nicht in dieses öffentliche Repo, sondern in die Cloudfla
   "beispiel@mail.de": {
     "zone": "huette",
     "post": "Gartenhütte",
-    "slot": "18:00–22:00 Uhr",
-    "tasks": ["Kostüm und Maske testen", "Posten 17:00 Uhr beziehen", "Funk/Handy-Check mit Team"]
+    "slot": "18:00 bis 22:00",
+    "tasks": ["Kostüm und Maske testen", "Posten beziehen", "Funk/Handy-Check mit Team"]
   }
 }
 ```
@@ -216,8 +167,9 @@ Das Abhaken von Aufgaben wird nur im Browser gespeichert (localStorage), nicht a
 
 ## Lokal testen
 
+Mit Newsletter, Login und Dashboard:
+
 ```bash
-node tools/check.mjs
 npx wrangler pages dev public
 ```
 

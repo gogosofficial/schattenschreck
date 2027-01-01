@@ -31,19 +31,19 @@ Technik dazu:
 ## Checkliste
 
 - [x] Sicherung, Plan
-- [ ] Grundlagen: Farben, Schrift, Raster, Kopf, Fuß, Menü
-- [ ] Startseite, Intro
-- [ ] Prüfrunde 1
-- [ ] /besuch, /galerie, /ueber-uns, /mitmachen, /umzug
-- [ ] Impressum, Datenschutz, Danke, 404, Login, Dashboard, Mails
+- [x] Grundlagen: Farben, Schrift, Raster, Kopf, Fuß, Menü
+- [x] Startseite, Intro
+- [x] Prüfrunde 1
+- [x] /besuch, /galerie, /ueber-uns, /mitmachen, /umzug
+- [x] Impressum, Datenschutz, Danke, 404, Login, Dashboard, Mails
 - [ ] Prüfrunde 2
-- [ ] Repo aufräumen, README, CLAUDE.md
+- [x] Repo aufräumen, README, CLAUDE.md
 - [ ] Prüfrunde 3
 - [ ] Nach `main`, Live-Seite geprüft
 
 ## Prüfrunden
 
-Noch keine.
+**Runde 1 (Startseite):** 5 neue Prüfer. Behoben: Ortsschild lief bei 1024 über, Überschrift lag bei 768 auf Text, harte Kante am Foto bei 1920, lose Bandstücke (jetzt läuft das Band von Foto zu Foto), viel leeres Schwarz im „Weg“, Cookie-Banner verdeckte Datum und Ort (kommt jetzt erst nach dem ersten Scrollen und ist kleiner), lange Mail-Adresse sprengte die Erfolgsmeldung, „Zurück“ landete falsch, Tor blieb stehen, wenn ein Skript hängt, mehrere Texte genauer. Nicht übernommen: andere Überschrift statt „Mehr als nur Erschrecken“ (mag Paul), WhatsApp und Instagram nur einmal (steht so im Auftrag).
 
 ## Offen für Paul
 

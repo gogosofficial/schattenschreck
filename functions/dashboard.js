@@ -1,9 +1,10 @@
 import { readSession } from "../lib/auth.js";
 
 /* ====== HIER ANPASSEN ====================================================== */
-const EVENT = "Sonntag, 31.10.2027 · Einlass 18:00–20:00 Uhr · Wardersee";
+const EVENT = "Sonntag, 31.10.2027 · ab 18:30 Uhr · Bad Segeberg";
 // Für die Statusanzeige „Noch X Tage“ (gleiches Datum wie auf der Webseite)
-const EVENT_START = "2027-10-31T18:00:00+01:00";
+const EVENT_START = "2027-10-31T18:30:00+01:00";
+// Nur intern für „Event läuft“ und „Event vorbei“, öffentlich gibt es keine Endzeit
 const EVENT_END = "2027-10-31T23:00:00+01:00";
 
 // Zonen im Garten (x, y, Breite, Höhe auf einer 600×360-Karte)
@@ -86,8 +87,8 @@ export async function onRequestGet({ request, env }) {
 
   const html = `<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#090909"><meta name="color-scheme" content="dark">
-<title>Dashboard — Schattenschreck</title>
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0d0a0a"><meta name="color-scheme" content="dark">
+<title>Dashboard | Schattenschreck</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/app.css">
