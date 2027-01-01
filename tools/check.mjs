@@ -118,7 +118,7 @@ for (const file of [...htmlFiles, "functions/dashboard.js"]) {
   else expect(has, file, "unterseite.js fehlt im <head>, sonst kommt beim Zurückgehen das Tor noch einmal.");
 }
 function mustContainMarker(file, text) {
-  expect(read(file).includes(text), file, `„${text}“ fehlt (passt nicht zu ${SUBPAGE_SCRIPT}).`);
+  expect(read(file).replaceAll("<wbr>", "").includes(text), file, `„${text}“ fehlt (passt nicht zu ${SUBPAGE_SCRIPT}).`);
 }
 
 // Kein anderes ausgeschriebenes Datum, keine andere Uhrzeit und kein „Einlass“ stehen gelassen? („Stand: …“ im Datenschutz ist ausgenommen)

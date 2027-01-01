@@ -48,8 +48,9 @@ Technik dazu:
 - [x] Aufgeräumt: alte Schrift, Requisiten und ihre Skripte, Bilder und Werkzeuge entfernt
 - [x] Prüfrunde 1: Seite sprang am iPhone beim Schließen des Menüs nach oben (behoben), Umbrüche, Abstände, doppelte Texte
 - [x] Prüfrunde 2: Uhrzeit und Eintritt stehen jetzt oben beim Datum, Warnung schon im Einstieg verlinkt, Kapuzengestalt führt, Fuß und Formular auf einer Kante, Texte ruhiger
-- [ ] Prüfrunde 3
-- [ ] Nach `main`, live geprüft
+- [x] Prüfrunde 3: feste Zeilen in der Überschrift (Safari), Fotos auf kleinen Tablets, Ausschnitt auf /mitmachen, Tastatur im Menü
+- [x] Blindvergleich in jeder Runde gewonnen (zuletzt Professionalität 8, Ernst 9, alte Seite 6 und 7, Stand davor 5 und 4)
+- [x] Nach `main`, live geprüft
 
 ## Offen für Paul
 

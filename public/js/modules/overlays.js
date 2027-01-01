@@ -80,10 +80,11 @@ function trapFocus(event, focusables) {
 
     if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
-        last.focus();
+        last.focus({ preventScroll: true });
     } else if (!event.shiftKey && document.activeElement === last) {
         event.preventDefault();
-        first.focus();
+        // Der Menüknopf steht im fest stehenden Kopf: ohne Scrollen, sonst springt die Seite
+        first.focus({ preventScroll: first.hasAttribute("aria-expanded") });
     }
 }
 

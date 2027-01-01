@@ -8,7 +8,7 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: max(560px, min(960px, var(--svh-100) - var(--kopf-h) - 14px));
+    min-height: max(560px, min(860px, var(--svh-100) - var(--kopf-h) - 14px));
     overflow: hidden;
     overflow: clip;
 }
@@ -41,12 +41,12 @@
 
 .start-text {
     position: relative;
-    padding-block: 28px clamp(28px, 4vw, 56px);
+    padding-block: clamp(28px, 2.6vw, 48px);
 }
 
 .start-wann { margin: 0 0 clamp(10px, 1.2vw, 18px); font-weight: 500; }
 .start-wann > span { display: block; }
-.start h1 { max-width: 7.6em; }
+.start h1 { white-space: nowrap; } /* feste Zeilen, Safari misst die Schrift etwas breiter */
 
 .start-satz {
     max-width: 30rem;
@@ -77,7 +77,7 @@
 html:not(.js-enabled) .countdown { display: none; }
 
 /* Am Handy ein Foto, oben hell genug, unter der Schrift fast schwarz */
-@media (max-width: 600px) {
+@media (max-width: 560px) {
     .start .knopf { flex: 1 1 auto; padding-inline: 16px; }
     .start-text { isolation: isolate; }
     .start-text::before { content: ""; position: absolute; inset: -48px calc(-1 * var(--rand)) 0; z-index: -1; background: linear-gradient(var(--grund-0), var(--grund-70) 110px); }
@@ -96,7 +96,8 @@ html:not(.js-enabled) .countdown { display: none; }
 }
 
 /* Auf dem Tablet zwei Streifen, sonst liegt die Überschrift auf einer harten Kante */
-@media (min-width: 601px) and (max-width: 920px) {
+@media (min-width: 561px) and (max-width: 920px) {
+    .start-nebel { opacity: 0.25; }
     .start-fotos { grid-template-columns: 3fr 2fr; width: 54%; }
     .start-fotos img:nth-child(1) { display: none; }
 }
@@ -300,7 +301,7 @@ html:not(.js-enabled) .anmeldung form { display: none; }
     .anmeldung-kasten { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 620px) {
     .umzug-raster,
     .erlebnis { grid-template-columns: 1fr; }
     .umzug-text,

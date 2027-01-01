@@ -146,7 +146,7 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
     gap: 10px;
 }
 
-@media (min-width: 721px) {
+@media (min-width: 621px) {
     .jahrgang-kopf { position: sticky; top: calc(var(--kopf-h) + 24px); }
 }
 
@@ -179,7 +179,7 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
 .liste h2 { font-size: var(--s-h3); font-weight: 500; line-height: 1.15; letter-spacing: 0; }
 
 /* ---------- Impressum, Datenschutz: nur zum Lesen gemacht ---------- */
-.recht-lang h1 { font-size: min(8.6vw, var(--s-h2)); }
+.recht-lang h1 { font-size: min(8.6vw, var(--s-h1)); } /* ein langes Wort in einer Zeile */
 .recht-text { max-width: 40rem; margin-top: 28px; line-height: 1.65; }
 
 .recht-text h2,
@@ -197,7 +197,8 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
 .recht-text li + li { margin-top: 6px; }
 .recht-text address { margin-bottom: 1em; font-style: normal; }
 .recht-text a { overflow-wrap: anywhere; }
-.recht-text code { font-size: 0.94em; }
+.recht-text code { font: inherit; }
+html:not(.js-enabled) [data-cookie-settings] { display: none; }
 .recht-wichtig { margin: 28px 0; padding: 20px 22px; border: 1px solid var(--rot); }
 .recht-wichtig h3 { margin-top: 0; }
 .recht-stand { color: var(--matt); }
@@ -258,12 +259,12 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
     .jahrgang-bilder .bild:first-child { grid-column: 1 / -1; }
 }
 
-@media (min-width: 721px) and (max-width: 1040px) {
+@media (min-width: 621px) and (max-width: 1040px) {
     .besuch-kopf > div:first-child { grid-column: 1 / 9; }
     .besuch-kopf .eckdaten { grid-template-columns: repeat(2, minmax(min-content, 1fr)); justify-content: start; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 620px) {
     .besuch-kopf,
     .zweispaltig,
     .danke { grid-template-columns: minmax(0, 1fr); }
@@ -280,6 +281,7 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
     .besuch-warnung { margin-top: 0; }
     .zweispaltig h2 { max-width: none; }
     .besuch-foto img { aspect-ratio: 3 / 2; object-position: 50% 24%; }
+    .mitmachen-foto img { aspect-ratio: 1; object-position: 50% 30%; }
     .besuch-kopf .knopf { flex: 1 1 100%; }
     .knoepfe .knopf { flex: 1 1 auto; }
     .warnung { grid-template-columns: 1fr; gap: 12px; }
