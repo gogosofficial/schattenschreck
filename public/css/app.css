@@ -200,7 +200,7 @@ button, input { font: inherit; color: inherit; }
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .field input:hover { border-color: var(--border-strong); }
-.field input:focus { border-color: var(--red-hover); outline: none; box-shadow: 0 0 0 3px rgba(198, 26, 37, 0.22); }
+.field input:focus { border-color: var(--warn); outline: 3px solid var(--warn); outline-offset: 0; }
 .field input[aria-invalid="true"] { border-color: var(--error); }
 .field-err { margin: 6px 0 0; color: var(--error); font-size: 13px; }
 .field-err:empty { display: none; }

@@ -21,6 +21,9 @@ export function initGallery() {
     if (!modal || !triggers.length) return;
 
     const track = document.getElementById("galleryTrack");
+    track.tabIndex = 0;
+    track.setAttribute("role", "group");
+    track.setAttribute("aria-label", "Bilder");
     const counter = document.getElementById("galleryCounter");
     const prev = document.getElementById("galleryPrev");
     const next = document.getElementById("galleryNext");
@@ -29,7 +32,19 @@ export function initGallery() {
 
     // „Zurück“ am Handy schließt das Bild statt die Seite zu verlassen: Beim Öffnen kommt ein Eintrag in den Verlauf
     let inHistory = false;
+    let goingBack = false; // selbst ausgelöst, das popstate dazu kommt erst etwas später
+    function pushEntry() {
+        // Ohne Anker, sonst springt der Browser beim Zurückgehen wieder an den Anfang des Jahres
+        window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+        window.history.pushState({ bild: true }, "");
+        inHistory = true;
+    }
     window.addEventListener("popstate", () => {
+        if (goingBack) {
+            goingBack = false;
+            if (state.openOverlay === dialog) pushEntry();
+            return;
+        }
         if (!inHistory) return;
         inHistory = false;
         if (state.openOverlay === dialog) closeOverlay(true);
@@ -37,6 +52,7 @@ export function initGallery() {
     dialog.onClose = (restoreFocus) => {
         if (inHistory) {
             inHistory = false;
+            goingBack = true;
             window.history.back();
         }
         if (restoreFocus && canReceiveFocus(dialog.lastTrigger)) dialog.lastTrigger.focus({ preventScroll: true });
@@ -110,8 +126,7 @@ export function initGallery() {
             if (event.ctrlKey || event.metaKey || event.shiftKey) return; // In neuem Tab öffnen bleibt möglich
             event.preventDefault();
             openOverlay(dialog, trigger);
-            window.history.pushState({ bild: true }, "");
-            inHistory = true;
+            if (!goingBack) pushEntry();
             show(images.findIndex((image) => image.id === trigger.dataset.bild), false);
         });
     });

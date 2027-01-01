@@ -36,7 +36,7 @@ Technik dazu:
 - [x] Prüfrunde 1
 - [x] /besuch, /galerie, /ueber-uns, /mitmachen, /umzug
 - [x] Impressum, Datenschutz, Danke, 404, Login, Dashboard, Mails
-- [ ] Prüfrunde 2
+- [x] Prüfrunde 2
 - [x] Repo aufräumen, README, CLAUDE.md
 - [ ] Prüfrunde 3
 - [ ] Nach `main`, Live-Seite geprüft
@@ -45,7 +45,12 @@ Technik dazu:
 
 **Runde 1 (Startseite):** 5 neue Prüfer. Behoben: Ortsschild lief bei 1024 über, Überschrift lag bei 768 auf Text, harte Kante am Foto bei 1920, lose Bandstücke (jetzt läuft das Band von Foto zu Foto), viel leeres Schwarz im „Weg“, Cookie-Banner verdeckte Datum und Ort (kommt jetzt beim ersten Scrollen, spätestens nach 8 Sekunden, und ist kleiner), lange Mail-Adresse sprengte die Erfolgsmeldung, „Zurück“ landete falsch, Tor blieb stehen, wenn ein Skript hängt, mehrere Texte genauer. Nicht übernommen: andere Überschrift statt „Mehr als nur Erschrecken“ (mag Paul), WhatsApp und Instagram nur einmal (steht so im Auftrag).
 
+**Runde 2 (Unterseiten):** 5 neue Prüfer, kein schwerer Fund. Behoben: „Zurück“ am Handy schließt jetzt das große Bild, Seiten ragen bei stark vergrößerter Schrift nicht mehr heraus, harte Kante im Himmel kurzer Seiten, Datum brach ungünstig um, zweites Foto auf /mitmachen, Loch im Raster 2025, Menü und Banner im Querformat, Plakat-Text sagt jetzt auch, was Schattenschreck ist, Lageplan im Dashboard passt aufs Handy, Mail-Fußzeile größer. Nicht übernommen: „Coming soon“ streichen (Text von Paul). Lighthouse mobil: Leistung 96 bis 100, alles andere 100.
+
 ## Offen für Paul
+
+- Mitmachen: Gibt es ein Mindestalter für Live-Erschrecker, Proben, und wie geht es nach dem Formular weiter? Besuch: Brauchen Kinder eine Begleitung?
+- Die Zonen im Team-Dashboard (`ZONES` in `functions/dashboard.js`) zeigen noch den alten Platz.
 
 - Adresse, Anfahrt, Parken, Barrierefreiheit, Dauer der Runde und Regelung bei schlechtem Wetter (kommen im Sommer 2027).
 - Die beiden Mail-Vorlagen müssen nach dem Umbau in Brevo neu eingefügt werden.

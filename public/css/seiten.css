@@ -124,6 +124,7 @@
     margin-top: clamp(56px, 8vw, 112px);
 }
 
+html:not(.js-enabled) .mitnehmen button { display: none; }
 .mitnehmen h2 { flex: 1 1 100%; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); }
 .mitnehmen p { margin: 0 0 14px; flex: 1 1 100%; }
 .mitnehmen [role="status"]:empty { display: none; }
