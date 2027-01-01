@@ -50,10 +50,10 @@ export const GALLERY = {
 
 /* ---- Intro ---- */
 export const INTRO_CONFIG = {
-    waitMs: 700, // So lange steht das geschlossene Tor, dann geht es von selbst auf
-    durationMs: 3300, // Dauer der Fahrt durchs Tor
-    revealFrom: 0.8, // Ab hier (0 bis 1) blendet das Tor in die Seite über
-    minFps: 40 // Darunter fällt zuerst der vordere, dann der hintere Nebel weg
+    // Dauer und Kurven der Fahrt stehen in css/intro.css
+    rushMs: 500, // Nach Tippen, Scrollen oder einer Taste ist das Tor in dieser Zeit durch
+    probeMs: 250, // So lange wird die Bildrate jeweils gemessen
+    minFps: 42 // Darunter fällt zuerst der vordere, dann der hintere Nebel weg
 };
 
 // Muss zum Breakpoint in css/bausteine.css passen

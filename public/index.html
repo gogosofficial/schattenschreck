@@ -45,12 +45,11 @@
     <link rel="modulepreload" href="/js/modules/config.js">
     <link rel="modulepreload" href="/js/modules/intro.js">
     <link rel="modulepreload" href="/js/modules/state.js">
-    <link rel="modulepreload" href="/js/modules/utils.js">
     <link rel="modulepreload" href="/js/modules/newsletter.js">
-    <link rel="modulepreload" href="/js/modules/schreck.js">
     <link rel="modulepreload" href="/js/modules/seite.js">
     <link rel="modulepreload" href="/js/modules/consent.js">
     <link rel="modulepreload" href="/js/modules/overlays.js">
+    <link rel="modulepreload" href="/js/modules/utils.js">
     <link rel="modulepreload" href="/js/modules/gallery.js">
     <link rel="modulepreload" href="/js/modules/images.js">
     <link rel="modulepreload" href="/js/modules/navigation.js">
@@ -84,8 +83,8 @@
 
 <body id="top">
     <!-- Intro: das Tor (js/modules/intro.js) -->
-    <div class="intro-screen" id="introScreen" role="region" aria-label="Intro Schattenschreck">
-        <div class="tor-camera" id="torCamera" aria-hidden="true">
+    <div class="intro-screen" id="introScreen" aria-hidden="true">
+        <div class="tor-camera" id="torCamera">
             <div class="tor-hintergrund"></div>
             <div class="tor-nebel tor-nebel-hinten" id="torNebelHinten"></div>
             <div class="tor">
@@ -98,12 +97,11 @@
             </div>
             <div class="tor-nebel tor-nebel-vorne" id="torNebelVorne"></div>
         </div>
-        <div class="tor-schatten" aria-hidden="true"></div>
+        <div class="tor-schatten"></div>
 
         <div class="intro-logo-wrap" id="introLogo">
-            <img class="intro-logo" src="/images/brand/logo-quer.svg" alt="Schattenschreck Horror" width="2567" height="464" decoding="async" fetchpriority="high">
+            <img class="intro-logo" src="/images/brand/logo-quer.svg" alt="" width="2567" height="464" decoding="async" fetchpriority="high">
         </div>
-        <button type="button" class="intro-open" id="introOpenButton">Überspringen</button>
     </div>
 
     <!-- bau:kopf -->
@@ -161,35 +159,31 @@
 
             <div class="rahmen start-text">
                 <h1>Da steht jemand <br>im Nebel.</h1>
-                <p class="start-satz">Schattenschreck ist ein Horror-Event an Halloween. Du läufst durch, wir warten schon.</p>
-                <p class="start-daten">
-                    <span><time datetime="2027-10-31">Sonntag, 31. Oktober 2027</time></span>
-                    <span>ab <time datetime="18:30">18:30 Uhr</time> in Bad Segeberg</span>
-                    <span>Kostenlos und ohne Ticket</span>
-                </p>
-                <div class="start-wege">
-                    <a class="knopf" href="#newsletter">Erinnern lassen</a>
-                    <a class="textlink" href="/besuch" id="besuch">Dein Besuch</a>
+                <p class="start-satz">Ein Horror-Event an Halloween. Du läufst durch, wir warten schon.</p>
+                <div class="start-wann">
+                    <p class="start-daten">
+                        <span><time datetime="2027-10-31">Sonntag, 31. Oktober 2027</time></span>
+                        <span>ab <time datetime="18:30">18:30 Uhr</time> in Bad Segeberg</span>
+                        <span>Kostenlos und ohne Ticket</span>
+                    </p>
+                    <div class="start-wege">
+                        <a class="knopf" href="#newsletter">Erinnern lassen</a>
+                        <a class="textlink" href="/besuch" id="besuch">Dein Besuch</a>
+                    </div>
+                </div>
+
+                <div class="countdown" id="countdown">
+                    <p class="countdown-zahlen" id="countdownZahlen" aria-hidden="true">
+                        <span class="countdown-tage"><b id="days"></b> <i>Tage</i></span>
+                        <span><b id="hours"></b> <i>Std.</i></span>
+                        <span><b id="minutes"></b> <i>Min.</i></span>
+                        <span><b id="seconds"></b> <i>Sek.</i></span>
+                    </p>
+                    <p class="countdown-text" id="countdownText" hidden></p>
                 </div>
             </div>
 
-            <!-- Flatterband mit Countdown -->
-            <div class="sperre">
-                <div class="sperre-band band-straff" aria-hidden="true"></div>
-                <div class="rahmen">
-                    <div class="countdown" id="countdown">
-                        <p class="countdown-zahlen" id="countdownZahlen" aria-hidden="true">
-                            <span class="countdown-noch">Noch</span>
-                            <span><b id="days">–</b> <i>Tage</i></span>
-                            <span><b id="hours">–</b> <i>Std.</i></span>
-                            <span><b id="minutes">–</b> <i>Min.</i></span>
-                            <span><b id="seconds">–</b> <i>Sek.</i></span>
-                        </p>
-                        <p class="countdown-text" id="countdownText" hidden></p>
-                        <noscript><p class="countdown-text">Wir sehen uns am 31. Oktober 2027.</p></noscript>
-                    </div>
-                </div>
-            </div>
+            <div class="sperre band-straff" aria-hidden="true"></div>
         </section>
 
         <!-- 2. Der Umzug. /umzug leitet hierher, für Leute vor dem Plakat in Wardersee -->
@@ -203,6 +197,7 @@
                         <p class="schild-neu"><svg viewBox="0 0 24 34" width="24" height="34" aria-hidden="true"><path d="M12 2v32M2 13L12 2l10 11"/></svg><span class="nur-vorlesen">Neuer Ort: </span>Bad Segeberg</p>
                         <p class="schild-alt"><span class="nur-vorlesen">Nicht mehr in </span>Wardersee</p>
                     </div>
+                    <p class="schild-zusatz">31. Oktober 2027, ab 18:30&nbsp;Uhr <span>Eintritt kostenlos</span></p>
                     <div class="schild-band" aria-hidden="true">
                         <div class="riss" data-riss><div><img src="/images/band/umzug.svg" alt="" width="1000" height="560" decoding="async"></div></div>
                     </div>
@@ -214,10 +209,8 @@
                 </figure>
 
                 <div class="umzug-text">
-                    <p class="umzug-gross">Vier Jahre lang standen wir in einem Garten in Wardersee. Nach Halloween 2026 war klar: Der Platz reicht nicht mehr.</p>
-                    <p>In Bad Segeberg wird Schattenschreck deutlich größer als in allen Jahren davor. Die genaue Adresse und die Anfahrt stehen ab Sommer 2027 unter <a href="/besuch">Dein Besuch</a>.</p>
-                    <p class="umzug-plakat">Du stehst gerade in Wardersee vor unserem Plakat? Das Horror-Event an Halloween ist hier nicht mehr. Komm am 31.&nbsp;Oktober 2027 ab 18:30&nbsp;Uhr nach Bad Segeberg, Eintritt kostenlos.</p>
-                    <a class="textlink" href="#newsletter">Adresse per Mail bekommen</a>
+                    <p class="umzug-gross">In Wardersee war der Platz zu klein. In Bad Segeberg wird Schattenschreck deutlich größer.</p>
+                    <p>Die genaue Adresse verraten wir im Sommer 2027. <a class="am-stueck" href="#newsletter">Adresse per Mail bekommen</a></p>
                 </div>
             </div>
         </section>
@@ -231,7 +224,7 @@
                         <div class="station-foto foto" data-zug="0,-0.03"><img src="/images/galerie/2023-3.webp" alt="Dichter weißer Nebel zieht über Gartenzaun und Holzkreuze" width="600" height="800" loading="lazy" decoding="async"></div>
                         <div class="station-text">
                             <h3>Nebel</h3>
-                            <p>Der Nebel ist so dicht, dass du Zaun und Kreuze erst spät siehst. Dazu flackert das Licht. Bei Epilepsie oder Asthma lies vorher bitte <a href="/besuch#warnung">unseren Hinweis</a>.</p>
+                            <p>So dicht, dass du Zaun und Kreuze erst spät siehst. Dazu flackert das Licht. Epilepsie oder Asthma? Lies bitte <a href="/besuch#warnung">unseren Hinweis</a>.</p>
                         </div>
                         <img class="band band-1" src="/images/band/abwaerts.svg" alt="" width="900" height="420" loading="lazy" decoding="async" data-zug="0.05,0">
                     </li>
@@ -239,7 +232,7 @@
                         <div class="station-foto foto" data-zug="0,0.03"><img src="/images/galerie/2024-5.webp" alt="Verschwommene Gestalt mit Kapuze hält sich eine Klinge vors Gesicht, alles in Rot" width="600" height="800" loading="lazy" decoding="async"></div>
                         <div class="station-text">
                             <h3>Live-Erschrecker</h3>
-                            <p>Manche Figuren sind Puppen. Andere sind Leute aus unserem Team, und die warten, bis ihr nah genug dran seid.</p>
+                            <p>Manche Figuren sind Puppen. Andere warten, bis ihr nah genug dran seid.</p>
                         </div>
                         <img class="band band-2" src="/images/band/abwaerts-kurz.svg" alt="" width="600" height="220" loading="lazy" decoding="async" data-zug="-0.05,0">
                     </li>
@@ -269,7 +262,7 @@
                 <a class="textlink" href="/galerie">Alle 18 Bilder ansehen</a>
             </div>
             <ul class="streifen" tabindex="0" aria-label="Bilder aus vier Jahren, seitlich wischen">
-                <!-- bau:streifen 2026-1 2026-4 2025-2 2025-5 2024-4 2024-1 2023-1 2023-2 -->
+                <!-- bau:streifen 2026-1 2026-4 2025-2 2025-5 2024-4 2024-1 2023-1 -->
                     <li><a class="bild" href="/images/galerie/2026-1.webp" data-bild="2026-1"><img src="/images/galerie/2026-1.webp" alt="Skelett lehnt nachts am Gartenzaun, der Schädel halb rot, die Rippen von innen beleuchtet" width="600" height="800" loading="lazy" decoding="async"><span class="bild-jahr" aria-hidden="true">2026</span></a></li>
                     <li><a class="bild" href="/images/galerie/2026-4.webp" data-bild="2026-4"><img src="/images/galerie/2026-4.webp" alt="Zombiefigur mit leuchtendem Oberkörper und zerfetztem Gewand, daneben Absperrband" width="600" height="800" loading="lazy" decoding="async"><span class="bild-jahr" aria-hidden="true">2026</span></a></li>
                     <li><a class="bild" href="/images/galerie/2025-2.webp" data-bild="2025-2"><img src="/images/galerie/2025-2.webp" alt="Rose im roten Licht, dahinter Absperrband und eine Puppe im dunklen Garten" width="600" height="800" loading="lazy" decoding="async"><span class="bild-jahr" aria-hidden="true">2025</span></a></li>
@@ -277,7 +270,6 @@
                     <li><a class="bild" href="/images/galerie/2024-4.webp" data-bild="2024-4"><img src="/images/galerie/2024-4.webp" alt="Geisterfigur mit Totenschädel und zerrissenem weißem Tuch hängt am Pavillon" width="600" height="800" loading="lazy" decoding="async"><span class="bild-jahr" aria-hidden="true">2024</span></a></li>
                     <li><a class="bild" href="/images/galerie/2024-1.webp" data-bild="2024-1"><img src="/images/galerie/2024-1.webp" alt="Haus und Pavillon im roten Nebel unter dunkelblauem Abendhimmel" width="600" height="800" loading="lazy" decoding="async"><span class="bild-jahr" aria-hidden="true">2024</span></a></li>
                     <li><a class="bild" href="/images/galerie/2023-1.webp" data-bild="2023-1"><img src="/images/galerie/2023-1.webp" alt="Skelett steht hinter einem Eisenzaun, dahinter zieht roter Nebel am Haus vorbei" width="600" height="800" loading="lazy" decoding="async"><span class="bild-jahr" aria-hidden="true">2023</span></a></li>
-                    <li><a class="bild" href="/images/galerie/2023-2.webp" data-bild="2023-2"><img src="/images/galerie/2023-2.webp" alt="Zwei dunkle Gestalten im roten Nebel vor dem Haus, davor ein helles Licht am Boden" width="600" height="800" loading="lazy" decoding="async"><span class="bild-jahr" aria-hidden="true">2023</span></a></li>
 <!-- /bau:streifen -->
             </ul>
         </section>
@@ -340,14 +332,8 @@
         </section>
     </main>
 
-    <!-- Versteckter Schreckmoment (js/modules/schreck.js), ohne JavaScript nicht sichtbar -->
-    <div class="augen-platz">
-        <button class="augen" id="augen" type="button" aria-label="Da glimmt etwas hinter dem Zaun"><span></span><span></span></button>
-        <p class="nur-vorlesen" id="schreckText" role="status"></p>
-    </div>
-    <div class="schreck" id="schreck" aria-hidden="true" hidden>
-        <img data-src="/images/schreck.webp" alt="" width="420" height="560" decoding="async">
-    </div>
+    <!-- Zwei Augen hinter dem Zaun, reine Deko -->
+    <div class="augen" aria-hidden="true"><span></span><span></span></div>
 
     <!-- bau:fuss -->
     <footer class="fuss" id="footer">

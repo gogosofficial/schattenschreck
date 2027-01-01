@@ -20,7 +20,7 @@ const rows = [];
 
 async function open(width, height, { gate = false, touch = true, path = "/" } = {}) {
   const mobile = touch && browserType.name() !== "firefox" ? { isMobile: true, hasTouch: true } : {};
-  const context = await browser.newContext({ viewport: { width, height }, ...mobile });
+  const context = await browser.newContext({ viewport: { width, height }, ...mobile, bypassCSP: gate });
   await context.addInitScript((skipGate) => {
     if (skipGate) sessionStorage.setItem("schattenschreck_von_unterseite", "1");
     localStorage.setItem("schattenschreck_cookie_consent_v2", JSON.stringify({ choice: "denied", time: Date.now() }));
@@ -28,6 +28,7 @@ async function open(width, height, { gate = false, touch = true, path = "/" } = 
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date("2027-09-01T12:00:00Z")); // Sonst ändert der Countdown beim Messen seine Breite
   await page.goto(url + path, { waitUntil: "load" });
+  if (gate) await page.addStyleTag({ content: "* { animation-play-state: paused !important; }" }); // Das Tor hält an, damit man messen kann
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(400);
   return page;
@@ -60,7 +61,7 @@ async function resizeAndCompare(page, name, width, height, selectors) {
 }
 
 const START = [".start", ".start-foto img", ".start h1", ".start-satz", ".start-daten", ".start-wege", ".countdown", ".kopf", "#umzug", ".schild", "#erlebnis", "#galerie", "#newsletter", ".fuss"];
-const GATE = [".tor-camera", ".tor-hintergrund", ".tor", ".tor-schatten", ".intro-logo", "#introOpenButton"];
+const GATE = [".tor-camera", ".tor-hintergrund", ".tor", ".tor-schatten", ".intro-logo"];
 // Der schwarze Grund (#galleryModal) deckt absichtlich immer das ganze Fenster, gemessen wird der Inhalt
 const GALLERY = ["#galleryTrack", "#galleryNext", "#galleryClose", "#galleryTrack figure:first-child img"];
 // Unterseiten: feste Stellen von oben bis unten

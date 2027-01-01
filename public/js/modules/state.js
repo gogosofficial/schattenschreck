@@ -60,7 +60,7 @@ export function setBackgroundInert(value, { includeHeader = true } = {}) {
     setElementInert(mainElement, value);
     setElementInert(footerElement, value);
     setElementInert(cookieBanner, value);
-    document.querySelectorAll(".sprung, .augen-platz").forEach((el) => setElementInert(el, value));
+    setElementInert(document.querySelector(".sprung"), value);
 }
 
 export function isBackgroundInert() {

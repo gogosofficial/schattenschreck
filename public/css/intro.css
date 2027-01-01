@@ -1,7 +1,7 @@
 /* =========================================================
    INTRO: DAS TOR
-   Dunkler Umriss im Nebel. Bewegung setzt js/modules/intro.js, nur transform und opacity.
-   Die Werte hier zeigen das geschlossene Tor.
+   Dunkler Umriss im Nebel. html.tor-auf (js/intro-preflight.js) startet die Fahrt, zusammen 1,9 Sekunden.
+   Nur transform und opacity, damit sie auch läuft, während die Seite noch lädt.
 ========================================================= */
 
 .intro-screen {
@@ -13,7 +13,7 @@
     background: var(--nacht);
     perspective: 1200px;
     perspective-origin: 50% calc(var(--stable-h) * 0.66);
-    cursor: pointer;
+    cursor: default;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
@@ -22,11 +22,6 @@
 /* intro-pending kommt aus dem <head>: Das Tor steht ab dem ersten Bild */
 html.intro-pending .intro-screen,
 body.intro-active .intro-screen { display: block; }
-
-.intro-screen.is-skipping {
-    opacity: 0 !important;
-    transition: opacity 0.25s;
-}
 
 /* Höhe fest: Das Tor steht still, auch wenn die Adressleiste ein- oder ausklappt */
 .tor-camera {
@@ -132,20 +127,53 @@ body.intro-active .intro-screen { display: block; }
     pointer-events: none;
 }
 
-.intro-open {
-    position: absolute;
-    top: env(safe-area-inset-top, 0px);
-    right: 8px;
-    min-height: 48px;
-    padding: 0 14px;
-    border: 0;
-    background: none;
-    color: var(--knochen-matt);
-    font-size: var(--s-klein);
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-}
-
 @media (max-width: 920px) {
     .intro-logo-wrap { top: calc(var(--stable-h) * 0.07 + 20px); }
 }
+
+/* ---------- Die Fahrt ---------- */
+/* Bis alle Bilder da sind, ist nur das Logo zu sehen */
+html:not(.tor-auf) .tor-camera { visibility: hidden; }
+
+/* Schnell aufgestoßen, schwingt weich aus */
+.tor-auf #torLinks { animation: tor-links 1.5s linear both; }
+.tor-auf #torRechts { animation: tor-rechts 1.5s linear both; }
+.tor-auf .tor-camera { animation: tor-fahrt 1.9s linear both; }
+.tor-auf .tor-nebel-hinten { animation: tor-nebel-hinten 1.9s linear both; }
+.tor-auf .tor-nebel-vorne { animation: tor-nebel-vorne 1.9s linear both; }
+.tor-auf .intro-logo-wrap { animation: tor-logo 0.5s 0.5s ease-in both; }
+.tor-auf .intro-screen { animation: tor-ende 0.5s 1.4s ease-in both; }
+
+@keyframes tor-links {
+    0% { transform: rotateY(0deg); animation-timing-function: cubic-bezier(0.18, 0.5, 0.35, 1); }
+    82% { transform: rotateY(87deg); animation-timing-function: ease-in-out; }
+    100% { transform: rotateY(84deg); }
+}
+
+@keyframes tor-rechts {
+    0% { transform: rotateY(0deg); animation-timing-function: cubic-bezier(0.22, 0.46, 0.35, 1); }
+    88% { transform: rotateY(-84deg); animation-timing-function: ease-in-out; }
+    100% { transform: rotateY(-81deg); }
+}
+
+@keyframes tor-fahrt {
+    0% { transform: translate3d(0, 0, 0); animation-timing-function: ease-in; }
+    36% { transform: translate3d(0, 0, 90px); animation-timing-function: cubic-bezier(0.45, 0.2, 0.8, 0.7); }
+    100% { transform: translate3d(0, 0, 980px); }
+}
+
+@keyframes tor-nebel-hinten {
+    from { transform: translate3d(0, 0, -420px) scale(1.5); }
+    to { transform: translate3d(-30px, 0, -420px) scale(1.5); }
+}
+
+@keyframes tor-nebel-vorne {
+    0% { transform: translate3d(0, 0, 110px); opacity: 0.42; }
+    50% { opacity: 0.78; }
+    100% { transform: translate3d(-40px, 0, 110px) scale(1.7); opacity: 0.42; }
+}
+
+@keyframes tor-logo { to { opacity: 0; } }
+
+/* visibility: Auch wenn das Skript noch lädt, liegt das Tor danach niemandem im Weg */
+@keyframes tor-ende { to { opacity: 0; visibility: hidden; } }

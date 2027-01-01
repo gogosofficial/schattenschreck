@@ -1,5 +1,5 @@
 /* =====================================================
-   COUNTDOWN AUF DEM FLATTERBAND
+   COUNTDOWN IM EINSTIEG
    Vor dem Event: Tage, Stunden, Minuten, Sekunden. Ab Beginn: „läuft“. Ab dem nächsten Tag (deutsche Zeit): Dank.
 ===================================================== */
 
@@ -32,7 +32,9 @@ export function initCountdown() {
         const s = Math.floor((start - now) / 1000);
         [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((value, i) => {
             const text = i ? String(value).padStart(2, "0") : String(value);
-            if (cells[i].textContent !== text) cells[i].textContent = text;
+            if (cells[i].textContent === text) return;
+            // Jede Ziffer bekommt ihren eigenen, gleich breiten Platz. So wackelt beim Zählen nichts
+            cells[i].replaceChildren(...Array.from(text, (digit) => Object.assign(document.createElement("span"), { textContent: digit })));
         });
         cells[0].nextElementSibling.textContent = cells[0].textContent === "1" ? "Tag" : "Tage";
         numbers.hidden = false;

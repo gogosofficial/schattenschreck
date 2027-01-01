@@ -71,15 +71,32 @@
                 window.history.replaceState(null, "", window.location.pathname + window.location.search);
             }
 
-            // Bilder des Tors sofort laden, damit es gleich vollständig dasteht
-            ["daemmerung", "fluegel-umriss", "pfosten-umriss", "zaun-umriss", "nebel-hinten", "nebel-grau"].forEach(function (name) {
-                var link = document.createElement("link");
-                link.rel = "preload";
-                link.as = "image";
-                if (name.indexOf("nebel") !== 0) link.fetchPriority = "high"; // Bei langsamem Netz zuerst das Tor, dann der Nebel
-                link.href = "/images/tor/" + name + ".webp";
-                document.head.appendChild(link);
+            // Das Tor erscheint erst, wenn seine Bilder da sind, und ist dann vom ersten Bild an in Bewegung.
+            // Dauert das Laden zu lange, geht es ohne Tor direkt zur Seite. Der Nebel darf später kommen.
+            var waiting = 3;
+            var decided = false;
+            var start = function () {
+                if (decided || waiting > 0 || document.visibilityState === "hidden") return;
+                decided = true;
+                docEl.classList.add("tor-auf");
+            };
+            var loaded = function () { waiting -= 1; start(); };
+            ["daemmerung", "fluegel-umriss", "pfosten-umriss", "zaun-umriss", "nebel-hinten", "nebel-grau"].forEach(function (name, i) {
+                var image = new Image();
+                if (i < 3) {
+                    image.fetchPriority = "high";
+                    image.onload = image.onerror = loaded;
+                }
+                image.src = "/images/tor/" + name + ".webp";
             });
+            // Im Hintergrund geöffneter Tab: Das Tor wartet, bis jemand hinsieht
+            document.addEventListener("visibilitychange", start);
+            window.setTimeout(function () {
+                if (decided || waiting <= 0) return;
+                decided = true;
+                docEl.classList.remove("intro-pending");
+                window.dispatchEvent(new Event("tor-entfaellt"));
+            }, 2500);
         }
     } catch (_) {
         docEl.classList.remove("intro-pending");

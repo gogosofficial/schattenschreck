@@ -7,7 +7,6 @@
 import { initCountdown } from "./modules/countdown.js";
 import { initIntro, releaseIntro } from "./modules/intro.js";
 import { initNewsletter } from "./modules/newsletter.js";
-import { initSchreck } from "./modules/schreck.js";
 import { starten } from "./modules/seite.js";
 
 try {
@@ -17,4 +16,4 @@ try {
     releaseIntro();
 }
 
-starten([initCountdown, initNewsletter, initSchreck]);
+starten([initCountdown, initNewsletter]);
