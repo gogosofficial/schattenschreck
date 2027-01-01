@@ -1,4 +1,5 @@
 import { readSession } from "../lib/auth.js";
+import { nichtGefunden, teamLoginAn } from "../lib/teamlogin.js";
 
 /* ====== HIER ANPASSEN ====================================================== */
 const EVENT = "Sonntag, 31.10.2027 · ab 18:30 Uhr · Bad Segeberg";
@@ -71,7 +72,9 @@ function eventStatus(now = Date.now()) {
   return { text: `Noch ${days} Tage`, tone: "" };
 }
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet(context) {
+  const { request, env } = context;
+  if (!teamLoginAn(env)) return nichtGefunden(context);
   const email = await readSession(env, request);
   if (!email) return new Response(null, { status: 302, headers: { Location: "/login.html", "Cache-Control": "no-store" } });
 

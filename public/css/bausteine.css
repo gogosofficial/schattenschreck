@@ -296,79 +296,100 @@
 /* ---------- Fuß ---------- */
 .fuss {
     position: relative;
-    padding: clamp(150px, 19vw, 270px) 0 calc(24px + env(safe-area-inset-bottom, 0px));
-    background:
-        linear-gradient(rgba(13, 10, 10, 0) 90px, var(--nacht) clamp(170px, 21vw, 300px)),
-        radial-gradient(60% clamp(130px, 17vw, 240px) at 50% clamp(140px, 18vw, 250px), #a3192a, #4b1018 46%, rgba(13, 10, 10, 0)),
-        var(--nacht);
+    padding: calc(var(--zaun-h) + clamp(28px, 3.4vw, 52px)) 0 calc(16px + env(safe-area-inset-bottom, 0px));
     font-size: var(--s-klein);
 }
 
-/* Der Zaun vom Anfang: Hier ist der Garten zu Ende */
+/* Schlusspunkt: der Gartenzaun als scharfer Umriss vor dem letzten Streifen Abendrot */
 .fuss::before {
     content: "";
     position: absolute;
-    inset: clamp(24px, 4vw, 50px) 0 auto;
-    height: clamp(116px, 15vw, 210px);
-    background: url("/images/tor/zaun-umriss.webp") 50% 60% / auto 330% repeat-x;
-    -webkit-mask-image: linear-gradient(#000 60%, transparent);
-    mask-image: linear-gradient(#000 60%, transparent);
+    inset: 0 0 auto;
+    height: var(--zaun-h);
+    background:
+        linear-gradient(rgba(13, 10, 10, 0) 72%, var(--nacht)),
+        url("/images/zaun.svg") 50% 100% / auto 100% repeat-x,
+        linear-gradient(rgba(13, 10, 10, 0), #47151f 34%, #7d1a26 80%);
+}
+
+.fuss a { text-decoration-line: none; }
+.fuss p { margin: 0; }
+
+.fuss a:focus-visible,
+.fuss button:focus-visible { text-decoration: underline; }
+
+@media (hover: hover) {
+    .fuss a:hover,
+    .fuss button:hover { text-decoration: underline; text-decoration-color: var(--rot); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 }
 
 .fuss-innen {
-    position: relative;
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 28px 48px;
+    grid-template-columns: 1fr auto auto;
+    gap: clamp(28px, 3vw, 44px) clamp(48px, 8vw, 128px);
     align-items: start;
 }
 
-.fuss-gogos img { width: 145px; }
-.fuss-gogos p { max-width: 20rem; margin-top: 14px; color: var(--knochen-matt); }
+.fuss-logo { display: inline-flex; align-items: center; min-height: 44px; }
+.fuss-logo img { width: clamp(210px, 20vw, 280px); }
+.fuss-wir p { display: flex; align-items: center; gap: 12px; margin-top: 10px; color: var(--knochen-matt); }
+.fuss-wir p img { width: 78px; }
 
-.fuss-kontakt a {
+.fuss-seiten { display: grid; grid-template-columns: auto auto; gap: 0 40px; }
+
+.fuss-seiten a {
     display: flex;
     align-items: center;
     min-height: 44px;
+    font: 400 1.25rem / 1.1 var(--plakat);
 }
+
+.fuss-seiten a[aria-current] { color: var(--knochen-matt); }
+
+.fuss-kontakt > a { display: flex; align-items: center; min-height: 44px; font-weight: 500; }
+.fuss-kanaele { display: flex; gap: 8px; margin-left: -8px !important; }
+.fuss-kanaele a { display: grid; place-items: center; width: 44px; height: 44px; }
 
 .fuss-recht {
     grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    justify-content: space-between;
     gap: 0 24px;
     color: var(--knochen-matt);
+    font-size: 0.875rem;
 }
 
-.fuss-recht > a,
-.fuss-recht button,
-.fuss-recht span a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-}
+.fuss-recht p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; min-height: 44px; }
+.fuss-recht p + p { gap: 0 0.3em; }
 
-.fuss-recht button {
-    padding: 0;
-    border: 0;
-    background: none;
-    text-decoration: underline;
-    text-decoration-color: var(--rot);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.22em;
-}
+.fuss-recht a,
+.fuss-recht button { display: inline-flex; align-items: center; min-height: 44px; }
 
+.fuss-recht button { padding: 0; border: 0; background: none; }
 html:not(.js-enabled) .fuss-recht button { display: none; }
-.fuss-recht span { margin-left: auto; }
-@media (max-width: 980px) { .fuss-recht span { margin-left: 0; } }
+
+@media (min-width: 721px) and (max-width: 1040px) {
+    .fuss-innen { grid-template-columns: 1fr auto; }
+    .fuss-wir { grid-column: 1 / -1; }
+}
 
 @media (max-width: 720px) {
-    .fuss-innen { grid-template-columns: 1fr; gap: 14px; }
-    .fuss-gogos { display: grid; grid-template-columns: 116px 1fr; gap: 16px; align-items: center; }
-    .fuss-gogos img { width: 116px; }
-    .fuss-gogos p { margin: 0; line-height: 1.4; }
-    .fuss-kontakt { display: flex; flex-wrap: wrap; gap: 0 24px; }
+    .fuss-innen { display: block; }
+    .fuss-logo img { width: 200px; }
+    .fuss-wir p { margin-top: 4px; }
+    .fuss-seiten { grid-template-columns: 1fr 1fr; gap: 0 16px; margin-top: 16px; }
+    .fuss-kontakt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 8px; }
+    .fuss-kanaele { margin: 0 -8px 0 0 !important; gap: 0; }
+    .fuss-recht { display: block; margin-top: 8px; font-size: 0.8125rem; }
+    .fuss-recht p { gap: 0 16px; }
+    .fuss-recht p + p { min-height: 24px; }
+}
+
+@media (max-width: 359px) {
+    .fuss-kontakt > a { font-size: 0.8125rem; letter-spacing: -0.01em; }
+    .fuss-recht { font-size: 0.75rem; }
+    .fuss-recht p { gap: 0 12px; }
 }
 
 /* ---------- Cookie-Banner ---------- */
@@ -496,7 +517,6 @@ html:not(.js-enabled) .fuss-recht button { display: none; }
     .lichtkasten-bahn img { height: calc(var(--stable-h) - 80px); }
 }
 
-/* Handy quer: Pfeile neben das Bild, damit es die ganze Höhe bekommt */
 /* Handy quer: flaches Menü, flacher Banner */
 .is-h560 .menue { gap: 10px; padding-block: 8px 12px; }
 .is-h560 .menue-punkte { flex-flow: row wrap; align-items: center; gap: 0 32px; }
@@ -523,6 +543,7 @@ html:not(.js-enabled) .fuss-recht button { display: none; }
     .is-h560 .banner-knoepfe .knopf { min-height: 44px; }
 }
 
+/* Handy quer: Pfeile neben das Bild, damit es die ganze Höhe bekommt */
 .is-h560 .lichtkasten-bahn figure { padding-block: 8px; }
 .is-h560 .lichtkasten-bahn img { height: calc(var(--stable-h) - 16px); }
 .is-h560 .lichtkasten-zurueck,

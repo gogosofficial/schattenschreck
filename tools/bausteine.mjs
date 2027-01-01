@@ -38,7 +38,12 @@ const BAUSTEINE = {
     if (seite === "index") html = html.replace('href="/" aria-label="Schattenschreck, zur Startseite"', 'href="#top" aria-label="Schattenschreck, zum Seitenanfang"').replaceAll('"/#newsletter"', '"#newsletter"');
     return html;
   },
-  fuss: (seite) => teil("fuss").replaceAll(`href="/${seite}"`, `href="/${seite}" aria-current="page"`),
+  fuss: (seite) => {
+    const html = teil("fuss").replaceAll(`href="/${seite}"`, `href="/${seite}" aria-current="page"`);
+    // Auf der Startseite stehen WhatsApp und Instagram direkt darüber schon groß
+    if (seite === "index") return html.replace(/ *<!-- kanaele -->[\s\S]*?<!-- \/kanaele -->\n/, "").replace('class="fuss-logo" href="/" aria-label="Schattenschreck, zur Startseite"', 'class="fuss-logo" href="#top" aria-label="Schattenschreck, zum Seitenanfang"');
+    return html.replace(/ *<!-- \/?kanaele -->\n/g, "");
+  },
   lichtkasten: () => teil("lichtkasten"),
   streifen: (seite, html, auswahl) => auswahl.split(" ").map((id) => `                    <li>${bild(id, `<span class="bild-jahr" aria-hidden="true">${id.slice(0, 4)}</span>`)}</li>`).join("\n"),
   galerie: () => jahre.map((jahr) => `            <section class="jahrgang jahrgang-${jahr}" id="jahr-${jahr}" aria-labelledby="titel-${jahr}">

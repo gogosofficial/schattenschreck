@@ -6,7 +6,7 @@ Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions
 - **Ort:** „Bad Segeberg“ steht fest. Genauere Angaben oder Anhaltspunkte zum Standort gehören weder in Text noch Code noch Commits. Die Adresse gibt Paul selbst bekannt. Wardersee nur als früherer Ort.
 - **Öffentliches Repo:** keine Secrets, keine echten E-Mail-Adressen oder Namen vom Team. Einzige Ausnahme: Der volle Name des Verantwortlichen steht auf dessen Wunsch in `impressum.html` und `datenschutz.html`, nirgends sonst. Die Anschrift der GOGOS Gruppe (ohne Namen) steht zusätzlich in den Mail-Fußzeilen. Team-Zuteilung nur in der Cloudflare-Variable `TEAM_ASSIGN`.
 - **Nichts erfinden:** keine Zahlen, Zitate, Endzeit, Bedingungen oder rechtlichen Aussagen. Der Datenschutztext muss zum Code passen (Cookies, Speicher-Schlüssel, Dauer).
-- **Design** nur auf ausdrücklichen Wunsch ändern. Ein Rot (`--rot`, Hover `--rot-hell`), Laternengelb nur als kleines Licht, Farben und Größen nur über die Variablen in `grundlagen.css`. Texte per Du, kurz, konkret.
+- **Design** nur auf ausdrücklichen Wunsch ändern. Countdown ohne Kasten, Tor sofort in Bewegung (höchstens 2,2 Sekunden, ein Tipp beschleunigt). Ein Rot (`--rot`, Hover `--rot-hell`), Laternengelb nur als kleines Licht, Farben und Größen nur über die Variablen in `grundlagen.css`. Texte per Du, kurz, konkret.
 - Beim Testen keine echten Newsletter-Mails auslösen (`tools/vorschau.mjs` hat eine Attrappe).
 
 ## Technik
@@ -17,6 +17,7 @@ Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions
 - Höhen nur über `--vh-100`, `--svh-100`, `--dvh-100`, `--stable-h` und `is-h560`, nie direkt `vh`/`svh`/`dvh` oder `max-height` im `@media`.
 - Bewegung nur mit `transform` und `opacity`, höchstens drei Lichtwechsel pro Sekunde. Ohne JavaScript und bei `prefers-reduced-motion` ist alles sichtbar.
 - Strenge Content-Security-Policy in `public/_headers`: keine Inline-Styles, Inline-Skripte, `on…`-Attribute oder `data:`-Bilder.
+- Login und Dashboard laufen nur mit `TEAM_LOGIN=an` (`lib/teamlogin.js`), sonst 404. Nirgends verlinken.
 - PBKDF2 bleibt bei 100000 Iterationen (Limit von Cloudflare Workers).
 - **Nach jeder Änderung `node tools/check.mjs`**, nach Änderungen an Layout oder Intro auch `node tools/hoehentest.mjs`.
 

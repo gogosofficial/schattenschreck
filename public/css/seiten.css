@@ -20,32 +20,51 @@
 .plakatsatz { font: 400 clamp(1.375rem, 1.1rem + 1.3vw, 2.125rem) / 1.22 var(--plakat); }
 
 /* ---------- Besuch ---------- */
-.besuch-kopf {
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-    gap: 0 clamp(28px, 6vw, 96px);
-    align-items: end;
-    padding-top: clamp(40px, 6vw, 96px);
+.besuch-kopf { position: relative; padding-top: clamp(28px, 4vw, 64px); }
+
+/* Das Foto liegt im Abendhimmel neben den Angaben, nie dazwischen */
+.besuch-foto {
+    position: absolute;
+    top: calc(-1 * clamp(28px, 4vw, 64px));
+    right: calc(-1 * var(--aussen));
+    bottom: clamp(-120px, -8vw, -60px);
+    width: min(46%, 640px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%), linear-gradient(#000 70%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 34%), linear-gradient(#000 70%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
 }
 
-.besuch-foto { grid-column: 2; grid-row: 1 / 3; }
-.besuch-foto img { aspect-ratio: 3 / 3.7; }
+@media (min-width: 1600px) {
+    .besuch-foto { right: -80px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%, #000 70%, transparent), linear-gradient(#000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 34%, #000 70%, transparent), linear-gradient(#000 70%, transparent); }
+}
 
-/* Die Eckdaten wie auf einem Plakat, nach Wichtigkeit verschieden groß */
-.eckdaten { margin-top: clamp(22px, 3.4vw, 48px); }
-.eckdaten div { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; }
-.eckdaten div + div { margin-top: clamp(14px, 1.6vw, 24px); }
-.eckdaten dt { color: var(--knochen-matt); }
-.eckdaten dd { font: 400 clamp(1.5rem, 0.9rem + 1.9vw, 2.75rem) / 1.08 var(--plakat); }
-.eckdaten dd span { display: block; }
-@media (min-width: 721px) { .eckdaten time { white-space: nowrap; } }
-.eckdaten small { display: block; margin-top: 8px; max-width: 30rem; font: 400 var(--s-text) / 1.5 var(--text); }
+.besuch-foto img { object-position: 50% 30%; }
+.besuch-kopf .rahmen > :not(.besuch-foto) { position: relative; }
+
+.eckdaten {
+    display: grid;
+    grid-template-columns: auto auto auto 1fr;
+    gap: clamp(18px, 2.2vw, 32px) clamp(28px, 4vw, 64px);
+    margin-top: clamp(20px, 2.8vw, 44px);
+}
+
+.eck-wann { grid-column: 1 / -1; }
+.eckdaten dt { margin-bottom: 4px; color: var(--knochen-matt); font-size: var(--s-klein); line-height: 1.3; }
+.eckdaten dd { font: 400 clamp(1.5rem, 1.1rem + 1.1vw, 2.125rem) / 1.1 var(--plakat); }
+.eck-wann dd { font-size: clamp(1.875rem, 1.1rem + 2.7vw, 3.75rem); line-height: 1; }
+
+.besuch-wege { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: clamp(24px, 2.8vw, 44px); }
+.besuch-wege p { flex: 1 1 100%; margin: 0; }
+.besuch-wege p:empty { display: none; }
+html:not(.js-enabled) .besuch-wege button { display: none; }
+.besuch-folgt { max-width: 34rem; margin: clamp(18px, 2vw, 28px) 0 0; }
 
 /* Warnung: abgesperrt, mit Flatterband oben und unten */
 .warnung {
     position: relative;
-    margin: clamp(56px, 8vw, 120px) 0;
-    padding-block: clamp(50px, 6vw, 88px);
+    margin: clamp(44px, 6vw, 96px) 0 clamp(52px, 6.5vw, 104px);
+    padding-block: clamp(34px, 3.6vw, 56px) clamp(32px, 3.4vw, 54px);
     background: #210d10;
 }
 
@@ -54,7 +73,7 @@
     content: "";
     position: absolute;
     inset: -12px -2% auto;
-    height: clamp(22px, 2.6vw, 36px);
+    height: clamp(20px, 2vw, 30px);
     background:
         linear-gradient(rgba(13, 10, 10, 0.3), rgba(13, 10, 10, 0) 30%, rgba(13, 10, 10, 0) 70%, rgba(13, 10, 10, 0.4)),
         repeating-linear-gradient(112deg, var(--rot) 0 46px, var(--knochen) 46px 92px);
@@ -66,12 +85,11 @@
 .warnung .rahmen {
     display: grid;
     grid-template-columns: 7fr 5fr;
-    gap: 20px clamp(28px, 6vw, 96px);
+    gap: 10px clamp(28px, 6vw, 96px);
     align-items: center;
 }
 
-.warnung h2 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.75rem); }
-.warnung p { font-size: var(--s-gross); line-height: 1.5; }
+.warnung h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.625rem); }
 
 .wissen {
     display: grid;
@@ -118,19 +136,7 @@
 .fragen details[open] summary::after { transform: none; }
 .fragen details p { max-width: 40rem; padding: 0 20px 20px; }
 
-.mitnehmen {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 28px;
-    margin-top: clamp(56px, 8vw, 112px);
-}
-
-html:not(.js-enabled) .mitnehmen button { display: none; }
-.mitnehmen h2 { flex: 1 1 100%; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); }
-.mitnehmen p { margin: 0 0 14px; flex: 1 1 100%; }
-.mitnehmen [role="status"]:empty { display: none; }
-.mitnehmen [role="status"] { flex: 1 1 100%; }
+.fragen-mail { margin: 18px 0 0; }
 
 /* ---------- Galerie ---------- */
 .galerie-kopf { padding-top: clamp(40px, 6vw, 96px); }
@@ -248,7 +254,9 @@ html:not(.js-enabled) .mitnehmen button { display: none; }
 }
 
 .mitmachen-foto { margin-left: calc(-1 * var(--aussen)); }
-.mitmachen-foto img { aspect-ratio: 3 / 3.9; object-position: 30% 50%; filter: brightness(0.62) contrast(2); }
+.mitmachen-foto { overflow: hidden; }
+/* Nah an die Maske heran */
+.mitmachen-foto img { aspect-ratio: 3 / 3.9; filter: brightness(0.72) contrast(1.7); transform: scale(1.55); transform-origin: 22% 24%; }
 /* Auf sehr breiten Schirmen endet das Foto an der Textkante statt irgendwo dazwischen */
 @media (min-width: 1600px) { .mitmachen-foto { margin-left: 0; } }
 .mitmachen-kopf .knopf { margin-top: 26px; }
@@ -277,6 +285,8 @@ html:not(.js-enabled) .mitnehmen button { display: none; }
 .recht-text li + li { margin-top: 6px; }
 .recht-text address { margin-bottom: 1em; font-style: normal; }
 .recht-text a { overflow-wrap: anywhere; }
+.recht-wichtig { margin: 28px 0; padding: 20px 22px; border: 3px solid var(--rot); }
+.recht-wichtig h3 { margin-top: 0; }
 .recht-stand { color: var(--knochen-matt); }
 
 /* ---------- Danke und 404 ---------- */
@@ -293,20 +303,22 @@ html:not(.js-enabled) .mitnehmen button { display: none; }
 .kurz .einleitung + .einleitung { font-size: var(--s-text); }
 
 /* ---------- Tablet und Handy ---------- */
+@media (max-width: 920px) {
+    .eckdaten { grid-template-columns: auto 1fr; gap: 16px 32px; }
+    .eck-wann ~ div:last-child { grid-column: 1 / -1; }
+}
+
 @media (max-width: 720px) {
     .einleitung { font-size: 1.125rem; }
-    .besuch-kopf { display: block; padding-top: 32px; }
-    .besuch-foto { margin: 32px calc(-1 * var(--rand)) 0 18%; }
-    .besuch-foto img { aspect-ratio: 1 / 0.95; object-position: 50% 32%; }
-    .eckdaten div { grid-template-columns: 1fr; }
-    .eckdaten dt { margin-bottom: 2px; font-size: var(--s-klein); }
+    /* Am Handy schaut der Geist nur neben der Überschrift hervor */
+    .besuch-foto { top: -28px; bottom: auto; right: calc(-1 * var(--rand)); width: 62%; height: 250px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(#000 48%, transparent); mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(#000 48%, transparent); }
+    .besuch-foto img { object-position: 50% 24%; }
+    .besuch-wege .knopf { flex: 1 1 100%; }
     .warnung .rahmen,
     .wissen,
     .mitmachen-text,
     .mitmachen-kopf .rahmen,
     .kurz .rahmen { grid-template-columns: 1fr; }
-    .warnung p { font-size: 1.125rem; }
-    .mitnehmen .knopf { flex: 1 1 100%; }
 
     /* Das Band läuft links herunter, die Jahre stehen daneben */
     .strang { left: -18px; }
@@ -324,7 +336,7 @@ html:not(.js-enabled) .mitnehmen button { display: none; }
     .mitmachen-text .foto img { aspect-ratio: 1 / 0.8; object-position: 50% 60%; }
     .mitmachen-kopf .rahmen { padding-top: 0; }
     .mitmachen-foto { margin: 0 calc(-1 * var(--rand)); }
-    .mitmachen-foto img { aspect-ratio: 1 / 0.86; object-position: 50% 24%; }
+    .mitmachen-foto img { aspect-ratio: 1 / 0.86; object-position: 50% 30%; transform: scale(1.3); transform-origin: 20% 40%; }
     .mitmachen-kopf .knopf,
     .kurz-wege .knopf { width: 100%; }
     .kurz-foto { order: -1; margin-inline: calc(-1 * var(--rand)); }

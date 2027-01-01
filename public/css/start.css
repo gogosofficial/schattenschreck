@@ -57,7 +57,7 @@
 
 .start-text {
     position: relative;
-    padding-bottom: clamp(28px, 4vw, 56px);
+    padding-block: 24px clamp(28px, 4vw, 56px);
 }
 
 .start h1 { text-shadow: 0 2px 28px rgba(13, 10, 10, 0.55); }
@@ -84,7 +84,7 @@
 .countdown p { margin: 0; }
 
 .countdown-zahlen {
-    --ziffer: clamp(2.25rem, 4.6vw, 4.5rem);
+    --ziffer: clamp(2.375rem, 4.6vw, 4.5rem);
     display: flex;
     align-items: flex-end;
     gap: 0 clamp(14px, 2vw, 32px);
@@ -99,11 +99,12 @@
 
 .countdown-zahlen b span { width: 0.61em; text-align: center; }
 .countdown-tage b { font-size: calc(var(--ziffer) * 2.2); }
+.countdown-tage b span { width: auto; }
 .countdown-zahlen i { display: block; margin-top: 10px; padding-left: 0.1em; font-style: normal; font-size: var(--s-klein); line-height: 1.2; }
 .countdown-text { font: 400 clamp(1.875rem, 1.2rem + 2.6vw, 3.5rem) / 1 var(--plakat); text-wrap: balance; }
 html:not(.js-enabled) .countdown { display: none; }
 
-@media (min-width: 921px) {
+@media (min-width: 641px) {
     /* Unten links Datum und Knopf, unten rechts der Countdown, beide auf einer Linie */
     .start-text { display: grid; grid-template-columns: auto 1fr; align-items: end; }
     .start h1, .start-satz { grid-column: 1 / -1; }
@@ -573,15 +574,15 @@ html:not(.js-enabled) .zettel form { display: none; }
     height: 7px;
     border-radius: 90% 10% 80% 20% / 90% 20% 80% 10%;
     background: radial-gradient(1.4px 4px at 54% 50%, #120a04 80%, transparent), radial-gradient(7px 5px at 54% 50%, #ffd27a, var(--laterne) 45%, #7a4310);
-    transform: translateY(var(--augen-tiefe)) rotate(8deg);
+    transform: translateY(calc(var(--zaun-h) * 0.55)) rotate(8deg);
     animation: blinzeln 7s infinite;
 }
 
 .augen span + span { scale: -1 1; }
 
 @keyframes blinzeln {
-    0%, 91%, 97%, 100% { transform: translateY(var(--augen-tiefe)) rotate(8deg); }
-    94% { transform: translateY(var(--augen-tiefe)) rotate(8deg) scaleY(0.05); }
+    0%, 91%, 97%, 100% { transform: translateY(calc(var(--zaun-h) * 0.55)) rotate(8deg); }
+    94% { transform: translateY(calc(var(--zaun-h) * 0.55)) rotate(8deg) scaleY(0.05); }
 }
 
 /* ---------- Tablet und Handy ---------- */
@@ -641,7 +642,7 @@ html:not(.js-enabled) .zettel form { display: none; }
 }
 
 /* Flaches Fenster (Handy quer): Klasse aus js/fenster.js */
-.is-h560 .start { min-height: 0; padding-top: 24px; }
+.is-h560 .start { min-height: 0; }
 .is-h560 .start h1 { font-size: 2.625rem; }
 .is-h560 .start-satz { margin: 8px 0; font-size: var(--s-text); }
 .is-h560 .start-daten { margin-bottom: 12px; font-size: 1.25rem; }

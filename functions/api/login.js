@@ -1,11 +1,13 @@
 import { checkLogin, makeSession, cookie, TTL } from "../../lib/auth.js";
 import { limitAttempts, tooMany } from "../../lib/ratelimit.js";
+import { teamLoginAn } from "../../lib/teamlogin.js";
 
 // Fehlversuche pro 15 Minuten. Die Grenze pro E-Mail ist deutlich höher als die pro IP,
 // damit niemand mit absichtlichen Fehlversuchen andere aus dem Team aussperren kann.
 const LIMITS = { ip: { max: 15, seconds: 900 }, email: { max: 60, seconds: 900 } };
 
 export async function onRequestPost({ request, env }) {
+  if (!teamLoginAn(env)) return new Response("Not Found", { status: 404 });
   // CSRF-Schutz: nur Anfragen von der eigenen Seite
   if (request.headers.get("Origin") !== new URL(request.url).origin) return new Response("Forbidden", { status: 403 });
   let b;

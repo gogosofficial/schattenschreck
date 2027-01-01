@@ -1,5 +1,6 @@
 // Lokale Vorschau wie bei Cloudflare Pages: Adressen ohne .html, _redirects, _headers, 404-Seite.
 //   node tools/vorschau.mjs [port] [ordner]
+// /login zeigt 404 wie im Normalfall bei Cloudflare (TEAM_LOGIN ist nicht „an“).
 // /api/newsletter antwortet nur zum Schein, es geht nie eine echte Mail raus.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -31,7 +32,7 @@ export async function starten(port = 0, root = new URL("../public", import.meta.
     let file = join(root, clean === "/" ? "index.html" : clean);
     let status = 200;
     if (!(await isFile(file))) file += ".html";
-    if (!(await isFile(file))) { file = join(root, "404.html"); status = 404; }
+    if (pathname === "/login" || !(await isFile(file))) { file = join(root, "404.html"); status = 404; }
     const headers = { "Content-Type": TYPES[extname(file)] || "application/octet-stream" };
     for (const rule of rules) if (rule.test.test(pathname)) Object.assign(headers, rule.headers);
     let body = await readFile(file);

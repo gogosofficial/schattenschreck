@@ -2,7 +2,7 @@
 
 Webseite zum Horror-Event **Schattenschreck** (31.10.2027, ab 18:30 Uhr, Bad Segeberg) mit geschütztem Team-Bereich für Live-Erschrecker. Gehostet auf **Cloudflare Pages** (statische Dateien aus `public/` plus Pages Functions aus `functions/`).
 
-Seiten: `/` (Startseite mit Tor-Intro), `/besuch`, `/galerie`, `/ueber-uns`, `/mitmachen`, `/impressum`, `/datenschutz`, `/newsletter-danke`, 404. `/umzug` ist die kurze Adresse für das Plakat in Wardersee und leitet auf `/#umzug`. `/login` und `/dashboard` sind nirgends verlinkt.
+Seiten: `/` (Startseite mit Tor-Intro), `/besuch`, `/galerie`, `/ueber-uns`, `/mitmachen`, `/impressum`, `/datenschutz`, `/newsletter-danke`, 404. `/umzug` ist die kurze Adresse für das Plakat in Wardersee und leitet auf `/#umzug`. `/login` und `/dashboard` sind nirgends verlinkt und normalerweise abgeschaltet (siehe „Team-Bereich einschalten“).
 
 Plan, Design-Entscheidungen und offene Punkte vom Umbau 2027: [`docs/relaunch-plan.md`](docs/relaunch-plan.md).
 
@@ -26,7 +26,7 @@ Die Seite lädt beim Aufruf nichts von fremden Servern.
 
 **Datum, Uhrzeit, Ort:** zuerst `EVENT_CONFIG` in `public/js/modules/config.js`, dann `node tools/check.mjs`. Das Skript nennt jede Stelle, die noch nicht passt (Seiten, Kalenderdatei, Dashboard, Mails, diese README). Eine Endzeit gibt es nicht.
 
-**Adresse und Anfahrt (Sommer 2027):** In `public/besuch.html` ist die Stelle mit `ANFAHRT` markiert. Dort steht auch, welche Sätze dann wegfallen. Dazu den Absatz im Bereich `#umzug` der Startseite, das JSON-LD und die Kalenderdatei anpassen.
+**Adresse und Anfahrt (Sommer 2027):** In `public/besuch.html` ist die Stelle mit `ANFAHRT` markiert. Der Satz darunter fällt dann weg. Dazu den Satz zur Adresse im Bereich `#umzug` der Startseite, das JSON-LD und die Kalenderdatei anpassen.
 
 **Fotos austauschen:** Datei in `public/images/galerie/` mit gleichem Namen ersetzen (`2024-2.webp`, Hochformat 3:4, gern 1200 × 1600 oder größer). Mehr ist nicht nötig, die Ausschnitte macht das CSS. Browser behalten das alte Bild bis zu einer Woche.
 
@@ -56,7 +56,7 @@ Die ersten beiden laufen bei jedem Push als GitHub Action.
 | Link direkt zu einem Bereich (`/#newsletter`, `/umzug`) | nein |
 | `prefers-reduced-motion` | nein |
 
-Unterseiten setzen dafür mit `js/unterseite.js` einen Merker in `sessionStorage`, `js/intro-preflight.js` liest und löscht ihn. Dauer und Mindest-Bildrate stehen in `INTRO_CONFIG` in `config.js`.
+Unterseiten setzen dafür mit `js/unterseite.js` einen Merker in `sessionStorage`, `js/intro-preflight.js` liest und löscht ihn. Das Tor ist vom ersten sichtbaren Bild an in Bewegung und nach rund 2 Sekunden durch. Tippen, Klicken, Scrollen oder eine Taste bricht es nicht ab, sondern stößt es in etwa 0,5 Sekunden ganz auf. Sind seine Bilder nach 2,5 Sekunden nicht geladen, geht es ohne Tor los. Dauer und Kurven stehen in `css/intro.css`, der Rest in `INTRO_CONFIG` in `config.js`.
 
 ## Feste Fensterhöhe
 
@@ -66,6 +66,7 @@ Am Handy klappt die Adressleiste beim Scrollen ein und aus. In manchen Browsern 
 
 | Variable         | Inhalt |
 |------------------|--------|
+| `TEAM_LOGIN`     | Nur mit dem Wert `an` gibt es Login und Dashboard. Fehlt die Variable, zeigen beide 404. |
 | `USERS`          | JSON-Objekt `{ "email": "pbkdf2$…", … }`. Eine Zeile pro Person erzeugt `tools/hash.mjs`. |
 | `SESSION_SECRET` | Langer, zufälliger Geheimwert zum Signieren der Sitzungen. |
 | `BREVO_API_KEY`  | API-Schlüssel aus Brevo (*SMTP & API → API-Schlüssel*). Als **verschlüsselte** Variable (Secret) anlegen. |
@@ -75,6 +76,10 @@ Am Handy klappt die Adressleiste beim Scrollen ein und aus. In manchen Browsern 
 | `RATE_DB`        | Optional: D1-Datenbank-**Binding** (keine Variable) gegen zu viele Versuche (siehe unten). |
 
 Alle Variablen unter *Cloudflare Dashboard → Workers & Pages → schattenschreck → Einstellungen → Variablen und Geheimnisse* für **Production** (und bei Bedarf Preview) eintragen und danach neu deployen. Schlüssel und IDs stehen nie im Code.
+
+### Team-Bereich einschalten
+
+`TEAM_LOGIN` mit dem Wert `an` anlegen und neu deployen. Zum Abschalten die Variable löschen oder einen anderen Wert eintragen und neu deployen. Solange er aus ist, zeigen `/login` und `/dashboard` die normale 404-Seite, `/api/login` und `/api/logout` antworten mit 404. Steht er dauerhaft auf `an`, Punkt 3 und 9 in `public/datenschutz.html` anpassen.
 
 Neues Teammitglied anlegen:
 
@@ -140,7 +145,7 @@ Lokal: `npx wrangler pages dev public --d1 RATE_DB` (die Tabelle muss in der lok
 Alle Inhalte stehen oben in `functions/dashboard.js` im Block **HIER ANPASSEN**:
 
 - `EVENT`, `EVENT_START`, `EVENT_END`: Eventtext und Zeiten für die Statusanzeige „Noch X Tage“
-- `ZONES`: Bereiche der Gartenkarte
+- `ZONES`: Bereiche im Lageplan
 - `DEFAULT`: gilt für alle ohne eigenen Eintrag in `TEAM_ASSIGN`
 - `RULES`, `NOTRUF`, `TEAM_MAIL`: Regeln und Notfallkontakte
 
@@ -176,6 +181,7 @@ npx wrangler pages dev public
 Für den Login lokal eine Datei `.dev.vars` anlegen (nicht committen):
 
 ```
+TEAM_LOGIN=an
 SESSION_SECRET=irgendein-langer-testwert
 USERS={"beispiel@mail.de":"pbkdf2$100000$…"}
 BREVO_API_KEY=dein-brevo-testschluessel

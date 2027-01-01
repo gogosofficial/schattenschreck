@@ -4,7 +4,7 @@ Diese Datei ist das Gedächtnis des Umbaus. Nach einer Unterbrechung hier lesen 
 
 ## Aktueller Stand
 
-Siehe Checkliste unten. Gearbeitet wird auf dem Branch `relaunch`, am Ende geht alles nach `main`.
+Der Relaunch ist seit dem 1. Januar 2027 auf `main` und live. Danach folgte der „Feinschliff“ (eigener Abschnitt unten, Branch `feinschliff`).
 
 Sicherung des alten Stands: Branch `sicherung-vor-relaunch-2027` (der Tag `vor-relaunch-2027` ließ sich aus dieser Umgebung nicht pushen).
 
@@ -16,13 +16,15 @@ Sicherung des alten Stands: Branch `sicherung-vor-relaunch-2027` (der Tag `vor-r
 |---|---|---|
 | Farben | Nacht `#0d0a0a`, Dämmerung `#24324b`, ein Rot `#b8141f` (Hover `#c61a25`), Laterne `#eeb043`, Knochen `#ece3d2` | Aus 2024-2 und 2023-1 abgelesen: blauer Abendhimmel, roter Nebel, gelbe Laternen. Das Logo behält sein eigenes dunkleres Rot |
 | Schrift | Überschriften **Protest Strike** (OFL), Text DM Sans | Sieht aus wie mit breitem Pinsel auf ein Brett gemalt, so wie Schilder im Garten. Passt zum gekritzelten Logo, ohne es nachzumachen |
-| Flatterband | Eigens gerechnete SVGs mit Falten und Drehungen (`tools/flatterband.mjs`), am Einstieg straff gespannt mit dem Countdown darauf | Auf allen Fotos von 2025 hängt genau dieses Band |
+| Flatterband | Eigens gerechnete SVGs mit Falten und Drehungen (`tools/flatterband.mjs`), am Einstieg straff gespannt | Auf allen Fotos von 2025 hängt genau dieses Band |
 | Blickfang Einstieg | Foto 2024-2: Gestalt im Umhang unter den Laternen. Überschrift „Da steht jemand im Nebel.“ beschreibt genau das Foto | Echter Erschrecker aus dem eigenen Team, kein Symbolbild |
-| Blickfang Umzug | Ein Ortsausgangsschild bei Nacht: oben Bad Segeberg, unten Wardersee, durchgestrichen vom Flatterband, das danach zum neuen Ort hochläuft | Jeder kennt das Schild. Es erzählt den Umzug ohne einen Satz. Das ist die eine größere Stelle mit Laternengelb |
+| Blickfang Umzug | Ein Ortsausgangsschild bei Nacht: oben Bad Segeberg, unten Wardersee, durchgestrichen vom Flatterband, das danach zum neuen Ort hochläuft. Datum und Eintritt auf einem Zusatzschild am selben Pfosten | Jeder kennt das Schild. Es erzählt den Umzug ohne einen Satz. Das ist die eine größere Stelle mit Laternengelb |
+| Countdown | Große Ziffern in der Plakatschrift direkt auf dem Abendhimmel, die Tage am größten, kein Kasten | Wirkt wie ein Teil vom Plakat, nicht wie ein Zähler aus dem Baukasten |
+| Fußbereich | Vier Gruppen, darüber der Gartenzaun als scharfer Umriss vor dem letzten Abendrot | Hier ist der Garten zu Ende |
 | Mehr als nur Erschrecken | Ein Weg mit vier Stationen, Fotos versetzt und verschieden groß, das Band läuft von einer zur nächsten | So läuft man durch den Garten |
 | Dranbleiben | Ein Zettel in Knochenton, am Band befestigt | Hellste Stelle im dunkelsten Teil der Seite, das Formular ist nicht zu übersehen |
-| Schreckmoment | Hinter dem Zaun am Seitenende glimmen zwei Augen. Antippen: Das Skelett von 2026 kommt nach vorn | Nur beim Antippen, ohne Ton, eine einzige Bewegung, kein Flackern |
-| Bewegung | Intro mit dem Tor (rund 4 Sekunden, läuft von selbst). Beim Scrollen: Himmel wird dunkel, Nebel und Band ziehen | Nur `transform` und `opacity`, bei reduzierter Bewegung steht alles still |
+| Augen am Zaun | Hinter dem Zaun am Ende der Startseite blinzeln zwei Augen | Reine Deko, für niemanden im Weg |
+| Bewegung | Intro mit dem Tor (rund 2 Sekunden, sofort in Bewegung, ein Tipp macht es schneller). Beim Scrollen: Himmel wird dunkel, Nebel und Band ziehen | Nur `transform` und `opacity`, bei reduzierter Bewegung steht alles still |
 
 Technik dazu:
 - Kopf, Menü, Fuß, Banner stehen einmal in `tools/bausteine/` und werden mit `node tools/bausteine.mjs` in alle Seiten geschrieben.
@@ -49,11 +51,20 @@ Technik dazu:
 
 **Runde 3 (vor der Veröffentlichung):** 5 neue Prüfer. Behoben: Cookie-Banner lag über dem offenen Menü und ließ Tipps durch, Datum auf /besuch bei großer Schrift abgeschnitten, harte Kanten in Nebel und Himmel auf breiten Schirmen, Gestalt auf dem roten Foto jetzt erkennbar, Umbrüche.
 
+## Feinschliff (Januar 2027)
+
+- [x] Tor-Intro, Countdown, Umzug, Augen, Fußbereich, „Dein Besuch“
+- [x] Datenschutz (Widerspruchsrecht, Bewerbungen), Mitmachen, Team-Login abschaltbar, Bildwiederholungen
+- [ ] Prüfrunde 1
+- [ ] Prüfrunde 2
+- [ ] Nach `main`, live geprüft
+
 ## Offen für Paul
 
 - Das Bewerbungsformular bei Tally nennt noch den 31. Oktober 2026 ab 17:00 Uhr und den Garten. Bitte dort auf 2027, ab 18:30 Uhr, Bad Segeberg ändern.
 - Zwei Newsletter-Mails sind versprochen und müssen in Brevo verschickt werden: eine mit der Adresse, eine kurz vor dem 31. Oktober.
-- Datenschutz: Das Widerspruchsrecht (Art. 21 DSGVO) und die Bewerbungsdaten aus dem Tally-Formular kommen nicht vor, wie schon im alten Text. Bitte prüfen lassen.
+- Datenschutz, Bewerbungen (Punkt 11): Es fehlen noch die Rechtsgrundlage (auch für die Gesundheitsangaben), wie lange die Bewerbungen gespeichert werden, wer sie bei euch sieht, die genauen Firmenangaben von Tally und ob es mit Tally einen Vertrag zur Auftragsverarbeitung gibt. Das steht nirgends im Projekt und wurde deshalb nicht erfunden. Bitte klären und den Text danach prüfen lassen.
+- Tally-Formular: Werden auch Minderjährige genommen? Dann braucht es vermutlich eine Regel für die Eltern.
 - Mitmachen: Gibt es ein Mindestalter für Live-Erschrecker, Proben, und wie geht es nach dem Formular weiter? Besuch: Ab welchem Alter empfohlen, brauchen Kinder eine Begleitung, wie lange geht der Abend, wird man angefasst?
 - Die Zonen im Team-Dashboard (`ZONES` in `functions/dashboard.js`) zeigen noch den alten Platz.
 - Adresse, Anfahrt, Parken, Barrierefreiheit, Dauer der Runde und Regelung bei schlechtem Wetter (kommen im Sommer 2027).
