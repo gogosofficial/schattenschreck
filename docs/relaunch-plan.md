@@ -16,7 +16,7 @@ Sicherung des alten Stands: Branch `sicherung-vor-relaunch-2027` (der Tag `vor-r
 |---|---|---|
 | Farben | Nacht `#0d0a0a`, Dämmerung `#24324b`, ein Rot `#b8141f` (Hover `#c61a25`), Laterne `#eeb043`, Knochen `#ece3d2` | Aus 2024-2 und 2023-1 abgelesen: blauer Abendhimmel, roter Nebel, gelbe Laternen. Das Logo behält sein eigenes dunkleres Rot |
 | Schrift | Überschriften **Protest Strike** (OFL), Text DM Sans | Sieht aus wie mit breitem Pinsel auf ein Brett gemalt, so wie Schilder im Garten. Passt zum gekritzelten Logo, ohne es nachzumachen |
-| Flatterband | Eigens gerechnete SVGs mit Falten und Drehungen (`tools/flatterband.mjs`), am Einstieg straff gespannt mit dem Countdown darauf | Auf fast jedem Foto von 2025 und 2026 hängt genau dieses Band |
+| Flatterband | Eigens gerechnete SVGs mit Falten und Drehungen (`tools/flatterband.mjs`), am Einstieg straff gespannt mit dem Countdown darauf | Auf allen Fotos von 2025 hängt genau dieses Band |
 | Blickfang Einstieg | Foto 2024-2: Gestalt im Umhang unter den Laternen. Überschrift „Da steht jemand im Nebel.“ beschreibt genau das Foto | Echter Erschrecker aus dem eigenen Team, kein Symbolbild |
 | Blickfang Umzug | Ein Ortsausgangsschild bei Nacht: oben Bad Segeberg, unten Wardersee, durchgestrichen vom Flatterband, das danach zum neuen Ort hochläuft | Jeder kennt das Schild. Es erzählt den Umzug ohne einen Satz. Das ist die eine größere Stelle mit Laternengelb |
 | Mehr als nur Erschrecken | Ein Weg mit vier Stationen, Fotos versetzt und verschieden groß, das Band läuft von einer zur nächsten | So läuft man durch den Garten |
@@ -43,7 +43,7 @@ Technik dazu:
 
 ## Prüfrunden
 
-**Runde 1 (Startseite):** 5 neue Prüfer. Behoben: Ortsschild lief bei 1024 über, Überschrift lag bei 768 auf Text, harte Kante am Foto bei 1920, lose Bandstücke (jetzt läuft das Band von Foto zu Foto), viel leeres Schwarz im „Weg“, Cookie-Banner verdeckte Datum und Ort (kommt jetzt erst nach dem ersten Scrollen und ist kleiner), lange Mail-Adresse sprengte die Erfolgsmeldung, „Zurück“ landete falsch, Tor blieb stehen, wenn ein Skript hängt, mehrere Texte genauer. Nicht übernommen: andere Überschrift statt „Mehr als nur Erschrecken“ (mag Paul), WhatsApp und Instagram nur einmal (steht so im Auftrag).
+**Runde 1 (Startseite):** 5 neue Prüfer. Behoben: Ortsschild lief bei 1024 über, Überschrift lag bei 768 auf Text, harte Kante am Foto bei 1920, lose Bandstücke (jetzt läuft das Band von Foto zu Foto), viel leeres Schwarz im „Weg“, Cookie-Banner verdeckte Datum und Ort (kommt jetzt beim ersten Scrollen, spätestens nach 8 Sekunden, und ist kleiner), lange Mail-Adresse sprengte die Erfolgsmeldung, „Zurück“ landete falsch, Tor blieb stehen, wenn ein Skript hängt, mehrere Texte genauer. Nicht übernommen: andere Überschrift statt „Mehr als nur Erschrecken“ (mag Paul), WhatsApp und Instagram nur einmal (steht so im Auftrag).
 
 ## Offen für Paul
 

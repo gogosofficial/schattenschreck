@@ -3,8 +3,8 @@
 Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions/`. Ausführlich: `README.md`. Design-Entscheidungen: `docs/relaunch-plan.md`.
 
 ## Regeln
-- **Ort:** „Bad Segeberg“ steht fest. Straße, Schule oder andere Hinweise auf den genauen Standort gehören weder in Text noch Code noch Commits. Die Adresse gibt Paul selbst bekannt. Wardersee nur als früherer Ort.
-- **Öffentliches Repo:** keine Secrets, keine echten E-Mail-Adressen oder Namen vom Team. Einzige Ausnahme: Paul Witthohn mit Anschrift steht auf seinen Wunsch in `impressum.html` und `datenschutz.html`, nirgends sonst. Team-Zuteilung nur in der Cloudflare-Variable `TEAM_ASSIGN`.
+- **Ort:** „Bad Segeberg“ steht fest. Genauere Angaben oder Anhaltspunkte zum Standort gehören weder in Text noch Code noch Commits. Die Adresse gibt Paul selbst bekannt. Wardersee nur als früherer Ort.
+- **Öffentliches Repo:** keine Secrets, keine echten E-Mail-Adressen oder Namen vom Team. Einzige Ausnahme: Der volle Name des Verantwortlichen steht auf dessen Wunsch in `impressum.html` und `datenschutz.html`, nirgends sonst. Die Anschrift der GOGOS Gruppe (ohne Namen) steht zusätzlich in den Mail-Fußzeilen. Team-Zuteilung nur in der Cloudflare-Variable `TEAM_ASSIGN`.
 - **Nichts erfinden:** keine Zahlen, Zitate, Endzeit, Bedingungen oder rechtlichen Aussagen. Der Datenschutztext muss zum Code passen (Cookies, Speicher-Schlüssel, Dauer).
 - **Design** nur auf ausdrücklichen Wunsch ändern. Ein Rot (`--rot`, Hover `--rot-hell`), Laternengelb nur als kleines Licht, Farben und Größen nur über die Variablen in `grundlagen.css`. Texte per Du, kurz, konkret.
 - Beim Testen keine echten Newsletter-Mails auslösen (`tools/vorschau.mjs` hat eine Attrappe).

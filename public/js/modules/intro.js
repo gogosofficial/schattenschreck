@@ -76,7 +76,7 @@ export function initIntro() {
         resetProbe(tooSlow ? 0.5 : 0);
     }
 
-    // Kurven und Werte aus Pauls Vorlage. p = Fortschritt 0 bis 1, t = Sekunden seit dem Öffnen der Seite
+    // Kurven und Werte aus der Design-Vorlage. p = Fortschritt 0 bis 1, t = Sekunden seit dem Öffnen der Seite
     function draw(p, t) {
         const jolt = Math.sin(invLerp(0, 0.05, p) * Math.PI * 2) * 0.7; // Kurzer Ruck, bevor es aufgeht
         el.torLinks.style.transform = `rotateY(${jolt + swing(invLerp(0.05, 0.74, p)) * 84}deg)`;

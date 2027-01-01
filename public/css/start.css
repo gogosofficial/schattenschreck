@@ -497,7 +497,7 @@ html:not(.js-enabled) .zettel form { display: none; }
 .haken input[aria-invalid] { border-color: var(--rot); }
 .haken .feld-fehler { grid-column: 2; }
 .honigtopf { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.zettel .knopf { justify-self: start; }
+.zettel .knopf { justify-self: start; align-self: start; }
 .zettel .knopf:disabled { opacity: 0.7; cursor: progress; }
 .zettel-hinweis { align-self: center; margin: 0; font-size: var(--s-klein); line-height: 1.4; }
 .zettel-fertig:focus { outline: none; }

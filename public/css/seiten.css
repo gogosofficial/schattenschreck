@@ -4,7 +4,7 @@
 ========================================================= */
 
 .seite { position: relative; padding-bottom: clamp(8px, 3vw, 48px); }
-.seite .himmel { height: 900px; }
+.seite .himmel { height: min(900px, 100%); }
 .seite h1 { font-size: clamp(2.5rem, 1.2rem + 5.6vw, 6rem); }
 .seite .rahmen { position: relative; }
 
@@ -34,8 +34,9 @@
 .eckdaten div { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; }
 .eckdaten div + div { margin-top: clamp(14px, 1.6vw, 24px); }
 .eckdaten dt { color: var(--knochen-matt); }
-.eckdaten dd { font: 400 clamp(1.5rem, 1.1rem + 2vw, 2.75rem) / 1.08 var(--plakat); }
+.eckdaten dd { font: 400 clamp(1.5rem, 0.9rem + 1.9vw, 2.75rem) / 1.08 var(--plakat); }
 .eckdaten dd span { display: block; }
+.eckdaten time { white-space: nowrap; }
 .eckdaten small { display: block; margin-top: 8px; max-width: 30rem; font: 400 var(--s-text) / 1.5 var(--text); }
 
 /* Warnung: abgesperrt, mit Flatterband oben und unten */
@@ -79,6 +80,7 @@
 
 .wissen h2 { margin-bottom: 22px; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); }
 .merkliste li + li { margin-top: 16px; }
+.merkliste li { text-wrap: pretty; }
 .merkliste b { display: block; font: 400 1.375rem / 1.2 var(--plakat); }
 
 .fragen details { background: var(--nacht-hell); }
@@ -123,7 +125,7 @@
 }
 
 .mitnehmen h2 { flex: 1 1 100%; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); }
-.mitnehmen p { margin: 0; }
+.mitnehmen p { margin: 0 0 14px; flex: 1 1 100%; }
 .mitnehmen [role="status"]:empty { display: none; }
 .mitnehmen [role="status"] { flex: 1 1 100%; }
 
@@ -163,7 +165,8 @@
     /* 2025: breite Gartenbilder über drei Hochformaten */
     .jahrgang-2025 h2 { text-align: right; }
     .jahrgang-2025 .bild { grid-column: span 4; aspect-ratio: 3 / 4; }
-    .jahrgang-2025 .bild:nth-child(1) { grid-column: 1 / 6; aspect-ratio: auto; }
+    .jahrgang-2025 .bild:nth-child(1) { grid-column: 1 / 6; aspect-ratio: auto; min-height: 0; }
+    .jahrgang-2025 .bild:nth-child(1) img { position: absolute; inset: 0; }
     .jahrgang-2025 .bild:nth-child(4) { grid-column: 6 / 13; grid-row: 1; aspect-ratio: 1.25; }
     .jahrgang-2025 .bild:nth-child(4) img { object-position: 50% 70%; }
 
@@ -242,6 +245,8 @@
 
 .mitmachen-foto { margin-left: calc(-1 * var(--aussen)); }
 .mitmachen-foto img { aspect-ratio: 3 / 3.9; object-position: 30% 50%; filter: brightness(0.82); }
+/* Auf sehr breiten Schirmen endet das Foto an der Textkante statt irgendwo dazwischen */
+@media (min-width: 1600px) { .mitmachen-foto { margin-left: 0; } }
 .mitmachen-kopf .knopf { margin-top: 26px; }
 
 .mitmachen-text {
@@ -256,7 +261,6 @@
 .mitmachen-text .foto { margin-top: clamp(0px, 5vw, 80px); }
 .mitmachen-text section + section { margin-top: clamp(40px, 5vw, 72px); }
 .mitmachen-text p { max-width: 36rem; }
-.mitmachen-text .foto img { filter: brightness(0.8); }
 
 /* ---------- Impressum, Datenschutz ---------- */
 .recht { padding-top: clamp(36px, 5vw, 72px); }
@@ -267,7 +271,7 @@
 .recht-text ul { margin: 0 0 1em; padding-left: 1.2em; list-style: square; }
 .recht-text li::marker { color: var(--rot); }
 .recht-text li + li { margin-top: 6px; }
-.recht-text address { font-style: normal; }
+.recht-text address { margin-bottom: 1em; font-style: normal; }
 .recht-text a { overflow-wrap: anywhere; }
 .recht-stand { color: var(--knochen-matt); }
 
@@ -313,7 +317,7 @@
     .jahr-neu { padding-left: 0; }
 
     .mitmachen-text .foto { margin: 0 calc(-1 * var(--rand)) 0 20%; }
-    .mitmachen-text .foto img { aspect-ratio: 1 / 0.8; object-position: 50% 24%; }
+    .mitmachen-text .foto img { aspect-ratio: 1 / 0.8; object-position: 50% 60%; }
     .mitmachen-kopf .rahmen { padding-top: 0; }
     .mitmachen-foto { margin: 0 calc(-1 * var(--rand)); }
     .mitmachen-foto img { aspect-ratio: 1 / 0.86; object-position: 50% 24%; }

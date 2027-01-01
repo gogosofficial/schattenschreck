@@ -100,7 +100,7 @@ Wird eine Vorlage im Repo geändert, muss ihr Inhalt in Brevo neu eingefügt wer
 
 ## Cookie-Einwilligung
 
-`public/js/modules/consent.js` speichert die Entscheidung mit Zeitstempel in `localStorage` (`schattenschreck_cookie_consent_v2`) und fragt nach 12 Monaten neu (`CONSENT_MONTHS` in `config.js`). Alte v1-Einträge werden beim nächsten Besuch übernommen, die 12 Monate zählen dann ab diesem Tag. Der Google Tag Manager lädt nur nach Zustimmung. Google Analytics 4 (`G-ETWRR52YNY`) läuft als Tag **im Tag Manager**: kein eigenes gtag-Skript in den Code einbauen, sonst wird doppelt gezählt. Beim Widerruf werden `_ga` und `_ga_*` gelöscht und Google Analytics abgeschaltet. Der Banner kommt erst nach dem Intro und dem ersten Scrollen oder Tippen. Auf Seiten mit `data-banner="ruhig"` am `<body>` (Impressum, Datenschutz, Danke) kommt er nicht von selbst. Schlüssel, Dauer und gespeicherte Daten stehen in `public/datenschutz.html` (Punkt 3, 4 und 9): bei Änderungen beides anpassen, auch das Stand-Datum.
+`public/js/modules/consent.js` speichert die Entscheidung mit Zeitstempel in `localStorage` (`schattenschreck_cookie_consent_v2`) und fragt nach 12 Monaten neu (`CONSENT_MONTHS` in `config.js`). Alte v1-Einträge werden beim nächsten Besuch übernommen, die 12 Monate zählen dann ab diesem Tag. Der Google Tag Manager lädt nur nach Zustimmung. Google Analytics 4 (`G-ETWRR52YNY`) läuft als Tag **im Tag Manager**: kein eigenes gtag-Skript in den Code einbauen, sonst wird doppelt gezählt. Beim Widerruf werden `_ga` und `_ga_*` gelöscht und Google Analytics abgeschaltet. Der Banner kommt nach dem Intro beim ersten Scrollen oder Tippen, spätestens nach 8 Sekunden. Auf Seiten mit `data-banner="ruhig"` am `<body>` (Impressum, Datenschutz, Danke) kommt er nicht von selbst. Schlüssel, Dauer und gespeicherte Daten stehen in `public/datenschutz.html` (Punkt 3, 4 und 9): bei Änderungen beides anpassen, auch das Stand-Datum.
 
 ## Schutz gegen zu viele Versuche (optional, D1)
 
@@ -153,7 +153,7 @@ Wer wo steht, gehört nicht in dieses öffentliche Repo, sondern in die Cloudfla
   "beispiel@mail.de": {
     "zone": "huette",
     "post": "Gartenhütte",
-    "slot": "18:00 bis 22:00",
+    "slot": "ganzer Abend",
     "tasks": ["Kostüm und Maske testen", "Posten beziehen", "Funk/Handy-Check mit Team"]
   }
 }

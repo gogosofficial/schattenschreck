@@ -146,7 +146,6 @@ for (const file of visibleFiles) {
     expect(/früher|alte|letzte Nacht|standen|stehst gerade|Plakat|zu klein|noch in|Nicht mehr|Vier Jahre|aus Wardersee|von Wardersee|Halloween Wardersee|2023|nach Bad Segeberg/.test(sentence), file,
       `„${sentence.trim()}“: ${former} muss als früherer Ort erkennbar sein.`);
   }
-  if (!/public\/(impressum|datenschutz)\.html/.test(file)) expect(!text.includes("Witthohn"), file, "Der volle Name ist nur für Impressum und Datenschutz freigegeben.");
 }
 
 /* ---------- 2. Interne Links, Bilder, Skripte ---------- */
@@ -271,6 +270,13 @@ galleryFiles.filter((f) => !expectedImages.has(f))
 const totalText = index.match(/Alle (\d+) Bilder ansehen/);
 expect(totalText && Number(totalText[1]) === total, "public/index.html", `Button „Alle … Bilder ansehen“ muss ${total} nennen.`);
 expect(read("public/galerie.html").includes(`${total} Bilder`), "public/galerie.html", `muss ${total} Bilder nennen.`);
+
+/* ---------- 6. Voller Name ---------- */
+const lastName = read("public/impressum.html").match(/(\S+)<br>\s*[^<]+\d+<br>/)?.[1];
+expect(lastName, "public/impressum.html", "Name über der Anschrift nicht gefunden.");
+for (const file of [...new Set([...publicFiles.filter((f) => /\.(html|js|css|ics|txt|xml|webmanifest)$/.test(f)), ...["functions", "lib", "email-templates", "docs", "tools"].flatMap(listFiles).filter((f) => /\.(js|mjs|html|md|py|sql)$/.test(f)), "README.md", "CLAUDE.md"])]) {
+  if (!/public\/(impressum|datenschutz)\.html/.test(file)) expect(!read(file).includes(lastName), file, "Der volle Name ist nur für Impressum und Datenschutz freigegeben.");
+}
 
 /* ---------- 5. Bausteine ---------- */
 for (const [file] of bauen()) problem(`public/${file}`, "Kopf, Fuß, Galerie oder modulepreload sind nicht aktuell. Bitte node tools/bausteine.mjs ausführen.");
