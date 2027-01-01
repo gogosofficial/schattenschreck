@@ -93,18 +93,22 @@ body.intro-active .intro-screen { display: block; }
 .tor-zaun.is-mirrored { left: 88.6%; }
 .tor-zaun::before { background-image: url("/images/tor/zaun-umriss.webp"); }
 
-.tor-pfosten { left: 8.6%; width: 15%; transform: translateZ(8px); }
-.tor-pfosten.is-mirrored { left: 76.4%; }
-.tor-pfosten::before { background-image: url("/images/tor/pfosten-umriss.webp"); }
+/* Die Pfosten enden genau an der Angel (21.8 %) und stehen knapp hinter den Flügeln. So kreuzen sich die Ebenen
+   beim Aufschwingen nie, sonst zerschneidet der Browser das Bild und lässt Teile weg */
+.tor-pfosten { left: 8.4%; width: 13.2%; transform: translateZ(-2px); }
+.tor-pfosten.is-mirrored { left: 78.4%; }
+.tor > .tor-pfosten::before { background: url("/images/tor/pfosten-umriss.webp") 0 0 / 113.6% 100% no-repeat; }
 
 /* Einfarbig dahinter: Zeichnet der Browser das Bild beim Näherkommen kurz nicht bis unten, sieht man keine Kante */
 .tor-pfosten::after {
     content: "";
     position: absolute;
-    inset: 30% 14% 0 15%;
+    inset: 50% 7% 0 17%;
     background: #0c0a0a;
     transform: translateZ(-1px);
 }
+
+.tor-pfosten.is-mirrored::after { inset: 50% 17% 0 7%; }
 
 .tor-fluegel { left: 19.6%; width: 31%; transform-origin: 7.1% 50%; }
 .tor-fluegel.is-mirrored { left: 49.4%; transform-origin: 92.9% 50%; }
