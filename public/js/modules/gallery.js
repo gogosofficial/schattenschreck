@@ -115,7 +115,7 @@ export function initGallery() {
     prev.addEventListener("click", () => { show(index - 1, true); });
     next.addEventListener("click", () => { show(index + 1, true); });
     document.addEventListener("keydown", (event) => {
-        if (state.openOverlay !== dialog || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+        if (state.openOverlay !== dialog || event.altKey || event.ctrlKey || event.metaKey || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
         event.preventDefault();
         show(index + (event.key === "ArrowRight" ? 1 : -1), true);
     });
