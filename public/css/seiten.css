@@ -150,6 +150,14 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
     .jahrgang-kopf { position: sticky; top: calc(var(--kopf-h) + 24px); }
 }
 
+/* Vier gleiche Spalten. Das große Bild nimmt zwei Spalten und zwei Reihen ein, weitere Bilder laufen darunter weiter */
+@media (min-width: 1000px) {
+    .jahrgang-bilder.mit-gross,
+    .jahrgang-bilder.zu-viert { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .mit-gross .bild:first-child { grid-area: span 2 / span 2; height: 0; min-height: 100%; }
+    .mit-gross .bild:first-child img { height: 100%; aspect-ratio: auto; }
+}
+
 /* ---------- Über uns ---------- */
 .seite > .verlauf { margin-top: clamp(36px, 4.5vw, 64px); }
 
@@ -168,6 +176,7 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
 .jahr p { max-width: 30rem; }
 .jahr-foto { grid-column: 9 / 13; }
 .jahr-foto img { aspect-ratio: 16 / 9; object-position: 50% 55%; }
+.jahr:first-child .jahr-foto img { object-position: 50% 46%; }
 .jahr:last-child .jahr-foto img { object-position: 50% 14%; }
 
 .seite > .jahr-neu { margin-top: 0; padding-top: clamp(28px, 3vw, 44px); border-top: 1px solid var(--rot); }
@@ -280,8 +289,8 @@ html:not(.js-enabled) [data-cookie-settings] { display: none; }
     .besuch-foto { grid-row: auto; }
     .besuch-warnung { margin-top: 0; }
     .zweispaltig h2 { max-width: none; }
-    .besuch-foto img { aspect-ratio: 3 / 2; object-position: 50% 24%; }
-    .mitmachen-foto img { aspect-ratio: 1; object-position: 50% 30%; }
+    .besuch-foto img { aspect-ratio: 3 / 2; object-position: 50% 82%; }
+    .mitmachen-foto img { object-position: 50% 62%; }
     .besuch-kopf .knopf { flex: 1 1 100%; }
     .knoepfe .knopf { flex: 1 1 auto; }
     .warnung { grid-template-columns: 1fr; gap: 12px; }

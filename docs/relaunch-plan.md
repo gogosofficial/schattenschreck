@@ -52,6 +52,14 @@ Technik dazu:
 - [x] Blindvergleich in jeder Runde gewonnen (zuletzt Professionalität 8, Ernst 9, alte Seite 6 und 7, Stand davor 5 und 4)
 - [x] Nach `main`, live geprüft
 
+## Feinschliff 2 (Januar 2027)
+
+- GOGOS-Logo steht wieder im Fuß, unverändert.
+- Einstieg am Handy: Kopf, Schultern und Hand der Kapuzengestalt sind frei, erst danach beginnt der Text. Am Tablet steht nur die Gestalt neben der Überschrift.
+- Fotos neu verteilt: Dein Besuch 2023-3, Mitmachen 2023-2, Über uns 2023 mit 2023-1. Auf keiner Seite ein Foto doppelt.
+- Galerie am PC: bei 5, 9, 13 Bildern ein großes Bild und lauter kleine, bei 4 und 8 Viererreihen, sonst Dreierreihen. Das wählt `tools/bausteine.mjs` nach der Anzahl.
+- Fuß am Handy kompakter, Datum beim Umzug nur noch eine Zeile.
+
 ## Offen für Paul
 
 - Das Bewerbungsformular bei Tally nennt noch den 31. Oktober 2026 ab 17:00 Uhr und den Garten. Bitte dort auf 2027, ab 18:30 Uhr, Bad Segeberg ändern.

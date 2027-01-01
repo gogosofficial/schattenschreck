@@ -19,6 +19,9 @@ function bild(id) {
   return `<a class="bild" href="/images/galerie/${id}.webp" data-bild="${id}"><img src="/images/galerie/${id}.webp" alt="${alt}" width="600" height="800" loading="lazy" decoding="async"></a>`;
 }
 
+// Anordnung am PC, damit möglichst kein Loch bleibt: bei 5, 9, 13 Bildern ein großes und lauter kleine, bei 4, 8 Viererreihen, sonst Dreierreihen
+const reihe = (anzahl) => anzahl >= 5 && anzahl % 4 === 1 ? " mit-gross" : anzahl % 4 === 0 ? " zu-viert" : "";
+
 function module(entry) {
   const seen = new Set();
   (function visit(file) {
@@ -49,7 +52,7 @@ const BAUSTEINE = {
                     <h2 id="titel-${jahr}">${jahr}</h2>
                     <p>${GALLERY[jahr].length} Bilder</p>
                 </div>
-                <div class="jahrgang-bilder">
+                <div class="jahrgang-bilder${reihe(GALLERY[jahr].length)}">
 ${GALLERY_ORDER[jahr].map((nr) => `                    ${bild(`${jahr}-${nr}`)}`).join("\n")}
                 </div>
             </section>`).join("\n"),

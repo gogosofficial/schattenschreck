@@ -79,27 +79,34 @@ html:not(.js-enabled) .countdown { display: none; }
 /* Am Handy ein Foto, oben hell genug, unter der Schrift fast schwarz */
 @media (max-width: 560px) {
     .start .knopf { flex: 1 1 auto; padding-inline: 16px; }
-    .start-text { isolation: isolate; }
-    .start-text::before { content: ""; position: absolute; inset: -48px calc(-1 * var(--rand)) 0; z-index: -1; background: linear-gradient(var(--grund-0), var(--grund-70) 110px); }
+    .start-text { isolation: isolate; padding-top: min(52vw, 260px); } /* Kopf, Schultern und Hand bleiben frei */
+    .start-text::before { content: ""; position: absolute; inset: min(46vw, 232px) calc(-1 * var(--rand)) 0; z-index: -1; background: linear-gradient(var(--grund-0), var(--grund-70) 80px); }
     .start-fotos {
         inset: 0 0 auto;
         display: block;
         width: auto;
-        height: min(100%, 130vw);
-        -webkit-mask-image: linear-gradient(#000 30%, rgba(0, 0, 0, 0.3) 62%, transparent 96%);
-        mask-image: linear-gradient(#000 30%, rgba(0, 0, 0, 0.3) 62%, transparent 96%);
+        height: 108vw; /* das Foto ist 133vw hoch, oben fällt nur Himmel weg */
+        -webkit-mask-image: linear-gradient(#000 48%, rgba(0, 0, 0, 0.35) 72%, transparent 98%);
+        mask-image: linear-gradient(#000 48%, rgba(0, 0, 0, 0.35) 72%, transparent 98%);
         -webkit-mask-composite: source-over;
         mask-composite: add;
     }
     .start-fotos img:not(:nth-child(2)) { display: none; }
-    .start-fotos img:nth-child(2) { object-position: 50% 0; }
+    .start-fotos img:nth-child(2) { object-position: 50% 100%; filter: brightness(0.94) contrast(1.02) saturate(0.88); }
 }
 
-/* Auf dem Tablet zwei Streifen, sonst liegt die Überschrift auf einer harten Kante */
+/* Ganz schmale Handys: Datum in zwei Zeilen, damit der Knopf ohne Scrollen zu sehen ist */
+@media (max-width: 350px) {
+    .start-text { padding-top: 47vw; }
+    .start-wann { font-size: var(--s-klein); letter-spacing: -0.01em; }
+}
+
+/* Auf dem Tablet nur die Gestalt, ganz zu sehen rechts neben der Überschrift */
 @media (min-width: 561px) and (max-width: 920px) {
     .start-nebel { opacity: 0.25; }
-    .start-fotos { grid-template-columns: 3fr 2fr; width: 54%; }
-    .start-fotos img:nth-child(1) { display: none; }
+    .start-fotos { display: block; width: 60%; }
+    .start-fotos img:not(:nth-child(2)) { display: none; }
+    .start-fotos img:nth-child(2) { object-position: 0 50%; }
 }
 
 /* Handy quer: niedriger, die Schrift steht neben den Fotos */
@@ -134,8 +141,7 @@ html:not(.js-enabled) .countdown { display: none; }
 }
 
 .umzug-text { grid-column: 1 / 7; max-width: 38rem; font-size: var(--s-gross); line-height: 1.5; }
-.umzug-wann { margin-bottom: 1.2em; font: 500 var(--s-h3) / 1.25 var(--titel); text-transform: uppercase; }
-.umzug-wann span { display: block; }
+.umzug-wann { font-size: var(--s-text); font-weight: 500; }
 
 .umzug-foto { grid-column: 8 / 13; }
 .umzug-foto img { aspect-ratio: 4 / 3; object-position: 50% 80%; }
@@ -313,8 +319,9 @@ html:not(.js-enabled) .anmeldung form { display: none; }
 
     /* Bis an den Bildschirmrand, sonst wird das Formular zu schmal */
     .anmeldung-kasten { margin-inline: calc(-1 * var(--rand)); padding: 32px var(--rand); }
-    .kanaele > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; align-items: center; }
-    .kanaele p { font-size: var(--s-klein); line-height: 1.3; }
+    .kanaele > li { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; }
+    .umzug-wann { font-size: var(--s-klein); }
+    .kanaele p { flex: 1 1 8rem; text-align: right; text-wrap: balance; font-size: var(--s-klein); line-height: 1.3; }
 }
 
 @media (max-width: 560px) {
