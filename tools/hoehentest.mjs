@@ -60,7 +60,7 @@ async function resizeAndCompare(page, name, width, height, selectors) {
   }
 }
 
-const START = [".start", ".start-foto img", ".start h1", ".start-satz", ".start-daten", ".start-wege", ".countdown", ".kopf", "#umzug", ".schild", "#erlebnis", "#galerie", "#newsletter", ".fuss"];
+const START = [".start", ".start-fotos img:nth-child(2)", ".start h1", ".start-satz", ".start-fakten", ".start .knoepfe", ".countdown", ".kopf", "#umzug", ".umzug-neu", "#erlebnis", "#galerie", "#newsletter", ".fuss"];
 const GATE = [".tor-camera", ".tor-hintergrund", ".tor", ".tor-schatten", ".intro-logo"];
 // Der schwarze Grund (#galleryModal) deckt absichtlich immer das ganze Fenster, gemessen wird der Inhalt
 const GALLERY = ["#galleryTrack", "#galleryNext", "#galleryClose", "#galleryTrack figure:first-child img"];
@@ -68,9 +68,9 @@ const GALLERY = ["#galleryTrack", "#galleryNext", "#galleryClose", "#galleryTrac
 const SUBPAGES = {
   "/besuch": ["h1", ".besuch-foto", ".eckdaten", ".warnung", ".fragen", ".fuss"],
   "/galerie": ["h1", "#jahr-2026", "#jahr-2023", ".fuss"],
-  "/ueber-uns": ["h1", ".jahr-2023", ".jahr-2026", ".jahr-neu", ".fuss"],
-  "/mitmachen": ["h1", ".mitmachen-foto", ".mitmachen-text", ".fuss"],
-  "/gibt-es-nicht": ["h1", ".kurz-foto", ".fuss"],
+  "/ueber-uns": ["h1", ".jahr", ".jahr:last-child", ".jahr-neu", ".fuss"],
+  "/mitmachen": ["h1", ".besuch-foto", ".liste", ".fuss"],
+  "/gibt-es-nicht": ["h1", ".nichts .knopf", ".fuss"],
 };
 const titleSize = (page) => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".start h1")).fontSize));
 

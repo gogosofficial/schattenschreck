@@ -59,7 +59,7 @@ const mustContain = (file, content, texts) =>
 
 const besuch = read("public/besuch.html");
 mustContain("public/index.html", index, [
-  `${E.weekday}, ${E.long}`, `${E.weekday}, ${E.short}`, E.since, `${E.since} in ${E.place}`,
+  `${E.weekday}, ${E.long}`, `${E.weekday}, ${E.short}`, E.since, E.place,
   `<time datetime="${E.iso}">`, `<time datetime="${E.from}">`, `Schattenschreck ${E.year}`,
 ]);
 mustContain("public/besuch.html", besuch, [
@@ -143,7 +143,7 @@ for (const file of visibleFiles) {
   const former = EVENT_CONFIG.formerPlace;
   const sentences = text.replace(/formerPlace: "[^"]+"/, "").replace(/<(?!meta)[^>]+>/g, " ").split(/[.!?<>\n"]/).filter((t) => t.includes(former));
   for (const sentence of sentences) {
-    expect(/früher|alte|letzte Nacht|standen|stehst gerade|Plakat|zu klein|noch in|Nicht mehr|Vier Jahre|aus Wardersee|von Wardersee|Halloween Wardersee|2023|nach Bad Segeberg/.test(sentence), file,
+    expect(/früher|alte|letzte Nacht|standen|stehst gerade|Plakat|zu klein|noch in|Nicht mehr|Vier Jahre|Vier Nächte|[Aa]us Wardersee|von Wardersee|Halloween Wardersee|2023|nach Bad Segeberg/.test(sentence), file,
       `„${sentence.trim()}“: ${former} muss als früherer Ort erkennbar sein.`);
   }
 }

@@ -9,8 +9,9 @@
 /umzug/ /#umzug 302
 
 # Alte Bildadressen (Bildersuche, alte Teilen-Vorschauen)
-/images/og.jpg /images/vorschau-bad-segeberg.jpg 301
-/images/vorschau-2027.jpg /images/vorschau-bad-segeberg.jpg 301
+/images/og.jpg /images/vorschau-eine-nacht.jpg 301
+/images/vorschau-bad-segeberg.jpg /images/vorschau-eine-nacht.jpg 301
+/images/vorschau-2027.jpg /images/vorschau-eine-nacht.jpg 301
 /images/galerie/2023-1.jpg /images/galerie/2023-1.webp 301
 /images/galerie/2023-2.jpg /images/galerie/2023-2.webp 301
 /images/galerie/2023-3.jpg /images/galerie/2023-3.webp 301

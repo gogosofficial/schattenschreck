@@ -81,7 +81,7 @@
                 docEl.classList.add("tor-auf");
             };
             var loaded = function () { waiting -= 1; start(); };
-            ["daemmerung", "fluegel-umriss", "pfosten-umriss", "zaun-umriss", "nebel-hinten", "nebel-grau"].forEach(function (name, i) {
+            ["nacht", "fluegel-umriss", "pfosten-umriss", "zaun-umriss", "nebel-hinten", "nebel-grau"].forEach(function (name, i) {
                 var image = new Image();
                 if (i < 3) {
                     image.fetchPriority = "high";

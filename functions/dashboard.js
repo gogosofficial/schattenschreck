@@ -90,7 +90,7 @@ export async function onRequestGet(context) {
 
   const html = `<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0d0a0a"><meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#060505"><meta name="color-scheme" content="dark">
 <title>Dashboard | Schattenschreck</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

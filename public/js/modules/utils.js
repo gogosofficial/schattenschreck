@@ -2,23 +2,6 @@
    HILFSFUNKTIONEN OHNE ZUSTAND
 ===================================================== */
 
-export function clamp(value, min, max) {
-    return Math.min(max, Math.max(min, value));
-}
-
-export function invLerp(a, b, v) {
-    if (a === b) return 0;
-    return clamp((v - a) / (b - a), 0, 1);
-}
-
-export function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-}
-
-export function getScrollY() {
-    return window.scrollY || window.pageYOffset || 0;
-}
-
 export function getFocusableElements(container) {
     if (!container) return [];
     return Array.from(

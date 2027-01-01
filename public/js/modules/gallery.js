@@ -5,7 +5,7 @@
    Ohne JavaScript öffnen die Vorschaubilder einfach die Bilddatei.
 ===================================================== */
 
-import { GALLERY, GALLERY_PATH } from "./config.js";
+import { GALLERY, GALLERY_ORDER, GALLERY_PATH } from "./config.js";
 import { closeOverlay, createDialog, openOverlay } from "./overlays.js";
 import { state } from "./state.js";
 import { canReceiveFocus } from "./utils.js";
@@ -13,7 +13,7 @@ import { canReceiveFocus } from "./utils.js";
 // Neuestes Jahr zuerst: [{ id: "2026-1", year, number, count, alt }, …]
 const images = Object.keys(GALLERY)
     .sort((a, b) => b - a)
-    .flatMap((year) => GALLERY[year].map((alt, i) => ({ id: `${year}-${i + 1}`, year, number: i + 1, count: GALLERY[year].length, alt })));
+    .flatMap((year) => GALLERY_ORDER[year].map((nr, i) => ({ id: `${year}-${nr}`, year, number: i + 1, count: GALLERY[year].length, alt: GALLERY[year][nr - 1] })));
 
 export function initGallery() {
     const modal = document.getElementById("galleryModal");

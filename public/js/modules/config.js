@@ -48,6 +48,14 @@ export const GALLERY = {
     ]
 };
 
+// Reihenfolge, in der die Nummern gezeigt werden. Das stärkste Bild zuerst
+export const GALLERY_ORDER = {
+    "2026": [1, 2, 4, 5, 3],
+    "2025": [4, 2, 5, 1, 3],
+    "2024": [2, 5, 1, 3, 4],
+    "2023": [1, 2, 3]
+};
+
 /* ---- Intro ---- */
 export const INTRO_CONFIG = {
     // Dauer und Kurven der Fahrt stehen in css/intro.css

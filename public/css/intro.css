@@ -10,7 +10,7 @@
     z-index: 6000;
     display: none;
     overflow: hidden;
-    background: var(--nacht);
+    background: var(--grund);
     perspective: 1200px;
     perspective-origin: 50% calc(var(--stable-h) * 0.66);
     cursor: default;
@@ -36,7 +36,7 @@ body.intro-active .intro-screen { display: block; }
 .tor-hintergrund {
     position: absolute;
     inset: -4%;
-    background: url("/images/tor/daemmerung.webp") 50% 60% / cover;
+    background: url("/images/tor/nacht.webp") 50% 60% / cover;
     transform: translateZ(-900px) scale(1.75);
 }
 
@@ -104,7 +104,7 @@ body.intro-active .intro-screen { display: block; }
     content: "";
     position: absolute;
     inset: 50% 7% 0 17%;
-    background: #0c0a0a;
+    background: var(--umriss);
     transform: translateZ(-1px);
 }
 
@@ -120,8 +120,8 @@ body.intro-active .intro-screen { display: block; }
     inset: 0 0 auto;
     height: var(--stable-h);
     background:
-        radial-gradient(ellipse 75% 70% at 50% 60%, transparent 45%, rgba(13, 10, 10, 0.7) 100%),
-        linear-gradient(rgba(13, 10, 10, 0.85), transparent 34%, transparent 80%, rgba(13, 10, 10, 0.85));
+        radial-gradient(ellipse 75% 70% at 50% 60%, transparent 45%, var(--grund-70) 100%),
+        linear-gradient(var(--grund-85), transparent 34%, transparent 80%, var(--grund-85));
     pointer-events: none;
 }
 

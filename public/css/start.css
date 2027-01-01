@@ -8,372 +8,144 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: max(540px, calc(var(--svh-100) - var(--kopf-h)));
+    min-height: max(560px, min(960px, var(--svh-100) - var(--kopf-h) - 14px));
+    overflow: hidden;
+    overflow: clip;
 }
 
-.start-foto,
-.start-horizont {
+/* Drei hohe Streifen, die nach links und unten im Schwarz verschwinden */
+.start-fotos {
     position: absolute;
+    inset: 0 max(0px, (100% - 1920px) / 2) 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: min(56%, 1075px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%), linear-gradient(#000 45%, transparent 96%);
+    mask-image: linear-gradient(90deg, transparent, #000 40%), linear-gradient(#000 45%, transparent 96%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
     pointer-events: none;
 }
 
-/* Bäume und roter Nebel aus dem Intro: gleicher Abend, nur ohne Tor */
-.start-horizont {
-    inset: 0;
-    background: url("/images/tor/daemmerung.webp") 50% 100% / cover;
-    -webkit-mask-image: linear-gradient(transparent, #000 40%, #000 72%, transparent);
-    mask-image: linear-gradient(transparent, #000 40%, #000 72%, transparent);
-    opacity: 0.55;
-}
-
-.start-foto {
-    top: 0;
-    right: max(0px, (100% - 1560px) / 2);
-    height: min(100%, 860px);
-    aspect-ratio: 3 / 4;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 var(--rechts, 100%), transparent var(--rechts-ende, 100%)), linear-gradient(transparent, #000 12%, #000 66%, transparent 97%);
-    mask-image: linear-gradient(90deg, transparent, #000 30%, #000 var(--rechts, 100%), transparent var(--rechts-ende, 100%)), linear-gradient(transparent, #000 12%, #000 66%, transparent 97%);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
-}
-
-/* Die Kugelleuchte unten rechts im Foto ist überstrahlt: im Nebel verschwinden lassen */
-.start-foto::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(20% 15% at 65.3% 76.6%, rgba(66, 10, 20, 0.9) 38%, rgba(66, 10, 20, 0));
-}
-
-.start-foto img { width: 100%; height: 100%; object-fit: cover; }
+.start-fotos img { height: 100%; min-height: 0; }
+.start-fotos img:nth-child(1) { object-position: 82% 50%; }
+.start-fotos img:nth-child(2) { object-position: 44% 50%; }
+.start-fotos img:nth-child(3) { object-position: 30% 50%; }
 
 .start-nebel {
-    left: -20%;
-    bottom: -4%;
-    width: 140%;
-    height: 52%;
-    opacity: 0.4;
+    bottom: -6%;
+    height: 56%;
+    opacity: 0.5;
 }
 
 .start-text {
     position: relative;
-    padding-block: 24px clamp(28px, 4vw, 56px);
+    padding-block: 28px clamp(28px, 4vw, 56px);
 }
 
-.start h1 { text-shadow: 0 2px 28px rgba(13, 10, 10, 0.55); }
+.start-wann { margin: 0 0 clamp(10px, 1.2vw, 18px); font-weight: 500; }
+.start-wann span { white-space: nowrap; }
+.start h1 { max-width: 7.6em; }
 
 .start-satz {
-    max-width: 27rem;
-    margin: clamp(14px, 1.6vw, 26px) 0 clamp(14px, 1.8vw, 28px);
+    max-width: 30rem;
+    margin: clamp(14px, 1.5vw, 24px) 0 clamp(18px, 1.8vw, 28px);
     font-size: var(--s-gross);
-    line-height: 1.45;
+    line-height: 1.5;
 }
 
-.start-daten { margin: 0; font: 400 clamp(1.3125rem, 1.1rem + 0.9vw, 1.875rem) / 1.2 var(--plakat); }
-.start-daten span { display: block; }
+.start-fakten { margin: 14px 0 0; color: var(--matt); }
 
-.start-wege {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 28px;
-    margin-top: clamp(16px, 1.8vw, 28px);
-}
-
-/* Große Ziffern direkt auf dem Abendhimmel. Die Tage zählen am meisten */
+/* Vier gleich große Werte in vier gleich breiten Spalten. Die Tage sind rot */
+.countdown { min-height: calc(var(--s-h2) + 24px); margin-top: clamp(22px, 2.6vw, 40px); }
 .countdown p { margin: 0; }
 
 .countdown-zahlen {
-    --ziffer: clamp(1.9rem, 4.6vw, 4.5rem);
-    display: flex;
-    align-items: flex-end;
-    gap: 0 clamp(14px, 2vw, 32px);
-    white-space: nowrap;
-    text-shadow: 0 2px 28px rgba(13, 10, 10, 0.55);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 12px;
+    max-width: 35rem;
 }
 
-.countdown-zahlen b {
-    display: flex;
-    font: 400 var(--ziffer) / 0.86 var(--plakat);
-}
-
-.countdown-zahlen b span { width: 0.61em; text-align: center; }
-.countdown-tage b { font-size: calc(var(--ziffer) * 2.2); }
-.countdown-tage b span { width: auto; }
-.countdown-zahlen i { display: block; margin-top: 10px; padding-left: 0.1em; font-style: normal; font-size: var(--s-klein); line-height: 1.2; }
-.countdown-text { font: 400 clamp(1.875rem, 1.2rem + 2.6vw, 3.5rem) / 1 var(--plakat); text-wrap: balance; }
+.countdown-zahlen b { display: flex; font: 500 var(--s-h2) / 1 var(--titel); }
+.countdown-zahlen b span { width: 0.52em; text-align: center; }
+.countdown-tage b { color: var(--rot); }
+.countdown-zahlen i { display: block; margin-top: 6px; color: var(--matt); font-style: normal; font-size: min(var(--s-klein), 3.9vw); line-height: 1.2; }
+.countdown-text { font: 600 var(--s-h3) / 1.1 var(--titel); text-transform: uppercase; text-wrap: balance; }
 html:not(.js-enabled) .countdown { display: none; }
 
-@media (min-width: 641px) {
-    .countdown-zahlen { column-gap: clamp(20px, 2.2vw, 32px); }
-
-    /* Unten links Datum und Knopf, unten rechts der Countdown, beide auf einer Linie */
-    .start-text { display: grid; grid-template-columns: auto 1fr; column-gap: 40px; align-items: end; }
-    .start h1, .start-satz { grid-column: 1 / -1; }
-    .countdown { justify-self: end; }
-    .countdown-text { max-width: 13em; text-align: right; }
+/* Am Handy ein Foto, oben hell genug, unter der Schrift fast schwarz */
+@media (max-width: 720px) {
+    .start-fotos {
+        inset: 0 0 auto;
+        display: block;
+        width: auto;
+        height: min(100%, 130vw);
+        -webkit-mask-image: linear-gradient(#000 30%, rgba(0, 0, 0, 0.3) 62%, transparent 96%);
+        mask-image: linear-gradient(#000 30%, rgba(0, 0, 0, 0.3) 62%, transparent 96%);
+        -webkit-mask-composite: source-over;
+        mask-composite: add;
+    }
+    .start-fotos img:not(:nth-child(2)) { display: none; }
+    .start-fotos img:nth-child(2) { object-position: 50% 0; }
 }
 
-/* Flatterband, straff vor dem Garten */
-.sperre {
-    position: relative;
-    z-index: 2;
-    height: clamp(30px, 3.4vw, 52px);
-    margin: 0 -3% 1.5vw;
-    transform: rotate(-1.4deg);
-}
+/* Handy quer: niedriger, die Schrift steht neben den Fotos */
+.is-h560 .start { min-height: 0; }
+.is-h560 .start-text { padding-top: 40px; }
 
 /* ---------- 2. Der Umzug ---------- */
-.umzug {
-    position: relative;
-    padding-block: var(--abschnitt);
+.umzug { padding-top: var(--abschnitt); }
+
+.umzug h2 { font-size: inherit; line-height: 1; }
+
+.umzug-alt {
+    display: block;
+    width: fit-content;
+    color: var(--matt);
+    font-size: var(--s-h3);
+    font-weight: 500;
+    letter-spacing: 0;
+    text-decoration: line-through 1px;
 }
 
-.umzug-nebel {
-    left: -10%;
-    top: 16%;
-    width: 120%;
-    height: 620px;
-    opacity: 0.5;
-}
-
-/* Oben und unten ausgeblendet, damit auf breiten Schirmen keine Kante entsteht */
-.start-nebel,
-.umzug-nebel {
-    -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent);
-    mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent);
-}
+.umzug-neu { display: block; margin-left: -0.03em; font-size: var(--s-riesig); line-height: 1.08; white-space: nowrap; }
 
 .umzug-raster {
-    position: relative;
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 0 var(--luecke);
-}
-
-.umzug h2 {
-    grid-column: 1 / 9;
-    grid-row: 1;
-    margin-bottom: clamp(28px, 4vw, 60px);
-}
-
-/* Ortsausgangsschild bei Nacht, nur von einer Laterne gestreift */
-.schild {
-    position: relative;
-    z-index: 2;
-    grid-column: 1 / 9;
-    grid-row: 2;
-    align-self: start;
-    container-type: inline-size;
-    padding-bottom: clamp(28px, 5vw, 84px);
-}
-
-.schild::before,
-.schild::after {
-    content: "";
-    position: absolute;
-    top: 20px;
-    bottom: 0;
-    width: clamp(8px, 1.2vw, 16px);
-    background: linear-gradient(90deg, #191516, #59524f 40%, #171314);
-    -webkit-mask-image: linear-gradient(#000 60%, transparent);
-    mask-image: linear-gradient(#000 60%, transparent);
-}
-
-.schild::before { left: 12%; }
-.schild::after { right: 12%; }
-
-.schild-tafel {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    aspect-ratio: 1000 / 560;
-    border: clamp(3px, 0.45vw, 6px) solid #15100c;
-    outline: clamp(3px, 0.45vw, 6px) solid #8d6a2c;
-    border-radius: clamp(6px, 1vw, 14px);
-    background: radial-gradient(90% 120% at 36% 18%, #e2a741, #b98330 42%, #6d4a20 100%);
-    color: #15100c;
-}
-
-.schild-tafel p {
-    display: flex;
-    align-items: center;
-    margin: 0;
-    padding-left: 5.5%;
-    font: 700 2.15rem / 1 var(--text);
-    font-size: 11.2cqw;
-    letter-spacing: -0.035em;
-    white-space: nowrap;
-}
-
-.schild-neu { border-bottom: clamp(3px, 0.45vw, 6px) solid #15100c; }
-.schild-alt { opacity: 0.82; }
-
-.schild-neu svg {
-    flex: none;
-    width: 0.52em;
-    height: auto;
-    margin-right: 0.24em;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 4.5;
-}
-
-/* Zusatzschild am selben Pfosten */
-.schild-zusatz {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 0.8em;
-    width: 84%;
-    margin: clamp(8px, 1vw, 14px) auto 0;
-    padding: 0.5em 0.8em 0.55em;
-    border: clamp(2px, 0.3vw, 4px) solid #15100c;
-    outline: clamp(2px, 0.3vw, 4px) solid #a59c8d;
-    border-radius: clamp(4px, 0.6vw, 9px);
-    background: linear-gradient(100deg, #d8cebc, #a79d8d);
-    color: #15100c;
-    font: 700 1.0625rem / 1.25 var(--text);
-    font-size: clamp(0.9375rem, 3.3cqw, 1.625rem);
-    letter-spacing: -0.02em;
-}
-
-.schild-band {
-    position: absolute;
-    z-index: 2;
-    top: -7%;
-    left: -4%;
-    width: 110%;
-    pointer-events: none;
-}
-
-.riss { overflow: hidden; }
-.riss img { width: 100%; }
-
-.umzug-foto {
-    grid-column: 8 / 13;
-    grid-row: 1 / 3;
-    align-self: start;
-}
-
-.umzug-foto img { aspect-ratio: 4 / 5; }
-
-.umzug-foto figcaption {
-    margin-top: 10px;
-    color: var(--knochen-matt);
-    font-size: var(--s-klein);
-    text-align: right;
-}
-
-.umzug-text {
-    grid-column: 1 / 13;
-    display: grid;
-    grid-template-columns: 5fr 4fr;
-    gap: 20px clamp(32px, 6vw, 96px);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px var(--luecke);
     align-items: start;
-    margin-top: 12px;
+    margin-top: clamp(16px, 2.4vw, 36px);
+    padding-top: clamp(18px, 2.4vw, 36px);
+    border-top: 1px solid var(--linie);
 }
 
-.umzug-text p { margin: 0; }
+.umzug-text { grid-column: 1 / 8; max-width: 38rem; font-size: var(--s-gross); line-height: 1.5; }
+.umzug-wann { margin-bottom: 1.2em; font: 500 var(--s-h3) / 1.25 var(--titel); text-transform: uppercase; }
+.umzug-wann span { display: block; }
 
-.umzug-gross {
-    font: 400 clamp(1.5rem, 1.1rem + 1.5vw, 2.375rem) / 1.2 var(--plakat);
-}
+.umzug-foto { grid-column: 9 / 13; }
+.umzug-foto img { aspect-ratio: 1; object-position: 50% 80%; }
+.umzug-foto figcaption { margin-top: 10px; color: var(--matt); font-size: var(--s-klein); }
 
-
-/* ---------- 3. Der Weg ---------- */
-.weg { position: relative; padding-bottom: var(--abschnitt); }
-.weg-rahmen { position: relative; }
-.weg h2 { margin-bottom: clamp(20px, 6vw, 60px); }
-
-/* Nachtblau und Nebel laufen noch bis zur Galerie mit */
-.weg::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 -20%;
-    background:
-        radial-gradient(70% 26% at 12% 58%, rgba(70, 18, 30, 0.6), rgba(13, 10, 10, 0)),
-        radial-gradient(80% 30% at 92% 30%, rgba(36, 50, 75, 0.75), rgba(13, 10, 10, 0)),
-        radial-gradient(90% 22% at 60% 77%, rgba(36, 50, 75, 0.5), rgba(13, 10, 10, 0));
-    pointer-events: none;
-}
-
-.station {
-    position: relative;
+/* ---------- 3. Mehr als nur Erschrecken ---------- */
+.erlebnis {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 0 var(--luecke);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px var(--luecke);
+    align-items: stretch;
+    padding-top: var(--abschnitt);
 }
 
-.station-text { position: relative; z-index: 2; }
-.station-text h3 { margin-bottom: 10px; font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem); }
-.station-foto { position: relative; overflow: hidden; }
-.station .band { z-index: 1; }
-
-/* Nah und unscharf fotografiert: klein halten und das Rot dämpfen */
-.station-erschrecker .station-foto img { object-position: 18% 40%; filter: brightness(0.62) contrast(2); }
-
-/* Die Aufnahme ist vom Nachmittag: hier in die Dämmerung geholt */
-.station-nebel .station-foto img { filter: brightness(0.62) contrast(1.15) saturate(0.8); }
-
-.station-nebel .station-foto::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(rgba(44, 66, 112, 0.5), rgba(96, 22, 34, 0.38));
-}
-
-/* Ab Tablet: ein gemeinsames Raster. Live-Erschrecker und Geschichte greifen ineinander,
-   das Band läuft hinter den Fotos von einer Station zur nächsten */
-@media (min-width: 641px) {
-    .stationen { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--luecke); }
-    .station { display: contents; }
-    .station-foto { z-index: 1; }
-    .station .band { position: relative; z-index: 0; align-self: start; height: auto; }
-
-    .station-nebel .station-foto { grid-area: 1 / 1 / 2 / 8; aspect-ratio: 1 / 0.98; margin-left: calc(-1 * var(--aussen)); }
-    .station-nebel .station-text { grid-area: 1 / 8 / 2 / 13; align-self: center; }
-    .station .band-1 { grid-area: 2 / 5 / 3 / 12; width: 100%; margin-top: -11%; }
-
-    .station-erschrecker .station-foto { grid-area: 2 / 9 / 3 / 13; align-self: start; aspect-ratio: 3 / 3.8; margin-top: clamp(20px, 3vw, 44px); }
-    .station-erschrecker .station-text { grid-area: 2 / 5 / 3 / 9; align-self: start; padding-top: clamp(120px, 15vw, 205px); }
-    .station .band-2 { grid-area: 2 / 3 / 3 / 11; align-self: center; width: 92%; margin-top: 12%; }
-
-    .station-geschichte .station-foto { grid-area: 2 / 1 / 3 / 5; align-self: end; aspect-ratio: 3 / 3.8; margin-top: clamp(190px, 25vw, 330px); }
-    .station-geschichte .station-text { grid-area: 2 / 5 / 3 / 9; align-self: end; padding-bottom: 12px; }
-    .station .band-3 { grid-area: 3 / 2 / 4 / 9; width: 100%; margin-top: -8%; }
-
-    .station-raetsel .station-foto { grid-area: 3 / 6 / 4 / 13; aspect-ratio: 1.2; margin-top: clamp(28px, 4vw, 56px); margin-right: calc(-1 * var(--aussen)); }
-    .station-raetsel .station-foto img { object-position: 50% 78%; }
-    .station-raetsel .station-text { grid-area: 3 / 1 / 4 / 6; align-self: end; padding-bottom: 20px; }
-}
-
-@media (min-width: 641px) and (max-width: 980px) {
-    .station-erschrecker .station-text { padding-top: 84px; }
-    .station-geschichte .station-foto { margin-top: 400px; }
-    .station .band-2 { width: 100%; margin-top: 0; scale: -1 1; }
-}
-
-@media (min-width: 921px) {
-    .umzug h2 { font-size: min(var(--s-h2), 5.5vw); }
-}
-
-@media (min-width: 1100px) {
-    /* Die Überschrift steht neben dem ersten Bild, am Anfang des Wegs */
-    .weg h2 { position: absolute; z-index: 2; top: 20px; left: calc(58.33% + var(--luecke) / 2); }
-    .station-nebel .station-text { align-self: end; padding-bottom: clamp(120px, 17vw, 270px); }
-}
-
-@media (min-width: 1700px) {
-    :root { --aussen: 0px; }
-    .start-foto { --rechts: 44%; --rechts-ende: 92%; }
-}
+.erlebnis > div:first-child { grid-column: 1 / 8; display: flex; flex-direction: column; justify-content: space-between; }
+.erlebnis h2 { margin-bottom: clamp(24px, 3vw, 48px); }
+.erlebnis-foto { grid-column: 9 / 13; }
+.erlebnis-foto img { height: 100%; aspect-ratio: 3 / 4; object-position: 84% 50%; }
 
 /* ---------- 4. Galerie-Vorschau ---------- */
-.vorschau { position: relative; padding-bottom: var(--abschnitt); }
+.vorschau { padding-top: var(--abschnitt); }
 
 .vorschau-kopf {
     display: flex;
@@ -381,285 +153,162 @@ html:not(.js-enabled) .countdown { display: none; }
     align-items: end;
     justify-content: space-between;
     gap: 8px 32px;
-    margin-bottom: clamp(20px, 2.6vw, 40px);
+    margin-bottom: clamp(18px, 2vw, 32px);
 }
 
 .streifen {
-    display: flex;
-    gap: 10px;
-    padding-inline: max(var(--rand), (100% - 1280px) / 2);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: max(var(--rand), (100% - 1280px) / 2);
-    scrollbar-width: thin;
-    scrollbar-color: var(--rot) var(--nacht-hell);
-}
-
-.streifen li {
-    flex: 0 0 auto;
-    width: clamp(232px, 25vw, 360px);
-    margin-bottom: 14px;
-    scroll-snap-align: start;
-}
-
-/* Das erste Bild jedes Jahres ist groß, das zweite hängt kleiner daneben */
-.streifen li:nth-child(even) { align-self: end; width: clamp(176px, 18vw, 264px); margin-right: clamp(10px, 2vw, 30px); }
-
-.bild-jahr {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    padding: 5px 12px 6px;
-    background: var(--nacht);
-    font: 400 1.125rem / 1 var(--plakat);
-}
-
-/* ---------- 5. Dranbleiben ---------- */
-.dranbleiben { position: relative; padding-bottom: clamp(24px, 5vw, 72px); }
-.dranbleiben-raster { position: relative; }
-
-/* Die Bäume vom Anfang, jetzt bei Nacht */
-.dranbleiben::before {
-    content: "";
-    position: absolute;
-    inset: -60px 0 -120px;
-    background: url("/images/tor/daemmerung.webp") 50% 78% / cover;
-    -webkit-mask-image: linear-gradient(transparent, #000 45%, transparent);
-    mask-image: linear-gradient(transparent, #000 45%, transparent);
-    opacity: 0.4;
-    pointer-events: none;
-}
-
-.dranbleiben-raster {
     display: grid;
-    grid-template-columns: 7fr 4fr;
-    gap: clamp(28px, 6vw, 96px);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    width: min(1280px, 100% - 2 * var(--rand));
+    margin-inline: auto;
+}
+
+@media (max-width: 920px) {
+    .streifen {
+        grid: auto / auto-flow clamp(216px, 60vw, 280px);
+        width: auto;
+        padding: 0 var(--rand) 14px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: var(--rand);
+        scrollbar-width: thin;
+        scrollbar-color: var(--linie-stark) transparent;
+    }
+    .streifen li { scroll-snap-align: start; }
+}
+
+/* ---------- 5. Erinnern lassen ---------- */
+.anmeldung { padding-top: var(--abschnitt); }
+
+.anmeldung-kasten {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 28px clamp(32px, 6vw, 96px);
     align-items: start;
+    padding: clamp(24px, 4.5vw, 64px);
+    border-top: 1px solid var(--rot);
+    background: var(--flaeche);
 }
 
-/* Zettel am Zaun, mit einem Stück Flatterband festgemacht */
-.zettel {
-    position: relative;
-    padding: clamp(40px, 5vw, 72px) clamp(20px, 4.6vw, 64px) clamp(24px, 4vw, 52px);
-    min-width: 0;
-    color-scheme: light;
-    background:
-        radial-gradient(120% 90% at 20% 0, rgba(238, 176, 67, 0.16), rgba(238, 176, 67, 0) 60%),
-        #dfd5c3;
-    color: var(--tinte);
-}
+.anmeldung h2 { margin-bottom: 16px; }
 
-.zettel::before {
-    content: "";
-    position: absolute;
-    top: -15px;
-    left: clamp(16px, 4vw, 56px);
-    width: 132px;
-    height: 30px;
-    background: repeating-linear-gradient(112deg, var(--rot) 0 26px, var(--knochen) 26px 52px);
-    transform: rotate(-4deg);
-}
+html:not(.js-enabled) .anmeldung form { display: none; }
 
-.zettel h2 { font-size: min(11.5vw, clamp(2.25rem, 1.5rem + 3vw, 3.875rem)); }
-.zettel-satz { max-width: 32rem; margin: 14px 0 22px; }
-
-html:not(.js-enabled) .zettel form { display: none; }
-
-.zettel form {
+.anmeldung form {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px 20px;
+    gap: 18px 20px;
 }
 
 .haken,
-.zettel form > .feld-fehler { grid-column: 1 / -1; }
+.anmeldung form > .feld-fehler { grid-column: 1 / -1; }
 
-.feld label { display: block; margin-bottom: 4px; font-weight: 600; }
+.feld label { display: block; margin-bottom: 6px; font-size: var(--s-klein); }
 
 .feld input {
     width: 100%;
-    height: 54px;
+    height: 52px;
     padding: 0 14px;
-    border: 2px solid var(--tinte);
+    border: 1px solid var(--linie-stark);
     border-radius: 0;
-    background: #f1e9db;
-    color: var(--tinte);
-    font: 500 1.0625rem var(--text);
+    background: var(--grund);
+    color: var(--knochen);
+    font: 400 var(--s-text) var(--text);
     scroll-margin-top: 120px;
+    transition: border-color 0.2s;
 }
 
-.zettel :focus-visible { outline-color: var(--tinte); }
-.feld input[aria-invalid] { border-color: var(--rot); }
+/* Vom Browser ausgefüllt: dunkel lassen statt hellgelb */
+.feld input:autofill { -webkit-text-fill-color: var(--knochen); box-shadow: inset 0 0 0 60px var(--flaeche-hell); }
 
-.feld-fehler { margin: 6px 0 0; color: #8f0f18; font-size: var(--s-klein); font-weight: 600; line-height: 1.4; }
+@media (hover: hover) {
+    .feld input:hover { border-color: var(--knochen); }
+}
+
+.feld input[aria-invalid],
+.haken input[aria-invalid] { border-color: var(--fehler); }
+
+.feld-fehler { margin: 6px 0 0; color: var(--fehler); font-size: var(--s-klein); line-height: 1.4; }
 .feld-fehler:empty { display: none; }
 
 .haken {
     display: grid;
-    grid-template-columns: 26px 1fr;
-    gap: 0 12px;
+    grid-template-columns: 24px 1fr;
+    gap: 0 14px;
     font-size: var(--s-klein);
-    line-height: 1.45;
+    line-height: 1.5;
 }
 
 .haken input {
     position: relative;
     appearance: none;
     -webkit-appearance: none;
-    width: 26px;
-    height: 26px;
-    margin: 2px 0 0;
-    border: 2px solid var(--tinte);
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 1px solid var(--linie-stark);
     border-radius: 0;
-    background: #f1e9db;
+    background: var(--grund);
 }
 
 /* Größere Tippfläche, als man sieht */
 .haken input::before { content: ""; position: absolute; inset: -11px; }
-.haken input:checked { background: var(--rot) url("/images/haken.svg"); }
-.haken input[aria-invalid] { border-color: var(--rot); }
+.haken input:checked { border-color: var(--knochen); background: url("/images/haken.svg") 50% / 20px no-repeat; }
 .haken .feld-fehler { grid-column: 2; }
 .honigtopf { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.zettel .knopf { justify-self: start; align-self: start; }
-.zettel .knopf:disabled { opacity: 0.7; cursor: progress; }
-.zettel-hinweis { align-self: center; margin: 0; font-size: var(--s-klein); line-height: 1.4; }
-.zettel-fertig:focus { outline: none; }
-.zettel-fertig strong { overflow-wrap: anywhere; }
-.zettel-fertig h3 { margin-bottom: 10px; }
+.anmeldung .knopf { justify-self: start; align-self: start; }
+.anmeldung .knopf:disabled { opacity: 0.7; cursor: progress; }
+.anmeldung-hinweis { align-self: center; margin: 0; color: var(--matt); font-size: var(--s-klein); line-height: 1.45; }
+.anmeldung-fertig:focus { outline: none; }
+.anmeldung-fertig strong { overflow-wrap: anywhere; }
+.anmeldung-fertig h3 { margin-bottom: 10px; }
 
-.zettel-fertig button {
+.anmeldung-fertig button {
     min-height: 44px;
     margin-top: 10px;
     padding: 0;
     border: 0;
     background: none;
-    font-weight: 600;
     text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-color: var(--rot);
+    text-underline-offset: 0.22em;
 }
 
-.kanaele { display: grid; gap: 20px; padding-top: clamp(0px, 5vw, 66px); }
-
-.kanal {
-    display: grid;
-    grid-template-columns: 40px 1fr;
-    gap: 18px;
-    align-items: center;
-    min-height: 76px;
-    line-height: 1.4;
-    text-decoration: none;
-}
-
-.kanal svg { width: 40px; height: 40px; }
-.kanal b { display: block; font: 400 min(1.5rem, 8vw) / 1.15 var(--plakat); }
-
-@media (hover: hover) {
-    .kanal:hover b { text-decoration: underline; text-decoration-color: var(--rot); text-underline-offset: 0.16em; }
-}
-
-/* ---------- Augen hinter dem Zaun, nur Deko ---------- */
-.augen {
-    position: relative;
-    z-index: 1;
-    /* Jedes Auge sitzt genau in einer Lücke. 0.204 ist der Abstand der Stäbe (images/zaun.svg, 68 % hoch) */
-    --stab: calc(var(--zaun-h) * 0.204);
-    --auge: 17px;
-    left: calc(50% + 4 * var(--stab) - var(--auge) / 2);
-    display: flex;
-    gap: calc(var(--stab) - var(--auge));
-    width: max-content;
-    height: 0;
-    opacity: 0.85;
-    pointer-events: none;
-}
-
-/* Mandelform mit schmaler Pupille, die äußeren Winkel etwas höher */
-.augen span {
-    flex: none;
-    width: var(--auge);
-    height: calc(var(--auge) * 0.53);
-    border-radius: 90% 10% 80% 20% / 90% 20% 80% 10%;
-    background: radial-gradient(1.8px 5px at 54% 50%, #120a04 80%, transparent), radial-gradient(9px 6px at 54% 50%, #ffd27a, var(--laterne) 45%, #7a4310);
-    transform: translateY(calc(var(--zaun-h) * 0.62)) rotate(8deg);
-    animation: blinzeln 7s infinite;
-}
-
-.augen span:first-child { scale: -1 1; }
-
-@media (min-width: 921px) { .augen { left: calc(50% + 10 * var(--stab) - var(--auge) / 2); } }
-@media (min-width: 1200px) { .augen { --auge: 21px; } }
-
-@keyframes blinzeln {
-    0%, 91%, 97%, 100% { transform: translateY(calc(var(--zaun-h) * 0.62)) rotate(8deg); }
-    94% { transform: translateY(calc(var(--zaun-h) * 0.62)) rotate(8deg) scaleY(0.05); }
-}
+/* WhatsApp, Instagram, Mitmachen */
+.kanaele { margin-top: clamp(20px, 3vw, 40px); }
+.kanaele > li { padding-block: 10px; }
+.kanaele p { color: var(--matt); }
 
 /* ---------- Tablet und Handy ---------- */
-@media (min-width: 641px) and (max-width: 760px) {
-    .start-text { column-gap: 24px; }
-    .start-wege { column-gap: 16px; }
-    .countdown-zahlen { column-gap: 14px; }
+@media (max-width: 1200px) {
+    .erlebnis-foto img { height: auto; }
 }
 
 @media (max-width: 920px) {
-    .start-foto { right: 0; height: min(78%, 760px); }
-    .umzug h2 { grid-column: 1 / -1; }
-    .schild { grid-column: 1 / -1; }
-    .umzug-foto { grid-column: 7 / 13; grid-row: 3; margin-top: -40px; }
-    .umzug-text { grid-column: 1 / 7; grid-row: 3; display: block; margin: 0; }
-    .umzug-text p + * { margin-top: 16px; }
-    .dranbleiben-raster { grid-template-columns: 1fr; }
-    .kanaele { grid-template-columns: 1fr 1fr; padding-top: 0; }
+    .start { min-height: max(560px, min(760px, var(--svh-100) - var(--kopf-h) - 14px)); }
+    .umzug-foto { grid-column: 8 / 13; }
+    .erlebnis > div:first-child { grid-column: 1 / 9; }
+    .anmeldung-kasten { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
-    .start-foto { left: 0; right: 0; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 52%, transparent 96%); mask-image: linear-gradient(#000 52%, transparent 96%); }
-    /* Auf niedrigen Handys rutscht das Foto hoch, damit die Gestalt über der Überschrift bleibt */
-    .start-foto { top: min(0px, (var(--svh-100) - 800px) * 0.85); }
-    .start-horizont { display: none; }
-    .start-satz { font-size: 1.125rem; }
-    .start-wege .knopf { flex: 1 1 auto; }
-    /* Vier Zahlen in einer Zeile über die ganze Breite, auch bei 320 */
-    .countdown { margin-top: clamp(18px, 8vw, 32px); }
-    .countdown-zahlen { --ziffer: min(10.4vw, 3rem); justify-content: space-between; gap: 0 6px; }
-    .countdown-tage b { font-size: calc(var(--ziffer) * 1.75); }
-    .countdown-zahlen i { margin-top: clamp(3px, 1.8vw, 7px); font-size: 0.875rem; }
-    .umzug { padding-block: 64px 56px; }
-    .schild { padding-bottom: 24px; }
-    .umzug-foto { display: none; }
-    .umzug-text { grid-column: 1 / -1; }
+@media (max-width: 720px) {
+    .umzug-raster,
+    .erlebnis { grid-template-columns: 1fr; }
+    .umzug-text,
+    .umzug-foto,
+    .erlebnis > div:first-child,
+    .erlebnis-foto { grid-column: 1 / -1; }
+    .umzug-foto img { aspect-ratio: 3 / 2; }
+    .erlebnis-foto img { height: auto; aspect-ratio: 1; }
 
-    .weg h2 { margin-bottom: 20px; }
-    .station { display: block; }
-    .station + .station { margin-top: 28px; }
-    .station-text { padding-top: 20px; }
-    .station-text h3 { margin-bottom: 8px; }
-    .station-nebel .station-foto { margin-inline: calc(-1 * var(--rand)); aspect-ratio: 16 / 9; }
-    .station-nebel .station-foto img { object-position: 50% 42%; }
-    .station-erschrecker .station-foto { width: 70%; margin-left: auto; aspect-ratio: 1 / 0.84; }
-    .station-erschrecker .station-foto img { object-position: 50% 24%; }
-    .station-geschichte .station-foto { width: 84%; margin-left: calc(-1 * var(--rand)); aspect-ratio: 1 / 0.7; }
-    .station-geschichte .station-foto img { object-position: 50% 64%; }
-    .station-raetsel .station-foto { margin-right: calc(-1 * var(--rand)); margin-left: 16%; aspect-ratio: 1 / 0.72; }
-    .station-raetsel .station-foto img { object-position: 50% 76%; }
-    /* Das Band liegt nur auf Bildern und im freien Rand daneben, nie auf Text */
-    .station .band-1 { display: none; }
-    .station .band-2 { top: 86px; left: -12%; width: 62%; }
-    .station .band-3 { top: -4px; left: 52%; width: 60%; }
-
-    .streifen li { width: 62vw; }
-    .streifen li:nth-child(even) { width: 48vw; }
-    .zettel { margin-inline: calc(-0.5 * var(--rand)); }
-    .zettel form { grid-template-columns: 1fr; gap: 12px; }
-    .zettel .knopf { justify-self: stretch; }
-    .kanaele { grid-template-columns: 1fr; gap: 8px; }
-    .kanal { min-height: 60px; }
+    /* Bis an den Bildschirmrand, sonst wird das Formular zu schmal */
+    .anmeldung-kasten { margin-inline: calc(-1 * var(--rand)); padding: 32px var(--rand); }
+    .kanaele > li { grid-template-columns: auto 1fr; gap: 0 20px; align-items: center; }
+    .kanaele p { text-align: right; font-size: var(--s-klein); line-height: 1.3; }
 }
 
-/* Flaches Fenster (Handy quer): Klasse aus js/fenster.js */
-.is-h560 .start { min-height: 0; }
-.is-h560 .start h1 { font-size: 2.625rem; }
-.is-h560 .start-satz { margin: 8px 0; font-size: var(--s-text); }
-.is-h560 .start-daten { margin-bottom: 12px; font-size: 1.25rem; }
-.is-h560 .start-foto { height: 100%; }
-.is-h560 .schild { width: min(100%, calc(var(--stable-h) * 1.15)); }
+@media (max-width: 560px) {
+    .anmeldung form { grid-template-columns: 1fr; }
+    .anmeldung .knopf { width: 100%; }
+}

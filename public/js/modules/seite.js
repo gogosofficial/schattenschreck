@@ -7,7 +7,6 @@ import { initGallery } from "./gallery.js";
 import { initImageFallbacks } from "./images.js";
 import { initMobileMenu } from "./navigation.js";
 import { initOverlays } from "./overlays.js";
-import { initSzene } from "./szene.js";
 
 export function starten(weitere) {
     window.__schattenschreckInitialized = true;
@@ -19,7 +18,6 @@ export function starten(weitere) {
         initOverlays,
         initMobileMenu,
         initGallery,
-        initSzene,
         ...weitere
     ].forEach((init) => {
         try {
