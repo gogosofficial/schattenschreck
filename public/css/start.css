@@ -460,7 +460,7 @@ html:not(.js-enabled) .countdown { display: none; }
     transform: rotate(-4deg);
 }
 
-.zettel h2 { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.875rem); }
+.zettel h2 { font-size: min(11.5vw, clamp(2.25rem, 1.5rem + 3vw, 3.875rem)); }
 .zettel-satz { max-width: 32rem; margin: 14px 0 22px; }
 
 html:not(.js-enabled) .zettel form { display: none; }
@@ -551,7 +551,7 @@ html:not(.js-enabled) .zettel form { display: none; }
 }
 
 .kanal svg { width: 40px; height: 40px; }
-.kanal b { display: block; font: 400 1.5rem / 1.15 var(--plakat); }
+.kanal b { display: block; font: 400 min(1.5rem, 8vw) / 1.15 var(--plakat); }
 
 @media (hover: hover) {
     .kanal:hover b { text-decoration: underline; text-decoration-color: var(--rot); text-underline-offset: 0.16em; }
@@ -620,10 +620,10 @@ html:not(.js-enabled) .zettel form { display: none; }
     .start-satz { font-size: 1.125rem; }
     .start-wege .knopf { flex: 1 1 auto; }
     /* Vier Zahlen in einer Zeile über die ganze Breite, auch bei 320 */
-    .countdown { margin-top: 32px; }
+    .countdown { margin-top: clamp(18px, 8vw, 32px); }
     .countdown-zahlen { --ziffer: min(10.4vw, 3rem); justify-content: space-between; gap: 0 6px; }
     .countdown-tage b { font-size: calc(var(--ziffer) * 1.75); }
-    .countdown-zahlen i { margin-top: 7px; font-size: 0.875rem; }
+    .countdown-zahlen i { margin-top: clamp(3px, 1.8vw, 7px); font-size: 0.875rem; }
     .umzug { padding-block: 64px 56px; }
     .schild { padding-bottom: 24px; }
     .umzug-foto { display: none; }

@@ -116,7 +116,7 @@ html:not(.js-enabled) .besuch-wege button { display: none; }
     align-items: center;
     min-height: 64px;
     padding: 12px 56px 12px 20px;
-    font: 400 1.25rem / 1.2 var(--plakat);
+    font: 400 min(1.25rem, 7vw) / 1.2 var(--plakat);
     list-style: none;
     cursor: pointer;
 }
@@ -232,7 +232,7 @@ html:not(.js-enabled) .besuch-wege button { display: none; }
 .jahr + .jahr { margin-top: clamp(40px, 5vw, 80px); }
 .jahr h2, .jahrgang h2 { overflow-wrap: normal; }
 .jahr h2 { font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem); line-height: 0.85; }
-.jahr h3 { margin: 12px 0 10px; }
+.jahr h3 { margin: 12px 0 10px; font-size: min(var(--s-h3), 7.8vw); }
 .jahr p { max-width: 26rem; }
 .jahr-foto img { aspect-ratio: 1 / 1.08; }
 .jahr:nth-of-type(even) .jahr-foto { order: 2; }
@@ -352,6 +352,8 @@ html:not(.js-enabled) .besuch-wege button { display: none; }
     /* Handy quer: flache Fotos, damit die Überschrift im ersten Bild steht */
     .is-h560 .mitmachen-foto img,
     .is-h560 .kurz-foto img { aspect-ratio: 1 / 0.3; }
+    .is-h560 .mitmachen-foto img { object-position: 50% 22%; }
+    .is-h560 .kurz-foto img { object-position: 50% 62%; }
     .kurz-foto { order: -1; margin-inline: calc(-1 * var(--rand)); }
     .kurz .rahmen { padding-top: 0; }
     .kurz-foto img { aspect-ratio: 1 / 0.8; max-height: none; object-position: 50% 20%; }
