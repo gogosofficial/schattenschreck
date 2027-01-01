@@ -130,7 +130,7 @@ export function initIntro() {
     }
 
     function onKeyDown(event) {
-        if (event.ctrlKey || event.metaKey || event.altKey || event.key === "Shift") return;
+        if (event.ctrlKey || event.metaKey || event.altKey || event.key === "Shift" || /^F\d/.test(event.key)) return;
         if (event.key === "Tab") {
             event.preventDefault();
             introOpenButton.focus();

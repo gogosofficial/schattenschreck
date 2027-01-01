@@ -101,12 +101,11 @@ function band({ name, size: [W, H], points, width, twists = [], folds = [], stri
   save(`${head}<defs><linearGradient id="l" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${vertical ? 0 : W}" y2="${vertical ? H : 0}">${gradient}</linearGradient></defs><path fill="${KNOCHEN}" d="${all}"/><path fill="${ROT}" d="${red}"/><path fill="url(#l)" d="${all}"/></svg>\n`);
 }
 
-// Quer über die ganze Seite, hängt leicht durch
-band({ name: "quer", size: [1800, 150], width: 34, points: [[-20, 40], [260, 78], [600, 96], [930, 72], [1240, 88], [1560, 70], [1820, 24]], twists: [[0.27, 90], [0.3, 70], [0.74, 110]], folds: [[0.5, 0.25]] });
 // Von Station zu Station: fällt von links oben nach rechts unten
 band({ name: "abwaerts", size: [900, 420], width: 30, points: [[16, 34], [180, 92], [400, 210], [620, 300], [884, 380]], twists: [[0.34, 90], [0.72, 80]], folds: [[0.14, 0.3], [0.55, 0.22]] });
 band({ name: "abwaerts-kurz", size: [600, 220], width: 30, points: [[16, 34], [150, 96], [330, 138], [584, 182]], twists: [[0.58, 84]], folds: [[0.2, 0.3], [0.85, 0.24]] });
 // Umzug: streicht Wardersee durch, schlägt am rechten Pfosten um und läuft hoch nach Bad Segeberg
 band({ name: "umzug", size: [1000, 560], width: 33, slices: true, points: [[14, 540], [230, 474], [500, 396], [760, 322], [905, 262], [940, 180], [902, 104], [915, 46], [986, 20]], twists: [[0.69, 84], [0.87, 80]], folds: [[0.57, 0.28], [0.77, 0.22]] });
 // Die Geschichte: senkrecht an den Jahren entlang
-band({ name: "senkrecht", size: [160, 1900], width: 30, vertical: true, points: [[70, -10], [88, 220], [52, 520], [104, 840], [58, 1180], [96, 1500], [70, 1910]], twists: [[0.16, 90], [0.44, 80], [0.71, 100]], folds: [[0.3, 0.28], [0.58, 0.25], [0.86, 0.3]] });
+band({ name: "senkrecht", size: [160, 2700], width: 30, vertical: true, points: [[70, -10], [88, 220], [52, 520], [104, 840], [58, 1180], [96, 1500], [66, 1860], [100, 2260], [70, 2710]], twists: [[0.11, 90], [0.31, 80], [0.5, 100], [0.73, 90]], folds: [[0.21, 0.28], [0.41, 0.25], [0.61, 0.3], [0.85, 0.26]] });
+band({ name: "senkrecht-schmal", size: [64, 2700], width: 20, vertical: true, points: [[26, -10], [38, 160], [20, 360], [42, 600], [24, 840], [40, 1100], [22, 1360], [40, 1620], [24, 1900], [40, 2200], [26, 2710]], twists: [[0.1, 70], [0.27, 60], [0.45, 70], [0.63, 60], [0.8, 70]], folds: [[0.18, 0.28], [0.36, 0.25], [0.55, 0.3], [0.72, 0.26]] });

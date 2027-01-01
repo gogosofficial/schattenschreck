@@ -26,7 +26,7 @@ export function initCountdown() {
         const now = Date.now();
         if (now >= start) {
             const over = berlinDay.format(now) > berlinDay.format(start);
-            say(over ? "Danke an alle, die da waren!" : "Der Nebel steht. Es läuft!");
+            say(over ? "Danke für die erste Nacht in Bad Segeberg!" : "Heute Nacht in Bad Segeberg!");
             return !over;
         }
         const s = Math.floor((start - now) / 1000);

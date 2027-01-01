@@ -61,7 +61,11 @@ export function initGallery() {
 
     function show(i, smooth) {
         const target = Math.max(0, Math.min(images.length - 1, i));
+        const focused = document.activeElement;
         update(target);
+        // Ein abgeschalteter Knopf verliert den Fokus: dann ist der andere dran
+        if (focused === prev && prev.disabled) next.focus();
+        if (focused === next && next.disabled) prev.focus();
         track.scrollTo({ left: target * track.clientWidth, behavior: smooth && !state.reduceMotion ? "smooth" : "instant" });
     }
 
@@ -76,8 +80,8 @@ export function initGallery() {
     }, { passive: true });
     window.addEventListener("resize", () => { if (state.openOverlay === dialog) show(index, false); }, { passive: true });
 
-    prev.addEventListener("click", () => { show(index - 1, true); if (prev.disabled) next.focus(); });
-    next.addEventListener("click", () => { show(index + 1, true); if (next.disabled) prev.focus(); });
+    prev.addEventListener("click", () => { show(index - 1, true); });
+    next.addEventListener("click", () => { show(index + 1, true); });
     document.addEventListener("keydown", (event) => {
         if (state.openOverlay !== dialog || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
         event.preventDefault();

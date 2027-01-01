@@ -40,7 +40,7 @@
     --s-h1: clamp(2.3rem, 0.8rem + 8.4vw, 7.5rem);
 
     /* Raster und Abstände */
-    --rand: clamp(20px, 5vw, 64px);
+    --rand: max(clamp(20px, 5vw, 64px), env(safe-area-inset-left, 0px) + 8px, env(safe-area-inset-right, 0px) + 8px);
     --aussen: min(160px, max(var(--rand), (100vw - 1280px) / 2)); /* bis an den Bildschirmrand */
     --luecke: clamp(16px, 2.2vw, 32px);
     --abschnitt: clamp(72px, 11vw, 168px);
@@ -71,7 +71,7 @@ html {
     background: var(--nacht);
     color-scheme: dark;
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--kopf-h) + 20px);
+    scroll-padding: calc(var(--kopf-h) + 20px) 0 var(--banner-h, 0px);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
 }
@@ -172,6 +172,8 @@ button {
     clip-path: inset(50%);
     white-space: nowrap;
 }
+
+.am-stueck { white-space: nowrap; }
 
 .rahmen {
     width: min(1280px, 100% - 2 * var(--rand));

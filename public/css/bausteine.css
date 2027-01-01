@@ -240,6 +240,7 @@
     height: 1500px;
     overflow: hidden;
     pointer-events: none;
+    overflow-anchor: none; /* sonst landet „Zurück“ an der falschen Stelle */
     background: linear-gradient(#1b2539, var(--daemmerung) 24%, #27283f 48%, #1d1722 72%, rgba(13, 10, 10, 0));
 }
 
@@ -260,6 +261,8 @@
 .nebel {
     position: absolute;
     max-width: none;
+    object-fit: cover;
+    overflow-anchor: none;
     pointer-events: none;
 }
 
@@ -356,6 +359,7 @@
     text-underline-offset: 0.22em;
 }
 
+html:not(.js-enabled) .fuss-recht button { display: none; }
 .fuss-recht span { margin-left: auto; }
 
 @media (max-width: 720px) {
@@ -404,7 +408,10 @@
 .banner-knoepfe .knopf { min-height: 50px; padding: 8px 6px; font-size: 1.0625rem; }
 
 @media (max-width: 520px) {
-    .banner { left: 0; right: 0; bottom: 0; width: auto; padding-inline: 20px; }
+    .banner { left: 0; right: 0; bottom: 0; width: auto; padding: 18px 16px calc(12px + env(safe-area-inset-bottom, 0px)); font-size: 0.875rem; line-height: 1.4; }
+    .banner-titel { margin-bottom: 4px; font-size: 1.1875rem; }
+    .banner p { margin-bottom: 10px; }
+    .banner-knoepfe .knopf { min-height: 44px; }
 }
 
 /* ---------- Galerie, große Ansicht ---------- */
@@ -473,8 +480,8 @@
 
 .lichtkasten-knopf:disabled { opacity: 0.35; cursor: default; }
 .lichtkasten-knopf path { fill: none; stroke: currentColor; stroke-width: 3; }
-.lichtkasten-zu { top: env(safe-area-inset-top, 0px); right: 0; }
-.lichtkasten-zurueck { top: calc(var(--stable-h) - 70px); left: 20px; }
+.lichtkasten-zu { top: env(safe-area-inset-top, 0px); right: env(safe-area-inset-right, 0px); }
+.lichtkasten-zurueck { top: calc(var(--stable-h) - 70px); left: max(20px, env(safe-area-inset-left, 0px)); }
 .lichtkasten-weiter { top: calc(var(--stable-h) - 70px); right: 20px; }
 
 @media (min-width: 921px) {
@@ -483,6 +490,12 @@
     .lichtkasten-bahn figure { padding-block: 40px; }
     .lichtkasten-bahn img { height: calc(var(--stable-h) - 80px); }
 }
+
+/* Handy quer: Pfeile neben das Bild, damit es die ganze Höhe bekommt */
+.is-h560 .lichtkasten-bahn figure { padding-block: 8px; }
+.is-h560 .lichtkasten-bahn img { height: calc(var(--stable-h) - 16px); }
+.is-h560 .lichtkasten-zurueck,
+.is-h560 .lichtkasten-weiter { top: calc(var(--stable-h) / 2 - 28px); }
 
 @media print {
     .kopf, .menue, .banner, .lichtkasten, .himmel, .fuss::before { display: none !important; }

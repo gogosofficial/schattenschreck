@@ -125,6 +125,8 @@ function showCookieBanner(moveFocus) {
     cookieBanner.hidden = false;
     void cookieBanner.offsetWidth; // Reflow, damit die Einblend-Transition greift
     cookieBanner.classList.add("is-visible");
+    // Beim Durchtippen mit der Tastatur scrollt der Browser das Ziel so über den Banner statt dahinter
+    docEl.style.setProperty("--banner-h", `${cookieBanner.offsetHeight + 12}px`);
 
     if (moveFocus) {
         const firstButton = document.getElementById("cookieDeny");
@@ -146,6 +148,7 @@ function hideCookieBanner() {
     }
 
     cookieBanner.classList.remove("is-visible");
+    docEl.style.removeProperty("--banner-h");
     const instant = state.reduceMotion;
     cookieBannerTimer = window.setTimeout(
         () => {
@@ -156,21 +159,34 @@ function hideCookieBanner() {
     );
 }
 
-// Banner erst einblenden, wenn das Intro vorbei ist
-function showCookieBannerAfterIntro() {
-    if (!isIntroBlocking()) {
-        showCookieBanner(false);
-        return;
+// Banner erst nach dem Intro und nach dem ersten Scrollen, Tippen oder Tastendruck, spätestens nach 8 Sekunden.
+// So stehen Datum und Ort zuerst frei da. Geladen wird bis zur Entscheidung nichts.
+function askWhenReady() {
+    const signals = ["scroll", "pointerdown", "keydown"];
+    let timer = null;
+
+    function ask() {
+        window.clearTimeout(timer);
+        signals.forEach((name) => window.removeEventListener(name, ask));
+        window.setTimeout(() => {
+            if (readStoredConsent() === null) showCookieBanner(false);
+        }, 500);
     }
 
+    function wait() {
+        timer = window.setTimeout(ask, 8000);
+        // Der Sprung zu /#umzug löst selbst ein Scrollen aus: erst danach hinhören
+        window.setTimeout(() => signals.forEach((name) => window.addEventListener(name, ask, { passive: true })), 700);
+    }
+
+    if (!isIntroBlocking()) {
+        wait();
+        return;
+    }
     const observer = new MutationObserver(() => {
         if (isIntroBlocking()) return;
         observer.disconnect();
-        window.setTimeout(() => {
-            if (readStoredConsent() === null) {
-                showCookieBanner(false);
-            }
-        }, 600);
+        wait();
     });
     observer.observe(docEl, { attributes: true, attributeFilter: ["class"] });
     observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
@@ -240,6 +256,6 @@ export function initCookieConsent({ askOnLoad = true } = {}) {
     });
 
     if (askOnLoad && stored === null) {
-        showCookieBannerAfterIntro();
+        askWhenReady();
     }
 }

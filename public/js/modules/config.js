@@ -22,9 +22,9 @@ export const GALLERY_PATH = "/images/galerie/";
 export const GALLERY = {
     "2026": [
         "Skelett lehnt nachts am Gartenzaun, der Schädel halb rot, die Rippen von innen beleuchtet",
-        "Leuchtende Laterne auf einem Stoffbündel neben einem Holzkreuz, alles in rotem Licht",
+        "Leuchtende Laterne auf einer Schubkarre mit Stoff, daneben ein Holzkreuz, alles in rotem Licht",
         "Weißer Geist mit Totenschädel hängt vor einem Tarnnetz und hält sich einen Arm vor die Brust",
-        "Zombiefigur mit leuchtendem Oberkörper und zerfetztem Gewand hinter Absperrband",
+        "Zombiefigur mit leuchtendem Oberkörper und zerfetztem Gewand, daneben Absperrband",
         "Puppe mit Maske und Kapuze hängt im roten Licht vor einem Tarnnetz"
     ],
     "2025": [

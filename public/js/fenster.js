@@ -43,9 +43,12 @@
     });
 
     // Notfall: Konnten die Module nicht geladen werden (Netzfehler, sehr alter Browser), gilt der Zustand ohne JavaScript
-    window.addEventListener("load", function () {
+    // oder hängen sie länger als 6 Sekunden. Kommen sie danach doch noch, läuft alles außer dem Tor (modules/seite.js)
+    function release() {
         if (window.__schattenschreckInitialized) return;
         docEl.classList.remove("intro-pending");
         docEl.classList.remove("js-enabled");
-    });
+    }
+    window.addEventListener("load", release);
+    window.setTimeout(release, 6000);
 })();

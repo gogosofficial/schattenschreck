@@ -1,0 +1,325 @@
+/* =========================================================
+   UNTERSEITEN
+   Jede Seite hat ihren eigenen Aufbau: besuch, galerie, ueber-uns, mitmachen, Rechtstexte, Danke und 404
+========================================================= */
+
+.seite { position: relative; padding-bottom: clamp(8px, 3vw, 48px); }
+.seite .himmel { height: 900px; }
+.seite h1 { font-size: clamp(2.5rem, 1.2rem + 5.6vw, 6rem); }
+.seite .rahmen { position: relative; }
+
+.einleitung {
+    max-width: 34rem;
+    margin-top: 18px;
+    font-size: var(--s-gross);
+    line-height: 1.45;
+}
+
+.plakatsatz { font: 400 clamp(1.375rem, 1.1rem + 1.3vw, 2.125rem) / 1.22 var(--plakat); }
+
+/* ---------- Besuch ---------- */
+.besuch-kopf {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 0 clamp(28px, 6vw, 96px);
+    align-items: end;
+    padding-top: clamp(40px, 6vw, 96px);
+}
+
+.besuch-foto { grid-column: 2; grid-row: 1 / 3; }
+.besuch-foto img { aspect-ratio: 3 / 3.7; }
+
+/* Die Eckdaten wie auf einem Plakat, nach Wichtigkeit verschieden groß */
+.eckdaten { margin-top: clamp(22px, 3.4vw, 48px); }
+.eckdaten div { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; }
+.eckdaten div + div { margin-top: clamp(14px, 1.6vw, 24px); }
+.eckdaten dt { color: var(--knochen-matt); }
+.eckdaten dd { font: 400 clamp(1.5rem, 1.1rem + 2vw, 2.75rem) / 1.08 var(--plakat); }
+.eckdaten dd span { display: block; }
+.eckdaten small { display: block; margin-top: 8px; max-width: 30rem; font: 400 var(--s-text) / 1.5 var(--text); }
+
+/* Warnung: abgesperrt, mit Flatterband oben und unten */
+.warnung {
+    position: relative;
+    margin: clamp(56px, 8vw, 120px) 0;
+    padding-block: clamp(50px, 6vw, 88px);
+    background: #210d10;
+}
+
+.warnung::before,
+.warnung::after {
+    content: "";
+    position: absolute;
+    inset: -12px -2% auto;
+    height: clamp(22px, 2.6vw, 36px);
+    background:
+        linear-gradient(rgba(13, 10, 10, 0.3), rgba(13, 10, 10, 0) 30%, rgba(13, 10, 10, 0) 70%, rgba(13, 10, 10, 0.4)),
+        repeating-linear-gradient(112deg, var(--rot) 0 46px, var(--knochen) 46px 92px);
+    transform: rotate(-0.8deg);
+}
+
+.warnung::after { inset: auto -2% -12px; transform: rotate(0.6deg); }
+
+.warnung .rahmen {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 20px clamp(28px, 6vw, 96px);
+    align-items: center;
+}
+
+.warnung h2 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.75rem); }
+.warnung p { font-size: var(--s-gross); line-height: 1.5; }
+
+.wissen {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+}
+
+.wissen h2 { margin-bottom: 22px; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); }
+.merkliste li + li { margin-top: 16px; }
+.merkliste b { display: block; font: 400 1.375rem / 1.2 var(--plakat); }
+
+.fragen details { background: var(--nacht-hell); }
+.fragen details + details { margin-top: 8px; }
+
+.fragen summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    padding: 12px 56px 12px 20px;
+    font: 400 1.25rem / 1.2 var(--plakat);
+    list-style: none;
+    cursor: pointer;
+}
+
+.fragen summary::-webkit-details-marker { display: none; }
+
+/* Zwei gekreuzte Latten, aufgeklappt liegen sie flach */
+.fragen summary::before,
+.fragen summary::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 2px);
+    right: 20px;
+    width: 20px;
+    height: 4px;
+    background: var(--knochen);
+    transition: transform 0.2s;
+}
+
+.fragen summary::after { transform: rotate(90deg); }
+.fragen details[open] summary::after { transform: none; }
+.fragen details p { max-width: 40rem; padding: 0 20px 20px; }
+
+.mitnehmen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    margin-top: clamp(56px, 8vw, 112px);
+}
+
+.mitnehmen h2 { flex: 1 1 100%; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); }
+.mitnehmen p { margin: 0; }
+.mitnehmen [role="status"]:empty { display: none; }
+.mitnehmen [role="status"] { flex: 1 1 100%; }
+
+/* ---------- Galerie ---------- */
+.galerie-kopf { padding-top: clamp(40px, 6vw, 96px); }
+
+.jahre {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    margin-top: 14px;
+}
+
+.jahre a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font: 400 1.5rem / 1 var(--plakat);
+}
+
+.jahrgang { position: relative; margin-top: clamp(56px, 8vw, 120px); scroll-margin-top: calc(var(--kopf-h) + 16px); }
+.jahrgang h2 { margin-bottom: 16px; font-size: clamp(3rem, 2rem + 5vw, 7rem); line-height: 0.8; }
+
+.jahrgang-bilder {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 10px;
+}
+
+.jahrgang .bild img { height: 100%; aspect-ratio: auto; }
+
+@media (min-width: 721px) {
+    /* 2026: das Skelett groß, vier Bilder daneben */
+    .jahrgang-2026 .bild { grid-column: span 3; aspect-ratio: 3 / 4; }
+    .jahrgang-2026 .bild:nth-child(1) { grid-column: 1 / 7; grid-row: 1 / 3; aspect-ratio: auto; }
+
+    /* 2025: breite Gartenbilder über drei Hochformaten */
+    .jahrgang-2025 h2 { text-align: right; }
+    .jahrgang-2025 .bild { grid-column: span 4; aspect-ratio: 3 / 4; }
+    .jahrgang-2025 .bild:nth-child(1) { grid-column: 1 / 6; aspect-ratio: auto; }
+    .jahrgang-2025 .bild:nth-child(4) { grid-column: 6 / 13; grid-row: 1; aspect-ratio: 1.25; }
+    .jahrgang-2025 .bild:nth-child(4) img { object-position: 50% 70%; }
+
+    /* 2024: wie 2026, nur andersherum */
+    .jahrgang-2024 .bild { grid-column: span 3; aspect-ratio: 3 / 4; }
+    .jahrgang-2024 .bild:nth-child(2) { grid-column: 7 / 13; grid-row: 1 / 3; aspect-ratio: auto; }
+
+    /* 2023: drei Bilder, wie Stufen */
+    .jahrgang-2023 .bild { grid-column: 1 / 6; aspect-ratio: 3 / 4; }
+    .jahrgang-2023 .bild:nth-child(2) { grid-column: 6 / 10; align-self: end; }
+    .jahrgang-2023 .bild:nth-child(3) { grid-column: 10 / 13; align-self: end; }
+}
+
+@media (max-width: 720px) {
+    .jahrgang-bilder { grid-template-columns: 1fr 1fr; gap: 6px; margin-inline: calc(-1 * var(--rand) + 6px); }
+    .jahrgang .bild { aspect-ratio: 3 / 4; }
+    .jahrgang-2026 .bild:nth-child(1) { grid-column: 1 / -1; aspect-ratio: 1 / 1.1; }
+    .jahrgang-2025 .bild:nth-child(4) { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 1.15; }
+    .jahrgang-2025 .bild:nth-child(4) img { object-position: 50% 70%; }
+    .jahrgang-2024 .bild:nth-child(2) { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 1 / 1.15; }
+    .jahrgang-2023 .bild:nth-child(3) { grid-column: 1 / -1; aspect-ratio: 1.3; }
+}
+
+/* ---------- Über uns ---------- */
+.ueber-kopf { padding-top: clamp(40px, 6vw, 96px); }
+.ueber-kopf .einleitung { max-width: 38rem; }
+
+/* Die Jahre hängen links und rechts am Flatterband */
+.jahre-band { margin-top: clamp(40px, 6vw, 88px); }
+
+.strang {
+    position: absolute;
+    inset: 0 0 -60px;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 88%, transparent);
+    mask-image: linear-gradient(#000 88%, transparent);
+}
+
+.strang .band { left: calc(50% - 80px); }
+.strang .band-schmal { display: none; }
+
+.jahr {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 clamp(110px, 14vw, 210px);
+    align-items: center;
+}
+
+.jahr + .jahr { margin-top: clamp(40px, 5vw, 80px); }
+.jahr h2 { font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem); line-height: 0.85; }
+.jahr h3 { margin: 12px 0 10px; }
+.jahr p { max-width: 26rem; }
+.jahr-foto img { aspect-ratio: 1 / 1.08; }
+.jahr:nth-of-type(even) .jahr-foto { order: 2; }
+.jahr:nth-of-type(odd) .jahr-foto { order: -1; }
+.jahr-2023 .jahr-foto { width: 88%; justify-self: end; }
+.jahr-2025 .jahr-foto { width: 80%; justify-self: end; }
+.jahr-2026 .jahr-foto { width: 92%; }
+
+.jahr-neu { display: block; margin-top: clamp(64px, 9vw, 150px); padding: clamp(28px, 4vw, 56px) 0 0; text-align: left; }
+.jahr-neu .plakatsatz { margin: 10px 0 20px; }
+.jahr-neu h2 { font-size: clamp(3.25rem, 1.6rem + 8vw, 9rem); }
+
+/* ---------- Mitmachen ---------- */
+.mitmachen-kopf { position: relative; }
+
+.mitmachen-kopf .rahmen {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(28px, 6vw, 96px);
+    align-items: center;
+    padding-top: clamp(24px, 4vw, 64px);
+}
+
+.mitmachen-foto { margin-left: calc(-1 * var(--aussen)); }
+.mitmachen-foto img { aspect-ratio: 3 / 3.9; object-position: 30% 50%; filter: brightness(0.82); }
+.mitmachen-kopf .knopf { margin-top: 26px; }
+
+.mitmachen-text {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(36px, 6vw, 96px);
+    align-items: start;
+    margin-top: clamp(56px, 8vw, 128px);
+}
+
+.mitmachen-text h2 { margin-bottom: 18px; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem); }
+.mitmachen-text .foto { margin-top: clamp(0px, 5vw, 80px); }
+.mitmachen-text section + section { margin-top: clamp(40px, 5vw, 72px); }
+.mitmachen-text p { max-width: 36rem; }
+.mitmachen-text .foto img { filter: brightness(0.8); }
+
+/* ---------- Impressum, Datenschutz ---------- */
+.recht { padding-top: clamp(36px, 5vw, 72px); }
+.recht h1 { font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem); overflow-wrap: anywhere; hyphens: manual; }
+.recht-text { max-width: 44rem; margin-top: 28px; }
+.recht-text h2 { margin: 44px 0 10px; font-size: 1.625rem; line-height: 1.15; }
+.recht-text h3 { margin: 26px 0 8px; font-size: 1.25rem; }
+.recht-text ul { margin: 0 0 1em; padding-left: 1.2em; list-style: square; }
+.recht-text li::marker { color: var(--rot); }
+.recht-text li + li { margin-top: 6px; }
+.recht-text address { font-style: normal; }
+.recht-text a { overflow-wrap: anywhere; }
+.recht-stand { color: var(--knochen-matt); }
+
+/* ---------- Danke und 404 ---------- */
+.kurz .rahmen {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(24px, 6vw, 96px);
+    align-items: center;
+    padding-top: clamp(28px, 4vw, 72px);
+}
+
+.kurz-foto img { max-height: 620px; }
+.kurz-wege { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin-top: 28px; }
+.kurz .einleitung + .einleitung { font-size: var(--s-text); }
+
+/* ---------- Tablet und Handy ---------- */
+@media (max-width: 720px) {
+    .einleitung { font-size: 1.125rem; }
+    .besuch-kopf { display: block; padding-top: 32px; }
+    .besuch-foto { margin: 32px calc(-1 * var(--rand)) 0 18%; }
+    .besuch-foto img { aspect-ratio: 1 / 0.95; object-position: 50% 32%; }
+    .eckdaten div { grid-template-columns: 1fr; }
+    .eckdaten dt { margin-bottom: 2px; font-size: var(--s-klein); }
+    .warnung .rahmen,
+    .wissen,
+    .mitmachen-text,
+    .mitmachen-kopf .rahmen,
+    .kurz .rahmen { grid-template-columns: 1fr; }
+    .warnung p { font-size: 1.125rem; }
+    .mitnehmen .knopf { flex: 1 1 100%; }
+
+    /* Das Band läuft links herunter, die Jahre stehen daneben */
+    .strang { left: -18px; }
+    .strang .band { display: none; }
+    .strang .band-schmal { display: block; left: 0; }
+    .jahr { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding-left: 44px; }
+    .jahr .jahr-foto { order: 2 !important; width: auto; margin-right: calc(-1 * var(--rand)); }
+    .jahr-foto img { aspect-ratio: 1 / 0.82; }
+    .jahr-2024 .jahr-foto { margin-right: 14%; }
+    .jahr-2026 .jahr-foto { margin-right: 8%; }
+    .jahr h3 { margin-top: 8px; }
+    .jahr-neu { padding-left: 0; }
+
+    .mitmachen-text .foto { margin: 0 calc(-1 * var(--rand)) 0 20%; }
+    .mitmachen-text .foto img { aspect-ratio: 1 / 0.8; object-position: 50% 24%; }
+    .mitmachen-kopf .rahmen { padding-top: 0; }
+    .mitmachen-foto { margin: 0 calc(-1 * var(--rand)); }
+    .mitmachen-foto img { aspect-ratio: 1 / 0.86; object-position: 50% 24%; }
+    .mitmachen-kopf .knopf,
+    .kurz-wege .knopf { width: 100%; }
+    .kurz-foto { order: -1; margin-inline: calc(-1 * var(--rand)); }
+    .kurz .rahmen { padding-top: 0; }
+    .kurz-foto img { aspect-ratio: 1 / 0.8; max-height: none; object-position: 50% 20%; }
+}

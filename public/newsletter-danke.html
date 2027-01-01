@@ -1,44 +1,142 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#090909">
-<meta name="color-scheme" content="dark">
-<title>Anmeldung bestätigt — Schattenschreck</title>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/css/danke.css">
-<script src="/js/unterseite.js"></script>
-<link rel="modulepreload" href="/js/danke.js">
-<link rel="modulepreload" href="/js/modules/images.js">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Anmeldung bestätigt | Schattenschreck</title>
+    <meta name="description" content="Deine Anmeldung für Mails von Schattenschreck ist bestätigt.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- bau:kopfdaten -->
+    <meta name="theme-color" content="#0d0a0a">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" href="/fonts/protest-strike.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<!-- /bau:kopfdaten -->
+    <link rel="stylesheet" href="/css/grundlagen.css">
+    <link rel="stylesheet" href="/css/bausteine.css">
+    <link rel="stylesheet" href="/css/seiten.css">
+
+    <!-- Synchron vor dem ersten Bild: Fensterhöhe festhalten, Merker für die Startseite (von hier zurück ohne Tor) -->
+    <script src="/js/fenster.js"></script>
+    <script src="/js/unterseite.js"></script>
+
+    <!-- bau:module -->
+    <link rel="modulepreload" href="/js/unterseiten.js">
+    <link rel="modulepreload" href="/js/modules/share.js">
+    <link rel="modulepreload" href="/js/modules/seite.js">
+    <link rel="modulepreload" href="/js/modules/consent.js">
+    <link rel="modulepreload" href="/js/modules/config.js">
+    <link rel="modulepreload" href="/js/modules/overlays.js">
+    <link rel="modulepreload" href="/js/modules/state.js">
+    <link rel="modulepreload" href="/js/modules/utils.js">
+    <link rel="modulepreload" href="/js/modules/gallery.js">
+    <link rel="modulepreload" href="/js/modules/images.js">
+    <link rel="modulepreload" href="/js/modules/navigation.js">
+    <link rel="modulepreload" href="/js/modules/szene.js">
+<!-- /bau:module -->
 </head>
-<body>
-<main class="thanks">
-  <a class="reveal" href="/" aria-label="Zur Startseite von Schattenschreck">
-    <img class="thanks-logo" src="/images/brand/logo-quer.svg" alt="Schattenschreck Horror" width="2567" height="464" decoding="async" fetchpriority="high" data-fallback>
-    <p class="thanks-logo-fallback" aria-hidden="true">Schattenschreck</p>
-  </a>
 
-  <hr class="thanks-rule reveal reveal-1">
+<body data-banner="ruhig">
+    <!-- bau:kopf -->
+    <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
-  <div class="reveal reveal-1">
-    <p class="thanks-label"><span>✓</span>&nbsp; Anmeldung bestätigt</p>
-    <h1>Du bist dabei.</h1>
-    <p class="thanks-text">
-      Ab und zu bekommst du Neuigkeiten zum Schattenschreck.
-      <strong>Kein Spam</strong> und jederzeit mit einem Klick abbestellbar.
-    </p>
-  </div>
+    <header class="kopf" id="header">
+        <div class="rahmen kopf-innen">
+            <a class="kopf-logo" href="/" aria-label="Schattenschreck, zur Startseite">
+                <img src="/images/brand/logo-quer.svg" alt="Schattenschreck Horror" width="2567" height="464" decoding="async" data-fallback>
+                <span class="img-fallback-text">Schattenschreck</span>
+            </a>
 
-  <div class="reveal reveal-2">
-    <a class="thanks-button" href="/">Zurück zur Webseite</a>
-    <p class="thanks-foot"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></p>
-  </div>
-</main>
-<script type="module" src="/js/danke.js"></script>
+            <nav class="kopf-menue" aria-label="Hauptmenü">
+                <a href="/besuch">Dein Besuch</a>
+                <a href="/galerie">Galerie</a>
+                <a href="/ueber-uns">Über uns</a>
+                <a href="/mitmachen">Mitmachen</a>
+                <a class="knopf knopf-klein" href="/#newsletter">Erinnern lassen</a>
+            </nav>
+
+            <button class="menueknopf" id="menuButton" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
+                <span class="menueknopf-latten" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="menue" id="mobileMenu" aria-hidden="true">
+        <nav class="menue-punkte" aria-label="Menü">
+            <a href="/besuch">Dein Besuch</a>
+            <a href="/galerie">Galerie</a>
+            <a href="/ueber-uns">Über uns</a>
+            <a href="/mitmachen">Mitmachen</a>
+            <a class="knopf" href="/#newsletter">Erinnern lassen</a>
+        </nav>
+        <div class="menue-fuss">
+            <p>So, 31.10.2027, ab 18:30 Uhr<br>Bad Segeberg</p>
+            <p>
+                <a href="https://whatsapp.com/channel/0029Vag7yzzATRSkigXng513" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="https://www.instagram.com/schattenschreck/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </p>
+        </div>
+    </div>
+<!-- /bau:kopf -->
+
+    <main class="seite kurz" id="inhalt" tabindex="-1">
+        <div class="himmel" aria-hidden="true"></div>
+        <div class="rahmen">
+            <div>
+                <h1>Du stehst auf der Liste.</h1>
+                <p class="einleitung">Sobald wir die genaue Adresse in Bad Segeberg verraten, bekommst du eine Mail. Abmelden kannst du dich in jeder Mail mit einem Klick.</p>
+                <div class="kurz-wege">
+                    <a class="knopf" href="/">Zur Startseite</a>
+                    <a class="textlink" href="/schattenschreck-2027.ics" download>Termin im Kalender speichern</a>
+                </div>
+            </div>
+            <div class="kurz-foto foto"><img src="/images/galerie/2026-2.webp" alt="Leuchtende Laterne auf einer Schubkarre mit Stoff, daneben ein Holzkreuz, alles in rotem Licht" width="600" height="800" decoding="async" fetchpriority="high"></div>
+        </div>
+    </main>
+
+    <!-- bau:fuss -->
+    <footer class="fuss" id="footer">
+        <div class="rahmen fuss-innen">
+            <div class="fuss-gogos">
+                <img src="/images/gogos.webp" alt="GOGOS Gruppe" width="290" height="104" loading="lazy" decoding="async" data-fallback>
+                <span class="img-fallback-text">GOGOS Gruppe</span>
+                <p>Schattenschreck ist ein privates Horror-Event der GOGOS&nbsp;Gruppe im Kreis Segeberg.</p>
+            </div>
+
+            <ul class="fuss-kontakt">
+                <li><a href="mailto:gogosofficialgroup@gmail.com">gogosofficialgroup@gmail.com</a></li>
+                <li><a href="https://whatsapp.com/channel/0029Vag7yzzATRSkigXng513" target="_blank" rel="noopener noreferrer">WhatsApp-Kanal</a></li>
+                <li><a href="https://www.instagram.com/schattenschreck/" target="_blank" rel="noopener noreferrer">Instagram @schattenschreck</a></li>
+            </ul>
+
+            <div class="fuss-recht">
+                <a href="/impressum">Impressum</a>
+                <a href="/datenschutz">Datenschutz</a>
+                <button type="button" id="cookieSettingsButton">Cookie-Einstellungen</button>
+                <span>© 2027 GOGOS Gruppe, gebaut von <a href="https://siteforge-hosting.pages.dev/" target="_blank" rel="noopener noreferrer">SiteForge</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="banner" id="cookieBanner" role="dialog" aria-modal="false" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
+        <h2 class="banner-titel" id="cookieBannerTitle">Cookies: Dürfen wir mitzählen?</h2>
+        <p id="cookieBannerText">
+            Nur wenn du zustimmst, laden wir Google&nbsp;Analytics über den Google Tag Manager und sehen, wie die Seite
+            genutzt wird. Mehr in <a href="/datenschutz">Datenschutz</a> und <a href="/impressum">Impressum</a>.
+        </p>
+        <!-- Beide Entscheidungen bewusst gleich groß und gleich gestaltet -->
+        <div class="banner-knoepfe">
+            <button type="button" class="knopf knopf-hell" id="cookieDeny">Nur Notwendige</button>
+            <button type="button" class="knopf knopf-hell" id="cookieAccept">Alle akzeptieren</button>
+        </div>
+    </div>
+<!-- /bau:fuss -->
+
+    <script type="module" src="/js/unterseiten.js"></script>
 </body>
 </html>

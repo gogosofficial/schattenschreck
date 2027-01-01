@@ -42,6 +42,6 @@ export function initSchreck() {
                 { duration: 1500, fill: "both" }
             );
         }
-        document.getElementById("schreckText").textContent = "Erwischt. Wir sehen uns an Halloween.";
+        document.getElementById("schreckText").textContent = "Erwischt. Das war nur das Skelett vom Gartenzaun.";
     });
 }

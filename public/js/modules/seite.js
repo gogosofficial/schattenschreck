@@ -11,6 +11,7 @@ import { initSzene } from "./szene.js";
 
 export function starten(weitere) {
     window.__schattenschreckInitialized = true;
+    document.documentElement.classList.add("js-enabled");
     [
         initImageFallbacks,
         // Auf Rechtsseiten (data-banner="ruhig") verdeckt der Banner den Text nicht von selbst
