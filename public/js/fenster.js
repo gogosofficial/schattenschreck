@@ -42,8 +42,8 @@
         }
     });
 
-    // Notfall: Konnten die Module nicht geladen werden (Netzfehler, sehr alter Browser), gilt der Zustand ohne JavaScript
-    // oder hängen sie länger als 6 Sekunden. Kommen sie danach doch noch, läuft alles außer dem Tor (modules/seite.js)
+    // Notfall: Konnten die Module nicht geladen werden (Netzfehler, sehr alter Browser) oder hängen sie länger als
+    // 6 Sekunden, gilt der Zustand ohne JavaScript. Kommen sie danach doch noch, läuft alles außer dem Tor (modules/seite.js)
     function release() {
         if (window.__schattenschreckInitialized) return;
         docEl.classList.remove("intro-pending");

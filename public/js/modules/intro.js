@@ -42,9 +42,14 @@ export function initIntro() {
             return;
         }
         rushed = true;
-        const left = end.effect.getComputedTiming().endTime - (end.currentTime || 0);
-        const rate = left / INTRO_CONFIG.rushMs;
-        if (rate > 1) animations().forEach((animation) => animation.updatePlaybackRate(rate));
+        animations().forEach((animation) => {
+            const wing = /^tor-(links|rechts)$/.test(animation.animationName);
+            const reference = wing ? animation : end;
+            const left = reference.effect.getComputedTiming().endTime - (reference.currentTime || 0);
+            // Die Flügel sind nach der Hälfte der Zeit ganz offen, erst danach erscheint die Seite
+            const rate = left / (INTRO_CONFIG.rushMs * (wing ? 0.5 : 1));
+            if (rate > 1) animation.updatePlaybackRate(rate);
+        });
     }
 
     // Die Seite dahinter darf von der Eingabe nichts abbekommen. Zoomen mit Strg + Rad bleibt möglich
@@ -118,6 +123,5 @@ export function initIntro() {
     // Das Tor kommt doch nicht, weil seine Bilder zu lange brauchen (js/intro-preflight.js)
     window.addEventListener("tor-entfaellt", finish);
 
-    if (fade()?.playState === "finished") finish(); // Modul kam erst nach dem Ende
-    else window.requestAnimationFrame(watchFrameRate);
+    window.requestAnimationFrame(watchFrameRate);
 }

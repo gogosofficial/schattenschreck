@@ -56,7 +56,7 @@ Die ersten beiden laufen bei jedem Push als GitHub Action.
 | Link direkt zu einem Bereich (`/#newsletter`, `/umzug`) | nein |
 | `prefers-reduced-motion` | nein |
 
-Unterseiten setzen dafür mit `js/unterseite.js` einen Merker in `sessionStorage`, `js/intro-preflight.js` liest und löscht ihn. Das Tor ist vom ersten sichtbaren Bild an in Bewegung und nach rund 2 Sekunden durch. Tippen, Klicken, Scrollen oder eine Taste bricht es nicht ab, sondern stößt es in etwa 0,5 Sekunden ganz auf. Sind seine Bilder nach 2,5 Sekunden nicht geladen, geht es ohne Tor los. Dauer und Kurven stehen in `css/intro.css`, der Rest in `INTRO_CONFIG` in `config.js`.
+Unterseiten setzen dafür mit `js/unterseite.js` einen Merker in `sessionStorage`, `js/intro-preflight.js` liest und löscht ihn. Das Tor ist vom ersten sichtbaren Bild an in Bewegung und nach rund 1,8 Sekunden durch. Tippen, Klicken, Scrollen oder eine Taste bricht es nicht ab, sondern stößt es in etwa 0,5 Sekunden ganz auf. Sind seine Bilder nach 2,5 Sekunden nicht geladen, geht es ohne Tor los. Dauer und Kurven stehen in `css/intro.css`, der Rest in `INTRO_CONFIG` in `config.js`.
 
 ## Feste Fensterhöhe
 

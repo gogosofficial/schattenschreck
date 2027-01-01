@@ -613,7 +613,7 @@ html:not(.js-enabled) .zettel form { display: none; }
 @media (max-width: 640px) {
     .start-foto { left: 0; right: 0; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 52%, transparent 96%); mask-image: linear-gradient(#000 52%, transparent 96%); }
     /* Auf niedrigen Handys rutscht das Foto hoch, damit die Gestalt über der Überschrift bleibt */
-    .start-foto { top: min(0px, (var(--svh-100) - 800px) * 0.5); }
+    .start-foto { top: min(0px, (var(--svh-100) - 800px) * 0.85); }
     .start-horizont { display: none; }
     .start-satz { font-size: 1.125rem; }
     .start-wege .knopf { flex: 1 1 auto; }

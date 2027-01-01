@@ -302,7 +302,6 @@ html:not(.js-enabled) .besuch-wege button { display: none; }
 
 .kurz-foto img { max-height: 620px; }
 .kurz-wege { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin-top: 28px; }
-.kurz .einleitung + .einleitung { font-size: var(--s-text); }
 
 /* ---------- Tablet und Handy ---------- */
 @media (max-width: 920px) {

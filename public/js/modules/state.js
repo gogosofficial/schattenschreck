@@ -11,7 +11,6 @@ export const header = document.getElementById("header");
 export const mainElement = document.querySelector("main");
 export const footerElement = document.getElementById("footer");
 export const cookieBanner = document.getElementById("cookieBanner");
-export const heroSection = document.getElementById("inhalt");
 
 export const state = {
     reduceMotion: motionQuery.matches,

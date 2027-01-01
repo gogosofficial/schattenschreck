@@ -89,6 +89,10 @@
                 }
                 image.src = "/images/tor/" + name + ".webp";
             });
+            // Lädt das Modul noch, wenn die Fahrt vorbei ist, gehört die Seite trotzdem schon dem Besucher
+            window.addEventListener("animationend", function (event) {
+                if (event.animationName === "tor-ende") docEl.classList.remove("intro-pending", "tor-auf");
+            });
             // Im Hintergrund geöffneter Tab: Das Tor wartet, bis jemand hinsieht
             document.addEventListener("visibilitychange", start);
             window.setTimeout(function () {

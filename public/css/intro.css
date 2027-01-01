@@ -1,6 +1,6 @@
 /* =========================================================
    INTRO: DAS TOR
-   Dunkler Umriss im Nebel. html.tor-auf (js/intro-preflight.js) startet die Fahrt, zusammen 1,9 Sekunden.
+   Dunkler Umriss im Nebel. html.tor-auf (js/intro-preflight.js) startet die Fahrt, zusammen 1,75 Sekunden.
    Nur transform und opacity, damit sie auch läuft, während die Seite noch lädt.
 ========================================================= */
 
@@ -97,6 +97,15 @@ body.intro-active .intro-screen { display: block; }
 .tor-pfosten.is-mirrored { left: 76.4%; }
 .tor-pfosten::before { background-image: url("/images/tor/pfosten-umriss.webp"); }
 
+/* Einfarbig dahinter: Zeichnet der Browser das Bild beim Näherkommen kurz nicht bis unten, sieht man keine Kante */
+.tor-pfosten::after {
+    content: "";
+    position: absolute;
+    inset: 30% 14% 0 15%;
+    background: #0c0a0a;
+    transform: translateZ(-1px);
+}
+
 .tor-fluegel { left: 19.6%; width: 31%; transform-origin: 7.1% 50%; }
 .tor-fluegel.is-mirrored { left: 49.4%; transform-origin: 92.9% 50%; }
 .tor-fluegel::before { background-image: url("/images/tor/fluegel-umriss.webp"); }
@@ -136,13 +145,13 @@ body.intro-active .intro-screen { display: block; }
 html:not(.tor-auf) .tor-camera { visibility: hidden; }
 
 /* Schnell aufgestoßen, schwingt weich aus */
-.tor-auf #torLinks { animation: tor-links 1.5s linear both; }
-.tor-auf #torRechts { animation: tor-rechts 1.5s linear both; }
-.tor-auf .tor-camera { animation: tor-fahrt 1.9s linear both; }
-.tor-auf .tor-nebel-hinten { animation: tor-nebel-hinten 1.9s linear both; }
-.tor-auf .tor-nebel-vorne { animation: tor-nebel-vorne 1.9s linear both; }
+.tor-auf #torLinks { animation: tor-links 1.4s linear both; }
+.tor-auf #torRechts { animation: tor-rechts 1.4s linear both; }
+.tor-auf .tor-camera { animation: tor-fahrt 1.75s linear both; }
+.tor-auf .tor-nebel-hinten { animation: tor-nebel-hinten 1.75s linear both; }
+.tor-auf .tor-nebel-vorne { animation: tor-nebel-vorne 1.75s linear both; }
 .tor-auf .intro-logo-wrap { animation: tor-logo 0.5s 0.5s ease-in both; }
-.tor-auf .intro-screen { animation: tor-ende 0.5s 1.4s ease-in both; }
+.tor-auf .intro-screen { animation: tor-ende 0.45s 1.3s ease-in both; }
 
 @keyframes tor-links {
     0% { transform: rotateY(0deg); animation-timing-function: cubic-bezier(0.18, 0.5, 0.35, 1); }
