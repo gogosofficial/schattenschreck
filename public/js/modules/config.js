@@ -6,7 +6,7 @@
 
 /* ---- Event ----
    Steht auch in Texten, Meta-Angaben, Kalenderdatei, Dashboard und Mails. tools/check.mjs meldet jede Stelle, die nicht passt.
-   Eine Endzeit gibt es nicht. Der Countdown zeigt ab dem Beginn „läuft“ und ab dem nächsten Tag einen Dank. */
+   Eine Endzeit gibt es nicht. Der Countdown zeigt ab dem Beginn „Heute Nacht“ und ab dem nächsten Tag einen Dank. */
 export const EVENT_CONFIG = {
     startIso: "2027-10-31T18:30:00+01:00",
     place: "Bad Segeberg",

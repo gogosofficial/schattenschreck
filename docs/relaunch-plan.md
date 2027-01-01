@@ -49,9 +49,11 @@ Technik dazu:
 
 ## Offen für Paul
 
+- Das Bewerbungsformular bei Tally nennt noch den 31. Oktober 2026 ab 17:00 Uhr und den Garten. Bitte dort auf 2027, ab 18:30 Uhr, Bad Segeberg ändern.
+- Zwei Newsletter-Mails sind versprochen und müssen in Brevo verschickt werden: eine mit der Adresse, eine kurz vor dem 31. Oktober.
+- Datenschutz: Das Widerspruchsrecht (Art. 21 DSGVO) und die Bewerbungsdaten aus dem Tally-Formular kommen nicht vor, wie schon im alten Text. Bitte prüfen lassen.
 - Mitmachen: Gibt es ein Mindestalter für Live-Erschrecker, Proben, und wie geht es nach dem Formular weiter? Besuch: Brauchen Kinder eine Begleitung?
 - Die Zonen im Team-Dashboard (`ZONES` in `functions/dashboard.js`) zeigen noch den alten Platz.
-
 - Adresse, Anfahrt, Parken, Barrierefreiheit, Dauer der Runde und Regelung bei schlechtem Wetter (kommen im Sommer 2027).
 - Die beiden Mail-Vorlagen müssen nach dem Umbau in Brevo neu eingefügt werden.
 - Größere Originale der Fotos, falls vorhanden (jetzt 600 × 800).
