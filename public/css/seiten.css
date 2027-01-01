@@ -262,10 +262,10 @@ html:not(.js-enabled) [data-cookie-settings] { display: none; }
 .nichts + .fuss { margin-top: 0; }
 
 /* ---------- Tablet und Handy ---------- */
-/* In jedem Jahr gleich: ein Bild über die ganze Breite, der Rest in Paaren */
+/* Bei ungerader Anzahl ein Bild über die ganze Breite, der Rest in Paaren */
 @media (max-width: 600px) {
     .jahrgang-bilder { grid-template-columns: 1fr 1fr; gap: 6px; }
-    .jahrgang-bilder .bild:first-child { grid-column: 1 / -1; }
+    .jahrgang-bilder .bild:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 }
 
 @media (min-width: 621px) and (max-width: 1040px) {

@@ -13,7 +13,7 @@ Plan, Design-Entscheidungen und offene Punkte vom Umbau 2027: [`docs/relaunch-pl
 | `public/*.html` | Die Seiten. Kopf, Menü, Fuß, Banner und Galerie darin kommen aus `tools/bausteine/` |
 | `public/css/` | `grundlagen` (Farben, Schriften, Größen), `bausteine` (Kopf, Fuß, Knöpfe, Listen mit Linien, Eckdaten, große Ansicht), `start` + `intro` (Startseite), `seiten` (Unterseiten), `app` (Login, Dashboard) |
 | `public/js/` | `fenster.js`, `intro-preflight.js`, `unterseite.js` laufen synchron im `<head>`. `main.js` startet die Startseite, `unterseiten.js` alle anderen, beide holen sich Module aus `modules/` |
-| `public/images/` | `galerie/` (Fotos), `tor/` (Intro), `brand/` (Logos), Vorschaubild zum Teilen |
+| `public/images/` | `galerie/` (Fotos), `gogos.webp` (Logo im Fuß), `tor/` (Intro), `brand/` (Logos), Vorschaubild zum Teilen |
 | `functions/`, `lib/` | Serverseite: Newsletter, Login, Dashboard, Schutz gegen zu viele Versuche |
 | `email-templates/` | Zwei Mails zum Einfügen in Brevo |
 | `tools/` | Skripte zum Bauen und Prüfen |

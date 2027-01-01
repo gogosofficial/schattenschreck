@@ -382,7 +382,7 @@
 .fuss-kontakt ul { margin: 0; }
 
 .fuss-seiten a,
-.fuss-kontakt a { display: inline-flex; align-items: center; min-height: 40px; }
+.fuss-kontakt a { display: inline-flex; align-items: center; min-height: 44px; }
 .fuss-seiten a[aria-current] { text-decoration: underline; text-decoration-color: var(--rot); }
 
 .fuss-recht {
@@ -424,11 +424,8 @@ html:not(.js-enabled) .fuss-recht button { display: none; }
     .fuss-wir { flex: 0 0 100%; }
     .fuss-kontakt { flex: 1 1 8.5rem; max-width: 100%; } /* auf schmalen Handys bricht die Mailadresse vor dem @ um */
     .fuss-logo img { width: 188px; }
-    .fuss-seiten a,
-    .fuss-kontakt a { min-height: 44px; }
     .fuss-recht { display: block; padding-top: 2px; }
     .fuss-recht p:first-child { column-gap: clamp(10px, 4vw, 20px); }
-    .fuss-recht p + p a { min-height: 44px; }
 }
 
 /* ---------- Cookie-Banner ---------- */

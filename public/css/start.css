@@ -55,8 +55,8 @@
     line-height: 1.5;
 }
 
-.start-fakten { margin: 10px 0 0; color: var(--matt); font-size: var(--s-klein); }
-.start-fakten a { display: inline-flex; align-items: center; min-height: 40px; }
+.start-fakten { margin: 8px 0 0; color: var(--matt); font-size: var(--s-klein); }
+.start-fakten a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Vier gleich große Werte in vier gleich breiten Spalten. Die Tage sind rot */
 .countdown { min-height: calc(var(--s-h2) + 24px); margin-top: clamp(22px, 2.6vw, 40px); }
@@ -112,6 +112,12 @@ html:not(.js-enabled) .countdown { display: none; }
 /* Handy quer: niedriger, die Schrift steht neben den Fotos */
 .is-h560 .start { min-height: 0; }
 .is-h560 .start-text { padding-top: 32px; }
+
+/* Hochkant und trotzdem niedrig (kleines iPhone mit Browserleiste): Kopf und Schultern bleiben frei */
+@media (max-width: 560px) {
+    .is-h560 .start-text { padding-top: 38vw; }
+    .is-h560 .start-text::before { top: 32vw; }
+}
 
 /* ---------- 2. Der Umzug ---------- */
 .umzug { padding-top: var(--abschnitt); }
@@ -301,6 +307,7 @@ html:not(.js-enabled) .anmeldung form { display: none; }
 /* ---------- Tablet und Handy ---------- */
 
 @media (max-width: 920px) {
+    .umzug-wann { font-size: var(--s-klein); }
     .start { min-height: max(560px, min(760px, var(--svh-100) - var(--kopf-h) - 14px)); }
     .erlebnis { column-gap: 32px; }
     .erlebnis > div:first-child { grid-column: 1 / 9; }
@@ -320,7 +327,6 @@ html:not(.js-enabled) .anmeldung form { display: none; }
     /* Bis an den Bildschirmrand, sonst wird das Formular zu schmal */
     .anmeldung-kasten { margin-inline: calc(-1 * var(--rand)); padding: 32px var(--rand); }
     .kanaele > li { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; }
-    .umzug-wann { font-size: var(--s-klein); }
     .kanaele p { flex: 1 1 8rem; text-align: right; text-wrap: balance; font-size: var(--s-klein); line-height: 1.3; }
 }
 
