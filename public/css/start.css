@@ -141,6 +141,13 @@ html:not(.js-enabled) .countdown-zahlen { display: none; }
     opacity: 0.5;
 }
 
+/* Oben und unten ausgeblendet, damit auf breiten Schirmen keine Kante entsteht */
+.start-nebel,
+.umzug-nebel {
+    -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent);
+    mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent);
+}
+
 .umzug-raster {
     position: relative;
     display: grid;
@@ -586,6 +593,13 @@ html:not(.js-enabled) .augen-platz { display: none; }
 }
 
 .schreck img { width: min(100vw, calc(var(--stable-h) * 0.75)); height: auto; }
+
+@media (min-width: 641px) {
+    .schreck img {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 68%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 22%, #000 68%, transparent);
+    }
+}
 
 /* ---------- Tablet und Handy ---------- */
 @media (max-width: 920px) {

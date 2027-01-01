@@ -19,12 +19,15 @@ export function initSzene() {
     if (!items.length && !sky) return;
 
     let height = 0;
+    let skyRoom = 0;
     let ticking = false;
 
     function measure() {
         // Höhe beim Laden (js/fenster.js), nicht window.innerHeight: sonst ruckt alles mit der Adressleiste
         height = parseFloat(docEl.style.getPropertyValue("--stable-h")) || window.innerHeight;
         const scroll = getScrollY();
+        // Auf kurzen Seiten würde der Fuß den verschobenen Himmel mitten im Verlauf abschneiden
+        if (sky) skyRoom = Math.max(0, sky.offsetParent.offsetHeight - sky.offsetHeight);
         items.forEach((item) => {
             const box = (item.el.offsetParent || item.el).getBoundingClientRect();
             item.top = box.top + scroll + (item.el.offsetParent ? item.el.offsetTop : 0);
@@ -37,7 +40,7 @@ export function initSzene() {
         const scroll = getScrollY();
         if (sky) {
             sky.style.opacity = 1 - clamp(scroll / (height * 2.6), 0, 1);
-            sky.style.transform = `translate3d(0, ${Math.min(scroll, height * 2.6) * 0.45}px, 0)`;
+            sky.style.transform = `translate3d(0, ${Math.min(Math.min(scroll, height * 2.6) * 0.45, skyRoom)}px, 0)`;
         }
         items.forEach((item) => {
             if (!item.near) return;
