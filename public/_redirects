@@ -2,3 +2,30 @@
 /ss.css    /css/app.css       301
 /login.js  /js/login.js       301
 /dash.js   /js/dashboard.js   301
+
+# Kurze Adresse für das Plakat in Wardersee
+/umzug     /#umzug            302
+/Umzug /#umzug 302
+/umzug/ /#umzug 302
+
+# Alte Bildadressen (Bildersuche, alte Teilen-Vorschauen)
+/images/og.jpg /images/vorschau-bad-segeberg.jpg 301
+/images/vorschau-2027.jpg /images/vorschau-bad-segeberg.jpg 301
+/images/galerie/2023-1.jpg /images/galerie/2023-1.webp 301
+/images/galerie/2023-2.jpg /images/galerie/2023-2.webp 301
+/images/galerie/2023-3.jpg /images/galerie/2023-3.webp 301
+/images/galerie/2024-1.jpg /images/galerie/2024-1.webp 301
+/images/galerie/2024-2.jpg /images/galerie/2024-2.webp 301
+/images/galerie/2024-3.jpg /images/galerie/2024-3.webp 301
+/images/galerie/2024-4.jpg /images/galerie/2024-4.webp 301
+/images/galerie/2024-5.jpg /images/galerie/2024-5.webp 301
+/images/galerie/2025-1.jpg /images/galerie/2025-1.webp 301
+/images/galerie/2025-2.jpg /images/galerie/2025-2.webp 301
+/images/galerie/2025-3.jpg /images/galerie/2025-3.webp 301
+/images/galerie/2025-4.jpg /images/galerie/2025-4.webp 301
+/images/galerie/2025-5.jpg /images/galerie/2025-5.webp 301
+/images/galerie/2026-1.jpg /images/galerie/2026-1.webp 301
+/images/galerie/2026-2.jpg /images/galerie/2026-2.webp 301
+/images/galerie/2026-3.jpg /images/galerie/2026-3.webp 301
+/images/galerie/2026-4.jpg /images/galerie/2026-4.webp 301
+/images/galerie/2026-5.jpg /images/galerie/2026-5.webp 301

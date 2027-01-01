@@ -5,219 +5,175 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Impressum | Schattenschreck</title>
     <meta name="description" content="Impressum der Website zum Horror-Event Schattenschreck.">
-    <meta name="theme-color" content="#060505">
-    <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://schattenschreck.pages.dev/impressum">
 
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Schattenschreck">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Impressum">
+    <meta property="og:description" content="Impressum der Website zum Horror-Event Schattenschreck.">
+    <meta property="og:url" content="https://schattenschreck.pages.dev/impressum">
+    <meta property="og:image" content="https://schattenschreck.pages.dev/images/vorschau-bad-segeberg.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Gestalt im Umhang unter gelben Laternen im roten Nebel, dazu Datum und Ort: 31.10.2027, Bad Segeberg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- bau:kopfdaten -->
+    <meta name="theme-color" content="#0d0a0a">
+    <meta name="color-scheme" content="dark">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-
-    <link rel="preload" href="/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/protest-strike.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<!-- /bau:kopfdaten -->
+    <link rel="stylesheet" href="/css/grundlagen.css">
+    <link rel="stylesheet" href="/css/bausteine.css">
+    <link rel="stylesheet" href="/css/seiten.css">
 
-    <!-- Reihenfolge ist wichtig: responsive.css immer zuletzt -->
-    <link rel="stylesheet" href="/css/base.css">
-    <link rel="stylesheet" href="/css/layout.css">
-    <link rel="stylesheet" href="/css/sections.css">
-    <link rel="stylesheet" href="/css/overlays.css">
-    <link rel="stylesheet" href="/css/responsive.css">
-
-    <!-- Merker für die Startseite: von hier zurück ohne Tor -->
+    <!-- Synchron vor dem ersten Bild: Fensterhöhe festhalten, Merker für die Startseite (von hier zurück ohne Tor) -->
+    <script src="/js/fenster.js"></script>
     <script src="/js/unterseite.js"></script>
 
-    <link rel="modulepreload" href="/js/legal.js">
-    <link rel="modulepreload" href="/js/modules/config.js">
-    <link rel="modulepreload" href="/js/modules/utils.js">
-    <link rel="modulepreload" href="/js/modules/state.js">
-    <link rel="modulepreload" href="/js/modules/overlays.js">
-    <link rel="modulepreload" href="/js/modules/images.js">
+    <!-- bau:module -->
+    <link rel="modulepreload" href="/js/unterseiten.js">
+    <link rel="modulepreload" href="/js/modules/share.js">
+    <link rel="modulepreload" href="/js/modules/seite.js">
     <link rel="modulepreload" href="/js/modules/consent.js">
-    <link rel="modulepreload" href="/js/modules/reveal.js">
+    <link rel="modulepreload" href="/js/modules/config.js">
+    <link rel="modulepreload" href="/js/modules/overlays.js">
+    <link rel="modulepreload" href="/js/modules/state.js">
+    <link rel="modulepreload" href="/js/modules/utils.js">
+    <link rel="modulepreload" href="/js/modules/gallery.js">
+    <link rel="modulepreload" href="/js/modules/images.js">
+    <link rel="modulepreload" href="/js/modules/navigation.js">
+    <link rel="modulepreload" href="/js/modules/szene.js">
+<!-- /bau:module -->
 </head>
 
-<body>
-    <a class="skip-link" href="#top">
-        Zum Hauptinhalt springen
-    </a>
+<body data-banner="ruhig">
+    <!-- bau:kopf -->
+    <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
-    <header class="header" id="header">
-        <div class="container header-inner">
-            <a href="/" class="logo-link" aria-label="Zur Startseite von Schattenschreck">
-                <img
-                    class="header-logo"
-                    src="/images/brand/logo-quer.svg"
-                    alt="Schattenschreck Horror"
-                    width="2567"
-                    height="464"
-                    decoding="async"
-                    data-fallback
-                >
+    <header class="kopf" id="header">
+        <div class="rahmen kopf-innen">
+            <a class="kopf-logo" href="/" aria-label="Schattenschreck, zur Startseite">
+                <img src="/images/brand/logo-quer.svg" alt="Schattenschreck Horror" width="2567" height="464" decoding="async" data-fallback>
                 <span class="img-fallback-text">Schattenschreck</span>
             </a>
 
-            <a href="/" class="secondary-button header-back">Zur Startseite</a>
+            <nav class="kopf-menue" aria-label="Hauptmenü">
+                <a href="/besuch">Dein Besuch</a>
+                <a href="/galerie">Galerie</a>
+                <a href="/ueber-uns">Über uns</a>
+                <a href="/mitmachen">Mitmachen</a>
+                <a class="knopf knopf-klein" href="/#newsletter">Erinnern lassen</a>
+            </nav>
+
+            <button class="menueknopf" id="menuButton" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
+                <span class="menueknopf-latten" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
         </div>
     </header>
 
-    <main id="top" class="legal" tabindex="-1">
-        <div class="container legal-inner">
-            <h1 class="legal-title">Impressum</h1>
+    <div class="menue" id="mobileMenu" aria-hidden="true">
+        <nav class="menue-punkte" aria-label="Menü">
+            <a href="/besuch">Dein Besuch</a>
+            <a href="/galerie">Galerie</a>
+            <a href="/ueber-uns">Über uns</a>
+            <a href="/mitmachen">Mitmachen</a>
+            <a class="knopf" href="/#newsletter">Erinnern lassen</a>
+        </nav>
+        <div class="menue-fuss" role="region" aria-label="Termin und Kanäle">
+            <p>So, 31.10.2027, ab 18:30 Uhr<br>Bad Segeberg</p>
+            <p>
+                <a href="https://whatsapp.com/channel/0029Vag7yzzATRSkigXng513" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="https://www.instagram.com/schattenschreck/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </p>
+        </div>
+    </div>
+<!-- /bau:kopf -->
 
-            <div class="legal-body">
-                <p>
-                    <strong>GOGOS Gruppe © 2027</strong>
-                </p>
+    <main class="seite" id="inhalt" tabindex="-1">
+        <div class="himmel" aria-hidden="true"></div>
+        <div class="rahmen recht">
+            <h1>Impressum</h1>
+            <div class="recht-text">
+            <p>
+                <strong>GOGOS Gruppe © 2027</strong>
+            </p>
 
-                <p>
-                    Schattenschreck ist ein privates Event ohne kommerziellen
-                    Zweck. Die GOGOS Gruppe ist weder ein eingetragener Verein
-                    noch ein Unternehmen.
-                </p>
+            <p>
+                Schattenschreck ist ein privates Event ohne kommerziellen
+                Zweck. Die GOGOS Gruppe ist weder ein eingetragener Verein
+                noch ein Unternehmen.
+            </p>
 
+            <address>
                 <p>
-                    <strong>Inhaber:</strong><br>
-                    Ulf T.
-                </p>
-
-                <p>
-                    <strong>Technischer Leiter:</strong><br>
-                    Paul W.
-                </p>
-
-                <p>
-                    <strong>Führende Leitung:</strong><br>
-                    Ben T.
-                </p>
-
-                <p>
-                    <strong>Oberste Sekretärin:</strong><br>
-                    Ute T.
-                </p>
-
-                <p>
-                    <strong>Anschrift:</strong><br>
+                    Paul Witthohn<br>
                     Karl-Marx-Straße 23<br>
                     07381 Pößneck<br>
                     Deutschland
                 </p>
+                <p>E-Mail: <a href="mailto:gogosofficialgroup@gmail.com">gogosofficialgroup@gmail.com</a></p>
+            </address>
 
-                <p>
-                    <strong>E-Mail:</strong><br>
-                    <a href="mailto:gogosofficialgroup@gmail.com">gogosofficialgroup@gmail.com</a>
-                </p>
+            <p>
+                Diese Website dient ausschließlich privaten Zwecken. Für
+                externe Inhalte und verlinkte Seiten haften wir nicht,
+                soweit das gesetzlich zulässig ist.
+            </p>
 
-                <p>
-                    Diese Website dient ausschließlich privaten Zwecken. Für
-                    externe Inhalte und verlinkte Seiten haften wir nicht,
-                    soweit das gesetzlich zulässig ist.
-                </p>
-
-                <p>
-                    Texte, Gestaltung und Materialien dieser Website dürfen nur
-                    mit unserer Zustimmung übernommen oder verwendet werden.
-                </p>
+            <p>
+                Texte, Gestaltung und Materialien dieser Website dürfen nur
+                mit unserer Zustimmung übernommen oder verwendet werden.
+            </p>
             </div>
         </div>
     </main>
 
-    <footer id="footer">
-        <div class="container">
-            <div class="footer-main">
-                <div class="footer-brand">
-                    <div class="footer-logo-frame">
-                        <img
-                            class="footer-logo"
-                            src="/images/gogos.webp"
-                            alt="GOGOS Gruppe"
-                            width="290"
-                            height="104"
-                            loading="lazy"
-                            decoding="async"
-                            data-fallback
-                        />
-                        <span class="img-fallback-text">GOGOS Gruppe</span>
-                    </div>
-
-                    <p class="footer-description">
-                        Schattenschreck ist ein privates Horror-Event der GOGOS Gruppe in Wardersee.
-                    </p>
-                </div>
-
-                <div class="footer-contact">
-                    <div class="footer-contact-label">
-                        Kontakt
-                    </div>
-
-                    <a
-                        class="footer-email"
-                        href="mailto:gogosofficialgroup@gmail.com"
-                    >
-                        gogosofficialgroup@gmail.com
-                    </a>
-                </div>
+    <!-- bau:fuss -->
+    <footer class="fuss" id="footer">
+        <div class="rahmen fuss-innen">
+            <div class="fuss-gogos">
+                <img src="/images/gogos.webp" alt="GOGOS Gruppe" width="290" height="104" loading="lazy" decoding="async" data-fallback>
+                <span class="img-fallback-text">GOGOS Gruppe</span>
+                <p>Schattenschreck ist ein privates Horror-Event der GOGOS&nbsp;Gruppe im Kreis Segeberg.</p>
             </div>
 
-            <div class="footer-bottom">
-                <div>
-                    © 2027 GOGOS Gruppe
-                </div>
+            <ul class="fuss-kontakt">
+                <li><a href="mailto:gogosofficialgroup@gmail.com">gogosofficialgroup@gmail.com</a></li>
+                <li><a href="https://whatsapp.com/channel/0029Vag7yzzATRSkigXng513" target="_blank" rel="noopener noreferrer">WhatsApp-Kanal</a></li>
+                <li><a href="https://www.instagram.com/schattenschreck/" target="_blank" rel="noopener noreferrer">Instagram @schattenschreck</a></li>
+            </ul>
 
-                <div class="footer-credit">
-                    Mit <span class="footer-credit-heart" aria-hidden="true">♥</span> gebaut von <a href="https://siteforge-hosting.pages.dev/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">SiteForge</a>
-                </div>
-
-                <div class="footer-links">
-                    <a href="/impressum" class="footer-legal-link">Impressum</a>
-                    <a href="/datenschutz" class="footer-legal-link">Datenschutz</a>
-                    <button
-                        type="button"
-                        class="footer-legal-link"
-                        id="cookieSettingsButton"
-                    >
-                        Cookie-Einstellungen
-                    </button>
-                </div>
+            <div class="fuss-recht">
+                <a href="/impressum" aria-current="page">Impressum</a>
+                <a href="/datenschutz">Datenschutz</a>
+                <button type="button" id="cookieSettingsButton">Cookie-Einstellungen</button>
+                <span>© 2027 GOGOS Gruppe, gebaut von <a href="https://siteforge-hosting.pages.dev/" target="_blank" rel="noopener noreferrer">SiteForge</a></span>
             </div>
         </div>
     </footer>
 
-    <!-- Cookie-Einstellungen: öffnet sich hier nur über die Buttons, nicht von selbst -->
-    <div
-        class="cookie-banner"
-        id="cookieBanner"
-        role="dialog"
-        aria-modal="false"
-        aria-labelledby="cookieBannerTitle"
-        aria-describedby="cookieBannerText"
-        hidden
-    >
-        <h2 class="cookie-banner-title" id="cookieBannerTitle">Datenschutz &amp; Cookies</h2>
-        <p class="cookie-banner-text" id="cookieBannerText">
-            Wir nutzen technisch notwendige Speicherfunktionen. Nur wenn du
-            zustimmst, laden wir zusätzlich Google Analytics über den Google Tag
-            Manager, um Besuche und Nutzung der Seite auszuwerten. Details findest du in unserer
-            <a href="/datenschutz">Datenschutzerklärung</a>
-            und im
-            <a href="/impressum">Impressum</a>.
+    <div class="banner" id="cookieBanner" role="dialog" aria-modal="false" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
+        <h2 class="banner-titel" id="cookieBannerTitle">Cookies: Dürfen wir mitzählen?</h2>
+        <p id="cookieBannerText">
+            Nur wenn du zustimmst, laden wir Google&nbsp;Analytics über den Google Tag Manager und sehen, wie die Seite
+            genutzt wird. Mehr in <a href="/datenschutz">Datenschutz</a> und <a href="/impressum" aria-current="page">Impressum</a>.
         </p>
-        <div class="cookie-banner-actions">
-            <!-- Beide Entscheidungen bewusst gleich gestaltet -->
-            <button type="button" class="secondary-button" id="cookieDeny">Nur Notwendige</button>
-            <button type="button" class="secondary-button" id="cookieAccept">Alle akzeptieren</button>
+        <!-- Beide Entscheidungen bewusst gleich groß und gleich gestaltet -->
+        <div class="banner-knoepfe">
+            <button type="button" class="knopf knopf-hell" id="cookieDeny">Nur Notwendige</button>
+            <button type="button" class="knopf knopf-hell" id="cookieAccept">Alle akzeptieren</button>
         </div>
     </div>
+<!-- /bau:fuss -->
 
-    <button
-        class="back-top"
-        id="backTop"
-        type="button"
-        aria-label="Zurück zum Seitenanfang"
-    >
-        ↑
-    </button>
-
-    <script type="module" src="/js/legal.js"></script>
+    <script type="module" src="/js/unterseiten.js"></script>
 </body>
 </html>

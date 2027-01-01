@@ -1,12 +1,13 @@
 import { readSession } from "../lib/auth.js";
 
 /* ====== HIER ANPASSEN ====================================================== */
-const EVENT = "Sonntag, 31.10.2027 · Einlass 18:00–20:00 Uhr · Wardersee";
+const EVENT = "Sonntag, 31.10.2027 · ab 18:30 Uhr · Bad Segeberg";
 // Für die Statusanzeige „Noch X Tage“ (gleiches Datum wie auf der Webseite)
-const EVENT_START = "2027-10-31T18:00:00+01:00";
+const EVENT_START = "2027-10-31T18:30:00+01:00";
+// Nur intern für „Event läuft“ und „Event vorbei“, öffentlich gibt es keine Endzeit
 const EVENT_END = "2027-10-31T23:00:00+01:00";
 
-// Zonen im Garten (x, y, Breite, Höhe auf einer 600×360-Karte)
+// Zonen auf dem Gelände (noch vom alten Platz, für 2027 anpassen) (x, y, Breite, Höhe auf einer 600×360-Karte)
 const ZONES = [
   { id: "eingang", name: "Eingang", x: 20, y: 140, w: 110, h: 80 },
   { id: "weg", name: "Hauptweg", x: 150, y: 150, w: 200, h: 60 },
@@ -80,14 +81,14 @@ export async function onRequestGet({ request, env }) {
 
   const zones = ZONES.map((z) => {
     const me = z.id === a.zone ? " me" : "";
-    return `<g><title>${esc(z.name)}${me ? " (dein Posten)" : ""}</title><rect class="zone${me}" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="4"/><text class="zt${me}" x="${z.x + z.w / 2}" y="${z.y + z.h / 2 + 5}">${esc(z.name)}</text></g>`;
+    return `<g><title>${esc(z.name)}${me ? " (dein Posten)" : ""}</title><rect class="zone${me}" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}"/><text class="zt${me}" x="${z.x + z.w / 2}" y="${z.y + z.h / 2 + 5}">${esc(z.name)}</text></g>`;
   }).join("");
-  const mapLabel = myZone ? `Gartenplan. Dein Posten ist rot markiert: ${myZone.name}.` : "Gartenplan. Dein Posten ist noch nicht eingetragen.";
+  const mapLabel = myZone ? `Lageplan. Dein Posten ist rot markiert: ${myZone.name}.` : "Lageplan. Dein Posten ist noch nicht eingetragen.";
 
   const html = `<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#090909"><meta name="color-scheme" content="dark">
-<title>Dashboard — Schattenschreck</title>
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0d0a0a"><meta name="color-scheme" content="dark">
+<title>Dashboard | Schattenschreck</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/app.css">
@@ -120,7 +121,7 @@ ${myZone ? "" : `<p class="card-note">Sobald dein Posten feststeht, erscheint er
 <div class="card-foot"><p class="card-note">Abhaken wird nur auf diesem Gerät gespeichert.</p><button class="text-button" id="taskReset" type="button">Zurücksetzen</button></div>
 <p class="sr-only" id="taskLive" aria-live="polite"></p>
 </section>
-<section class="card wide" id="karte" aria-labelledby="h-karte"><div class="card-head"><h2 id="h-karte">Standort im Garten</h2>
+<section class="card wide" id="karte" aria-labelledby="h-karte"><div class="card-head"><h2 id="h-karte">Wo du stehst</h2>
 <p class="legend"><span class="legend-swatch" aria-hidden="true"></span>Dein Posten</p></div>
 <div class="map-wrap"><svg class="map" viewBox="0 0 600 360" role="img" aria-label="${esc(mapLabel)}">${zones}</svg></div></section>
 <section class="card" id="regeln" aria-labelledby="h-regeln"><h2 id="h-regeln">Regeln</h2><ul class="rules">${RULES.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></section>

@@ -1,6 +1,6 @@
 /* =====================================================
    INTRO: FAHRT DURCHS TOR
-   Das Tor steht still, der Nebel zieht. Eine Geste oder Taste startet die ganze Fahrt.
+   Das Tor steht kurz, geht von selbst auf und die Fahrt beginnt. Tippen, Scrollen, Taste oder „Überspringen“ beendet sie.
    Zum Schluss blendet das Intro aus, darunter liegt schon der Hero.
    Ob das Tor kommt, hat js/intro-preflight.js schon vor dem ersten Bild entschieden.
 ===================================================== */
@@ -23,7 +23,7 @@ const swing = (x) => easeInOutCubic(x) + Math.sin(invLerp(0.86, 1, x) * Math.PI)
 
 export function initIntro() {
     const el = Object.fromEntries(
-        ["introScreen", "torCamera", "torLinks", "torRechts", "torNebelVorne", "torNebelHinten", "introLogo", "introHint", "introOpenButton"].map(
+        ["introScreen", "torCamera", "torLinks", "torRechts", "torNebelVorne", "torNebelHinten", "introLogo", "introOpenButton"].map(
             (id) => [id, document.getElementById(id)]
         )
     );
@@ -34,7 +34,6 @@ export function initIntro() {
         return;
     }
 
-    let started = false;
     let done = false;
     let rafId = 0;
     let lastTime = 0;
@@ -77,7 +76,7 @@ export function initIntro() {
         resetProbe(tooSlow ? 0.5 : 0);
     }
 
-    // Kurven und Werte aus Pauls Vorlage. p = Fortschritt 0 bis 1, t = Sekunden seit dem Öffnen der Seite
+    // Kurven und Werte aus der Design-Vorlage. p = Fortschritt 0 bis 1, t = Sekunden seit dem Öffnen der Seite
     function draw(p, t) {
         const jolt = Math.sin(invLerp(0, 0.05, p) * Math.PI * 2) * 0.7; // Kurzer Ruck, bevor es aufgeht
         el.torLinks.style.transform = `rotateY(${jolt + swing(invLerp(0.05, 0.74, p)) * 84}deg)`;
@@ -93,7 +92,7 @@ export function initIntro() {
         el.torNebelHinten.style.opacity = 0.7 * fogs[1].level;
 
         el.introLogo.style.opacity = 1 - invLerp(0.2, 0.45, p);
-        el.introHint.style.opacity = 1 - invLerp(0, 0.08, p);
+        introOpenButton.style.opacity = 1 - invLerp(0.6, 0.75, p);
         introScreen.style.opacity = 1 - invLerp(INTRO_CONFIG.revealFrom, 1, p);
     }
 
@@ -101,7 +100,7 @@ export function initIntro() {
         const delta = lastTime ? Math.min(Math.max(now - lastTime, 0), 500) : 0;
         lastTime = now;
         total += delta / 1000;
-        if (started) driven += delta;
+        if (total * 1000 > INTRO_CONFIG.waitMs) driven += delta;
         if (driven >= INTRO_CONFIG.durationMs) {
             finish();
             return;
@@ -113,28 +112,32 @@ export function initIntro() {
         rafId = window.requestAnimationFrame(frame);
     }
 
-    function start() {
-        started = true;
+    // Überspringen: kurz ausblenden statt hart umschalten
+    let skipping = false;
+    function skip() {
+        if (skipping || done) return;
+        skipping = true;
+        window.cancelAnimationFrame(rafId);
+        introScreen.classList.add("is-skipping");
+        window.setTimeout(finish, 260);
     }
 
-    // Startet die Fahrt, ohne dass die Seite dahinter mitscrollt. Zoomen mit Strg + Rad bleibt möglich
+    // Überspringt, ohne dass die Seite dahinter mitscrollt. Zoomen mit Strg + Rad bleibt möglich
     function onScrollGesture(event) {
         if (event.ctrlKey) return;
         if (event.cancelable) event.preventDefault();
-        start();
+        skip();
     }
 
     function onKeyDown(event) {
-        if (event.ctrlKey || event.metaKey || event.altKey || event.key === "Shift") return;
+        if (event.ctrlKey || event.metaKey || event.altKey || event.key === "Shift" || /^F\d/.test(event.key)) return;
         if (event.key === "Tab") {
             event.preventDefault();
             introOpenButton.focus();
             return;
         }
-        // Enter und Leertaste auf dem Knopf öffnen die Seite direkt (click)
-        if (document.activeElement === introOpenButton && (event.key === "Enter" || event.key === " ")) return;
         event.preventDefault();
-        start();
+        skip();
     }
 
     // Tab gewechselt: danach genau dort weitermachen und die Pause nicht als Ruckler zählen
@@ -162,8 +165,7 @@ export function initIntro() {
         if (focusWasInside && heroSection) heroSection.focus({ preventScroll: true });
     }
 
-    introOpenButton.addEventListener("click", finish);
-    introScreen.addEventListener("pointerdown", start);
+    introScreen.addEventListener("click", skip);
     introScreen.addEventListener("touchmove", onScrollGesture, { passive: false });
     window.addEventListener("wheel", onScrollGesture, { passive: false });
     window.addEventListener("keydown", onKeyDown);

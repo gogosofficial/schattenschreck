@@ -1,4 +1,4 @@
-/* Läuft synchron im <head> aller Unterseiten (Impressum, Datenschutz, Login, Dashboard, 404, Newsletter-Danke).
+/* Läuft synchron im <head> aller Unterseiten.
    Setzt einen kurzen Merker: Wer von hier zur Startseite zurückkommt, sieht das Tor nicht noch einmal.
    js/intro-preflight.js liest und löscht ihn. Bewusst kein Modul und in ES5-Syntax. */
 (function () {

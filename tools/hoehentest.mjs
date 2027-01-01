@@ -3,35 +3,22 @@
 //   npm install --no-save playwright && npx playwright install chromium
 //   node tools/hoehentest.mjs            (anderer Ordner als public/: als Argument angeben)
 //   BROWSER=webkit node tools/hoehentest.mjs
-import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { extname, join, normalize } from "node:path";
+import { starten } from "./vorschau.mjs";
 
 const { [process.env.BROWSER || "chromium"]: browserType } = createRequire(import.meta.url)("playwright");
 const ROOT = process.argv[2] || new URL("../public", import.meta.url).pathname;
-const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
 const PHONES = [[320, 568], [360, 640], [360, 740], [375, 667], [375, 745], [393, 700], [393, 745], [393, 852], [430, 800], [430, 932]];
 const DELTAS = [40, 60, 80, 100, 120, 100, 80, 60, 40, 0, -40, -60, -80, -100, -120, -80, -40, 0];
 
-const server = createServer(async (request, response) => {
-  const path = normalize(new URL(request.url, "http://x").pathname);
-  const file = join(ROOT, path === "/" ? "index.html" : path);
-  try {
-    const body = await readFile(file);
-    response.writeHead(200, { "Content-Type": TYPES[extname(file)] || "application/octet-stream" }).end(body);
-  } catch {
-    response.writeHead(404).end();
-  }
-});
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-const url = `http://127.0.0.1:${server.address().port}/`;
+const server = await starten(0, ROOT);
+const url = `http://127.0.0.1:${server.address().port}`;
 const browser = await browserType.launch();
 
 const problems = [];
 const rows = [];
 
-async function open(width, height, { gate = false, touch = true } = {}) {
+async function open(width, height, { gate = false, touch = true, path = "/" } = {}) {
   const mobile = touch && browserType.name() !== "firefox" ? { isMobile: true, hasTouch: true } : {};
   const context = await browser.newContext({ viewport: { width, height }, ...mobile });
   await context.addInitScript((skipGate) => {
@@ -39,7 +26,8 @@ async function open(width, height, { gate = false, touch = true } = {}) {
     localStorage.setItem("schattenschreck_cookie_consent_v2", JSON.stringify({ choice: "denied", time: Date.now() }));
   }, !gate);
   const page = await context.newPage();
-  await page.goto(url, { waitUntil: "load" });
+  await page.clock.setFixedTime(new Date("2027-09-01T12:00:00Z")); // Sonst ändert der Countdown beim Messen seine Breite
+  await page.goto(url + path, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(400);
   return page;
@@ -51,7 +39,7 @@ const measure = (page, selectors) => page.evaluate((list) => Object.fromEntries(
   const rect = el.getBoundingClientRect();
   const moving = el.closest(".tor-camera");
   const box = moving ? [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]
-    : [rect.left, rect.top + (el.closest(".modal, .intro-screen, .header") ? 0 : window.scrollY), rect.width, rect.height];
+    : [rect.left, rect.top + (el.closest(".lichtkasten, .intro-screen, .kopf") ? 0 : window.scrollY), rect.width, rect.height];
   return [selector, `${getComputedStyle(el).fontSize} ${box.map((n) => n.toFixed(2)).join(" ")}`];
 })), selectors);
 
@@ -71,10 +59,19 @@ async function resizeAndCompare(page, name, width, height, selectors) {
   }
 }
 
-const HERO = [".hero", ".hero-photo-2", ".hero-description", ".hero-title", ".hero-date", ".hero-actions", ".countdown-section", ".tape", ".header", "#eckdaten", "#erlebnis", "#galerie", "footer"];
-const GATE = [".tor-camera", ".tor-hintergrund", ".tor", ".tor-schatten", ".intro-logo", ".intro-hint"];
-const GALLERY = ["#galleryContent", "#galleryStage", "#galleryNext", "#galleryDownload"];
-const titleSize = (page) => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".hero-title")).fontSize));
+const START = [".start", ".start-foto img", ".start h1", ".start-satz", ".start-daten", ".start-wege", ".countdown", ".kopf", "#umzug", ".schild", "#erlebnis", "#galerie", "#newsletter", ".fuss"];
+const GATE = [".tor-camera", ".tor-hintergrund", ".tor", ".tor-schatten", ".intro-logo", "#introOpenButton"];
+// Der schwarze Grund (#galleryModal) deckt absichtlich immer das ganze Fenster, gemessen wird der Inhalt
+const GALLERY = ["#galleryTrack", "#galleryNext", "#galleryClose", "#galleryTrack figure:first-child img"];
+// Unterseiten: feste Stellen von oben bis unten
+const SUBPAGES = {
+  "/besuch": ["h1", ".besuch-foto", ".eckdaten", ".warnung", ".fragen", ".fuss"],
+  "/galerie": ["h1", "#jahr-2026", "#jahr-2023", ".fuss"],
+  "/ueber-uns": ["h1", ".jahr-2023", ".jahr-2026", ".jahr-neu", ".fuss"],
+  "/mitmachen": ["h1", ".mitmachen-foto", ".mitmachen-text", ".fuss"],
+  "/gibt-es-nicht": ["h1", ".kurz-foto", ".fuss"],
+};
+const titleSize = (page) => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".start h1")).fontSize));
 
 async function phone([width, height]) {
   const name = `${width} x ${height}`;
@@ -87,9 +84,9 @@ async function phone([width, height]) {
   await page.setViewportSize({ width, height });
   await page.waitForTimeout(60);
   rows.push(`${name.padEnd(10)} geladen ${start}px, 100 px höher ${taller}px, zurück ${await titleSize(page)}px`);
-  await resizeAndCompare(page, name, width, height, HERO);
+  await resizeAndCompare(page, name, width, height, START);
   await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
-  await resizeAndCompare(page, `${name} gescrollt`, width, height, HERO);
+  await resizeAndCompare(page, `${name} gescrollt`, width, height, START);
 
   // Drehen: danach muss alles so aussehen, als wäre die Seite in diesem Format geöffnet worden
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
@@ -97,15 +94,15 @@ async function phone([width, height]) {
     await page.setViewportSize({ width: w, height: h });
     await page.waitForTimeout(700);
     const fresh = await open(w, h);
-    const [turned, expected] = [await measure(page, HERO.slice(0, 7)), await measure(fresh, HERO.slice(0, 7))];
+    const [turned, expected] = [await measure(page, START.slice(0, 7)), await measure(fresh, START.slice(0, 7))];
     for (const selector of Object.keys(expected)) {
       if (turned[selector] !== expected[selector]) problems.push(`${name} gedreht auf ${w} x ${h}: ${selector} ist „${turned[selector]}“ statt „${expected[selector]}“`);
     }
-    if (w > h) await resizeAndCompare(fresh, `${w} x ${h} quer`, w, h, HERO);
+    if (w > h) await resizeAndCompare(fresh, `${w} x ${h} quer`, w, h, START);
     await fresh.context().close();
   }
 
-  await page.locator(".shots:visible .shot").first().click();
+  await page.locator(".streifen .bild").first().click();
   await page.waitForTimeout(700);
   await resizeAndCompare(page, `${name} Galerie`, width, height, GALLERY);
   await page.context().close();
@@ -115,19 +112,25 @@ async function phone([width, height]) {
   await gate.context().close();
 }
 
+async function subpage(path, [width, height]) {
+  const page = await open(width, height, { path });
+  await resizeAndCompare(page, `${path} ${width} x ${height}`, width, height, SUBPAGES[path]);
+  await page.context().close();
+}
+
 // Am PC mit Maus wächst der Hero weiter mit der Fensterhöhe
 async function desktop() {
   const page = await open(1440, 900, { touch: false });
   await page.setViewportSize({ width: 1440, height: 760 });
   await page.waitForTimeout(700);
   const fresh = await open(1440, 760, { touch: false });
-  const [turned, expected] = [await measure(page, HERO.slice(0, 7)), await measure(fresh, HERO.slice(0, 7))];
+  const [turned, expected] = [await measure(page, START.slice(0, 7)), await measure(fresh, START.slice(0, 7))];
   if (JSON.stringify(turned) !== JSON.stringify(expected)) problems.push("PC 1440: Hero passt sich der neuen Fensterhöhe nicht an.");
   await page.context().close();
   await fresh.context().close();
 }
 
-const queue = [...PHONES.map((size) => () => phone(size)), desktop];
+const queue = [...PHONES.map((size) => () => phone(size)), ...Object.keys(SUBPAGES).flatMap((path) => [[360, 640], [393, 745]].map((size) => () => subpage(path, size))), desktop];
 await Promise.all([1, 2, 3].map(async () => {
   while (queue.length) await queue.shift()();
 }));
@@ -139,5 +142,5 @@ if (problems.length) {
   console.error(`\n✗ ${problems.length} Probleme gefunden:\n\n  • ${problems.join("\n  • ")}`);
   process.exitCode = 1;
 } else {
-  console.log(`\n✓ Höhentest bestanden: ${PHONES.length} Handygrößen, Hero, Tor, Galerie und Drehen`);
+  console.log(`\n✓ Höhentest bestanden: ${PHONES.length} Handygrößen, Einstieg, Tor, Galerie, Unterseiten und Drehen`);
 }

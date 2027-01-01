@@ -1,0 +1,533 @@
+/* =========================================================
+   BAUSTEINE: Kopf, Menü, Knöpfe, Himmel, Flatterband, Fuß, Banner, große Ansicht
+========================================================= */
+
+.sprung {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    padding: 12px 18px;
+    background: var(--knochen);
+    color: var(--tinte);
+    transform: translateY(-200%);
+}
+
+.sprung:focus { transform: none; }
+
+/* ---------- Kopf ---------- */
+.kopf {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--nacht);
+}
+
+.kopf-innen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: var(--kopf-h);
+}
+
+.kopf-logo {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+}
+
+.kopf-logo img {
+    width: 232px;
+    height: auto;
+}
+
+.img-fallback-text { display: none; }
+.img-broken { display: none; }
+.img-broken + .img-fallback-text { display: block; font: 400 1.5rem var(--plakat); }
+
+.kopf-menue {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.kopf-menue a:not(.knopf) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* Aktive Seite: ein Stück Flatterband unter dem Wort */
+.kopf-menue a:not(.knopf)::after {
+    content: "";
+    position: absolute;
+    inset: auto 14px 6px;
+    height: 5px;
+    background: repeating-linear-gradient(115deg, var(--rot) 0 9px, var(--knochen) 9px 18px);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.25s ease-out;
+}
+
+.kopf-menue a[aria-current]::after { transform: none; }
+
+@media (hover: hover) {
+    .kopf-menue a:not(.knopf):hover::after { transform: none; }
+}
+
+.kopf-menue .knopf { margin-left: 14px; }
+
+.menueknopf {
+    display: none;
+    width: 48px;
+    height: 48px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.menueknopf-latten {
+    display: grid;
+    gap: 6px;
+    width: 28px;
+    margin: auto;
+}
+
+/* Drei Zaunlatten, leicht schief */
+.menueknopf-latten span {
+    height: 4px;
+    background: var(--knochen);
+    transition: transform 0.25s, opacity 0.15s;
+}
+
+.menueknopf-latten span:nth-child(2) { transform: rotate(-3deg); }
+.menueknopf[aria-expanded="true"] .menueknopf-latten span:nth-child(1) { transform: translateY(10px) rotate(45deg); }
+.menueknopf[aria-expanded="true"] .menueknopf-latten span:nth-child(2) { opacity: 0; }
+.menueknopf[aria-expanded="true"] .menueknopf-latten span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
+
+/* ---------- Menü am Handy ---------- */
+.menue {
+    position: fixed;
+    inset: var(--kopf-h) 0 0;
+    z-index: 49;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 20px var(--rand) calc(24px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: linear-gradient(var(--nacht), var(--daemmerung) 70%, #3a2634);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s, visibility 0s 0.2s;
+}
+
+.menue.open {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.2s;
+}
+
+.menue-punkte {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.menue-punkte a:not(.knopf) {
+    display: flex;
+    align-items: center;
+    min-height: 62px;
+    font: 400 2.5rem / 1 var(--plakat);
+    text-decoration: none;
+}
+
+.menue-punkte a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--rot);
+    text-decoration-thickness: 6px;
+}
+
+.menue-punkte .knopf { margin-top: 18px; }
+
+.menue-fuss {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 10px 24px;
+    font-size: var(--s-klein);
+    line-height: 1.5;
+}
+
+.menue-fuss p { margin: 0; }
+.menue-fuss p + p { margin-left: -10px; }
+
+.menue-fuss a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+}
+
+@media (max-width: 920px) {
+    .kopf-logo img { width: 188px; }
+    .kopf-menue { display: none; }
+    .menueknopf { display: block; }
+
+    /* Ohne JavaScript: das Menü steht einfach offen unter dem Logo */
+    html:not(.js-enabled) .menueknopf,
+    html:not(.js-enabled) .kopf-menue .knopf { display: none; }
+    html:not(.js-enabled) .kopf { position: static; }
+    html:not(.js-enabled) .kopf-innen { height: auto; flex-wrap: wrap; padding-block: 8px; }
+    html:not(.js-enabled) .kopf-menue { display: flex; flex-wrap: wrap; margin-left: -14px; }
+}
+
+@media (min-width: 921px) {
+    .menue { display: none; }
+}
+
+/* ---------- Knöpfe ---------- */
+.knopf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 10px 28px;
+    border: 0;
+    border-radius: 0;
+    background: var(--rot);
+    color: var(--knochen);
+    font: 400 1.25rem / 1.1 var(--plakat);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.knopf:active { transform: translateY(2px); }
+.knopf-klein { min-height: 46px; padding: 6px 20px; font-size: 1.0625rem; }
+
+.knopf-hell {
+    background: var(--knochen);
+    color: var(--tinte);
+}
+
+@media (hover: hover) {
+    .knopf:hover { background: var(--rot-hell); }
+    .knopf-hell:hover { background: #fbf4e6; }
+}
+
+.textlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+}
+
+/* ---------- Himmel: oben Dämmerung, nach unten Nacht ---------- */
+.himmel {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1500px;
+    overflow: hidden;
+    pointer-events: none;
+    overflow-anchor: none; /* sonst landet „Zurück“ an der falschen Stelle */
+    background: linear-gradient(#1b2539, var(--daemmerung) 24%, #27283f 48%, #1d1722 72%, rgba(13, 10, 10, 0));
+}
+
+/* ---------- Flatterband ---------- */
+.band {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+}
+
+/* Straff gespannt, aus Streifen und zwei Lichtkanten */
+.band-straff {
+    background:
+        linear-gradient(rgba(13, 10, 10, 0.34), rgba(13, 10, 10, 0) 22%, rgba(13, 10, 10, 0) 70%, rgba(13, 10, 10, 0.42)),
+        repeating-linear-gradient(112deg, var(--rot) 0 46px, var(--knochen) 46px 92px);
+}
+
+.nebel {
+    position: absolute;
+    max-width: none;
+    object-fit: cover;
+    overflow-anchor: none;
+    pointer-events: none;
+}
+
+/* ---------- Fotos ---------- */
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bild {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--nacht-hell);
+}
+
+.bild img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    transition: transform 0.5s ease-out;
+}
+
+.bild:focus-visible { outline-offset: -5px; }
+
+@media (hover: hover) {
+    .bild:hover img { transform: scale(1.035); }
+}
+
+/* ---------- Fuß ---------- */
+.fuss {
+    position: relative;
+    padding: clamp(150px, 19vw, 270px) 0 calc(24px + env(safe-area-inset-bottom, 0px));
+    background:
+        linear-gradient(rgba(13, 10, 10, 0) 90px, var(--nacht) clamp(170px, 21vw, 300px)),
+        radial-gradient(60% clamp(130px, 17vw, 240px) at 50% clamp(140px, 18vw, 250px), #a3192a, #4b1018 46%, rgba(13, 10, 10, 0)),
+        var(--nacht);
+    font-size: var(--s-klein);
+}
+
+/* Der Zaun vom Anfang: Hier ist der Garten zu Ende */
+.fuss::before {
+    content: "";
+    position: absolute;
+    inset: clamp(24px, 4vw, 50px) 0 auto;
+    height: clamp(116px, 15vw, 210px);
+    background: url("/images/tor/zaun-umriss.webp") 50% 60% / auto 330% repeat-x;
+    -webkit-mask-image: linear-gradient(#000 60%, transparent);
+    mask-image: linear-gradient(#000 60%, transparent);
+}
+
+.fuss-innen {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 28px 48px;
+    align-items: start;
+}
+
+.fuss-gogos img { width: 145px; }
+.fuss-gogos p { max-width: 20rem; margin-top: 14px; color: var(--knochen-matt); }
+
+.fuss-kontakt a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.fuss-recht {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 24px;
+    color: var(--knochen-matt);
+}
+
+.fuss-recht > a,
+.fuss-recht button,
+.fuss-recht span a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.fuss-recht button {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    text-decoration-color: var(--rot);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+}
+
+html:not(.js-enabled) .fuss-recht button { display: none; }
+.fuss-recht span { margin-left: auto; }
+@media (max-width: 980px) { .fuss-recht span { margin-left: 0; } }
+
+@media (max-width: 720px) {
+    .fuss-innen { grid-template-columns: 1fr; gap: 14px; }
+    .fuss-gogos { display: grid; grid-template-columns: 116px 1fr; gap: 16px; align-items: center; }
+    .fuss-gogos img { width: 116px; }
+    .fuss-gogos p { margin: 0; line-height: 1.4; }
+    .fuss-kontakt { display: flex; flex-wrap: wrap; gap: 0 24px; }
+}
+
+/* ---------- Cookie-Banner ---------- */
+.banner {
+    position: fixed;
+    left: clamp(0px, 3vw, 32px);
+    bottom: clamp(0px, 3vw, 32px);
+    z-index: 60;
+    width: min(460px, 100%);
+    max-height: var(--svh-100);
+    overflow-y: auto;
+    padding: 24px 24px calc(22px + env(safe-area-inset-bottom, 0px));
+    background: #241b1d;
+    font-size: var(--s-klein);
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.banner::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 7px;
+    background: repeating-linear-gradient(112deg, var(--rot) 0 14px, var(--knochen) 14px 28px);
+}
+
+.banner.is-visible { opacity: 1; transform: none; }
+/* Solange Menü oder großes Bild offen ist, ist der Banner gesperrt. Dann darf man ihn auch nicht sehen */
+.banner[inert] { visibility: hidden; transition: none; }
+.banner-titel { margin-bottom: 8px; font-size: 1.375rem; }
+.banner p { margin-bottom: 16px; }
+
+.banner-knoepfe {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr));
+    gap: 10px;
+}
+
+.banner-knoepfe .knopf { min-height: 50px; padding: 8px 6px; font-size: 1.0625rem; }
+
+@media (max-width: 520px) {
+    .banner { left: 0; right: 0; bottom: 0; width: auto; padding: 18px 16px calc(12px + env(safe-area-inset-bottom, 0px)); font-size: 0.875rem; line-height: 1.4; }
+    .banner-titel { margin-bottom: 4px; font-size: 1.1875rem; }
+    .banner p { margin-bottom: 10px; }
+    .banner-knoepfe .knopf { min-height: 44px; }
+}
+
+/* ---------- Galerie, große Ansicht ---------- */
+.lichtkasten {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: #070506;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.lichtkasten.transitions-ready { transition: opacity 0.2s, visibility 0s 0.2s; }
+.lichtkasten.open { visibility: visible; opacity: 1; transition: opacity 0.2s; }
+
+.lichtkasten-bahn {
+    display: flex;
+    height: var(--stable-h);
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+}
+
+.lichtkasten-bahn::-webkit-scrollbar { display: none; }
+
+.lichtkasten-bahn figure {
+    flex: 0 0 100%;
+    display: grid;
+    place-content: center;
+    padding: 64px 0 84px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+.lichtkasten-bahn img {
+    width: auto;
+    max-width: 100vw;
+    height: calc(var(--stable-h) - 148px);
+    object-fit: contain;
+}
+
+.lichtkasten-bahn figcaption { padding: 12px; text-align: center; }
+.lichtkasten-bahn figcaption:empty { display: none; }
+
+.lichtkasten-zaehler {
+    position: absolute;
+    max-width: calc(100% - 100px);
+    top: calc(18px + env(safe-area-inset-top, 0px));
+    left: 20px;
+    z-index: 1;
+    margin: 0;
+    font-weight: 600;
+}
+
+.lichtkasten-knopf {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    background: #241b1d;
+}
+
+.lichtkasten-knopf:disabled { opacity: 0.35; cursor: default; }
+.lichtkasten-knopf path { fill: none; stroke: currentColor; stroke-width: 3; }
+.lichtkasten-zu { top: env(safe-area-inset-top, 0px); right: env(safe-area-inset-right, 0px); }
+.lichtkasten-zurueck { top: calc(var(--stable-h) - 70px); left: max(20px, env(safe-area-inset-left, 0px)); }
+.lichtkasten-weiter { top: calc(var(--stable-h) - 70px); right: 20px; }
+
+@media (min-width: 921px) {
+    .lichtkasten-zurueck,
+    .lichtkasten-weiter { top: calc(var(--stable-h) / 2 - 28px); }
+    .lichtkasten-bahn figure { padding-block: 40px; }
+    .lichtkasten-bahn img { height: calc(var(--stable-h) - 80px); }
+}
+
+/* Handy quer: Pfeile neben das Bild, damit es die ganze Höhe bekommt */
+/* Handy quer: flaches Menü, flacher Banner */
+.is-h560 .menue { gap: 10px; padding-block: 8px 12px; }
+.is-h560 .menue-punkte { flex-flow: row wrap; align-items: center; gap: 0 32px; }
+.is-h560 .menue-punkte a:not(.knopf) { min-height: 56px; font-size: 2rem; }
+.is-h560 .menue-punkte .knopf { margin-top: 0; }
+
+@media (min-width: 560px) {
+    .is-h560 .banner {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 0 24px;
+        align-items: center;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        padding: 17px var(--rand) calc(10px + env(safe-area-inset-bottom, 0px));
+        font-size: 0.875rem;
+        line-height: 1.4;
+    }
+    .is-h560 .banner[hidden] { display: none; }
+    .is-h560 .banner-titel { margin-bottom: 2px; font-size: 1.1875rem; }
+    .is-h560 .banner p { margin: 0; }
+    .is-h560 .banner-knoepfe { grid-area: 1 / 2 / 3 / 3; }
+    .is-h560 .banner-knoepfe .knopf { min-height: 44px; }
+}
+
+.is-h560 .lichtkasten-bahn figure { padding-block: 8px; }
+.is-h560 .lichtkasten-bahn img { height: calc(var(--stable-h) - 16px); }
+.is-h560 .lichtkasten-zurueck,
+.is-h560 .lichtkasten-weiter { top: calc(var(--stable-h) / 2 - 28px); }
+
+@media print {
+    .kopf, .menue, .banner, .lichtkasten, .himmel, .fuss::before { display: none !important; }
+}

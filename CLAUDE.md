@@ -1,19 +1,24 @@
 # Schattenschreck – Hinweise für Claude Code
 
-Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions/`.
+Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions/`. Ausführlich: `README.md`. Design-Entscheidungen: `docs/relaunch-plan.md`.
 
-## Aufbau
-- Kein Framework, kein Build-Schritt, keine externen Skripte oder Schriften.
-- JavaScript der Startseite: native ES-Module in `public/js/modules/`, gestartet von `public/js/main.js`. Gemeinsamer Zustand (reduceMotion, offenes Overlay, inert, Scroll-Sperre) nur in `state.js`, Overlay-Logik nur in `overlays.js`. Keine zirkulären Importe. Jedes Modul braucht eine `modulepreload`-Zeile im HTML.
-- Impressum und Datenschutz sind eigene Seiten (`impressum.html`, `datenschutz.html`, Einstieg `public/js/legal.js`). Footer und Cookie-Banner stehen in allen drei Seiten: Änderungen überall nachziehen. Der Datenschutztext muss zum Code passen (Cookies, localStorage-Schlüssel, Dauer); keine rechtlichen Aussagen erfinden.
-- Die Startseite ist bewusst das Design von Commit `fb48b17` (Tag `vor-neuem-design`) mit dem Tor-Intro davor (`intro.js`, Bilder in `images/tor/`). Aussehen, Texte und Tor nur ändern, wenn es ausdrücklich verlangt wird.
-- `public/js/intro-preflight.js` und `public/js/unterseite.js` bleiben normale synchrone Skripte im `<head>` (ES5). Das erste entscheidet, ob das Tor kommt, das zweite setzt auf jeder Unterseite (auch Dashboard) den Merker `schattenschreck_von_unterseite`, damit es bei der Rückkehr nicht noch einmal kommt. Regeln: README, „Wann das Tor kommt“.
-- Höhen auf der Startseite nur über `--vh-100`, `--svh-100`, `--dvh-100`, `--stable-h` und die Klasse `is-h560` (`intro-preflight.js`), nie `vh`/`svh`/`dvh` oder `max-height` im `@media`: sonst springt der Hero am Handy mit der Adressleiste. Nach Änderungen an Hero, Tor oder Galerie `node tools/hoehentest.mjs` ausführen (Playwright, läuft auch als GitHub Action).
-- CSS: `base, layout, sections, overlays, intro, responsive` per `<link>` in dieser Reihenfolge, kein `@import`. Breakpoints gehören in `responsive.css`. Login/Dashboard nutzen `app.css`.
-- Content-Security-Policy in `public/_headers`: keine Inline-Styles, Inline-Skripte oder `on…`-Attribute im HTML. Logos mit Ersatztext bekommen `data-fallback`.
-- Team-Zuteilung steht nur in der Cloudflare-Variable `TEAM_ASSIGN`, nie im Code. PBKDF2 bleibt bei 100000 Iterationen (Limit von Cloudflare Workers).
-- Eventdaten und Galerie: `public/js/modules/config.js`. **Nach jeder Änderung `node tools/check.mjs` ausführen** (läuft auch als GitHub Action).
-- Das Repo ist öffentlich: keine Secrets, echten E-Mail-Adressen oder Namen vom Team einchecken.
+## Regeln
+- **Ort:** „Bad Segeberg“ steht fest. Genauere Angaben oder Anhaltspunkte zum Standort gehören weder in Text noch Code noch Commits. Die Adresse gibt Paul selbst bekannt. Wardersee nur als früherer Ort.
+- **Öffentliches Repo:** keine Secrets, keine echten E-Mail-Adressen oder Namen vom Team. Einzige Ausnahme: Der volle Name des Verantwortlichen steht auf dessen Wunsch in `impressum.html` und `datenschutz.html`, nirgends sonst. Die Anschrift der GOGOS Gruppe (ohne Namen) steht zusätzlich in den Mail-Fußzeilen. Team-Zuteilung nur in der Cloudflare-Variable `TEAM_ASSIGN`.
+- **Nichts erfinden:** keine Zahlen, Zitate, Endzeit, Bedingungen oder rechtlichen Aussagen. Der Datenschutztext muss zum Code passen (Cookies, Speicher-Schlüssel, Dauer).
+- **Design** nur auf ausdrücklichen Wunsch ändern. Ein Rot (`--rot`, Hover `--rot-hell`), Laternengelb nur als kleines Licht, Farben und Größen nur über die Variablen in `grundlagen.css`. Texte per Du, kurz, konkret.
+- Beim Testen keine echten Newsletter-Mails auslösen (`tools/vorschau.mjs` hat eine Attrappe).
+
+## Technik
+- Kein Framework, keine externen Skripte oder Schriften. Kein Build bei Cloudflare.
+- Kopf, Menü, Fuß, Banner, Galerie und `modulepreload` stehen in `tools/bausteine/` bzw. `config.js`. Danach `node tools/bausteine.mjs`. Nie zwischen den `bau:`-Markern von Hand ändern.
+- CSS je Seite: `grundlagen`, `bausteine`, dann `start` + `intro` oder `seiten`. Login/Dashboard nutzen nur `app.css`.
+- JavaScript: native ES-Module ohne zirkuläre Importe. Gemeinsamer Zustand nur in `state.js`, Overlay-Logik nur in `overlays.js`. `fenster.js`, `intro-preflight.js`, `unterseite.js` bleiben synchrone ES5-Skripte im `<head>`. Jede Unterseite braucht `fenster.js` und `unterseite.js`.
+- Höhen nur über `--vh-100`, `--svh-100`, `--dvh-100`, `--stable-h` und `is-h560`, nie direkt `vh`/`svh`/`dvh` oder `max-height` im `@media`.
+- Bewegung nur mit `transform` und `opacity`, höchstens drei Lichtwechsel pro Sekunde. Ohne JavaScript und bei `prefers-reduced-motion` ist alles sichtbar.
+- Strenge Content-Security-Policy in `public/_headers`: keine Inline-Styles, Inline-Skripte, `on…`-Attribute oder `data:`-Bilder.
+- PBKDF2 bleibt bei 100000 Iterationen (Limit von Cloudflare Workers).
+- **Nach jeder Änderung `node tools/check.mjs`**, nach Änderungen an Layout oder Intro auch `node tools/hoehentest.mjs`.
 
 ## Logos & Favicons
 - **Logos liegen immer in `public/images/brand/`** (SVG und PNG, transparent und `-dunkel`). Übersicht: `public/images/brand/README.md`.

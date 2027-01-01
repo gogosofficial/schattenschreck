@@ -1,13 +1,16 @@
 // Benutzung:  node tools/check.mjs
 // Prüft ohne Abhängigkeiten, ob
-//   1. Datum und Zeiten des Events überall zusammenpassen (Quelle: public/js/modules/config.js),
+//   1. Datum, Uhrzeit und Ort des Events überall zusammenpassen (Quelle: public/js/modules/config.js),
 //   2. interne Links, Anker, Bilder, Skripte und Styles existieren,
-//   3. im CSS der Startseite keine Fensterhöhe steht, die am Handy mit der Adressleiste springt (siehe tools/hoehentest.mjs),
-//   4. die Galerie-Anzahl zu den Bilddateien und Texten passt.
+//   3. im CSS keine Fensterhöhe steht, die am Handy mit der Adressleiste springt (siehe tools/hoehentest.mjs),
+//   4. die Galerie zu den Bilddateien und Texten passt,
+//   5. Kopf, Fuß und Galerie auf allen Seiten dem Stand aus tools/bausteine/ entsprechen,
+//   6. der volle Name nur im Impressum und im Datenschutz steht.
 // Läuft bei jedem Push als GitHub Action (.github/workflows/check.yml).
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, posix, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { bauen } from "./bausteine.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUB = join(ROOT, "public");
@@ -22,7 +25,7 @@ const expect = (ok, file, text) => { if (!ok) problem(file, text); };
 
 // config.js hat keine Importe und lässt sich deshalb direkt als Modul laden
 const CONFIG = "public/js/modules/config.js";
-const { EVENT_CONFIG, GALLERY_SOURCE } =
+const { EVENT_CONFIG, GALLERY } =
   await import("data:text/javascript;charset=utf-8," + encodeURIComponent(read(CONFIG)));
 
 const publicFiles = listFiles("public");
@@ -32,11 +35,9 @@ const dashboard = read("functions/dashboard.js");
 
 /* ---------- 1. Eventdaten ---------- */
 const start = new Date(EVENT_CONFIG.startIso);
-const end = new Date(EVENT_CONFIG.lastEntryIso);
 const berlin = (date, options) => new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", ...options }).format(date);
 const isoDay = (date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(date);
 const time = (date) => berlin(date, { hour: "2-digit", minute: "2-digit" });
-const hour = (date) => String(Number(time(date).slice(0, 2)));
 
 const E = {
   year: isoDay(start).slice(0, 4),
@@ -45,43 +46,50 @@ const E = {
   short: berlin(start, { day: "2-digit", month: "2-digit", year: "numeric" }),
   weekday: berlin(start, { weekday: "long" }),
   from: time(start),
-  to: time(end),
-  span: `${hour(start)} bis ${hour(end)} Uhr`,
+  since: `ab ${time(start)} Uhr`,
+  place: EVENT_CONFIG.place,
 };
 
-expect(start < end, CONFIG, "startIso muss vor lastEntryIso liegen.");
-expect(E.iso === isoDay(end), CONFIG, "startIso und lastEntryIso liegen nicht am selben Tag.");
-for (const key of ["startIso", "lastEntryIso"]) {
-  const value = EVENT_CONFIG[key];
-  expect(value.slice(11, 16) === time(new Date(value)), CONFIG, `${key} hat den falschen Zeitzonen-Versatz (Sommer-/Winterzeit).`);
-}
+expect(EVENT_CONFIG.startIso.slice(11, 16) === E.from, CONFIG, "startIso hat den falschen Zeitzonen-Versatz (Sommer-/Winterzeit).");
 
+// Text ohne Tags, zusätzlich zum Quelltext
+const plain = (html) => html + " " + html.replace(/&nbsp;/g, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
 const mustContain = (file, content, texts) =>
-  texts.forEach((t) => expect(content.includes(t), file, `„${t}“ fehlt (passt nicht zu ${CONFIG}).`));
+  texts.forEach((t) => expect(plain(content).includes(t), file, `„${t}“ fehlt (passt nicht zu ${CONFIG}).`));
 
+const besuch = read("public/besuch.html");
 mustContain("public/index.html", index, [
-  `${E.weekday}, ${E.long}`, `${E.weekday}, ${E.short}`, E.span,
-  `<time datetime="${E.iso}">`, `<time datetime="${E.from}">`, `<time datetime="${E.to}">`,
-  `Schattenschreck ${E.year}`, `/schattenschreck-${E.year}.ics`,
+  `${E.weekday}, ${E.long}`, `${E.weekday}, ${E.short}`, E.since, `${E.since} in ${E.place}`,
+  `<time datetime="${E.iso}">`, `<time datetime="${E.from}">`, `Schattenschreck ${E.year}`,
 ]);
-mustContain("public/404.html", read("public/404.html"), [E.long]);
-mustContain("functions/dashboard.js", dashboard, [`${E.weekday}, ${E.short}`, `${E.from}–${E.to} Uhr`]);
-mustContain("README.md", read("README.md"), [E.short]);
+mustContain("public/besuch.html", besuch, [
+  `${E.weekday}, ${E.long}`, `${E.weekday}, ${E.short}, ${E.since} in ${E.place}`,
+  `<time datetime="${E.iso}">`, `<time datetime="${E.from}">`, `/schattenschreck-${E.year}.ics`,
+]);
+mustContain("tools/bausteine/kopf.html", read("tools/bausteine/kopf.html"), [E.short, E.since, E.place]);
+mustContain("functions/dashboard.js", dashboard, [`${E.weekday}, ${E.short} · ${E.since} · ${E.place}`]);
+mustContain("email-templates/willkommen.html", read("email-templates/willkommen.html"), [`${E.weekday}, ${E.long}`, `${E.since} in ${E.place}`]);
+mustContain("email-templates/doi-bestaetigung.html", read("email-templates/doi-bestaetigung.html"), [E.place, "{{ doubleoptin }}"]);
+mustContain("README.md", read("README.md"), [E.short, E.since, E.place]);
 
 // Strukturierte Daten
+let foundEvent = false;
 for (const [, json] of index.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
   let data = {};
   try { data = JSON.parse(json); } catch (err) { problem("public/index.html", `JSON-LD ist kein gültiges JSON (${err.message}).`); }
   if (data["@type"] !== "Event") continue;
   expect(+new Date(data.startDate) === +start, "public/index.html", "JSON-LD startDate passt nicht.");
-  expect(+new Date(data.doorTime) === +start, "public/index.html", "JSON-LD doorTime passt nicht.");
-  expect(+new Date(data.endDate) === +end, "public/index.html", "JSON-LD endDate passt nicht.");
+  expect(!data.endDate && !data.doorTime, "public/index.html", "JSON-LD nennt eine Endzeit oder Einlasszeit, es gibt aber nur einen Beginn.");
+  expect(data.location?.name === E.place && data.location?.address?.addressLocality === E.place, "public/index.html", "JSON-LD location passt nicht.");
+  foundEvent = true;
 }
 
-// Team-Dashboard: gleicher Beginn, Ende am selben Tag (darf nach dem letzten Einlass liegen)
+expect(foundEvent, "public/index.html", "JSON-LD zum Event fehlt.");
+
+// Team-Dashboard: gleicher Beginn, internes Ende am selben Tag
 const dashConst = (name) => new Date(dashboard.match(new RegExp(`const ${name} = "([^"]+)"`))?.[1]);
 expect(+dashConst("EVENT_START") === +start, "functions/dashboard.js", "EVENT_START passt nicht.");
-expect(dashConst("EVENT_END") >= end && isoDay(dashConst("EVENT_END")) === E.iso, "functions/dashboard.js", "EVENT_END passt nicht.");
+expect(dashConst("EVENT_END") > start && isoDay(dashConst("EVENT_END")) === E.iso, "functions/dashboard.js", "EVENT_END passt nicht.");
 
 // Kalenderdatei
 const icsPath = `public/schattenschreck-${E.year}.ics`;
@@ -90,7 +98,9 @@ if (!existsSync(join(ROOT, icsPath))) {
 } else {
   const ics = read(icsPath);
   const utc = (date) => date.toISOString().replace(/[-:]|\.\d+/g, "");
-  mustContain(icsPath, ics, [`DTSTART:${utc(start)}`, `DTEND:${utc(end)}`, `Einlass ${E.span}`, `Schattenschreck ${E.year}`]);
+  mustContain(icsPath, ics, [`DTSTART:${utc(start)}`, `LOCATION:${E.place}`, E.since, `Schattenschreck ${E.year}`]);
+  expect(!ics.includes("DTEND") && !ics.includes("DURATION"), icsPath, "nennt eine Endzeit, es gibt aber keine.");
+  expect(!/[^\r]\n/.test(ics), icsPath, "braucht Windows-Zeilenenden (CRLF), sonst lehnen manche Kalender sie ab.");
 }
 
 // Merker „von einer Unterseite“: Alle Unterseiten setzen ihn, die Startseite liest ihn, der Datenschutztext nennt ihn
@@ -99,6 +109,9 @@ const marker = read(SUBPAGE_SCRIPT).match(/setItem\("([^"]+)"/)?.[1];
 expect(marker, SUBPAGE_SCRIPT, "Name des Merkers nicht gefunden.");
 mustContainMarker("public/js/intro-preflight.js", `"${marker}"`);
 mustContainMarker("public/datenschutz.html", `<code>${marker}</code>`);
+for (const file of htmlFiles.filter((f) => f !== "public/login.html")) {
+  expect(read(file).includes('<script src="/js/fenster.js"></script>'), file, "fenster.js fehlt im <head> (Fensterhöhe, Menü).");
+}
 for (const file of [...htmlFiles, "functions/dashboard.js"]) {
   const has = read(file).includes('<script src="/js/unterseite.js"></script>');
   if (file === "public/index.html") expect(!has, file, "unterseite.js gehört nur auf Unterseiten.");
@@ -108,8 +121,8 @@ function mustContainMarker(file, text) {
   expect(read(file).includes(text), file, `„${text}“ fehlt (passt nicht zu ${SUBPAGE_SCRIPT}).`);
 }
 
-// Kein anderes ausgeschriebenes Datum und keine andere Einlasszeit stehen gelassen? („Stand: …“ im Datenschutz ist ausgenommen)
-const visibleFiles = [...htmlFiles, "functions/dashboard.js", ...listFiles("email-templates")];
+// Kein anderes ausgeschriebenes Datum, keine andere Uhrzeit und kein „Einlass“ stehen gelassen? („Stand: …“ im Datenschutz ist ausgenommen)
+const visibleFiles = [...htmlFiles, "functions/dashboard.js", ...listFiles("email-templates"), ...listFiles("tools/bausteine"), ...publicFiles.filter((f) => f.endsWith(".js") || f.endsWith(".ics"))];
 const MONTHS = "Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember";
 for (const file of visibleFiles) {
   const text = read(file).replace(/&nbsp;/g, " ");
@@ -120,10 +133,18 @@ for (const file of visibleFiles) {
     expect(found === E.short, file, `Datum „${found}“ statt „${E.short}“.`);
   }
   for (const [, found] of text.matchAll(/<time datetime="([^"]+)"/g)) {
-    expect([E.iso, E.from, E.to].includes(found), file, `<time datetime="${found}"> passt nicht zum Event.`);
+    expect([E.iso, E.from].includes(found), file, `<time datetime="${found}"> passt nicht zum Event.`);
   }
-  for (const [found, a, b] of text.matchAll(/Einlass (\d{1,2})(?::00)? ?(?:bis|–|-) ?(\d{1,2})(?::00)? Uhr/g)) {
-    expect(a === hour(start) && b === hour(end), file, `„${found}“ passt nicht zu ${E.span}.`);
+  for (const [found, time] of text.matchAll(/\b(\d{1,2}(?::\d{2})?)(?: bis | ?[–-] ?\d{1,2}(?::\d{2})?)? Uhr\b/g)) {
+    expect(time === E.from && !/bis|[–-]/.test(found), file, `Uhrzeit „${found}“ statt „${E.since}“.`);
+  }
+  expect(!/Einlass/.test(text), file, "„Einlass“ gibt es nicht mehr, es heißt „ab … Uhr“.");
+  // Der frühere Ort darf nur in Sätzen stehen, die klar von früher oder vom Umzug handeln
+  const former = EVENT_CONFIG.formerPlace;
+  const sentences = text.replace(/formerPlace: "[^"]+"/, "").replace(/<(?!meta)[^>]+>/g, " ").split(/[.!?<>\n"]/).filter((t) => t.includes(former));
+  for (const sentence of sentences) {
+    expect(/früher|alte|letzte Nacht|standen|stehst gerade|Plakat|zu klein|noch in|Nicht mehr|Vier Jahre|aus Wardersee|von Wardersee|Halloween Wardersee|2023|nach Bad Segeberg/.test(sentence), file,
+      `„${sentence.trim()}“: ${former} muss als früherer Ort erkennbar sein.`);
   }
 }
 
@@ -220,14 +241,13 @@ publicFiles.filter((f) => f.startsWith("public/js/modules/"))
   .forEach((f) => expect(usedModules.has(f), f, "Modul wird nirgends importiert."));
 
 /* ---------- 3. Feste Fensterhöhe ---------- */
-for (const name of ["base", "layout", "sections", "overlays", "intro", "responsive"]) {
+for (const name of ["grundlagen", "bausteine", "start", "intro", "seiten"]) {
   const file = `public/css/${name}.css`;
-  // Erlaubt sind nur die Startwerte in base.css und die Regel für Besucher ohne JavaScript
+  // Erlaubt sind nur die Startwerte in grundlagen.css 
   const css = read(file).replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/--(?:vh|svh|dvh)-100: 100[sd]?vh;|@supports \(height: 100svh\)/g, "")
-    .replace(/@media \(max-height: 560px\) \{\s*:where\(html:not\(\.js-enabled\)\)/g, "");
+    .replace(/--(?:vh|svh|dvh)-100: 100[sd]?vh;|@supports \(height: 100svh\)/g, "");
   for (const [found] of css.matchAll(/[\d.]+[sdl]?v(?:h|min|max|b)\b|@media[^{]*(?:height|aspect-ratio)\s*:[^{]*/g)) {
-    problem(file, `„${found.trim()}“ springt am Handy, wenn die Adressleiste ein- oder ausklappt. Stattdessen --vh-100, --svh-100, --dvh-100 oder die Klasse is-h560 nehmen (js/intro-preflight.js).`);
+    problem(file, `„${found.trim()}“ springt am Handy, wenn die Adressleiste ein- oder ausklappt. Stattdessen --vh-100, --svh-100, --dvh-100 oder die Klasse is-h560 nehmen (js/fenster.js).`);
   }
 }
 
@@ -235,31 +255,36 @@ for (const name of ["base", "layout", "sections", "overlays", "intro", "responsi
 const galleryFiles = publicFiles.filter((f) => f.startsWith("public/images/galerie/")).map((f) => posix.basename(f));
 const expectedImages = new Set();
 let total = 0;
-for (const [year, { images }] of Object.entries(GALLERY_SOURCE)) {
-  const count = images.length;
-  images.forEach((alt, i) => expect(typeof alt === "string" && alt.trim().length >= 10 && !/^Bild \d/.test(alt), CONFIG,
-    `Galerie ${year}: Bild ${i + 1} braucht eine richtige Beschreibung.`));
-  total += count;
-  for (let i = 1; i <= count; i++) {
-    for (const ext of ["webp", "jpg"]) {
-      const name = `${year}-${i}.${ext}`;
-      expectedImages.add(name);
-      expect(galleryFiles.includes(name), CONFIG, `Galerie ${year}: ${count} Beschreibungen, aber ${name} fehlt.`);
-    }
-  }
+for (const [year, images] of Object.entries(GALLERY)) {
+  images.forEach((alt, i) => {
+    expect(typeof alt === "string" && alt.trim().length >= 10 && !/^Bild \d/.test(alt), CONFIG, `Galerie ${year}: Bild ${i + 1} braucht eine richtige Beschreibung.`);
+    const name = `${year}-${i + 1}.webp`;
+    expectedImages.add(name);
+    expect(galleryFiles.includes(name), CONFIG, `Galerie ${year}: ${images.length} Beschreibungen, aber ${name} fehlt.`);
+  });
+  total += images.length;
 }
 galleryFiles.filter((f) => !expectedImages.has(f))
   .forEach((f) => problem(`public/images/galerie/${f}`, "Bild wird in der Galerie nicht gezeigt (Beschreibung in config.js ergänzen?)."));
 
 const totalText = index.match(/Alle (\d+) Bilder ansehen/);
 expect(totalText && Number(totalText[1]) === total, "public/index.html", `Button „Alle … Bilder ansehen“ muss ${total} nennen.`);
-const years = Object.keys(GALLERY_SOURCE).map(Number).sort((a, b) => a - b);
-mustContain("public/index.html", index, [`${years[0]} bis ${years.at(-1)}`, `${years[0]} – ${years.at(-1)}`]);
-for (const [, year] of index.matchAll(/data-gallery-year="(\d+)"/g)) {
-  expect(GALLERY_SOURCE[year], "public/index.html", `Galerie-Jahr ${year} gibt es in config.js nicht.`);
+expect(read("public/galerie.html").includes(`${total} Bilder`), "public/galerie.html", `muss ${total} Bilder nennen.`);
+
+/* ---------- 6. Voller Name ---------- */
+const lastName = read("public/impressum.html").match(/(\S+)<br>\s*[^<]+\d+<br>/)?.[1];
+expect(lastName, "public/impressum.html", "Name über der Anschrift nicht gefunden.");
+for (const file of [...new Set([...publicFiles.filter((f) => /\.(html|js|css|ics|txt|xml|webmanifest)$/.test(f)), ...["functions", "lib", "email-templates", "docs", "tools"].flatMap(listFiles).filter((f) => /\.(js|mjs|html|md|py|sql)$/.test(f)), "README.md", "CLAUDE.md"])]) {
+  if (!/public\/(impressum|datenschutz)\.html/.test(file)) expect(!read(file).includes(lastName), file, "Der volle Name ist nur für Impressum und Datenschutz freigegeben.");
 }
-for (const [, year, i, img] of index.matchAll(/data-gallery-year="(\d+)" data-gallery-index="(\d+)">\s*<img src="\/images\/galerie\/([\d-]+)\.webp"/g)) {
-  expect(img === `${year}-${Number(i) + 1}`, "public/index.html", `Vorschaubild ${img} öffnet Bild ${year}-${Number(i) + 1}.`);
+
+/* ---------- 5. Bausteine ---------- */
+for (const [file] of bauen()) problem(`public/${file}`, "Kopf, Fuß, Galerie oder modulepreload sind nicht aktuell. Bitte node tools/bausteine.mjs ausführen.");
+for (const file of htmlFiles.filter((f) => f !== "public/login.html")) {
+  for (const name of ["kopfdaten", "module", "kopf", "fuss"]) expect(read(file).includes(`<!-- bau:${name} -->`), file, `Baustein „${name}“ fehlt.`);
+  const html = read(file);
+  expect(html.match(/<h1\b/g)?.length === 1, file, "braucht genau eine <h1>.");
+  expect(/<meta name="robots" content="noindex/.test(html) || html.includes(`<link rel="canonical" href="${ORIGIN}/${posix.basename(file, ".html").replace("index", "")}">`), file, "Canonical fehlt oder passt nicht.");
 }
 
 /* ---------- Ergebnis ---------- */
@@ -268,4 +293,4 @@ if (problems.length) {
   for (const p of [...new Set(problems)]) console.error("  • " + p);
   process.exit(1);
 }
-console.log(`✓ Alles passt: ${E.weekday}, ${E.long}, ${E.from}–${E.to} Uhr · ${pages.length} Seiten/Vorlagen · ${usedModules.size} JS-Module · ${total} Galerie-Bilder`);
+console.log(`✓ Alles passt: ${E.weekday}, ${E.long}, ${E.since}, ${E.place} · ${pages.length} Seiten/Vorlagen · ${usedModules.size} JS-Module · ${total} Galerie-Bilder`);

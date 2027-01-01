@@ -5,13 +5,15 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:schattenschreck-2027@schattenschreck.pages.dev
-DTSTAMP:20261114T120000Z
-DTSTART:20271031T170000Z
-DTEND:20271031T190000Z
-SUMMARY:Schattenschreck 2027 (Einlass 18 bis 20 Uhr)
-LOCATION:Schattenschreck-Garten\, Wardersee
-DESCRIPTION:Einlass 18 bis 20 Uhr\, Eintritt frei\, ohne Anmeldung.
-URL:https://schattenschreck.pages.dev/
+DTSTAMP:20270101T120000Z
+SEQUENCE:1
+DTSTART:20271031T173000Z
+SUMMARY:Schattenschreck 2027 (ab 18:30 Uhr)
+LOCATION:Bad Segeberg
+DESCRIPTION:Horror-Event an Halloween\, ab 18:30 Uhr. Eintritt kostenlos\, 
+ ohne Ticket und Anmeldung. Die genaue Adresse steht ab Sommer 2027 auf 
+ schattenschreck.pages.dev/besuch.
+URL:https://schattenschreck.pages.dev/besuch
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Morgen ist Schattenschreck
