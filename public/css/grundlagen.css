@@ -144,6 +144,7 @@ h3 {
 }
 
 h1 { font-size: var(--s-h1); }
+.is-h560 h1,
 h2 { font-size: var(--s-h2); }
 h3 { font-size: var(--s-h3); font-weight: 500; line-height: 1.15; letter-spacing: 0; }
 

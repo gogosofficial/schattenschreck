@@ -6,12 +6,19 @@ Statische Website (Cloudflare Pages) in `public/`, Pages Functions in `functions
 - **Ort:** „Bad Segeberg“ steht fest. Genauere Angaben oder Anhaltspunkte zum Standort gehören weder in Text noch Code noch Commits. Die Adresse gibt Paul selbst bekannt. Wardersee nur als früherer Ort.
 - **Öffentliches Repo:** keine Secrets, keine echten E-Mail-Adressen oder Namen vom Team. Einzige Ausnahme: Der volle Name des Verantwortlichen steht auf dessen Wunsch in `impressum.html` und `datenschutz.html`, nirgends sonst. Die Anschrift der GOGOS Gruppe (ohne Namen) steht zusätzlich in den Mail-Fußzeilen. Team-Zuteilung nur in der Cloudflare-Variable `TEAM_ASSIGN`.
 - **Nichts erfinden:** keine Zahlen, Zitate, Endzeit, Bedingungen oder rechtlichen Aussagen. Der Datenschutztext muss zum Code passen (Cookies, Speicher-Schlüssel, Dauer).
-- **Design** nur auf ausdrücklichen Wunsch ändern. Countdown ohne Kasten, Tor sofort in Bewegung (höchstens 2,2 Sekunden, ein Tipp beschleunigt). Ein Rot (`--rot`, Hover `--rot-hell`), Laternengelb nur als kleines Licht, Farben und Größen nur über die Variablen in `grundlagen.css`. Texte per Du, kurz, konkret.
+- **Design** nur auf ausdrücklichen Wunsch ändern. Ernst, dunkel, ruhig, wie ein gutes Filmplakat, nicht wie Halloween-Deko:
+  - Überschriften, Knöpfe und Menü in Oswald und Großbuchstaben, alles andere in DM Sans. Nur die sieben Größen aus `grundlagen.css`.
+  - Fast schwarzer Grund, Knochenton, **ein** Rot (`--rot`, Hover `--rot-hell`) nur für Hauptknopf, feine Linien und die Tage im Countdown. Kein Blau, Gelb oder Creme außerhalb der Fotos.
+  - Ordnung durch 1 Pixel feine Linien und ein Raster mit zwölf Spalten. Nichts Schiefes, Rundes, keine Requisiten (Schild, Zettel, Zaun, Kringelband), keine Schrift mit Schatten.
+  - Flatterband genau zweimal: unter dem Einstieg der Startseite und über der Warnung auf `/besuch`.
+  - Fotos sind nur 600 × 800 groß: nie breiter als 560 Pixel zeigen. Groß nur 2023-1, 2023-2, 2024-2, 2024-5, 2026-1. 2024-4, 2025-3, 2026-3 und 2026-5 nur in der Galerie.
+  - Countdown ohne Kasten, vier gleich große Werte. Tor sofort in Bewegung (höchstens 2,2 Sekunden, ein Tipp beschleunigt).
+  - Texte per Du, kurz, sachlich. Keine Scherze, keine Werbefloskeln.
 - Beim Testen keine echten Newsletter-Mails auslösen (`tools/vorschau.mjs` hat eine Attrappe).
 
 ## Technik
 - Kein Framework, keine externen Skripte oder Schriften. Kein Build bei Cloudflare.
-- Kopf, Menü, Fuß, Banner, Galerie und `modulepreload` stehen in `tools/bausteine/` bzw. `config.js`. Danach `node tools/bausteine.mjs`. Nie zwischen den `bau:`-Markern von Hand ändern.
+- Kopf, Menü, Fuß, Banner, Galerie, Inhaltsverzeichnis (Datenschutz) und `modulepreload` stehen in `tools/bausteine/` bzw. `config.js`. Danach `node tools/bausteine.mjs`. Nie zwischen den `bau:`-Markern von Hand ändern.
 - CSS je Seite: `grundlagen`, `bausteine`, dann `start` + `intro` oder `seiten`. Login/Dashboard nutzen nur `app.css`.
 - JavaScript: native ES-Module ohne zirkuläre Importe. Gemeinsamer Zustand nur in `state.js`, Overlay-Logik nur in `overlays.js`. `fenster.js`, `intro-preflight.js`, `unterseite.js` bleiben synchrone ES5-Skripte im `<head>`. Jede Unterseite braucht `fenster.js` und `unterseite.js`.
 - Höhen nur über `--vh-100`, `--svh-100`, `--dvh-100`, `--stable-h` und `is-h560`, nie direkt `vh`/`svh`/`dvh` oder `max-height` im `@media`.

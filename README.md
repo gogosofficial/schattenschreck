@@ -11,9 +11,9 @@ Plan, Design-Entscheidungen und offene Punkte vom Umbau 2027: [`docs/relaunch-pl
 | Ort | Inhalt |
 |---|---|
 | `public/*.html` | Die Seiten. Kopf, Menü, Fuß, Banner und Galerie darin kommen aus `tools/bausteine/` |
-| `public/css/` | `grundlagen` (Farben, Schriften, Größen), `bausteine` (Kopf, Fuß, Knöpfe, Flatterband, große Ansicht), `start` + `intro` (Startseite), `seiten` (Unterseiten), `app` (Login, Dashboard) |
+| `public/css/` | `grundlagen` (Farben, Schriften, Größen), `bausteine` (Kopf, Fuß, Knöpfe, Listen mit Linien, Eckdaten, große Ansicht), `start` + `intro` (Startseite), `seiten` (Unterseiten), `app` (Login, Dashboard) |
 | `public/js/` | `fenster.js`, `intro-preflight.js`, `unterseite.js` laufen synchron im `<head>`. `main.js` startet die Startseite, `unterseiten.js` alle anderen, beide holen sich Module aus `modules/` |
-| `public/images/` | `galerie/` (Fotos), `band/` (Flatterband), `tor/` (Intro), `brand/` (Logos), Vorschaubild zum Teilen |
+| `public/images/` | `galerie/` (Fotos), `tor/` (Intro), `brand/` (Logos), Vorschaubild zum Teilen |
 | `functions/`, `lib/` | Serverseite: Newsletter, Login, Dashboard, Schutz gegen zu viele Versuche |
 | `email-templates/` | Zwei Mails zum Einfügen in Brevo |
 | `tools/` | Skripte zum Bauen und Prüfen |
@@ -30,11 +30,9 @@ Die Seite lädt beim Aufruf nichts von fremden Servern.
 
 **Fotos austauschen:** Datei in `public/images/galerie/` mit gleichem Namen ersetzen (`2024-2.webp`, Hochformat 3:4, gern 1200 × 1600 oder größer). Mehr ist nicht nötig, die Ausschnitte macht das CSS. Browser behalten das alte Bild bis zu einer Woche.
 
-**Foto ergänzen:** als `<Jahr>-<Nr>.webp` ablegen, in `config.js` bei `GALLERY` eine Beschreibung anhängen, `node tools/bausteine.mjs` ausführen und die Zahl „18 Bilder“ in `index.html` und `galerie.html` ändern.
+**Foto ergänzen:** als `<Jahr>-<Nr>.webp` ablegen, in `config.js` bei `GALLERY` eine Beschreibung anhängen und die Nummer in `GALLERY_ORDER` einsortieren (das stärkste Bild zuerst), `node tools/bausteine.mjs` ausführen und die Zahl „18 Bilder“ in `index.html` und `galerie.html` ändern.
 
 **Vorschaubild zum Teilen:** 1200 × 630. Ein neues Bild braucht einen neuen Dateinamen, sonst zeigt WhatsApp das alte.
-
-**Flatterband:** wird mit `node tools/flatterband.mjs` gerechnet.
 
 ## Prüfen
 

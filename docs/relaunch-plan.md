@@ -4,31 +4,29 @@ Diese Datei ist das Gedächtnis des Umbaus. Nach einer Unterbrechung hier lesen 
 
 ## Aktueller Stand
 
-Der Relaunch ist seit dem 1. Januar 2027 auf `main` und live. Danach folgte der „Feinschliff“ (eigener Abschnitt unten, Branch `feinschliff`).
+Der Relaunch ist seit dem 1. Januar 2027 live, danach kam der „Feinschliff“. Seit dem neuen Look (Branch `look`, Januar 2027) gilt die Gestaltung unten. Sie ersetzt alle früheren Entscheidungen zu Schrift, Farben und Schmuck.
 
-Sicherung des alten Stands: Branch `sicherung-vor-relaunch-2027` (der Tag `vor-relaunch-2027` ließ sich aus dieser Umgebung nicht pushen).
+Sicherungen: Branches `sicherung-vor-relaunch-2027` (alte Seite) und `sicherung-vor-look` (Stand vor dem neuen Look).
 
 ## Design-Entscheidungen
 
-**Idee:** Die Seite läuft wie der Abend. Oben blaue Dämmerung, nach unten Nacht. Das Flatterband führt durch.
+**Idee:** Ernst, dunkel, ruhig, wie das Plakat zu einem guten Horrorfilm. Die echten Fotos tragen die Stimmung, alles andere hält sich zurück.
 
-| Thema | Entscheidung | Warum das nur zu Schattenschreck passt |
+| Thema | Entscheidung | Warum |
 |---|---|---|
-| Farben | Nacht `#0d0a0a`, Dämmerung `#24324b`, ein Rot `#b8141f` (Hover `#c61a25`), Laterne `#eeb043`, Knochen `#ece3d2` | Aus 2024-2 und 2023-1 abgelesen: blauer Abendhimmel, roter Nebel, gelbe Laternen. Das Logo behält sein eigenes dunkleres Rot |
-| Schrift | Überschriften **Protest Strike** (OFL), Text DM Sans | Sieht aus wie mit breitem Pinsel auf ein Brett gemalt, so wie Schilder im Garten. Passt zum gekritzelten Logo, ohne es nachzumachen |
-| Flatterband | Eigens gerechnete SVGs mit Falten und Drehungen (`tools/flatterband.mjs`), am Einstieg straff gespannt | Auf allen Fotos von 2025 hängt genau dieses Band |
-| Blickfang Einstieg | Foto 2024-2: Gestalt im Umhang unter den Laternen. Überschrift „Da steht jemand im Nebel.“ beschreibt genau das Foto | Echter Erschrecker aus dem eigenen Team, kein Symbolbild |
-| Blickfang Umzug | Ein Ortsausgangsschild bei Nacht: oben Bad Segeberg, unten Wardersee, durchgestrichen vom Flatterband, das danach zum neuen Ort hochläuft. Datum und Eintritt auf einem Zusatzschild am selben Pfosten | Jeder kennt das Schild. Es erzählt den Umzug ohne einen Satz. Das ist die eine größere Stelle mit Laternengelb |
-| Countdown | Große Ziffern in der Plakatschrift direkt auf dem Abendhimmel, die Tage am größten, kein Kasten | Wirkt wie ein Teil vom Plakat, nicht wie ein Zähler aus dem Baukasten |
-| Fußbereich | Vier Gruppen, darüber der Gartenzaun als scharfer Umriss vor dem letzten Abendrot | Hier ist der Garten zu Ende |
-| Mehr als nur Erschrecken | Ein Weg mit vier Stationen, Fotos versetzt und verschieden groß, das Band läuft von einer zur nächsten | So läuft man durch den Garten |
-| Dranbleiben | Ein Zettel in Knochenton, am Band befestigt | Hellste Stelle im dunkelsten Teil der Seite, das Formular ist nicht zu übersehen |
-| Augen am Zaun | Hinter dem Zaun am Ende der Startseite blinzeln zwei Augen | Reine Deko, für niemanden im Weg |
-| Bewegung | Intro mit dem Tor (rund 2 Sekunden, sofort in Bewegung, ein Tipp macht es schneller). Beim Scrollen: Himmel wird dunkel, Nebel und Band ziehen | Nur `transform` und `opacity`, bei reduzierter Bewegung steht alles still |
+| Schrift | Überschriften, Knöpfe, Menü **Oswald** in Großbuchstaben, alles andere DM Sans. Sieben feste Größen | Schmal, sachlich, wie auf einem Filmplakat. Die Wirkung kommt aus der Größe |
+| Farben | Grund `#060505`, zwei kaum hellere Flächen, Knochen `#f3ede2`, ein Rot `#c20d18` (Hover `#d3121e`) | Blau, Gelb und Nebel kommen nur aus den echten Fotos. Das Logo behält sein eigenes dunkleres Rot |
+| Ordnung | 1 Pixel feine Linien, ein Raster mit zwölf Spalten, links der Titel, rechts der Inhalt | Gibt Halt, ohne zu schmücken |
+| Einstieg | Links Schrift, rechts drei hohe Fotostreifen, die im Schwarz verschwinden. Am Handy ein Foto hinter der Schrift | Zeigt sofort, was einen erwartet |
+| Flatterband | Straff, 14 Pixel, genau einmal unter dem Einstieg und als schmale Kante an der Warnung | Das echte Absperrband aus dem Garten, sparsam eingesetzt |
+| Umzug | Nur Typografie: „Wardersee“ klein und durchgestrichen, „Bad Segeberg“ über die ganze Breite | Erzählt den Umzug auf einen Blick, auch für Leute vom Plakat |
+| Fotos | Höchstens 560 Pixel breit, dezent abgedunkelt, gleiche Verhältnisse je Gruppe | Die Dateien sind nur 600 × 800 groß |
+| Countdown | Vier gleich große Werte, Tage in Rot, kein Kasten | Ruhig und gut lesbar |
+| Bewegung | Tor-Intro, langsam ziehender Nebel im Einstieg, Fotos blenden beim Scrollen ruhig ein | Nur `transform` und `opacity`, bei reduzierter Bewegung steht alles still |
 
 Technik dazu:
 - Kopf, Menü, Fuß, Banner stehen einmal in `tools/bausteine/` und werden mit `node tools/bausteine.mjs` in alle Seiten geschrieben.
-- Alles ohne JavaScript sichtbar. Skripte verschieben nur, sie blenden keine Inhalte ein.
+- Alles ohne JavaScript sichtbar. Das Einblenden der Fotos macht allein das CSS.
 
 ## Checkliste
 
@@ -43,21 +41,13 @@ Technik dazu:
 - [x] Prüfrunde 3
 - [x] Nach `main`, Live-Seite geprüft
 
-## Prüfrunden
+## Neuer Look (Januar 2027)
 
-**Runde 1 (Startseite):** 5 neue Prüfer. Behoben: Ortsschild lief bei 1024 über, Überschrift lag bei 768 auf Text, harte Kante am Foto bei 1920, lose Bandstücke (jetzt läuft das Band von Foto zu Foto), viel leeres Schwarz im „Weg“, Cookie-Banner verdeckte Datum und Ort (kommt jetzt beim ersten Scrollen, spätestens nach 8 Sekunden, und ist kleiner), lange Mail-Adresse sprengte die Erfolgsmeldung, „Zurück“ landete falsch, Tor blieb stehen, wenn ein Skript hängt, mehrere Texte genauer. Nicht übernommen: andere Überschrift statt „Mehr als nur Erschrecken“ (mag Paul), WhatsApp und Instagram nur einmal (steht so im Auftrag).
-
-**Runde 2 (Unterseiten):** 5 neue Prüfer, kein schwerer Fund. Behoben: „Zurück“ am Handy schließt jetzt das große Bild, Seiten ragen bei stark vergrößerter Schrift nicht mehr heraus, harte Kante im Himmel kurzer Seiten, Datum brach ungünstig um, zweites Foto auf /mitmachen, Loch im Raster 2025, Menü und Banner im Querformat, Plakat-Text sagt jetzt auch, was Schattenschreck ist, Lageplan im Dashboard passt aufs Handy, Mail-Fußzeile größer. Nicht übernommen: „Coming soon“ streichen (Text von Paul). Lighthouse mobil: Leistung 96 bis 100, alles andere 100.
-
-**Runde 3 (vor der Veröffentlichung):** 5 neue Prüfer. Behoben: Cookie-Banner lag über dem offenen Menü und ließ Tipps durch, Datum auf /besuch bei großer Schrift abgeschnitten, harte Kanten in Nebel und Himmel auf breiten Schirmen, Gestalt auf dem roten Foto jetzt erkennbar, Umbrüche.
-
-## Feinschliff (Januar 2027)
-
-- [x] Tor-Intro, Countdown, Umzug, Augen, Fußbereich, „Dein Besuch“
-- [x] Datenschutz (Widerspruchsrecht, Bewerbungen), Mitmachen, Team-Login abschaltbar, Bildwiederholungen
-- [x] Prüfrunde 1 (Besucher, Design, Handy, Technik): kein schwerer Fund. Behoben: Zaun schärfer, Augen sitzen hinter den Stäben, Foto im Einstieg auf breiten Schirmen weicher, „Dein Besuch“ kompakter, Countdown-Texte im Querformat, doppelte Schriftgröße, Tor am PC nach einem Klick erst ganz offen, Torpfosten ohne Kante, Sprung nach oben bei langsamem Netz
-- [x] Prüfrunde 2 mit neuen Prüfern: kein schwerer Fund, Design freigegeben. Behoben: Torpfosten verschwanden beim Aufschwingen, Eingaben vor dem Laden des Skripts, Umbrüche bei doppelter Schriftgröße, Fotos im Querformat, Rangfolge auf Besuch, Mitmachen und Über uns
-- [x] Nach `main`, live geprüft
+- [x] Alte und neue Seite verglichen, Sicherung
+- [x] Alle Seiten, Tor-Farben, Banner, Vorschaubild, Mails
+- [x] Aufgeräumt: alte Schrift, Requisiten und ihre Skripte, Bilder und Werkzeuge entfernt
+- [ ] Prüfrunden 1 bis 3
+- [ ] Nach `main`, live geprüft
 
 ## Offen für Paul
 

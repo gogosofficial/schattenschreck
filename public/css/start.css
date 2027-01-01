@@ -93,7 +93,7 @@ html:not(.js-enabled) .countdown { display: none; }
 
 /* Handy quer: niedriger, die Schrift steht neben den Fotos */
 .is-h560 .start { min-height: 0; }
-.is-h560 .start-text { padding-top: 40px; }
+.is-h560 .start-text { padding-top: 32px; }
 
 /* ---------- 2. Der Umzug ---------- */
 .umzug { padding-top: var(--abschnitt); }
