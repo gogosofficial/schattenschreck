@@ -10,7 +10,7 @@ import { docEl, motionQuery, setBackgroundInert } from "./state.js";
 
 // Notfall-Freigabe: Seite nutzbar machen, egal in welchem Zustand das Intro hängt
 export function releaseIntro() {
-    docEl.classList.remove("intro-pending", "tor-auf");
+    docEl.classList.remove("intro-pending", "tor-auf", "tor-eingabe");
     document.body.classList.remove("intro-active");
     const introEl = document.getElementById("introScreen");
     if (introEl) introEl.hidden = true;
@@ -122,6 +122,8 @@ export function initIntro() {
     });
     // Das Tor kommt doch nicht, weil seine Bilder zu lange brauchen (js/intro-preflight.js)
     window.addEventListener("tor-entfaellt", finish);
+    // Schon vor dem Laden dieses Moduls getippt oder gescrollt
+    if (docEl.classList.contains("tor-eingabe")) rush();
 
     window.requestAnimationFrame(watchFrameRate);
 }

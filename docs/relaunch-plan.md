@@ -56,7 +56,7 @@ Technik dazu:
 - [x] Tor-Intro, Countdown, Umzug, Augen, Fußbereich, „Dein Besuch“
 - [x] Datenschutz (Widerspruchsrecht, Bewerbungen), Mitmachen, Team-Login abschaltbar, Bildwiederholungen
 - [x] Prüfrunde 1 (Besucher, Design, Handy, Technik): kein schwerer Fund. Behoben: Zaun schärfer, Augen sitzen hinter den Stäben, Foto im Einstieg auf breiten Schirmen weicher, „Dein Besuch“ kompakter, Countdown-Texte im Querformat, doppelte Schriftgröße, Tor am PC nach einem Klick erst ganz offen, Torpfosten ohne Kante, Sprung nach oben bei langsamem Netz
-- [ ] Prüfrunde 2
+- [x] Prüfrunde 2 mit neuen Prüfern: kein schwerer Fund, Design freigegeben. Behoben: Torpfosten verschwanden beim Aufschwingen, Eingaben vor dem Laden des Skripts, Umbrüche bei doppelter Schriftgröße, Fotos im Querformat, Rangfolge auf Besuch, Mitmachen und Über uns
 - [ ] Nach `main`, live geprüft
 
 ## Offen für Paul
@@ -64,6 +64,7 @@ Technik dazu:
 - Das Bewerbungsformular bei Tally nennt noch den 31. Oktober 2026 ab 17:00 Uhr und den Garten. Bitte dort auf 2027, ab 18:30 Uhr, Bad Segeberg ändern.
 - Zwei Newsletter-Mails sind versprochen und müssen in Brevo verschickt werden: eine mit der Adresse, eine kurz vor dem 31. Oktober.
 - Datenschutz, Bewerbungen (Punkt 11): Es fehlen noch die Rechtsgrundlage (auch für die Gesundheitsangaben), wie lange die Bewerbungen gespeichert werden, wer sie bei euch sieht, die genauen Firmenangaben von Tally und ob es mit Tally einen Vertrag zur Auftragsverarbeitung gibt. Das steht nirgends im Projekt und wurde deshalb nicht erfunden. Bitte klären und den Text danach prüfen lassen.
+- Datenschutz, Team-Bereich (Punkt 9) und Schutz vor Login-Versuchen (Punkt 10): Hier fehlt ebenfalls die Rechtsgrundlage. Der Bereich ist abgeschaltet, vor dem Einschalten klären.
 - Datenschutz, Newsletter (Punkt 8): Dort steht als Anbieter die Sendinblue GmbH. Brevo nennt sich in seinem Impressum inzwischen Brevo GmbH. Bitte im Brevo-Konto oder im Vertrag nachsehen, welcher Name gilt.
 - Tally-Formular: Werden auch Minderjährige genommen? Dann braucht es vermutlich eine Regel für die Eltern.
 - Mitmachen: Gibt es ein Mindestalter für Live-Erschrecker, Proben, und wie geht es nach dem Formular weiter? Besuch: Ab welchem Alter empfohlen, brauchen Kinder eine Begleitung, wie lange geht der Abend, wird man angefasst?

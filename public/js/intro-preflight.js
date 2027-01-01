@@ -89,9 +89,22 @@
                 }
                 image.src = "/images/tor/" + name + ".webp";
             });
+            // Bis js/modules/intro.js geladen ist: Eingaben kommen nicht bei der Seite dahinter an, das Modul holt sie nach
+            var early = function (event) {
+                if (!docEl.classList.contains("intro-pending")) {
+                    ["wheel", "keydown", "pointerdown"].forEach(function (name) { window.removeEventListener(name, early); });
+                    return;
+                }
+                if (event.ctrlKey || event.metaKey || event.altKey || event.key === "Shift" || /^F\d/.test(event.key || "")) return;
+                if (event.type !== "pointerdown") event.preventDefault();
+                docEl.classList.add("tor-eingabe");
+            };
+            ["wheel", "keydown", "pointerdown"].forEach(function (name) {
+                window.addEventListener(name, early, { passive: false });
+            });
             // Lädt das Modul noch, wenn die Fahrt vorbei ist, gehört die Seite trotzdem schon dem Besucher
             window.addEventListener("animationend", function (event) {
-                if (event.animationName === "tor-ende") docEl.classList.remove("intro-pending", "tor-auf");
+                if (event.animationName === "tor-ende") docEl.classList.remove("intro-pending", "tor-auf", "tor-eingabe");
             });
             // Im Hintergrund geöffneter Tab: Das Tor wartet, bis jemand hinsieht
             document.addEventListener("visibilitychange", start);
