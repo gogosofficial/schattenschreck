@@ -39,7 +39,7 @@ Technik dazu:
 - [x] Prüfrunde 2
 - [x] Repo aufräumen, README, CLAUDE.md
 - [x] Prüfrunde 3
-- [ ] Nach `main`, Live-Seite geprüft
+- [x] Nach `main`, Live-Seite geprüft
 
 ## Prüfrunden
 
