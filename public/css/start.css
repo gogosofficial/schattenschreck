@@ -105,6 +105,8 @@
 html:not(.js-enabled) .countdown { display: none; }
 
 @media (min-width: 641px) {
+    .countdown-zahlen { column-gap: clamp(20px, 2.2vw, 32px); }
+
     /* Unten links Datum und Knopf, unten rechts der Countdown, beide auf einer Linie */
     .start-text { display: grid; grid-template-columns: auto 1fr; align-items: end; }
     .start h1, .start-satz { grid-column: 1 / -1; }
@@ -366,7 +368,7 @@ html:not(.js-enabled) .countdown { display: none; }
 
 @media (min-width: 1700px) {
     :root { --aussen: 0px; }
-    .start-foto { --rechts: 74%; }
+    .start-foto { --rechts: 58%; }
 }
 
 /* ---------- 4. Galerie-Vorschau ---------- */
@@ -557,10 +559,12 @@ html:not(.js-enabled) .zettel form { display: none; }
 /* ---------- Augen hinter dem Zaun, nur Deko ---------- */
 .augen {
     position: relative;
-    z-index: 2;
-    left: 71%;
+    z-index: 1;
+    /* Jedes Auge sitzt genau in einer Lücke. 0.204 ist der Abstand der Stäbe (images/zaun.svg, 68 % hoch) */
+    --stab: calc(var(--zaun-h) * 0.204);
+    left: calc(50% + 4 * var(--stab) - 8.5px);
     display: flex;
-    gap: 7px;
+    gap: calc(var(--stab) - 17px);
     width: max-content;
     height: 0;
     opacity: 0.85;
@@ -570,19 +574,21 @@ html:not(.js-enabled) .zettel form { display: none; }
 /* Mandelform mit schmaler Pupille, die äußeren Winkel etwas höher */
 .augen span {
     flex: none;
-    width: 13px;
-    height: 7px;
+    width: 17px;
+    height: 9px;
     border-radius: 90% 10% 80% 20% / 90% 20% 80% 10%;
-    background: radial-gradient(1.4px 4px at 54% 50%, #120a04 80%, transparent), radial-gradient(7px 5px at 54% 50%, #ffd27a, var(--laterne) 45%, #7a4310);
-    transform: translateY(calc(var(--zaun-h) * 0.55)) rotate(8deg);
+    background: radial-gradient(1.8px 5px at 54% 50%, #120a04 80%, transparent), radial-gradient(9px 6px at 54% 50%, #ffd27a, var(--laterne) 45%, #7a4310);
+    transform: translateY(calc(var(--zaun-h) * 0.62)) rotate(8deg);
     animation: blinzeln 7s infinite;
 }
 
-.augen span + span { scale: -1 1; }
+.augen span:first-child { scale: -1 1; }
+
+@media (min-width: 921px) { .augen { left: calc(50% + 10 * var(--stab) - 8.5px); } }
 
 @keyframes blinzeln {
-    0%, 91%, 97%, 100% { transform: translateY(calc(var(--zaun-h) * 0.55)) rotate(8deg); }
-    94% { transform: translateY(calc(var(--zaun-h) * 0.55)) rotate(8deg) scaleY(0.05); }
+    0%, 91%, 97%, 100% { transform: translateY(calc(var(--zaun-h) * 0.62)) rotate(8deg); }
+    94% { transform: translateY(calc(var(--zaun-h) * 0.62)) rotate(8deg) scaleY(0.05); }
 }
 
 /* ---------- Tablet und Handy ---------- */
@@ -605,7 +611,7 @@ html:not(.js-enabled) .zettel form { display: none; }
     .start-satz { font-size: 1.125rem; }
     .start-wege .knopf { flex: 1 1 auto; }
     /* Vier Zahlen in einer Zeile über die ganze Breite, auch bei 320 */
-    .countdown { margin-top: 24px; }
+    .countdown { margin-top: 32px; }
     .countdown-zahlen { --ziffer: min(10.4vw, 3rem); justify-content: space-between; gap: 0 6px; }
     .countdown-tage b { font-size: calc(var(--ziffer) * 1.75); }
     .countdown-zahlen i { margin-top: 7px; font-size: 0.875rem; }

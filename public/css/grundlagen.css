@@ -45,7 +45,7 @@
     --luecke: clamp(16px, 2.2vw, 32px);
     --abschnitt: clamp(72px, 11vw, 168px);
     --kopf-h: 76px;
-    --zaun-h: clamp(76px, 7vw, 108px); /* Zaun im Fuß, die Augen sitzen dahinter */
+    --zaun-h: clamp(96px, 9vw, 140px); /* Zaun im Fuß, die Augen sitzen dahinter */
 
     /* Startwerte, bis js/fenster.js gemessen hat */
     --vh-100: 100vh;

@@ -301,15 +301,21 @@
 }
 
 /* Schlusspunkt: der Gartenzaun als scharfer Umriss vor dem letzten Streifen Abendrot */
-.fuss::before {
+.fuss::before,
+.fuss::after {
     content: "";
     position: absolute;
     inset: 0 0 auto;
     height: var(--zaun-h);
-    background:
-        linear-gradient(rgba(13, 10, 10, 0) 72%, var(--nacht)),
-        url("/images/zaun.svg") 50% 100% / auto 100% repeat-x,
-        linear-gradient(rgba(13, 10, 10, 0), #47151f 34%, #7d1a26 80%);
+    background: url("/images/zaun.svg") 50% 100% / auto 68% repeat-x;
+    pointer-events: none;
+}
+
+/* Eigene Ebenen, damit die Augen der Startseite zwischen Himmel und Zaun passen */
+.fuss::after { z-index: 2; }
+
+.fuss::before {
+    background: linear-gradient(rgba(13, 10, 10, 0), #3d1420 24%, #7d1a26 62%, #95202a);
 }
 
 .fuss a { text-decoration-line: none; }
@@ -325,15 +331,16 @@
 
 .fuss-innen {
     display: grid;
-    grid-template-columns: 1fr auto auto;
-    gap: clamp(28px, 3vw, 44px) clamp(48px, 8vw, 128px);
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    gap: clamp(28px, 3vw, 44px) 48px;
     align-items: start;
 }
 
 .fuss-logo { display: inline-flex; align-items: center; min-height: 44px; }
 .fuss-logo img { width: clamp(210px, 20vw, 280px); }
 .fuss-wir p { display: flex; align-items: center; gap: 12px; margin-top: 10px; color: var(--knochen-matt); }
-.fuss-wir p img { width: 78px; }
+.fuss-wir p img { width: 64px; }
 
 .fuss-seiten { display: grid; grid-template-columns: auto auto; gap: 0 40px; }
 
@@ -370,7 +377,7 @@
 html:not(.js-enabled) .fuss-recht button { display: none; }
 
 @media (min-width: 721px) and (max-width: 1040px) {
-    .fuss-innen { grid-template-columns: 1fr auto; }
+    .fuss-innen { grid-template-columns: auto auto; }
     .fuss-wir { grid-column: 1 / -1; }
 }
 
@@ -550,5 +557,5 @@ html:not(.js-enabled) .fuss-recht button { display: none; }
 .is-h560 .lichtkasten-weiter { top: calc(var(--stable-h) / 2 - 28px); }
 
 @media print {
-    .kopf, .menue, .banner, .lichtkasten, .himmel, .fuss::before { display: none !important; }
+    .kopf, .menue, .banner, .lichtkasten, .himmel, .fuss::before, .fuss::after { display: none !important; }
 }
