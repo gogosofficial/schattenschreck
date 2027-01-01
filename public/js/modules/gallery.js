@@ -6,8 +6,9 @@
 ===================================================== */
 
 import { GALLERY, GALLERY_PATH } from "./config.js";
-import { createDialog, openOverlay } from "./overlays.js";
+import { closeOverlay, createDialog, openOverlay } from "./overlays.js";
 import { state } from "./state.js";
+import { canReceiveFocus } from "./utils.js";
 
 // Neuestes Jahr zuerst: [{ id: "2026-1", year, number, count, alt }, …]
 const images = Object.keys(GALLERY)
@@ -25,6 +26,21 @@ export function initGallery() {
     const next = document.getElementById("galleryNext");
     const dialog = createDialog(modal, document.getElementById("galleryClose"));
     let index = 0;
+
+    // „Zurück“ am Handy schließt das Bild statt die Seite zu verlassen: Beim Öffnen kommt ein Eintrag in den Verlauf
+    let inHistory = false;
+    window.addEventListener("popstate", () => {
+        if (!inHistory) return;
+        inHistory = false;
+        if (state.openOverlay === dialog) closeOverlay(true);
+    });
+    dialog.onClose = (restoreFocus) => {
+        if (inHistory) {
+            inHistory = false;
+            window.history.back();
+        }
+        if (restoreFocus && canReceiveFocus(dialog.lastTrigger)) dialog.lastTrigger.focus({ preventScroll: true });
+    };
 
     const frames = images.map((image) => {
         const figure = document.createElement("figure");
@@ -94,6 +110,8 @@ export function initGallery() {
             if (event.ctrlKey || event.metaKey || event.shiftKey) return; // In neuem Tab öffnen bleibt möglich
             event.preventDefault();
             openOverlay(dialog, trigger);
+            window.history.pushState({ bild: true }, "");
+            inHistory = true;
             show(images.findIndex((image) => image.id === trigger.dataset.bild), false);
         });
     });

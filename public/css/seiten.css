@@ -146,7 +146,7 @@
     font: 400 1.5rem / 1 var(--plakat);
 }
 
-.jahrgang { position: relative; margin-top: clamp(56px, 8vw, 120px); scroll-margin-top: calc(var(--kopf-h) + 16px); }
+.jahrgang { position: relative; margin-top: clamp(56px, 8vw, 120px); }
 .jahrgang h2 { margin-bottom: 16px; font-size: clamp(3rem, 2rem + 5vw, 7rem); line-height: 0.8; }
 
 .jahrgang-bilder {

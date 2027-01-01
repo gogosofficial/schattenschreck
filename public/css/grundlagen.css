@@ -82,7 +82,7 @@ body {
     min-width: 300px;
     color: var(--knochen);
     font: 400 var(--s-text) / 1.6 var(--text);
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere; /* auch bei stark vergrößerter Schrift ragt nichts heraus */
     -webkit-tap-highlight-color: transparent;
 }
 

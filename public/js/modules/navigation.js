@@ -42,6 +42,7 @@ export function initMobileMenu() {
     window.addEventListener("resize", () => {
         if (window.innerWidth > MOBILE_NAV_MAX_WIDTH && isOpen()) closeOverlay(false);
     }, { passive: true });
+    window.addEventListener("popstate", () => isOpen() && closeOverlay(false));
     // Zurück aus dem Browser-Cache: Das Menü soll nicht mehr offen stehen
     window.addEventListener("pageshow", (event) => event.persisted && isOpen() && closeOverlay(false));
 }

@@ -483,6 +483,7 @@ html:not(.js-enabled) .zettel form { display: none; }
 }
 
 .haken input {
+    position: relative;
     appearance: none;
     -webkit-appearance: none;
     width: 26px;
@@ -493,6 +494,8 @@ html:not(.js-enabled) .zettel form { display: none; }
     background: #f1e9db;
 }
 
+/* Größere Tippfläche, als man sieht */
+.haken input::before { content: ""; position: absolute; inset: -11px; }
 .haken input:checked { background: var(--rot) url("/images/haken.svg"); }
 .haken input[aria-invalid] { border-color: var(--rot); }
 .haken .feld-fehler { grid-column: 2; }
@@ -605,7 +608,7 @@ html:not(.js-enabled) .augen-platz { display: none; }
     .start-wege .knopf { flex: 1 1 auto; }
     .sperre .rahmen { width: auto; margin: 0; }
     .countdown { width: 88%; justify-content: center; margin: 0 0 0 6%; padding: 4px 22px; clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%); }
-    .countdown-zahlen { gap: 0 10px; }
+    .countdown-zahlen { gap: 0 10px; flex-wrap: wrap; }
     .countdown-zahlen b { font-size: 1.5rem; }
     .countdown-zahlen i { font-size: 0.8125rem; }
     .countdown-zahlen span:last-child { display: none; } /* ohne Sekunden */

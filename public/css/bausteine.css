@@ -492,6 +492,32 @@ html:not(.js-enabled) .fuss-recht button { display: none; }
 }
 
 /* Handy quer: Pfeile neben das Bild, damit es die ganze Höhe bekommt */
+/* Handy quer: flaches Menü, flacher Banner */
+.is-h560 .menue { gap: 10px; padding-block: 8px 12px; }
+.is-h560 .menue-punkte { flex-flow: row wrap; align-items: center; gap: 0 32px; }
+.is-h560 .menue-punkte a:not(.knopf) { min-height: 56px; font-size: 2rem; }
+.is-h560 .menue-punkte .knopf { margin-top: 0; }
+
+@media (min-width: 560px) {
+    .is-h560 .banner {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 0 24px;
+        align-items: center;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        padding: 17px var(--rand) calc(10px + env(safe-area-inset-bottom, 0px));
+        font-size: 0.875rem;
+        line-height: 1.4;
+    }
+    .is-h560 .banner[hidden] { display: none; }
+    .is-h560 .banner-titel { margin-bottom: 2px; font-size: 1.1875rem; }
+    .is-h560 .banner p { margin: 0; }
+    .is-h560 .banner-knoepfe { grid-area: 1 / 2 / 3 / 3; }
+    .is-h560 .banner-knoepfe .knopf { min-height: 44px; }
+}
+
 .is-h560 .lichtkasten-bahn figure { padding-block: 8px; }
 .is-h560 .lichtkasten-bahn img { height: calc(var(--stable-h) - 16px); }
 .is-h560 .lichtkasten-zurueck,
