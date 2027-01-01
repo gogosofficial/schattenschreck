@@ -57,7 +57,7 @@ Technik dazu:
 - [x] Datenschutz (Widerspruchsrecht, Bewerbungen), Mitmachen, Team-Login abschaltbar, Bildwiederholungen
 - [x] Prüfrunde 1 (Besucher, Design, Handy, Technik): kein schwerer Fund. Behoben: Zaun schärfer, Augen sitzen hinter den Stäben, Foto im Einstieg auf breiten Schirmen weicher, „Dein Besuch“ kompakter, Countdown-Texte im Querformat, doppelte Schriftgröße, Tor am PC nach einem Klick erst ganz offen, Torpfosten ohne Kante, Sprung nach oben bei langsamem Netz
 - [x] Prüfrunde 2 mit neuen Prüfern: kein schwerer Fund, Design freigegeben. Behoben: Torpfosten verschwanden beim Aufschwingen, Eingaben vor dem Laden des Skripts, Umbrüche bei doppelter Schriftgröße, Fotos im Querformat, Rangfolge auf Besuch, Mitmachen und Über uns
-- [ ] Nach `main`, live geprüft
+- [x] Nach `main`, live geprüft
 
 ## Offen für Paul
 
