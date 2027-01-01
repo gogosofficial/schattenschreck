@@ -361,15 +361,19 @@
 
 .fuss-innen {
     display: grid;
-    grid-template-columns: 6fr 3fr 3fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: clamp(28px, 3vw, 44px) var(--luecke);
     align-items: start;
 }
 
+.fuss-wir { grid-column: 1 / 7; }
+.fuss-seiten { grid-column: 7 / 10; }
+.fuss-kontakt { grid-column: 10 / 13; }
+
 .fuss-logo { display: inline-flex; align-items: center; min-height: 44px; }
 .fuss-logo img { width: 220px; }
 .fuss-wir p { display: flex; align-items: center; gap: 12px; margin-top: 8px; color: var(--matt); }
-.fuss-wir p img { width: 64px; }
+.fuss-wir p img { width: 64px; filter: grayscale(1); }
 
 .fuss-titel { margin: 0 0 4px; color: var(--matt); font: 400 var(--s-klein) / 1.6 var(--text); letter-spacing: 0; text-transform: none; }
 
@@ -397,17 +401,23 @@
 .fuss-recht a,
 .fuss-recht button { display: inline-flex; align-items: center; min-height: 44px; }
 
-.fuss-recht button { padding: 0; border: 0; background: none; }
+.fuss-recht button { padding: 0; text-align: left; border: 0; background: none; }
 html:not(.js-enabled) .fuss-recht button { display: none; }
 
 @media (max-width: 1040px) {
-    .fuss-innen { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 48px; }
+    .fuss-innen { display: flex; flex-wrap: wrap; column-gap: 48px; }
+    .fuss-wir { flex: 1 1 260px; }
+    .fuss-recht { flex: 0 0 100%; }
+}
+
+/* Die Dateien sind nur 600 Pixel breit */
+@media (max-width: 720px) {
+    .foto:not(.start-fotos) { max-width: 560px; }
 }
 
 @media (max-width: 720px) {
-    .fuss-innen { display: flex; flex-wrap: wrap; column-gap: clamp(28px, 12vw, 72px); }
-    .fuss-wir,
-    .fuss-recht { flex: 0 0 100%; }
+    .fuss-innen { column-gap: clamp(28px, 12vw, 72px); }
+    .fuss-wir { flex: 0 0 100%; }
     .fuss-kontakt { max-width: 100%; }
     .fuss-logo img { width: 188px; }
     .fuss-seiten a,
@@ -448,6 +458,11 @@ html:not(.js-enabled) .fuss-recht button { display: none; }
 }
 
 .banner-knoepfe .knopf { min-height: 48px; padding: 8px 6px; letter-spacing: 0.06em; }
+
+/* Am PC rechts, dort liegen keine Knöpfe und keine Termine */
+@media (min-width: 921px) {
+    .banner { left: auto; right: 32px; }
+}
 
 @media (max-width: 520px) {
     .banner { left: 0; right: 0; bottom: 0; width: auto; padding: 16px 20px calc(14px + env(safe-area-inset-bottom, 0px)); border-width: 1px 0 0; line-height: 1.4; }

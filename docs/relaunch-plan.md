@@ -17,7 +17,7 @@ Sicherungen: Branches `sicherung-vor-relaunch-2027` (alte Seite) und `sicherung-
 | Schrift | Überschriften, Knöpfe, Menü **Oswald** in Großbuchstaben, alles andere DM Sans. Sieben feste Größen | Schmal, sachlich, wie auf einem Filmplakat. Die Wirkung kommt aus der Größe |
 | Farben | Grund `#060505`, zwei kaum hellere Flächen, Knochen `#f3ede2`, ein Rot `#c20d18` (Hover `#d3121e`) | Blau, Gelb und Nebel kommen nur aus den echten Fotos. Das Logo behält sein eigenes dunkleres Rot |
 | Ordnung | 1 Pixel feine Linien, ein Raster mit zwölf Spalten, links der Titel, rechts der Inhalt | Gibt Halt, ohne zu schmücken |
-| Einstieg | Links Schrift, rechts drei hohe Fotostreifen, die im Schwarz verschwinden. Am Handy ein Foto hinter der Schrift | Zeigt sofort, was einen erwartet |
+| Einstieg | Links Schrift, rechts drei hohe Fotostreifen, der mittlere breiter und heller, die im Schwarz verschwinden. Am Handy ein Foto hinter der Schrift | Zeigt sofort, was einen erwartet |
 | Flatterband | Straff, 14 Pixel, genau einmal unter dem Einstieg und als schmale Kante an der Warnung | Das echte Absperrband aus dem Garten, sparsam eingesetzt |
 | Umzug | Nur Typografie: „Wardersee“ klein und durchgestrichen, „Bad Segeberg“ über die ganze Breite | Erzählt den Umzug auf einen Blick, auch für Leute vom Plakat |
 | Fotos | Höchstens 560 Pixel breit, dezent abgedunkelt, gleiche Verhältnisse je Gruppe | Die Dateien sind nur 600 × 800 groß |
@@ -46,7 +46,9 @@ Technik dazu:
 - [x] Alte und neue Seite verglichen, Sicherung
 - [x] Alle Seiten, Tor-Farben, Banner, Vorschaubild, Mails
 - [x] Aufgeräumt: alte Schrift, Requisiten und ihre Skripte, Bilder und Werkzeuge entfernt
-- [ ] Prüfrunden 1 bis 3
+- [x] Prüfrunde 1: Seite sprang am iPhone beim Schließen des Menüs nach oben (behoben), Umbrüche, Abstände, doppelte Texte
+- [x] Prüfrunde 2: Uhrzeit und Eintritt stehen jetzt oben beim Datum, Warnung schon im Einstieg verlinkt, Kapuzengestalt führt, Fuß und Formular auf einer Kante, Texte ruhiger
+- [ ] Prüfrunde 3
 - [ ] Nach `main`, live geprüft
 
 ## Offen für Paul

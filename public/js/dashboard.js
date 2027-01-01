@@ -51,7 +51,7 @@
   boxes.forEach((cb) => {
     try { cb.checked = localStorage.getItem(key(cb)) === "1"; } catch {}
     cb.addEventListener("change", () => {
-      try { localStorage.setItem(key(cb), cb.checked ? "1" : "0"); } catch {}
+      try { cb.checked ? localStorage.setItem(key(cb), "1") : localStorage.removeItem(key(cb)); } catch {}
       update(true);
     });
   });

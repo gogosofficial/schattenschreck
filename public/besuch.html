@@ -121,33 +121,32 @@
 
                 <div class="knoepfe">
                     <a class="knopf" href="/schattenschreck-2027.ics">Termin speichern</a>
-                    <button class="knopf knopf-linie" id="shareButton" type="button" data-share-url="https://schattenschreck.pages.dev/" data-share-title="Schattenschreck 2027" data-share-text="Kommst du mit zum Schattenschreck? Sonntag, 31.10.2027, ab 18:30 Uhr in Bad Segeberg. Eintritt kostenlos.">Freunden schicken</button>
+                    <button class="knopf knopf-linie" id="shareButton" type="button" data-share-url="https://schattenschreck.pages.dev/" data-share-title="Schattenschreck 2027" data-share-text="Kommst du mit zu Schattenschreck? Sonntag, 31.10.2027, ab 18:30 Uhr in Bad Segeberg. Eintritt kostenlos.">Freunden schicken</button>
                     <p id="shareStatus" role="status"></p>
                 </div>
 
-                <!-- ANFAHRT (ab Sommer 2027): Diesen Satz durch eine <section class="rahmen wissen" id="anfahrt"> mit Adresse, Anfahrt,
+                <!-- ANFAHRT (ab Sommer 2027): Diesen Satz durch eine <section class="rahmen zweispaltig" id="anfahrt"> mit Adresse, Anfahrt,
                      Parken und Barrierefreiheit unter dem Kopf ersetzen und „location“ im JSON-LD der Startseite ergänzen. -->
-                <p class="besuch-folgt">Adresse und Anfahrt, Parken und Barrierefreiheit folgen im Sommer&nbsp;2027. <a class="am-stueck" href="/#newsletter">Erinnern lassen</a></p>
+                <p class="besuch-folgt">Adresse und Anfahrt, Parken und Barrierefreiheit folgen im Sommer&nbsp;2027. <a class="am-stueck" href="/#newsletter">Adresse per Mail bekommen</a></p>
             </div>
+            <section class="besuch-warnung" id="warnung" aria-labelledby="warnungTitel">
+                <div class="flatterband" aria-hidden="true"></div>
+                <div class="warnung">
+                    <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M12 3.2 22 20.5H2zM12 9.5v5.6M12 17.1v1.2"/></svg>
+                    <div>
+                        <h2 id="warnungTitel">Dichter Nebel, Flacker- und Blitzlicht</h2>
+                        <p>Wenn du darauf empfindlich reagierst, zum Beispiel bei Epilepsie oder Asthma, komm bitte nicht ohne ärztlichen Rat.</p>
+                    </div>
+                </div>
+            </section>
             <div class="besuch-foto foto"><img src="/images/galerie/2026-1.webp" alt="Skelett lehnt nachts am Gartenzaun, der Schädel halb rot, die Rippen von innen beleuchtet" width="600" height="800" fetchpriority="high" decoding="async"></div>
         </div>
-
-        <section class="rahmen" id="warnung" aria-labelledby="warnungTitel">
-            <div class="flatterband" aria-hidden="true"></div>
-            <div class="warnung">
-                <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M12 3.2 22 20.5H2zM12 9.5v5.6M12 17.1v1.2"/></svg>
-                <div>
-                    <h2 id="warnungTitel">Dichter Nebel, Flacker- und Blitzlicht</h2>
-                    <p>Wenn du darauf empfindlich reagierst, zum Beispiel bei Epilepsie oder Asthma, komm bitte nicht ohne ärztlichen Rat.</p>
-                </div>
-            </div>
-        </section>
 
         <section class="rahmen zweispaltig" aria-labelledby="wissenTitel">
             <h2 id="wissenTitel">Gut zu wissen</h2>
             <ul class="liste">
-                <li><h3>Kein festes Mindestalter</h3> <p>Lies vorher bitte den Warnhinweis und entscheide, ob das etwas für dich ist.</p></li>
-                <li><h3>Fotos ohne Blitz</h3> <p>Fotografieren ist erlaubt.</p></li>
+                <li><h3>Kein festes Mindestalter</h3> <p>Lies vorher bitte den Warnhinweis und entscheide, ob das etwas für dich oder dein Kind ist.</p></li>
+                <li><h3>Fotos erlaubt</h3> <p>Aber bitte ohne Blitz.</p></li>
                 <li><h3>Hunde bleiben zuhause</h3> <p>Nebel, Licht und Schreckmomente sind nichts für sie.</p></li>
             </ul>
         </section>
@@ -156,12 +155,12 @@
             <h2 id="fragenTitel">Fragen</h2>
             <div class="fragen">
                 <details>
-                    <summary>Was passiert bei Schattenschreck?</summary>
-                    <p>Ihr lauft durch den Nebel, von einer Szene zur nächsten. Unterwegs löst ihr Rätsel, und irgendwo steht jemand aus unserem Team und wartet auf euch.</p>
+                    <summary>Was passiert bei Schatten&shy;schreck?</summary>
+                    <p>Du läufst durch den Nebel, von einer Szene zur nächsten. Unterwegs löst du Rätsel, und irgendwo steht jemand aus unserem Team und wartet auf dich.</p>
                 </details>
                 <details>
                     <summary>Seid ihr noch in Wardersee?</summary>
-                    <p>Nein. Dort waren wir von 2023 bis 2026, dann wurde der Platz zu klein. <a class="am-stueck" href="/ueber-uns">Mehr über uns</a></p>
+                    <p>Nein. Dort waren wir von 2023 bis 2026. Ab 2027 sind wir in Bad Segeberg. <a class="am-stueck" href="/ueber-uns">Mehr über uns</a></p>
                 </details>
                 <details>
                     <summary>Wo gibt es kurzfristige Infos?</summary>
@@ -211,10 +210,10 @@
     </footer>
 
     <div class="banner" id="cookieBanner" role="dialog" aria-modal="false" aria-labelledby="cookieBannerTitle" aria-describedby="cookieBannerText" hidden>
-        <h2 class="banner-titel" id="cookieBannerTitle">Cookies: Dürfen wir mitzählen?</h2>
+        <h2 class="banner-titel" id="cookieBannerTitle">Cookies für die Statistik</h2>
         <p id="cookieBannerText">
             Nur wenn du zustimmst, laden wir Google&nbsp;Analytics über den Google Tag Manager und sehen, wie die Seite
-            genutzt wird. Mehr in <a href="/datenschutz">Datenschutz</a> und <a href="/impressum">Impressum</a>.
+            genutzt wird. Mehr in der <a href="/datenschutz">Datenschutz&shy;erklärung</a> und im <a href="/impressum">Impressum</a>.
         </p>
         <!-- Beide Entscheidungen bewusst gleich groß und gleich gestaltet -->
         <div class="banner-knoepfe">

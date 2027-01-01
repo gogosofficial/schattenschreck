@@ -24,7 +24,8 @@
 }
 
 .besuch-kopf > div:first-child { grid-column: 1 / 9; }
-.besuch-foto { grid-column: 9 / 13; }
+.besuch-foto { grid-column: 9 / 13; grid-row: 1; }
+.besuch-warnung { grid-column: 1 / -1; margin-top: clamp(20px, 4vw, 64px); }
 .besuch-foto img { aspect-ratio: 3 / 4; }
 .besuch-kopf .eckdaten { margin-top: clamp(24px, 3vw, 44px); }
 .besuch-kopf .knoepfe { margin-top: clamp(28px, 3vw, 44px); }
@@ -76,6 +77,7 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
     font-weight: 500;
     line-height: 1.35;
     list-style: none;
+    overflow-wrap: anywhere;
     cursor: pointer;
 }
 
@@ -177,7 +179,7 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
 .liste h2 { font-size: var(--s-h3); font-weight: 500; line-height: 1.15; letter-spacing: 0; }
 
 /* ---------- Impressum, Datenschutz: nur zum Lesen gemacht ---------- */
-.recht h1 { font-size: min(8.6vw, var(--s-h2)); }
+.recht-lang h1 { font-size: min(8.6vw, var(--s-h2)); }
 .recht-text { max-width: 40rem; margin-top: 28px; line-height: 1.65; }
 
 .recht-text h2,
@@ -250,6 +252,12 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
 .nichts + .fuss { margin-top: 0; }
 
 /* ---------- Tablet und Handy ---------- */
+/* In jedem Jahr gleich: ein Bild über die ganze Breite, der Rest in Paaren */
+@media (max-width: 600px) {
+    .jahrgang-bilder { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .jahrgang-bilder .bild:first-child { grid-column: 1 / -1; }
+}
+
 @media (min-width: 721px) and (max-width: 1040px) {
     .besuch-kopf > div:first-child { grid-column: 1 / 9; }
     .besuch-kopf .eckdaten { grid-template-columns: repeat(2, minmax(min-content, 1fr)); justify-content: start; }
@@ -262,11 +270,14 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
 
     .besuch-kopf > div:first-child,
     .besuch-foto,
+    .besuch-warnung,
     .zweispaltig > :first-child,
     .zweispaltig > :last-child,
     .danke > div:first-child,
     .danke > .foto { grid-column: 1 / -1; }
 
+    .besuch-foto { grid-row: auto; }
+    .besuch-warnung { margin-top: 0; }
     .zweispaltig h2 { max-width: none; }
     .besuch-foto img { aspect-ratio: 3 / 2; object-position: 50% 24%; }
     .besuch-kopf .knopf { flex: 1 1 100%; }
@@ -277,10 +288,6 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
     .jahrgang-kopf,
     .jahrgang-bilder { grid-column: 1 / -1; }
     .jahrgang-kopf { display: flex; align-items: baseline; justify-content: space-between; }
-
-    /* In jedem Jahr gleich: ein Bild über die ganze Breite, der Rest in Paaren */
-    .jahrgang-bilder { grid-template-columns: 1fr 1fr; gap: 6px; }
-    .jahrgang-bilder .bild:first-child { grid-column: 1 / -1; }
 
     .jahr { grid-template-columns: 1fr; gap: 12px; }
     .jahr h2,

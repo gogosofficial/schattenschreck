@@ -54,7 +54,7 @@ export function closeOverlay(restoreFocus = true) {
     }
 }
 
-// Macht aus einer .modal-Section einen Dialog mit Schließen-Knopf und Klick auf den Hintergrund
+// Macht aus dem Lichtkasten einen Dialog mit Schließen-Knopf und Klick auf den Hintergrund
 export function createDialog(element, closeButton) {
     element.setAttribute("role", "dialog");
     element.setAttribute("aria-modal", "true");

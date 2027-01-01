@@ -274,7 +274,7 @@ button, input { font: inherit; color: inherit; }
 .zone.me { fill: rgba(194, 13, 24, 0.35); stroke: var(--red-hover); stroke-width: 2; }
 .zt { fill: var(--muted); font: 600 13px var(--font-sans); text-anchor: middle; pointer-events: none; }
 .zt.me { fill: var(--white); }
-g:hover > .zone:not(.me) { fill: #1d1d1d; }
+g:hover > .zone:not(.me) { fill: var(--border-light); }
 
 .rules { list-style: none; padding: 0 !important; }
 .rules li { position: relative; padding-left: 20px; }
@@ -304,7 +304,7 @@ g:hover > .zone:not(.me) { fill: #1d1d1d; }
 }
 
 @media (prefers-contrast: more) {
-  :root { --muted: #c4c4be; --border: rgba(255, 255, 255, 0.28); --border-light: rgba(255, 255, 255, 0.2); }
+  :root { --muted: var(--text); --border: rgba(255, 255, 255, 0.28); --border-light: rgba(255, 255, 255, 0.2); }
 }
 
 @media print {

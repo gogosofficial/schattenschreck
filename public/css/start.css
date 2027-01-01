@@ -18,7 +18,7 @@
     position: absolute;
     inset: 0 max(0px, (100% - 1920px) / 2) 0 auto;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 2fr 3fr 2fr;
     gap: 10px;
     width: min(56%, 1075px);
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%), linear-gradient(#000 45%, transparent 96%);
@@ -31,7 +31,7 @@
 .start-fotos img { height: 100%; min-height: 0; }
 .start-fotos img:nth-child(1) { object-position: 82% 50%; }
 .start-fotos img:nth-child(2) { object-position: 44% 50%; }
-.start-fotos img:nth-child(3) { object-position: 30% 50%; filter: brightness(0.62) contrast(1.06) saturate(0.8); } /* zurückhaltender, die Gestalt in der Mitte führt */
+.start-fotos img:nth-child(3) { object-position: 30% 50%; filter: brightness(0.5) contrast(1.06) saturate(0.7); } /* zurückhaltender, die Gestalt in der Mitte führt */
 
 .start-nebel {
     bottom: -6%;
@@ -45,6 +45,7 @@
 }
 
 .start-wann { margin: 0 0 clamp(10px, 1.2vw, 18px); font-weight: 500; }
+.start-wann > span { display: block; }
 .start h1 { max-width: 7.6em; }
 
 .start-satz {
@@ -54,7 +55,8 @@
     line-height: 1.5;
 }
 
-.start-fakten { margin: 14px 0 0; color: var(--matt); }
+.start-fakten { margin: 10px 0 0; color: var(--matt); font-size: var(--s-klein); }
+.start-fakten a { display: inline-flex; align-items: center; min-height: 40px; }
 
 /* Vier gleich große Werte in vier gleich breiten Spalten. Die Tage sind rot */
 .countdown { min-height: calc(var(--s-h2) + 24px); margin-top: clamp(22px, 2.6vw, 40px); }
@@ -75,7 +77,10 @@
 html:not(.js-enabled) .countdown { display: none; }
 
 /* Am Handy ein Foto, oben hell genug, unter der Schrift fast schwarz */
-@media (max-width: 720px) {
+@media (max-width: 600px) {
+    .start .knopf { flex: 1 1 auto; padding-inline: 16px; }
+    .start-text { isolation: isolate; }
+    .start-text::before { content: ""; position: absolute; inset: -48px calc(-1 * var(--rand)) 0; z-index: -1; background: linear-gradient(var(--grund-0), var(--grund-70) 110px); }
     .start-fotos {
         inset: 0 0 auto;
         display: block;
@@ -90,9 +95,10 @@ html:not(.js-enabled) .countdown { display: none; }
     .start-fotos img:nth-child(2) { object-position: 50% 0; }
 }
 
-/* Auf sehr kleinen Handys liegt die Überschrift über den Laternen */
-@media (max-width: 374px) {
-    .start-fotos img:nth-child(2) { filter: brightness(0.5) saturate(0.8); }
+/* Auf dem Tablet zwei Streifen, sonst liegt die Überschrift auf einer harten Kante */
+@media (min-width: 601px) and (max-width: 920px) {
+    .start-fotos { grid-template-columns: 3fr 2fr; width: 54%; }
+    .start-fotos img:nth-child(1) { display: none; }
 }
 
 /* Handy quer: niedriger, die Schrift steht neben den Fotos */
@@ -146,7 +152,7 @@ html:not(.js-enabled) .countdown { display: none; }
 .erlebnis > div:first-child { grid-column: 1 / 8; display: flex; flex-direction: column; justify-content: space-between; }
 .erlebnis h2 { margin-bottom: clamp(24px, 3vw, 48px); }
 .erlebnis-foto { grid-column: 9 / 13; }
-.erlebnis-foto img { height: 100%; aspect-ratio: 3 / 4; object-position: 84% 50%; }
+.erlebnis-foto img { height: 100%; aspect-ratio: 3 / 4; object-position: 100% 50%; }
 
 /* ---------- 4. Galerie-Vorschau ---------- */
 .vorschau { padding-top: var(--abschnitt); }
@@ -187,8 +193,8 @@ html:not(.js-enabled) .countdown { display: none; }
 
 .anmeldung-kasten {
     display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 28px clamp(32px, 6vw, 96px);
+    grid-template-columns: 1fr 1fr; /* das Formular beginnt auf derselben Kante wie Liste und Fuß */
+    gap: 28px var(--luecke);
     align-items: start;
     padding: clamp(24px, 4.5vw, 64px);
     border-top: 1px solid var(--rot);
