@@ -340,7 +340,7 @@
 .fuss-logo { display: inline-flex; align-items: center; min-height: 44px; }
 .fuss-logo img { width: clamp(210px, 20vw, 280px); }
 .fuss-wir p { display: flex; align-items: center; gap: 12px; margin-top: 10px; color: var(--knochen-matt); }
-.fuss-wir p img { width: 64px; }
+.fuss-wir p img { width: 72px; }
 
 .fuss-seiten { display: grid; grid-template-columns: auto auto; gap: 0 40px; }
 

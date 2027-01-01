@@ -31,8 +31,8 @@
     right: max(0px, (100% - 1560px) / 2);
     height: min(100%, 860px);
     aspect-ratio: 3 / 4;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 var(--rechts, 100%), transparent 100%), linear-gradient(transparent, #000 12%, #000 66%, transparent 97%);
-    mask-image: linear-gradient(90deg, transparent, #000 30%, #000 var(--rechts, 100%), transparent 100%), linear-gradient(transparent, #000 12%, #000 66%, transparent 97%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 var(--rechts, 100%), transparent var(--rechts-ende, 100%)), linear-gradient(transparent, #000 12%, #000 66%, transparent 97%);
+    mask-image: linear-gradient(90deg, transparent, #000 30%, #000 var(--rechts, 100%), transparent var(--rechts-ende, 100%)), linear-gradient(transparent, #000 12%, #000 66%, transparent 97%);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
 }
@@ -340,7 +340,7 @@ html:not(.js-enabled) .countdown { display: none; }
 
     .station-erschrecker .station-foto { grid-area: 2 / 9 / 3 / 13; align-self: start; aspect-ratio: 3 / 3.8; margin-top: clamp(20px, 3vw, 44px); }
     .station-erschrecker .station-text { grid-area: 2 / 5 / 3 / 9; align-self: start; padding-top: clamp(120px, 15vw, 205px); }
-    .station .band-2 { grid-area: 2 / 3 / 3 / 11; align-self: center; width: 92%; margin-top: 5%; }
+    .station .band-2 { grid-area: 2 / 3 / 3 / 11; align-self: center; width: 92%; margin-top: 12%; }
 
     .station-geschichte .station-foto { grid-area: 2 / 1 / 3 / 5; align-self: end; aspect-ratio: 3 / 3.8; margin-top: clamp(190px, 25vw, 330px); }
     .station-geschichte .station-text { grid-area: 2 / 5 / 3 / 9; align-self: end; padding-bottom: 12px; }
@@ -364,12 +364,12 @@ html:not(.js-enabled) .countdown { display: none; }
 @media (min-width: 1100px) {
     /* Die Überschrift steht neben dem ersten Bild, am Anfang des Wegs */
     .weg h2 { position: absolute; z-index: 2; top: 20px; left: calc(58.33% + var(--luecke) / 2); }
-    .station-nebel .station-text { align-self: end; padding-bottom: clamp(60px, 9vw, 150px); }
+    .station-nebel .station-text { align-self: end; padding-bottom: clamp(120px, 17vw, 270px); }
 }
 
 @media (min-width: 1700px) {
     :root { --aussen: 0px; }
-    .start-foto { --rechts: 58%; }
+    .start-foto { --rechts: 44%; --rechts-ende: 92%; }
 }
 
 /* ---------- 4. Galerie-Vorschau ---------- */
@@ -563,9 +563,10 @@ html:not(.js-enabled) .zettel form { display: none; }
     z-index: 1;
     /* Jedes Auge sitzt genau in einer Lücke. 0.204 ist der Abstand der Stäbe (images/zaun.svg, 68 % hoch) */
     --stab: calc(var(--zaun-h) * 0.204);
-    left: calc(50% + 4 * var(--stab) - 8.5px);
+    --auge: 17px;
+    left: calc(50% + 4 * var(--stab) - var(--auge) / 2);
     display: flex;
-    gap: calc(var(--stab) - 17px);
+    gap: calc(var(--stab) - var(--auge));
     width: max-content;
     height: 0;
     opacity: 0.85;
@@ -575,8 +576,8 @@ html:not(.js-enabled) .zettel form { display: none; }
 /* Mandelform mit schmaler Pupille, die äußeren Winkel etwas höher */
 .augen span {
     flex: none;
-    width: 17px;
-    height: 9px;
+    width: var(--auge);
+    height: calc(var(--auge) * 0.53);
     border-radius: 90% 10% 80% 20% / 90% 20% 80% 10%;
     background: radial-gradient(1.8px 5px at 54% 50%, #120a04 80%, transparent), radial-gradient(9px 6px at 54% 50%, #ffd27a, var(--laterne) 45%, #7a4310);
     transform: translateY(calc(var(--zaun-h) * 0.62)) rotate(8deg);
@@ -585,7 +586,8 @@ html:not(.js-enabled) .zettel form { display: none; }
 
 .augen span:first-child { scale: -1 1; }
 
-@media (min-width: 921px) { .augen { left: calc(50% + 10 * var(--stab) - 8.5px); } }
+@media (min-width: 921px) { .augen { left: calc(50% + 10 * var(--stab) - var(--auge) / 2); } }
+@media (min-width: 1200px) { .augen { --auge: 21px; } }
 
 @keyframes blinzeln {
     0%, 91%, 97%, 100% { transform: translateY(calc(var(--zaun-h) * 0.62)) rotate(8deg); }
