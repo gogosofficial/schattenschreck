@@ -176,5 +176,7 @@ export function initNewsletter() {
         }
 
         setBusy(false);
+        // Der gesperrte Knopf hat den Fokus verloren
+        if (document.activeElement === document.body) submit.focus({ preventScroll: true });
     });
 }

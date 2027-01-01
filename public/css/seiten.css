@@ -7,7 +7,7 @@
 .seite > * + * { margin-top: var(--abschnitt); }
 
 .einleitung {
-    max-width: 38rem;
+    max-width: 40rem;
     margin-top: 18px;
     font-size: var(--s-gross);
     line-height: 1.5;
@@ -101,7 +101,8 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
 /* ---------- Galerie ---------- */
 .reiter {
     display: flex;
-    gap: 0 clamp(20px, 3vw, 40px);
+    flex-wrap: wrap;
+    gap: 0 clamp(12px, 3vw, 40px);
     margin-top: 24px;
     border-bottom: 1px solid var(--linie);
 }
@@ -109,6 +110,7 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
 .reiter a {
     display: inline-flex;
     align-items: center;
+    min-width: 44px;
     min-height: 48px;
     margin-bottom: -1px;
     border-bottom: 1px solid transparent;
@@ -163,13 +165,13 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
 .jahr h3 { margin-bottom: 10px; }
 .jahr p { max-width: 30rem; }
 .jahr-foto { grid-column: 9 / 13; }
-.jahr-foto img { aspect-ratio: 3 / 2; object-position: 50% 62%; }
-.jahr:last-child .jahr-foto img { object-position: 50% 12%; }
+.jahr-foto img { aspect-ratio: 16 / 9; object-position: 50% 55%; }
+.jahr:last-child .jahr-foto img { object-position: 50% 14%; }
 
 .seite > .jahr-neu { margin-top: 0; padding-top: clamp(28px, 3vw, 44px); border-top: 1px solid var(--rot); }
-.jahr-neu h2 { font-size: inherit; line-height: 1; }
+.jahr-neu h2 { container-type: inline-size; font-size: inherit; line-height: 1; }
 .jahr-neu-zahl { display: block; font-size: var(--s-h2); }
-.riesig { display: block; margin-left: -0.03em; font-size: var(--s-riesig); line-height: 1.08; white-space: nowrap; }
+.riesig { display: block; margin-left: -0.061em; font-size: var(--s-riesig); letter-spacing: -0.012em; line-height: 1.08; white-space: nowrap; }
 
 /* ---------- Mitmachen ---------- */
 .liste h2 { font-size: var(--s-h3); font-weight: 500; line-height: 1.15; letter-spacing: 0; }
@@ -250,13 +252,13 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
 /* ---------- Tablet und Handy ---------- */
 @media (min-width: 721px) and (max-width: 1040px) {
     .besuch-kopf > div:first-child { grid-column: 1 / 9; }
-    .besuch-kopf .eckdaten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .besuch-kopf .eckdaten { grid-template-columns: repeat(2, minmax(min-content, 1fr)); justify-content: start; }
 }
 
 @media (max-width: 720px) {
     .besuch-kopf,
     .zweispaltig,
-    .danke { grid-template-columns: 1fr; }
+    .danke { grid-template-columns: minmax(0, 1fr); }
 
     .besuch-kopf > div:first-child,
     .besuch-foto,
@@ -266,12 +268,12 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
     .danke > .foto { grid-column: 1 / -1; }
 
     .zweispaltig h2 { max-width: none; }
-    .besuch-foto img { aspect-ratio: 1; object-position: 50% 30%; }
+    .besuch-foto img { aspect-ratio: 3 / 2; object-position: 50% 24%; }
     .besuch-kopf .knopf { flex: 1 1 100%; }
     .knoepfe .knopf { flex: 1 1 auto; }
     .warnung { grid-template-columns: 1fr; gap: 12px; }
 
-    .jahrgang { grid-template-columns: 1fr; gap: 14px; }
+    .jahrgang { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .jahrgang-kopf,
     .jahrgang-bilder { grid-column: 1 / -1; }
     .jahrgang-kopf { display: flex; align-items: baseline; justify-content: space-between; }
@@ -286,5 +288,5 @@ html:not(.js-enabled) .besuch-kopf button { display: none; }
     .jahr-foto { grid-column: 1 / -1; }
     .jahr-foto { margin-top: 8px; }
 
-    .danke > .foto { width: 50%; }
+    .danke .foto img { aspect-ratio: 3 / 2; object-position: 50% 70%; }
 }

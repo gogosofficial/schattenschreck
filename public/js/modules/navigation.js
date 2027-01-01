@@ -22,7 +22,7 @@ export function initMobileMenu() {
         onClose(restoreFocus) {
             menuButton.setAttribute("aria-expanded", "false");
             menuButton.setAttribute("aria-label", "Menü öffnen");
-            if (restoreFocus) menuButton.focus();
+            if (restoreFocus) menuButton.focus({ preventScroll: true }); // Safari würde sonst nach oben springen
         }
     };
     const isOpen = () => state.openOverlay === menu;

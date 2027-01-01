@@ -40,6 +40,7 @@
     /* Farben: fast schwarz, Knochen, ein Rot. Blau und Gelb kommen nur aus den Fotos */
     --grund: #060505;
     --grund-0: rgba(6, 5, 5, 0); /* durchsichtig, für Verläufe ins Schwarz */
+    --grund-35: rgba(6, 5, 5, 0.35);
     --grund-70: rgba(6, 5, 5, 0.7);
     --grund-85: rgba(6, 5, 5, 0.85);
     --umriss: #0c0a0a; /* Farbe des Tors in den Bildern */
@@ -64,11 +65,10 @@
     --s-h3: min(8vw, clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem));
     --s-h2: min(11vw, clamp(2.25rem, 1.5rem + 3.1vw, 4.25rem));
     --s-h1: min(11.4vw, clamp(2.5rem, 1.5rem + 4.6vw, 6rem));
-    --s-riesig: min(14.7vw, 13.4rem);
+    --s-riesig: calc(100cqi / 5.8); /* „Bad Segeberg“ genau so breit wie die Spalte */
 
     /* Raster und Abstände */
     --rand: max(clamp(20px, 5vw, 64px), env(safe-area-inset-left, 0px) + 8px, env(safe-area-inset-right, 0px) + 8px);
-    --aussen: min(160px, max(var(--rand), (100vw - 1280px) / 2)); /* bis an den Bildschirmrand */
     --luecke: clamp(16px, 2.2vw, 32px);
     --abschnitt: clamp(72px, 9vw, 144px);
     --kopf-h: 73px;
@@ -109,7 +109,7 @@ body {
     min-width: 300px;
     color: var(--knochen);
     font: 400 var(--s-text) / 1.6 var(--text);
-    overflow-wrap: anywhere; /* auch bei stark vergrößerter Schrift ragt nichts heraus */
+    overflow-wrap: break-word; /* auch bei stark vergrößerter Schrift ragt nichts heraus */
     -webkit-tap-highlight-color: transparent;
 }
 

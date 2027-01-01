@@ -125,7 +125,7 @@ body.intro-active .intro-screen { display: block; }
     pointer-events: none;
 }
 
-/* Logo und Knopf stehen im Himmel, nie auf dem Tor */
+/* Das Logo steht im Himmel, nie auf dem Tor */
 .intro-logo-wrap {
     position: absolute;
     top: calc(var(--stable-h) * 0.07);

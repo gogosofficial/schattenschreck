@@ -230,7 +230,7 @@
 .flatterband {
     height: 14px;
     background:
-        linear-gradient(rgba(6, 5, 5, 0.28), rgba(6, 5, 5, 0) 30%, rgba(6, 5, 5, 0) 65%, rgba(6, 5, 5, 0.4)),
+        linear-gradient(var(--grund-35), var(--grund-0) 30%, var(--grund-0) 65%, var(--grund-35)),
         repeating-linear-gradient(-45deg, var(--knochen) 0 22px, var(--rot) 22px 44px);
 }
 
@@ -266,6 +266,10 @@
 .foto img[src$="2024-5.webp"],
 .bild img[src$="2024-3.webp"],
 .bild img[src$="2024-5.webp"] { filter: brightness(0.62) contrast(1.3) saturate(0.8); }
+
+/* Die zwei hellsten Aufnahmen, sonst stechen sie heraus */
+.bild img[src$="2023-3.webp"],
+.bild img[src$="2026-3.webp"] { filter: brightness(0.62) contrast(1.08) saturate(0.75); }
 
 .bild {
     position: relative;
@@ -303,7 +307,7 @@
 
 .liste > li {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(min-content, 5fr) minmax(0, 7fr);
     gap: 6px var(--luecke);
     align-items: baseline;
     padding-block: clamp(18px, 2vw, 28px);
@@ -335,7 +339,8 @@
 }
 
 @media (max-width: 720px) {
-    .eckdaten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Zwei mal zwei, bei sehr großer Schrift untereinander */
+    .eckdaten { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 40%)), 1fr)); }
 }
 
 /* ---------- Fuß ---------- */
@@ -395,9 +400,15 @@
 .fuss-recht button { padding: 0; border: 0; background: none; }
 html:not(.js-enabled) .fuss-recht button { display: none; }
 
+@media (max-width: 1040px) {
+    .fuss-innen { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 48px; }
+}
+
 @media (max-width: 720px) {
-    .fuss-innen { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(28px, 12vw, 72px); }
-    .fuss-wir { grid-column: 1 / -1; }
+    .fuss-innen { display: flex; flex-wrap: wrap; column-gap: clamp(28px, 12vw, 72px); }
+    .fuss-wir,
+    .fuss-recht { flex: 0 0 100%; }
+    .fuss-kontakt { max-width: 100%; }
     .fuss-logo img { width: 188px; }
     .fuss-seiten a,
     .fuss-kontakt a { min-height: 44px; }
@@ -492,7 +503,7 @@ html:not(.js-enabled) .fuss-recht button { display: none; }
 .lichtkasten-zaehler {
     position: absolute;
     max-width: calc(100% - 100px);
-    top: calc(16px + env(safe-area-inset-top, 0px));
+    top: calc(18px + env(safe-area-inset-top, 0px));
     left: 20px;
     z-index: 1;
     margin: 0;
@@ -519,7 +530,7 @@ html:not(.js-enabled) .fuss-recht button { display: none; }
 
 .lichtkasten-knopf:disabled { opacity: 0.35; border-color: var(--linie); cursor: default; }
 .lichtkasten-knopf path { fill: none; stroke: currentColor; stroke-width: 1.5; }
-.lichtkasten-zu { top: env(safe-area-inset-top, 0px); right: env(safe-area-inset-right, 0px); border-color: transparent; }
+.lichtkasten-zu { top: calc(6px + env(safe-area-inset-top, 0px)); right: max(20px, env(safe-area-inset-right, 0px)); }
 .lichtkasten-zurueck { top: calc(var(--stable-h) - 68px); left: max(20px, env(safe-area-inset-left, 0px)); }
 .lichtkasten-weiter { top: calc(var(--stable-h) - 68px); right: 20px; }
 

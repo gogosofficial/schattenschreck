@@ -50,7 +50,7 @@ export function closeOverlay(restoreFocus = true) {
     if (overlay.onClose) {
         overlay.onClose(restoreFocus);
     } else if (restoreFocus && canReceiveFocus(overlay.lastTrigger)) {
-        overlay.lastTrigger.focus();
+        overlay.lastTrigger.focus({ preventScroll: true });
     }
 }
 

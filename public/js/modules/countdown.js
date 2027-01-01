@@ -1,6 +1,6 @@
 /* =====================================================
    COUNTDOWN IM EINSTIEG
-   Vor dem Event: Tage, Stunden, Minuten, Sekunden. Ab Beginn: „läuft“. Ab dem nächsten Tag (deutsche Zeit): Dank.
+   Vor dem Event: Tage, Stunden, Minuten, Sekunden. Ab Beginn: „Heute Nacht“. Ab dem nächsten Tag (deutsche Zeit): Dank.
 ===================================================== */
 
 import { EVENT_CONFIG } from "./config.js";

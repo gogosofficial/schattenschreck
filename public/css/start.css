@@ -31,12 +31,12 @@
 .start-fotos img { height: 100%; min-height: 0; }
 .start-fotos img:nth-child(1) { object-position: 82% 50%; }
 .start-fotos img:nth-child(2) { object-position: 44% 50%; }
-.start-fotos img:nth-child(3) { object-position: 30% 50%; }
+.start-fotos img:nth-child(3) { object-position: 30% 50%; filter: brightness(0.62) contrast(1.06) saturate(0.8); } /* zurückhaltender, die Gestalt in der Mitte führt */
 
 .start-nebel {
     bottom: -6%;
     height: 56%;
-    opacity: 0.5;
+    opacity: 0.38;
 }
 
 .start-text {
@@ -45,7 +45,6 @@
 }
 
 .start-wann { margin: 0 0 clamp(10px, 1.2vw, 18px); font-weight: 500; }
-.start-wann span { white-space: nowrap; }
 .start h1 { max-width: 7.6em; }
 
 .start-satz {
@@ -63,15 +62,15 @@
 
 .countdown-zahlen {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0 12px;
+    grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr));
+    gap: 0 min(12px, 2vw);
     max-width: 35rem;
 }
 
 .countdown-zahlen b { display: flex; font: 500 var(--s-h2) / 1 var(--titel); }
 .countdown-zahlen b span { width: 0.52em; text-align: center; }
 .countdown-tage b { color: var(--rot); }
-.countdown-zahlen i { display: block; margin-top: 6px; color: var(--matt); font-style: normal; font-size: min(var(--s-klein), 3.9vw); line-height: 1.2; }
+.countdown-zahlen i { display: block; margin-top: 6px; color: var(--matt); font-style: normal; font-size: clamp(13px, 3.9vw, var(--s-klein)); line-height: 1.2; }
 .countdown-text { font: 600 var(--s-h3) / 1.1 var(--titel); text-transform: uppercase; text-wrap: balance; }
 html:not(.js-enabled) .countdown { display: none; }
 
@@ -91,6 +90,11 @@ html:not(.js-enabled) .countdown { display: none; }
     .start-fotos img:nth-child(2) { object-position: 50% 0; }
 }
 
+/* Auf sehr kleinen Handys liegt die Überschrift über den Laternen */
+@media (max-width: 374px) {
+    .start-fotos img:nth-child(2) { filter: brightness(0.5) saturate(0.8); }
+}
+
 /* Handy quer: niedriger, die Schrift steht neben den Fotos */
 .is-h560 .start { min-height: 0; }
 .is-h560 .start-text { padding-top: 32px; }
@@ -98,7 +102,7 @@ html:not(.js-enabled) .countdown { display: none; }
 /* ---------- 2. Der Umzug ---------- */
 .umzug { padding-top: var(--abschnitt); }
 
-.umzug h2 { font-size: inherit; line-height: 1; }
+.umzug h2 { container-type: inline-size; font-size: inherit; line-height: 1; }
 
 .umzug-alt {
     display: block;
@@ -110,7 +114,7 @@ html:not(.js-enabled) .countdown { display: none; }
     text-decoration: line-through 1px;
 }
 
-.umzug-neu { display: block; margin-left: -0.03em; font-size: var(--s-riesig); line-height: 1.08; white-space: nowrap; }
+.umzug-neu { display: block; margin-left: -0.061em; font-size: var(--s-riesig); letter-spacing: -0.012em; line-height: 1.08; white-space: nowrap; }
 
 .umzug-raster {
     display: grid;
@@ -122,12 +126,12 @@ html:not(.js-enabled) .countdown { display: none; }
     border-top: 1px solid var(--linie);
 }
 
-.umzug-text { grid-column: 1 / 8; max-width: 38rem; font-size: var(--s-gross); line-height: 1.5; }
+.umzug-text { grid-column: 1 / 7; max-width: 38rem; font-size: var(--s-gross); line-height: 1.5; }
 .umzug-wann { margin-bottom: 1.2em; font: 500 var(--s-h3) / 1.25 var(--titel); text-transform: uppercase; }
 .umzug-wann span { display: block; }
 
-.umzug-foto { grid-column: 9 / 13; }
-.umzug-foto img { aspect-ratio: 1; object-position: 50% 80%; }
+.umzug-foto { grid-column: 8 / 13; }
+.umzug-foto img { aspect-ratio: 4 / 3; object-position: 50% 80%; }
 .umzug-foto figcaption { margin-top: 10px; color: var(--matt); font-size: var(--s-klein); }
 
 /* ---------- 3. Mehr als nur Erschrecken ---------- */
@@ -277,17 +281,15 @@ html:not(.js-enabled) .anmeldung form { display: none; }
 
 /* WhatsApp, Instagram, Mitmachen */
 .kanaele { margin-top: clamp(20px, 3vw, 40px); }
-.kanaele > li { padding-block: 10px; }
+.kanaele > li { grid-template-columns: 6fr 6fr; padding-block: 10px; }
 .kanaele p { color: var(--matt); }
+.kanaele a { overflow-wrap: anywhere; }
 
 /* ---------- Tablet und Handy ---------- */
-@media (max-width: 1200px) {
-    .erlebnis-foto img { height: auto; }
-}
 
 @media (max-width: 920px) {
     .start { min-height: max(560px, min(760px, var(--svh-100) - var(--kopf-h) - 14px)); }
-    .umzug-foto { grid-column: 8 / 13; }
+    .erlebnis { column-gap: 32px; }
     .erlebnis > div:first-child { grid-column: 1 / 9; }
     .anmeldung-kasten { grid-template-columns: 1fr; }
 }
@@ -304,8 +306,8 @@ html:not(.js-enabled) .anmeldung form { display: none; }
 
     /* Bis an den Bildschirmrand, sonst wird das Formular zu schmal */
     .anmeldung-kasten { margin-inline: calc(-1 * var(--rand)); padding: 32px var(--rand); }
-    .kanaele > li { grid-template-columns: auto 1fr; gap: 0 20px; align-items: center; }
-    .kanaele p { text-align: right; font-size: var(--s-klein); line-height: 1.3; }
+    .kanaele > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; align-items: center; }
+    .kanaele p { font-size: var(--s-klein); line-height: 1.3; }
 }
 
 @media (max-width: 560px) {
